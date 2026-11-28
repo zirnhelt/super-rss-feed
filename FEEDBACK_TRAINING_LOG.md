@@ -1,3 +1,87 @@
+## Feedback Training Run — 2026-11-28 21:13 UTC
+
+**Files processed:** 2026-10-30.json, 2026-11-01.json, 2026-11-02.json, 2026-11-03.json, 2026-11-04.json, 2026-11-05.json, 2026-11-06.json, 2026-11-07.json, 2026-11-08.json, 2026-11-09.json, 2026-11-10.json, 2026-11-11.json, 2026-11-12.json, 2026-11-13.json, 2026-11-14.json, 2026-11-16.json, 2026-11-17.json, 2026-11-18.json, 2026-11-19.json, 2026-11-20.json, 2026-11-21.json, 2026-11-22.json, 2026-11-23.json, 2026-11-24.json, 2026-11-25.json, 2026-11-26.json, 2026-11-27.json
+**Ratings:** 6 Exemplars, 49 Good, 67 Interesting, 85 Podcast-only, 123 Bad, 134 reassigned to day(s), 0 recategorized
+**Status:** ✅ config/feedback_examples.txt updated
+
+**Top liked sources:** Williams Lake Tribune (8), 100 Mile Free Press (4), The Tyee (4), My Cariboo Now (4), Vancouver Sun (3)
+**Top disliked sources:** ArchDaily (11), Dezeen (5), Edge (GamesRadar) (5), NYT Business (5), My Cariboo Now (4)
+**Categories liked:** local (15), news (14), science (7), climate (6), wellness (3), homelab (2), homestead (1), ai-tech (1)
+**Categories disliked:** news (28), design (20), ai-tech (15), wellness (13), local (10), climate (10), scifi (8), science (8), outdoors (5), homelab (3), homestead (3)
+
+**Day reassignment summary:**
+- thursday → sunday: 13 articles
+- thursday → tuesday: 7 articles
+- thursday → saturday: 6 articles
+- thursday → wednesday: 6 articles
+- thursday → friday: 2 articles
+- thursday → thursday: 2 articles
+- thursday → monday: 1 articles
+- saturday → sunday: 5 articles
+- saturday → saturday: 4 articles
+- saturday → monday: 2 articles
+- saturday → wednesday: 2 articles
+- saturday → thursday: 1 articles
+- saturday → friday: 1 articles
+- saturday → tuesday: 1 articles
+- monday → saturday: 8 articles
+- monday → tuesday: 6 articles
+- monday → sunday: 5 articles
+- monday → friday: 3 articles
+- monday → wednesday: 3 articles
+- tuesday → saturday: 6 articles
+- tuesday → sunday: 4 articles
+- tuesday → monday: 3 articles
+- tuesday → wednesday: 3 articles
+- tuesday → tuesday: 3 articles
+- tuesday → thursday: 1 articles
+- tuesday → friday: 1 articles
+- wednesday → sunday: 7 articles
+- wednesday → friday: 5 articles
+- wednesday → saturday: 4 articles
+- wednesday → wednesday: 4 articles
+- wednesday → tuesday: 3 articles
+- wednesday → monday: 2 articles
+- wednesday → thursday: 2 articles
+- friday → sunday: 8 articles
+- friday → tuesday: 5 articles
+- friday → saturday: 3 articles
+- friday → friday: 2 articles
+- friday → wednesday: 2 articles
+- friday → thursday: 1 articles
+- sunday → sunday: 9 articles
+- sunday → tuesday: 6 articles
+- sunday → wednesday: 5 articles
+- sunday → saturday: 4 articles
+- sunday → monday: 3 articles
+- sunday → friday: 2 articles
+- sunday → thursday: 2 articles
+
+**Synthesized signals (written to feedback_examples.txt):**
+
+- Weight the USER-CURATED EXEMPLARS most heavily: they signal a taste for EV and rail industry news, visceral-fat and metabolic science, local arts coverage, and air-travel logistics (airline route cuts, network changes). Score articles on these themes above generic news.
+- Favour Canadian, B.C. and Cariboo-region civic and community stories (Williams Lake Tribune, 100 Mile Free Press, My Cariboo Now, The Tyee): local governance, wildfire and landslide recovery, First Nations land and cultural items, library and public-art funding, and hospital or health-service news score high.
+- Reward science and nature discovery with concrete findings (neuroscience, novel materials, biology, Mars and astronomy, biocomputing, AI-for-climate research), but lower speculative, listicle, or purely theoretical pieces unless grounded.
+- Treat AI/tech coverage conditionally: score up transparent experiments, security and hacking angles with concrete exploits, and AI labour or policy impacts; score down product launches, gadget features, accessory roundups, and consumer-app tutorials.
+- Penalize US domestic politics, midterm coverage, executive-policy commentary, sports, gaming, celebrity, real-estate and décor, architecture-showcase, and restaurant or food-tourism items, unless they carry a direct B.C., Canadian or resource-economy stake.
+- Give agriculture and rancher-economy policy (beef pricing, trade and tariff effects on producers, winter feeding) a strong boost, and give rail and air-travel logistics a moderate boost.
+- Interesting-tier topics (AI-industry business moves, AI agent safeguards, niche math and science curiosities) deserve mid-to-high relevance even without a podcast-day fit; do not rank them below generic news.
+- Day patterns: Friday-tagged items are frequently moved to Sunday, Wednesday, Saturday or Tuesday; Monday items often move to Sunday; treat local regional news as better suited to Saturday or Sunday podcast slots.
+- Category retags: news items are frequently recategorized to ai-tech, wellness, design, homestead, homelab, climate or local; when an item is news but matches those topics, retag it accordingly rather than leaving it under news.
+
+---
+## Feedback Archive Run — 2026-11-28 21:13 UTC
+
+**Status:** ✅ archived
+**Retention:** 90 days
+**Files archived:** 4 (2026-08-24.json … 2026-08-28.json)
+**Ratings folded into rollup:** 59 (rollup now holds 1225)
+**Topic/framing lessons:** ✅ consolidated to 238 words
+**Raw bytes freed:** 60.6 KB
+**Live files remaining:** 82
+**URL ledger:** 2725 URLs (+75 new, −0 pruned)
+
+---
 ## Feedback Training Run — 2026-11-21 20:17 UTC
 
 **Files processed:** 2026-10-23.json, 2026-10-24.json, 2026-10-25.json, 2026-10-26.json, 2026-10-27.json, 2026-10-28.json, 2026-10-30.json, 2026-11-01.json, 2026-11-02.json, 2026-11-03.json, 2026-11-04.json, 2026-11-05.json, 2026-11-06.json, 2026-11-07.json, 2026-11-08.json, 2026-11-09.json, 2026-11-10.json, 2026-11-11.json, 2026-11-12.json, 2026-11-13.json, 2026-11-14.json, 2026-11-16.json, 2026-11-17.json, 2026-11-18.json, 2026-11-19.json, 2026-11-20.json, 2026-11-21.json
