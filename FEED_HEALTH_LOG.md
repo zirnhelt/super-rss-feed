@@ -125,3 +125,21 @@ No feed met the failure floor — nothing to heal.
 | 🔁 Substituted | Parents | outlet unreachable but still publishing → `https://news.google.com/rss/search?q=site:parents.com&hl=en&gl=CA&ceid=CA:en` | 3 failures over 3d (http_403, via feed_http_cache.json) |
 | 🔁 Substituted | Logging and Sawmilling Journal | outlet unreachable but still publishing → `https://news.google.com/rss/search?q=site:forestnet.com&hl=en&gl=CA&ceid=CA:en` | 3 failures over 3d (network, via feed_http_cache.json+FEED_ERRORS.md) |
 | ✓ Recovered on its own | GN Consumer Reports | fetches normally again | 3 failures over 2d (http_429, via FEED_ERRORS.md) |
+
+
+## 2026-11-28
+
+| Action | Feed | Detail | Evidence |
+|---|---|---|---|
+| ✓ Recovered on its own | EEVblog | fetches normally again | 5 failures over 5d (http_502, via FEED_ERRORS.md) |
+| ✓ Recovered on its own | GN Wildfire Today | fetches normally again | 5 failures over 5d (http_429, via feed_http_cache.json+FEED_ERRORS.md) |
+| ✓ Recovered on its own | GN AgWeb | fetches normally again | 4 failures over 5d (http_429, via FEED_ERRORS.md) |
+| 🗑 Retired | FolkloreThursday | unrecoverable (dns) | 4 failures over 5d (dns, via feed_http_cache.json+FEED_ERRORS.md) |
+| ✓ Recovered on its own | GN The Walrus | fetches normally again | 4 failures over 4d (http_429, via feed_http_cache.json+FEED_ERRORS.md) |
+| ✓ Recovered on its own | GN Consumer Reports | fetches normally again | 4 failures over 4d (http_429, via FEED_ERRORS.md) |
+| ✓ Recovered on its own | GN Dwell | fetches normally again | 3 failures over 6d (http_429, via feed_http_cache.json+FEED_ERRORS.md) |
+| ✓ Recovered on its own | GN Parents | fetches normally again | 3 failures over 3d (http_429, via FEED_ERRORS.md) |
+| ✅ Restored | Civil Eats | retired source is reachable again | retired unknown |
+| ✅ Restored | Wildfire Today | retired source is reachable again | retired unknown |
+| ✅ Restored | Neuroscience News | retired source is reachable again | retired unknown |
+| ✅ Restored | Logging and Sawmilling Journal | retired source is reachable again | retired unknown |
