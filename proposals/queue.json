@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T14:20:00Z",
+  "generated_at": "2026-12-01T03:10:00Z",
   "items": [
     {
       "id": "note:2026-11-26:multi-outlet-deep-dive",
@@ -21,8 +21,8 @@
       "kind": "branch",
       "repo": "curated-podcast-generator",
       "title": "The weekly anchor follows a real news case (another session's branch, deleted after your approval)",
-      "detail": "From another session on 11-26. It replaces the seeded weekly questions with one real, still-open case built from the last eight weeks of citations, whose sources ride into every script prompt, drops the 26-week dimension cooldown, and relabels the RSS line THIS WEEK WE'RE FOLLOWING. About 7K input tokens every three weeks plus about 200 a day. It changes what airs. The branch was deleted after you approved it; the commit can be restored. A new week starts Monday 11-30.",
-      "fix": "Approve again to have the commit restored as a branch, opened as a PR with the editorial-voice rule file brought up to date, and merged once CI is green (in time for Monday if you call it by Sunday); decline to let it go.",
+      "detail": "From another session on 11-26. It replaces the seeded weekly questions with one real, still-open case built from the last eight weeks of citations, whose sources ride into every script prompt, drops the 26-week dimension cooldown, and relabels the RSS line THIS WEEK WE'RE FOLLOWING. About 7K input tokens every three weeks plus about 200 a day. It changes what airs. The branch was deleted after you approved it; its commit (d268c15) can still be restored, and it can start any Monday.",
+      "fix": "Approve again to have the commit restored as a branch, opened as a PR with the editorial-voice rule file brought up to date, and merged once CI is green; decline to let it go.",
       "since": "2026-11-27",
       "ci": "not run",
       "merge": "unknown",
@@ -36,14 +36,83 @@
       "id": "note:2026-11-27:high-impact-no-focus",
       "kind": "proposal",
       "repo": "curated-podcast-generator",
-      "title": "A wide California story took Friday's focus away, then never made the deep dive",
-      "detail": "Friday's deep dive was Indonesia's wildfires, climate-driven extreme weather deaths, whitebark pine in the Chilcotin and a COP31 fossil-fuel draft (p65), rather than the week's Recreation & Backcountry Access. The Guardian's California king tides story (12 outlets, raw 55) counted as high impact and fit no focus in Wild Spaces' cycle, so the day dropped its focus for the plain theme. That also skipped the search a starved week gets. The king tides story itself had one keyword hit and never reached the deep dive (you rated its Pacifica telling: no local hook). Meanwhile Country Walking's young walkers without maps (p97) and Outside's Dragon Bravo Fire report (p97) sat in the pool with no keyword.",
-      "fix": "A high-impact story that fits no focus in the cycle no longer moves the day; the week's focus and the starved-week search run as usual. On Friday that would have asked Cohere about Recreation & Backcountry Access first (the route you approved on 11-25), then looked for a sibling, where Wildfire & Climate Resilience had the most matches. A story that fits a sibling still moves the day, as now. Python only; the Cohere call is the one #600 already makes on a starved day. It changes what airs, so it needs your call.",
-      "source": "Your episode note (11-27)",
+      "title": "A wide story moves the week's focus even when the week has its own stories (Friday and Sunday)",
+      "detail": "Twice this week a story many outlets carried took the day's focus. Friday: the Guardian's California king tides (12 outlets) fit no focus in Wild Spaces' cycle, so the day dropped Recreation & Backcountry Access for the plain theme, and the king tides story itself never reached the deep dive. Sunday: ESA's BepiColombo reaching Mercury (14 outlets) fit Sky & Cosmos, so the day left Earth Systems & Climate Science while eight climate stories sat in the pool at p81 to p92, including My Cariboo Now's record ocean temperatures off the B.C. coast. You said Sunday's deep dive should have stayed on climate.",
+      "fix": "A high-impact story moves the day only when the week's own focus is short of matches (the same test a starved week already gets); otherwise the week keeps its focus and the story competes like any other. Python only, no new spend. On Sunday it only helps together with the climate keyword fix below: today the climate focus matches fossils and soil, not climate. It changes what airs, so it needs your call.",
+      "source": "Your episode notes (11-27, 11-29)",
       "since": "2026-11-28"
+    },
+    {
+      "id": "note:2026-11-29:climate-focus-keywords",
+      "kind": "proposal",
+      "repo": "curated-podcast-generator",
+      "title": "Sunday's climate focus matches fossils and dirt, not climate",
+      "detail": "The Earth Systems & Climate Science focus lists geology words (fossil, soil, volcano, earthquake) and almost no climate ones. On Sunday its only matches at the charter floor were two fossil stories, potatoes grown in lunar soil, and a story about dirt that wouldn't die, while eight climate stories at p81 to p92 matched nothing: record ocean temperatures off B.C. (My Cariboo Now), El Niño's marine heat wave, global temperatures above 2 degrees for a week, draining peatlands, lightning by 2100 and others.",
+      "fix": "Add climate phrases to the focus (ocean temperature, marine heat wave, El Niño, global warming, sea level, sea ice, ice sheet, peatland), and make the bare words with a second sense count only beside another keyword, as the focus rules already do for name words: soil (lunar soil, garden soil) and fossil (paleontology). Config only, measured against the last month's Sunday pools before it ships. It changes what airs, so it needs your call.",
+      "source": "Your episode note (11-29)",
+      "since": "2026-11-30"
+    },
+    {
+      "id": "note:2026-11-29:cosmos-satellite-keyword",
+      "kind": "proposal",
+      "repo": "curated-podcast-generator",
+      "title": "A flood-risk story about African cities joined Sunday's space deep dive on the word satellite",
+      "detail": "Sunday's deep dive was two reports of the same Euclid quasar, BepiColombo at Mercury, and phys.org's satellite study of sinking African cities facing coastal floods. That last one counted as Sky & Cosmos on the bare words satellite and space agency (the data came from ESA), so an Earth story sat in a space debate and the plan had to stretch a theme of staying across all four. You asked for a more coherent deep dive.",
+      "fix": "Make satellite and space agency confirming words for Sky & Cosmos: they count only when another of its keywords also hits (telescope, spacecraft, orbiter and so on). The Euclid and BepiColombo stories keep their matches; the sinking-cities story drops out. Config only. It changes what airs, so it needs your call.",
+      "source": "Your episode note (11-29)",
+      "since": "2026-11-30"
+    },
+    {
+      "id": "note:2026-11-30:cold-open-greeting",
+      "kind": "proposal",
+      "repo": "curated-podcast-generator",
+      "title": "Every cold open this week started with the same two-word greeting",
+      "detail": "Five days running the teaser opened 'Hey there, good to have you', then 'Hey there, morning' twice, each followed by 'It's <day>, so...'. The prompt asks for 'a brief, casual greeting, a couple words only' and lists the past week's cold opens as ones not to reuse; with six identical greetings in that list, the model copies them instead of avoiding them. You called it curt and meaningless.",
+      "fix": "Two parts: let the greeting be one short sentence with something real in it (the season, the week's thread, or a line from today's stories) rather than a couple of words; and check the greeting in Python, so one that repeats a greeting from the past week gets one more try with the repeated words named (about $0.0005 a time). It changes what airs, so it needs your call.",
+      "source": "Your episode note (11-30)",
+      "since": "2026-11-30"
+    },
+    {
+      "id": "note:2026-11-30:theme-raw-floor",
+      "kind": "proposal",
+      "repo": "curated-podcast-generator",
+      "title": "A MacBook trackpad that speaks aired as Monday's arts news",
+      "detail": "MacRumors' story on a tool that makes a MacBook trackpad produce speech and tones aired in Monday's arts theme block on one keyword hit. Its percentile on the arts charter was p86, but its raw fit was 16 out of 100: Monday's pool scored low on that charter, so a weak story still ranked high. The theme block's test reads only the percentile.",
+      "fix": "A keyword hit also needs a raw charter fit of 25 (the bar the focus code already uses for bonus stories) to count as on-theme; under it the story competes in the tail with everything else. On Monday it would have left the arts block. Python only, no spend. It changes what airs, so it needs your call.",
+      "source": "Your episode note (11-30)",
+      "since": "2026-11-30"
+    },
+    {
+      "id": "note:2026-11-30:review-coverage",
+      "kind": "proposal",
+      "repo": "super-rss-feed",
+      "title": "Four small categories can't reach 20 ratings a month with the review batch as it is",
+      "detail": "Saturday's audit still lists homelab (13), homestead (11), scifi (15) and outdoors (9) under 20 ratings in 28 days. The rotation already offers them first, but small feeds ship nearly everything that passes, so they have almost no near-miss stories: over the last nine batches they got 2 of 63 near-miss slots. They reach the batch only through in_feed's second slot (one category a day, the thinnest) and the two unfiltered slots, about 2.5 a day for four categories that need about 2.9. Homestead, scifi and outdoors are climbing about one a day; homelab got 2 in the last week. The audit's advice to fix the rotation and not the quota can't be met.",
+      "fix": "Your call: (a) in_feed takes 3 and near_miss 6, the third in_feed slot going to the thinnest category (recommended: the sample stays stratified and weighted); (b) lower the coverage bar from 20 to 15 ratings; or (c) leave it and accept that homelab reads as noise. Python and config only, no spend.",
+      "source": "Audit row unmeasured-categories (2026-11-28)",
+      "since": "2026-11-30"
+    },
+    {
+      "id": "pr:super-rss-feed#413",
+      "kind": "pr",
+      "repo": "super-rss-feed",
+      "title": "Standing preferences: three new reject rules from your rating notes (bot PR)",
+      "url": "https://github.com/zirnhelt/super-rss-feed/pull/413",
+      "detail": "The weekly proposal from your 'bad' notes: drop US election and Congress positioning on climate and energy (keep enacted or proposed rules), architecture and design project showcases (keep housing policy, infrastructure and heritage decisions), and routine vulnerability and phishing alerts (keep incidents with documented impact). Your file: merging adopts them from the next run, closing declines them for good. A bot PR, so it has no checks.",
+      "fix": "Approve to merge it as written; decline to close it; or edit the wording in the PR first.",
+      "since": "2026-11-28",
+      "draft": false,
+      "ci": "none (bot PR)",
+      "merge": "unstable"
     }
   ],
   "done": [
+    {
+      "title": "The review page's Theme fit column read red on 13 of 14 nights (you asked)",
+      "outcome": "fixed and merged, and the past nights regraded: it graded a count that is always over 2; now it reads like the review's own theme checks, red on 4 real nights",
+      "at": "2026-11-28",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/604"
+    },
     {
       "title": "B.C.'s rural doctors story was cut while overseas stories aired untold",
       "outcome": "built and merged, as you approved: when the budget cuts, a B.C. story at p80 or better takes the place of the weakest kept story from outside Canada, never the local block, the closing story or the theme floor; on Wednesday both B.C. stories would have aired in place of the two weakest overseas ones",
@@ -133,36 +202,6 @@
       "outcome": "merged: the plan is now repaired with the locals first, so the script gets one order instead of the plan's and the draft's at once (the order check read 9/15)",
       "at": "2026-11-24",
       "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/588"
-    },
-    {
-      "title": "Sunday's roundup jumped from fossils to fungus to cactus and back to fossils",
-      "outcome": "built your way and merged: the storyboard prompt now groups stories on one topic, not only one subject, and names the topic in the bridge (a topic is grouped, never folded)",
-      "at": "2026-11-23",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/587"
-    },
-    {
-      "title": "Say why each story didn't make it, and leave out the ones you already heard",
-      "outcome": "built and merged, as you approved: each cut row gives its reason, and stories that aired earlier in the week are left off (page side super-rss-feed #405)",
-      "at": "2026-11-23",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/586"
-    },
-    {
-      "title": "Saturday aired with no cold open, and nothing said so",
-      "outcome": "built and merged, as you approved: a long teaser gets one shorter try, and every episode that ships without a cold open now shows as a warning",
-      "at": "2026-11-23",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/585"
-    },
-    {
-      "title": "100 Mile House counts its own paper (audit row starved-places)",
-      "outcome": "merged: the audit missed 9 of the 100 Mile Free Press's 11 pool stories, so the town read 0.1% of the pool; it is 0.7%, still under the 1% bar, and the rest is the gate's call",
-      "at": "2026-11-23",
-      "url": "https://github.com/zirnhelt/super-rss-feed/pull/406"
-    },
-    {
-      "title": "Miscellany no longer counts as an unmeasured category (audit row unmeasured-categories)",
-      "outcome": "merged: Miscellany's stories are rated under their own category, so it read 0 every week and kept the row open; the other four categories are gaining about a rating a day each and need the 28-day window to fill",
-      "at": "2026-11-22",
-      "url": "https://github.com/zirnhelt/super-rss-feed/pull/402"
     }
   ]
 }
