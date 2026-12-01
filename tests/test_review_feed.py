@@ -180,6 +180,19 @@ def test_categories_under_the_coverage_floor_come_first_after_the_lead():
         ('news', 88)]
 
 
+def test_in_feed_hands_two_thin_categories_a_slot_after_the_lead():
+    """Feed state `unmeasured-categories` (2026-12-01, the producer's option A): small feeds
+    ship nearly everything that passes, so they have no near misses, and in_feed's single
+    slot after the lead served one thin category a day. Over nine batches homelab, homestead,
+    scifi and outdoors got 2 of 63 near-miss slots."""
+    shipped = [_c('local', 95), _c('news', 85), _c('local', 90), _c('outdoors', 60),
+               _c('homestead', 55), _c('homelab', 50)]
+    rated = m.Counter({'local': 40, 'news': 70, 'outdoors': 9, 'homestead': 11, 'homelab': 13})
+    rotated = m.rotate_review_categories(sorted(shipped, key=lambda a: a.score, reverse=True), rated)
+    assert [a.category for a in rotated[:m.REVIEW_QUOTAS['in_feed']]] == ['local', 'outdoors', 'homestead']
+    assert m.REVIEW_QUOTAS['in_feed'] == 3 and m.REVIEW_QUOTAS['near_miss'] == 6
+
+
 def test_a_category_never_rated_counts_as_zero():
     rotated = m.rotate_review_categories([_c('news', 90), _c('design', 80), _c('homelab', 30)],
                                          m.Counter({'news': 50, 'design': 40}))

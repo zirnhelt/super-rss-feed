@@ -832,3 +832,17 @@ and they scan the news feed anyway. Two changes:
   limit was that one reader gives a few dozen clicks a week; the other nine feeds add rows at no
   cost (no API call, one KV write a click on the Worker). Podcast feeds stay unwrapped. A test pins
   the list to `CATEGORIES`, so a new category feed is tracked or the test says why not.
+
+## The review batch's in_feed stratum takes three (2026-12-01, the producer's option A)
+
+The Saturday audit of 2026-11-28 still listed `unmeasured-categories`: homelab 13, homestead 11,
+scifi 15 and outdoors 9 ratings in 28 days, under `REVIEW_COVERAGE_MIN` (20). The rotation
+(`rotate_review_categories`) already offered them first after each stratum's lead; the slots
+weren't there. Small feeds ship nearly everything that passes, so they had almost no near misses
+(2 of 63 near-miss slots over the nine batches 11-21..11-29), and reached the batch only through
+in_feed's second slot (one category a day, the thinnest) and the two unfiltered slots: about 2.5
+slots a day for four categories that need about 2.9. Homelab, the third-thinnest, got 2 ratings in
+the last week. The audit playbook's "fix the rotation, not the quota" could not be met, so the
+producer chose among three options on the Proposals tab: (a) in_feed 3 and near_miss 6, (b) a
+coverage bar of 15, (c) leave it. They chose (a). The batch stays 12, the strata stay a partition
+and each item's stratum weight still reweights the sample; in_feed's lead (the canary) is unchanged.
