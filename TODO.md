@@ -8,6 +8,13 @@ Add your own notes in the **Notes & Review** section — it is never overwritten
 
 | Date | Slot | Issue | Detail |
 |------|------|-------|--------|
+| 2026-11-30 | 🔧 Manual Run | ⚠️ **Civil Eats** failed | `520 Server Error: <none> for url: https://civileats.com/feed/` |
+| 2026-11-30 | 🔧 Manual Run | ⚠️ **GN Western Producer** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en&gl=CA&ceid=CA:` |
+| 2026-11-30 | 🔧 Manual Run | ⚠️ **GN AgWeb** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl=en-CA&gl=CA&ceid=CA:` |
+| 2026-11-30 | 🔧 Manual Run | ⚠️ **GN Dwell** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en&gl=CA&ceid=CA:en` |
+| 2026-11-30 | 🔧 Manual Run | ⚠️ **GN Parents** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.com&hl=en-CA&gl=CA&ceid=C` |
+| 2026-11-30 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy. If you think you were in` |
+| 2026-11-30 | 🔧 Manual Run | ⚠️ **Neuroscience News** failed | `520 Server Error: <none> for url: https://neurosciencenews.com/feed/` |
 | 2026-11-29 | 🔧 Manual Run | ⚠️ **GN Consumer Reports** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:consumerreports.org&hl=en&gl=CA&c` |
 | 2026-11-29 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy. If you think you were in` |
 | 2026-11-28 | 🔧 Manual Run | ⚠️ **Civil Eats** failed | `520 Server Error: <none> for url: https://civileats.com/feed/` |
@@ -41,11 +48,6 @@ Add your own notes in the **Notes & Review** section — it is never overwritten
 | 2026-11-24 | 🔧 Manual Run | ⚠️ **GN Parents** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.com&hl=en-CA&gl=CA&ceid=C` |
 | 2026-11-24 | 🔧 Manual Run | ⚠️ **Climate - CBSNews.com** failed | `406 Client Error: Not Acceptable for url: https://www.cbsnews.com/latest/rss/climate` |
 | 2026-11-24 | 🔧 Manual Run | ⚠️ **EEVblog** failed | `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/` |
-| 2026-11-23 | 🔧 Manual Run | ⚠️ **GN AgWeb** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl=en&gl=CA&ceid=CA:en` |
-| 2026-11-23 | 🔧 Manual Run | ⚠️ **GN Wildfire Today** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:wildfiretoday.com&hl=en&gl=CA&cei` |
-| 2026-11-23 | 🔧 Manual Run | ⚠️ **GN The Walrus** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:thewalrus.ca&hl=en&gl=CA&ceid=CA:` |
-| 2026-11-23 | 🔧 Manual Run | ⚠️ **GN Consumer Reports** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:consumerreports.org&hl=en&gl=CA&c` |
-| 2026-11-23 | 🔧 Manual Run | ⚠️ **EEVblog** failed | `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/` |
 
 _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 
@@ -53,17 +55,18 @@ _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 
 | Date | Slot | Quality | Mix (top 3) |
 |------|------|---------|-------------|
+| 2026-11-30 | 🔧 manual | 86 | ai-tech:18(22%), news:15(18%), climate:12(14%) |
 | 2026-11-29 | 🔧 manual | 77 | ai-tech:18(24%), news:15(20%), wellness:10(13%) |
 | 2026-11-28 | 🔧 manual | 84 | ai-tech:18(22%), news:15(19%), climate:12(15%) |
 | 2026-11-27 | 🔧 manual | 89 | ai-tech:18(21%), news:15(17%), climate:12(14%) |
 | 2026-11-26 | 🔧 manual | 92 | ai-tech:18(20%), news:15(17%), climate:12(13%) |
 | 2026-11-25 | 🔧 manual | 91 | ai-tech:18(20%), news:14(16%), climate:12(14%) |
 | 2026-11-24 | 🔧 manual | 93 | ai-tech:18(20%), news:15(17%), climate:12(13%) |
-| 2026-11-23 | 🔧 manual | 97 | ai-tech:18(19%), news:15(16%), climate:12(13%) |
 
-_Last updated by log\_feed\_results.py · 2026-11-30 06:07 UTC_
+_Last updated by log\_feed\_results.py · 2026-12-01 06:13 UTC_
 
 <!-- AUTO:END -->
+
 
 
 
