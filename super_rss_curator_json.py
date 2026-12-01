@@ -7859,7 +7859,12 @@ def review_history_stats(today: str) -> Dict:
 #   bottom of a category, so in_feed would almost never sample it; its own stratum is
 #   how the audit learns whether the slot earns its place (docs/MANIFESTO.md).
 # The four partition the night's pool, so `pool / sampled` stays a valid stratum weight.
-REVIEW_QUOTAS = {'wildcard': 1, 'near_miss': 7, 'in_feed': 2}
+# in_feed went 2 -> 3, near_miss 7 -> 6, on 2026-12-01 (the producer's call, option A):
+# small feeds ship nearly everything that passes, so homelab, homestead, scifi and
+# outdoors had almost no near misses (2 of 63 slots in nine batches) and reached the
+# batch only through in_feed's second slot, one category a day. The rotation already
+# puts the thinnest first after the lead; the third slot gives a second one.
+REVIEW_QUOTAS = {'wildcard': 1, 'near_miss': 6, 'in_feed': 3}
 REVIEW_CURATED_TARGET = 10
 # Gate rejects rate 91% bad (679 of 827 to 2026-09-24): the verdict is settled, so two a
 # day keep the audit's false-negative rate measured.
