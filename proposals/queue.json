@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T15:30:00Z",
+  "generated_at": "2026-12-02T03:31:48Z",
   "items": [
     {
       "id": "note:2026-12-01:review-header-focus",
@@ -26,22 +26,6 @@
       "draft": false
     },
     {
-      "id": "branch:curated-podcast-generator:claude/quirky-dirac-4hmyp6",
-      "kind": "pr",
-      "repo": "curated-podcast-generator",
-      "title": "The weekly anchor follows a real running case, from next Monday (W50)",
-      "detail": "Restored from its last commit and opened as #611, with main merged in and the editorial-voice rule file and decision record brought up to date. CI is green and it merges cleanly.",
-      "fix": "Nothing to decide. It merges in Sunday's run, after Sunday's episode, so Monday's run picks the first case. Merged today, W49's already-pinned question (\"Who should carry the risk when something goes wrong?\") would go through the running-case prompt with no sources for five episodes. Merge it yourself if you'd rather it start sooner.",
-      "since": "2026-11-27",
-      "ci": "success",
-      "merge": "clean",
-      "acted": {
-        "decided_at": "2026-12-01T13:41:50.291Z",
-        "outcome": "restored and opened as #611; green; merging Sunday 12-06 so W50 is the first case week"
-      },
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/611"
-    },
-    {
       "id": "pr:super-rss-feed#413",
       "kind": "pr",
       "repo": "super-rss-feed",
@@ -61,6 +45,12 @@
     }
   ],
   "done": [
+    {
+      "title": "The weekly anchor follows a real running case, from next Monday (W50)",
+      "outcome": "Merged as #611 on 12-02, at your word. W49's pinned question runs through the case prompt for the rest of this week; W50 starts on a running case.",
+      "at": "2026-12-02",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/611"
+    },
     {
       "title": "Four small categories can't reach 20 ratings a month with the review batch as it is",
       "outcome": "Built (A): the review batch's in_feed stratum takes three, so two thin categories get a slot after the lead.",
