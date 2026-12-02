@@ -335,3 +335,39 @@ This widens what Tuesday admits but does not add supply: `feeds.opml` carries no
 outdoor-economy source, and the 1,544-story pool on 12-02 held one tourism mention. It catches the
 local outlets' tourism stories when they run. The new fingerprint re-asks about 417 confirmed
 Tuesday scores once, 120 a night, a few cents on Haiku.
+
+## Each theme's own outlets get a lane into the pool (2026-12-02)
+
+The light days were losing at intake, not at selection. On 2026-12-02 the live feeds held 1
+Monday (Arts) and 7 Friday (Wild Spaces) articles with a raw theme score of 50 or more, against
+19-25 on Wednesday and Sunday. The nightly admitted 250 of 1,472 scored articles to the pool
+(`podcast_candidate_max_per_run`), ranked by `q_gate`, which is theme-blind like `a.score`
+(gotcha 10, one stage earlier). Feeds already in the OPML published that week and barely got in:
+CBC Arts 20 stories, 1 in the pool; Atlas Obscura 16, 1; Open Culture 9, 1; The Narwhal 7, 1;
+EarthSky 10, 2. That night's targeted rescore had 3 Monday and 2 Friday candidates. Tuesday, the
+day with a `rescore_sources` list, showed the list working: RealAgriculture, Canadian Forest
+Industries and The Northern Miner averaged 53-70 on their own charter.
+
+So gotcha 14's "sourcing cannot fix a starved theme" still holds for the scorer, but a theme can
+also starve because its sources never reach the scorer. `cap_podcast_intake()` gives the union of
+every day's `rescore_sources` up to `limits.json` → `podcast_source_reserve_per_run` (60) places
+of their own on top of the general cap; overflow competes for general places as before. They
+still pass the quality floor, the gate's reject verdict and the source exclusions
+(`_pool_eligible`). `run_stats['podcast_intake']` records how many came in through the reserve.
+Monday, Thursday and Friday got source lists, held to outlets on-theme by design (the Popular
+Mechanics lesson): Monday CBC Arts, The Atlantic Culture, Open Culture, The Public Domain Review,
+Dezeen, Canadian Architect, Nieman Storyboard; Thursday APTN News; Friday The Narwhal, Wildfire
+Today. Atlas Obscura sits between Friday and Sunday and was left off until its scores are seen.
+Friday's charter reads outdoors through a tech lens, so pure nature outlets will mostly score
+low there: part of Friday's thinness is the charter.
+
+Gating feeds by weekday in `feeds.opml` was considered and rejected: the 48-hour lookback would
+drop five days of each niche source's output, and the same feeds fill the reader's category
+feeds. Cost: at most 60 more pool entries a night, each one joint theme score plus a targeted
+rescore, about a cent or two a night on Haiku 5.5.
+
+Found on the way, not fixed: Tuesday's Western Producer, AgWeb, Civil Eats, Grainews and Country
+Guide and Wednesday's Old House Journal name feeds that are retired in `feeds.opml` (most replaced
+by `GN …` Google News stand-ins, whose articles carry the outlet name from the title suffix), so
+those entries match nothing. `tests/test_podcast_intake.py` checks the Monday, Thursday and Friday
+names against live feeds.

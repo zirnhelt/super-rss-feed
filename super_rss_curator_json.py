@@ -410,6 +410,42 @@ def _podcast_quality(article) -> Optional[int]:
         return int(q)
     return None
 
+def podcast_reserved_sources(schedule_config: Optional[Dict]) -> Set[str]:
+    """Lower-cased union of every day's `rescore_sources` in the podcast schedule."""
+    if not schedule_config:
+        return set()
+    return {
+        s.lower()
+        for day_cfg in (schedule_config.get('schedule') or {}).values()
+        for s in (day_cfg.get('rescore_sources') or [])
+    }
+
+
+def cap_podcast_intake(candidates: List, reserved_sources: Set[str], cap: int,
+                       reserve_cap: int) -> Tuple[List, int]:
+    """Bound a run's podcast-pool intake, with a lane for each theme's own outlets.
+
+    Every new pool entry costs seven theme scores, so intake is capped and the
+    general cap ranks on interest-independent quality. That ranking is theme-blind:
+    on 2026-12-01 it admitted 250 of 1,472 articles and CBC Arts, Atlas Obscura and
+    The Narwhal got one each, leaving Monday's targeted rescore three candidates.
+    Outlets a day lists in `rescore_sources` are on-theme by construction, so they
+    get up to `reserve_cap` places of their own on top of `cap`. Returns the
+    admitted articles and how many came through the reserve.
+    """
+    def _rank(a) -> Tuple[int, int]:
+        return (_podcast_quality(a) or 0, getattr(a, 'local', 0))
+
+    reserved = [a for a in candidates if (getattr(a, 'source', '') or '').lower() in reserved_sources]
+    general = [a for a in candidates if (getattr(a, 'source', '') or '').lower() not in reserved_sources]
+    reserved.sort(key=_rank, reverse=True)
+    general.sort(key=_rank, reverse=True)
+    admitted_reserved = reserved[:reserve_cap]
+    # Reserve overflow competes for the general places like everything else.
+    general = sorted(general + reserved[reserve_cap:], key=_rank, reverse=True)[:cap]
+    return admitted_reserved + general, len(admitted_reserved)
+
+
 def _build_us_policy_keywords() -> frozenset:
     """US-federal policy/program/agency signal terms (lowercased)."""
     return frozenset(s.lower() for s in FILTERS.get('us_policy_signals', []))
@@ -7270,20 +7306,17 @@ def main():
             return a.score >= _pod_min and _article_matches_podcast_keywords(a, _pod_keywords)
 
         podcast_candidates = [a for a in scored_articles if _pool_eligible(a)]
-
-        # Without the keyword gate the pool can balloon on heavy news days, and
-        # every new pool entry costs 7 theme scores at ingest. Cap per-run
-        # intake to the highest-quality candidates to bound API cost.
-        _pod_cap = LIMITS.get('podcast_candidate_max_per_run', 250)
-        if len(podcast_candidates) > _pod_cap:
-            podcast_candidates.sort(
-                key=lambda a: (_podcast_quality(a) or 0, getattr(a, 'local', 0)),
-                reverse=True)
-            podcast_candidates = podcast_candidates[:_pod_cap]
+        podcast_candidates, _reserved = cap_podcast_intake(
+            podcast_candidates,
+            podcast_reserved_sources(schedule_config),
+            LIMITS.get('podcast_candidate_max_per_run', 250),
+            LIMITS.get('podcast_source_reserve_per_run', 60),
+        )
 
         print(f"🎙️  Podcast candidate branch: {len(podcast_candidates)} articles "
               f"(from {len(scored_articles)} scored, quality floor {_pod_floor}, "
-              f"before scrub/quality-floor)")
+              f"before scrub/quality-floor; {_reserved} via the theme-source reserve)")
+        run_stats['podcast_intake'] = {'admitted': len(podcast_candidates), 'source_reserve': _reserved}
         save_podcast_cache(podcast_candidates, main_feed_quality=False)
 
     if scored_articles:
