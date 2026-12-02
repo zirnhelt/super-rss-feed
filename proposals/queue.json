@@ -1,49 +1,49 @@
 {
-  "generated_at": "2026-12-02T03:31:48Z",
+  "generated_at": "2026-12-02T14:06:17Z",
   "items": [
     {
-      "id": "note:2026-12-01:review-header-focus",
+      "id": "note:2026-12-02:repair-too-technical",
       "kind": "proposal",
       "repo": "curated-podcast-generator",
-      "title": "The review said Tuesday's focus was Tourism; the deep dive ran on Agriculture & Ranching",
-      "detail": "Your note: \"Not sure how the deep dive addressed tourism.\" It didn't. The day's pool had one tourism story, and Cohere scored every candidate under 0.02 against the focus. So the run moved to the sibling focus with the most matches, Agriculture & Ranching (9), and the deep dive covered farm risk. The citations record the move, and review.html's Episode card shows it (#591). But the review article's header still reads the calendar: \"Focus: Tourism & the Outdoor Economy (week 4 of 4).\" That header is what you read in the feed.",
-      "fix": "The header reads the focus the run used from the citations and says what it moved from, e.g. \"Focus: Agriculture & Ranching (moved from Tourism & the Outdoor Economy, week 4 of 4).\" It's a few lines in episode_review.py with a test, and no API cost.",
-      "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-01.html",
-      "source": "Your episode note (12-01)",
-      "since": "2026-12-01",
+      "title": "Wednesday's roundup was still too technical for a Cariboo DIYer",
+      "detail": "Your note: \"The articles are still too technical for a Cariboo DIYer.\" Thirteen theme stories aired, and several are specialist: amateur-radio firmware for a pocket computer (raw fit 52), an EEVblog oscilloscope teardown (45), laser repair of aircraft landing gear (48), and an OctoPrint plugin route (58). Upstream's Wednesday charter already asks whether a DIYer without an electronics lab could use a story, and it scored these in its 30-54 specialist band. But the pool had only 2 stories at 80+ and 14 at 55-79, so a weak pool ranked raw 45 at the 92nd percentile and the specialists filled the block. The other half is supply: The Family Handyman is in Wednesday's rescore list but isn't a subscribed feed at all.",
+      "fix": "Your call: (a) on Repair day, a theme story needs raw fit 55, the charter's own 'a capable DIYer can follow it' band. 12-02 would have moved the firmware, teardown and landing-gear stories to the tail; that leaves about 16 stories for 13 theme slots, so expect a thinner theme block on weak nights. (b) Add household-repair sources upstream (The Family Handyman first, then a small-engine or farm-equipment repair feed), a feeds.opml change. (c) Both. Approve with a comment naming (a), (b) or (c), or decline.",
+      "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-02.html",
+      "source": "Your episode note (12-02)",
+      "since": "2026-12-02",
       "draft": false
     },
     {
-      "id": "note:2026-12-01:tourism-focus-supply",
+      "id": "note:2026-12-02:tourism-sources",
       "kind": "proposal",
       "repo": "super-rss-feed",
-      "title": "The Tourism week on Tuesdays has never had tourism stories to work with",
-      "detail": "Tourism & the Outdoor Economy is week 4 of Tuesday's Working Lands cycle. The upstream Tuesday feed gathers forestry, ranching, mining and agtech (its theme description), and it doesn't know the week's focus. In the last three Tourism weeks the deep dive was data centres and a ranch's future (10-06), the tanker ban (11-03), and farm risk (12-01, after the focus moved). Today's pool of 64 had one tourism story.",
-      "fix": "Your call: (a) add tourism and the outdoor economy (guide outfitters, lodges, ski hills, park and trail visitor economies) to super-rss-feed's Tuesday theme description and keywords, so the pool carries them every Tuesday; (b) move Tourism & the Outdoor Economy into Thursday's Wild Spaces cycle, whose feed already gathers outdoor stories, and give Tuesday a working-lands focus such as forestry; or (c) leave it, and the Tourism week keeps borrowing whichever sibling focus has the stories. Approve with a comment naming (a), (b) or (c), or decline.",
-      "source": "Your episode note (12-01)",
-      "since": "2026-12-01",
+      "title": "Tuesday now admits tourism, but no feed carries it",
+      "detail": "Building (a) for the Tourism week showed the gap behind it. feeds.opml has no tourism or outdoor-economy source, and on 12-02 the podcast pool's 1,544 stories held one tourism mention (a museum in China). Tuesday's new charter and keywords will catch the local outlets' tourism stories when they run, but the next Tourism week (12-29) will likely be starved again.",
+      "fix": "Your call: (a) let the weekly feed discovery search for Cariboo and BC tourism and outdoor-economy feeds (a tourism association, a guide-outfitters' association, an outdoor-industry trade outlet) and propose them on its PR as usual; (b) leave it, and the Tourism week keeps borrowing a sibling focus when it's thin. Approve with (a) or (b), or decline.",
+      "source": "Your call on 12-01's note (the tourism build)",
+      "since": "2026-12-02",
       "draft": false
-    },
-    {
-      "id": "pr:super-rss-feed#413",
-      "kind": "pr",
-      "repo": "super-rss-feed",
-      "title": "Standing preferences: three new reject rules from your rating notes (bot PR)",
-      "url": "https://github.com/zirnhelt/super-rss-feed/pull/413",
-      "detail": "The weekly proposal from your 'bad' notes: drop US election and Congress positioning on climate and energy (keep enacted or proposed rules), architecture and design project showcases (keep housing policy, infrastructure and heritage decisions), and routine vulnerability and phishing alerts (keep incidents with documented impact). Your file: merging adopts them from the next run, closing declines them for good. A bot PR, so it has no checks.",
-      "fix": "Approve to merge it as written; decline to close it; or edit the wording in the PR first.",
-      "since": "2026-11-28",
-      "draft": false,
-      "ci": "success",
-      "merge": "clean",
-      "acted": {
-        "decided_at": "2026-12-01T13:41:50.291Z",
-        "outcome": "two lines added as asked; waiting on your approve or decline"
-      },
-      "response": "Added two lines to the proposal, each with a KEEP clause so real news isn't filtered. One covers podcast and channel promotion: posts advertising or cross-promoting a podcast, show, newsletter, YouTube channel or stream, but reporting on the media business or a local station's programming still airs. The other covers an outlet's own fundraising: membership drives, donation appeals and support-our-journalism posts, but community groups' and charities' fundraising stays news. Approve to merge it, or decline to close it."
     }
   ],
   "done": [
+    {
+      "title": "Standing preferences: three new reject rules from your rating notes (bot PR)",
+      "outcome": "Merged at your approval: the two new lines filter podcast and channel promotion and an outlet's own fundraising, and each keeps real news about either.",
+      "at": "2026-12-02",
+      "url": "https://github.com/zirnhelt/super-rss-feed/pull/413"
+    },
+    {
+      "title": "The Tourism week on Tuesdays has never had tourism stories to work with",
+      "outcome": "Built (a) and merged. Tuesday's description, charter and keywords now take in tourism and the outdoor economy. It widens what Tuesday admits but adds no supply: feeds.opml has no tourism source, and the 1,544-story pool held one tourism mention.",
+      "at": "2026-12-02",
+      "url": "https://github.com/zirnhelt/super-rss-feed/pull/415"
+    },
+    {
+      "title": "The review said Tuesday's focus was Tourism; the deep dive ran on Agriculture & Ranching",
+      "outcome": "Built and merged: from tomorrow's review, the header names the focus the run used and what it moved from.",
+      "at": "2026-12-02",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/613"
+    },
     {
       "title": "The weekly anchor follows a real running case, from next Monday (W50)",
       "outcome": "Merged as #611 on 12-02, at your word. W49's pinned question runs through the case prompt for the rest of this week; W50 starts on a running case.",
@@ -151,18 +151,6 @@
       "outcome": "merged before this run got to it (#594)",
       "at": "2026-11-26",
       "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/594"
-    },
-    {
-      "title": "Tuesday's deep dive went overseas while a second report of the local strike story sat unused",
-      "outcome": "built and merged, as you approved: the Cariboo bar can now find a local story's second report among the bonus stories (never as the lead), and per your comment the Cariboo angle names the place and the people and the hosts are told to say it plainly",
-      "at": "2026-11-25",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/592"
-    },
-    {
-      "title": "The review said the deep dive had no Cariboo angle on nights it named one (tonight's fix)",
-      "outcome": "merged: the check now counts a Cariboo community named in the aired deep dive, not only a local source; over the last two weeks it would have fired on 2 nights of 14 instead of almost every themed day",
-      "at": "2026-11-25",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/593"
     }
   ]
 }
