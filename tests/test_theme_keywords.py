@@ -94,6 +94,23 @@ class TestWorkingLandsKeywords:
         assert _hits("the forest sector braces for another round of duties", keywords) >= 1
 
 
+class TestWorkingLandsTourism:
+    """2026-12-01: Tuesday's Tourism & the Outdoor Economy week had one tourism story
+    in a 64-story pool; the producer added tourism to the Working Lands charter."""
+
+    def test_tourism_and_outdoor_economy_phrases_hit(self):
+        keywords = _day_keywords('tuesday')
+        assert _hits("cariboo guide outfitters lose a season to wildfire closures", keywords) >= 1
+        assert _hits("a fishing lodge on quesnel lake closes after 40 years", keywords) >= 1
+        assert _hits("ski hills brace for a short season as snow arrives late", keywords) >= 1
+        assert _hits("b.c.'s outdoor economy and visitor spending fall in 2026", keywords) >= 1
+
+    def test_a_bare_lodge_or_outfitter_does_not_hit(self):
+        keywords = _day_keywords('tuesday')
+        assert _hits("residents lodge a complaint with the regional district", keywords) == 0
+        assert _hits("urban outfitters reports holiday sales", keywords) == 0
+
+
 class TestSecondSenses:
     def test_the_guardian_newspaper_is_not_a_guardian_program(self):
         assert _hits("told british newspaper the guardian that", _day_keywords('thursday')) == 0

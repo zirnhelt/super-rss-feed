@@ -318,3 +318,20 @@ bank). The stamp is now `charter_fingerprint(scoring_prompt)`, and a different f
 unconfirmed. The first nightly after this merge re-asks each day's contenders once (the old `True`
 stamps match no fingerprint): up to `contender_band` 150 plus `max_articles_per_run` 120 per day,
 a one-time cost of cents on Haiku 5.5. After that, only a day whose charter changed pays again.
+
+## Tuesday's charter takes in tourism and the outdoor economy (2026-12-02, the producer's call)
+
+The podcast's Working Lands cycle has a Tourism & the Outdoor Economy week, but this feed's Tuesday
+charter covered forestry, ranching, mining and agriculture only. In the last three Tourism weeks
+the deep dive was data centres (10-06), the tanker ban (11-03) and farm risk (12-01, after the
+focus moved for want of stories); 12-01's pool of 64 had one tourism story. The producer chose to
+widen the Tuesday theme every week rather than move the focus. `description`, `theme_description`,
+the `scoring_prompt` (a tourism line on the same ladder, and one anchor) and the keywords (phrases
+only: `guide outfitter`, `fishing lodge`, `ski hill`, never a bare `lodge` or `outfitter`) now name
+it. The scorer reads only the `scoring_prompt`, so keywords alone would have admitted stories that
+then scored out of scope.
+
+This widens what Tuesday admits but does not add supply: `feeds.opml` carries no tourism or
+outdoor-economy source, and the 1,544-story pool on 12-02 held one tourism mention. It catches the
+local outlets' tourism stories when they run. The new fingerprint re-asks about 417 confirmed
+Tuesday scores once, 120 a night, a few cents on Haiku.
