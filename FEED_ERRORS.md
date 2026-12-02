@@ -3,6 +3,25 @@
 _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds, errors, or warnings appear here. Full detail kept for the last 7 days; older entries are compressed to weekly summaries._
 
 
+## 2026-12-01 (Tuesday)
+
+#### 🔧 Manual Run (10:13 PM Pacific)
+- ⚠️ **GN Gizmodo** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:gizmodo.com&hl=en-CA&gl=CA&ceid=C`
+- ⚠️ **Civil Eats** failed — `520 Server Error: <none> for url: https://civileats.com/feed/`
+- ⚠️ **GN Western Producer** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en&gl=CA&ceid=CA:`
+- ⚠️ **GN Dwell** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en-CA&gl=CA&ceid=CA:`
+- ⚠️ **GN Consumer Reports** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:consumerreports.org&hl=en-CA&gl=C`
+- ⚠️ **GN Parents** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.com&hl=en&gl=CA&ceid=CA:e`
+- ⚠️ **Wikipedia  - Recent changes [en]** failed — `429 Client Error: We suspect this request is automated: if so, please respect our robot policy. If you think you were in`
+- ⚠️ **Neuroscience News** failed — `520 Server Error: <none> for url: https://neurosciencenews.com/feed/`
+- ⚠️ **EEVblog** failed — `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/`
+- ⚠️ Kite News: not in this batch: canada | british columbia, cloud computing
+
+
+---
+
+
+
 ## 2026-11-30 (Monday)
 
 #### 🔧 Manual Run (10:13 PM Pacific)
@@ -107,21 +126,6 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds
 - ⚠️ **Climate - CBSNews.com** failed — `406 Client Error: Not Acceptable for url: https://www.cbsnews.com/latest/rss/climate`
 - ⚠️ **EEVblog** failed — `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/`
 - ⚠️ Kite News: not in this batch: canada | british columbia
-
-
----
-
-
-
-## 2026-11-23 (Monday)
-
-#### 🔧 Manual Run (10:09 PM Pacific)
-- ⚠️ **GN AgWeb** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl=en&gl=CA&ceid=CA:en`
-- ⚠️ **GN Wildfire Today** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:wildfiretoday.com&hl=en&gl=CA&cei`
-- ⚠️ **GN The Walrus** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:thewalrus.ca&hl=en&gl=CA&ceid=CA:`
-- ⚠️ **GN Consumer Reports** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:consumerreports.org&hl=en&gl=CA&c`
-- ⚠️ **EEVblog** failed — `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/`
-- ⚠️ Kite News: not in this batch: canada | british columbia, cloud computing, diplomacy
 
 
 ---
@@ -2005,6 +2009,20 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds
 - ⚠️ GN Parents failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.co
 - ⚠️ GN Neuroscience News failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:
 - ⚠️ Kite News: not in this batch: 3d printing, canada | british columbia, cloud computing, diplomacy
+
+
+---
+
+
+
+## Week of 2026-11-23–2026-11-23
+- 6 issues recorded
+- ⚠️ GN AgWeb failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl
+- ⚠️ GN Wildfire Today failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:wil
+- ⚠️ GN The Walrus failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:thewalr
+- ⚠️ GN Consumer Reports failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:c
+- ⚠️ EEVblog failed — 502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/
+- ⚠️ Kite News: not in this batch: canada | british columbia, cloud computing, diplomacy
 
 
 ---
