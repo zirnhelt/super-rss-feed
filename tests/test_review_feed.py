@@ -51,6 +51,7 @@ def test_stats_merge_frequent_notes_with_defaults(tmp_path, monkeypatch):
     (fb / '2026-09-24.json').write_text(json.dumps({'ratings': rows[3:]}))
     (fb / 'feedback_rollup.json').write_text(json.dumps({'totals': {'good': 10}}))
     monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv('CURATOR_DATA_DIR', str(tmp_path))
 
     stats = m.review_history_stats('2026-09-24')
 
@@ -75,6 +76,7 @@ def test_tapped_reasons_count_separately(tmp_path, monkeypatch):
     ]
     (fb / '2026-09-24.json').write_text(json.dumps({'ratings': rows}))
     monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv('CURATOR_DATA_DIR', str(tmp_path))
 
     reasons = m.review_history_stats('2026-09-24')['reasons']
 
@@ -89,6 +91,7 @@ def test_podcast_only_counts_in_a_bucket_but_not_as_feed_positive(tmp_path, monk
             {'url': 'u2', 'rating': 'good', 'selection_bucket': 'mid'}]
     (fb / '2026-09-30.json').write_text(json.dumps({'ratings': rows}))
     monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv('CURATOR_DATA_DIR', str(tmp_path))
 
     stats = m.review_history_stats('2026-09-30')
 

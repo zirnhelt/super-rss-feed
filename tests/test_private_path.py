@@ -58,3 +58,41 @@ def test_examples_validate(monkeypatch, tmp_path):
     monkeypatch.setenv('CURATOR_DATA_DIR', str(tmp_path))
     errors = config_loader.validate_config()
     assert not errors.get('news_interests.txt') and not errors.get('standing_preferences.txt')
+
+
+# --- every reader and writer goes through private_path ------------------------
+
+import json
+from pathlib import Path
+
+import article_review_audit
+
+PRIVATE_PATH_MODULES = ['super_rss_curator_json', 'article_review_audit', 'feedback_archive',
+                        'feedback_trainer', 'standing_preferences', 'calibration_agent',
+                        'generate_weekly_report', 'feed_discovery', 'cohere_integration']
+HARDCODED = ("Path('feedback')", 'Path("feedback")', "BASE_DIR / 'feedback'", 'BASE_DIR / "feedback"',
+             "os.path.join('feedback'", "CONFIG_DIR / 'feedback_examples.txt'",
+             "Path('config/feedback_examples.txt')", '"config" / "standing_preferences.txt"',
+             "Path('FEEDBACK_TRAINING_LOG.md')", "BASE_DIR / 'article_review_audit_summary.json'",
+             'Path("article_review_audit_summary.json")', "'reports' / 'weekly_metrics.jsonl'",
+             'Path("reports/weekly_metrics.jsonl")', 'f"reports/ARTICLE_REVIEW_AUDIT_')
+REPO = Path(__file__).resolve().parent.parent
+
+
+@pytest.mark.parametrize('mod', PRIVATE_PATH_MODULES)
+def test_no_hardcoded_private_paths(mod):
+    src = (REPO / f'{mod}.py').read_text(encoding='utf-8')
+    for needle in HARDCODED:
+        assert needle not in src, f'{mod} hardcodes {needle!r}'
+
+
+def test_weekly_report_links_audit_in_private_repo():
+    src = (REPO / 'generate_weekly_report.py').read_text(encoding='utf-8')
+    assert '{PRIVATE_REPO_URL}/blob/main/reports/ARTICLE_REVIEW_AUDIT_' in src
+
+
+def test_load_ratings_reads_data_dir(tmp_path):
+    (tmp_path / 'feedback').mkdir()
+    (tmp_path / 'feedback' / '2026-12-01.json').write_text(json.dumps(
+        {'date': '2026-12-01', 'ratings': [{'url': 'https://a.test/x', 'rating': 'good'}]}))
+    assert len(article_review_audit.load_ratings(tmp_path / 'feedback')) == 1

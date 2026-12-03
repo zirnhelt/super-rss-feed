@@ -3930,7 +3930,7 @@ def score_articles_with_claude_pure(articles: List[Article], api_key: str) -> Li
 
     # Load user feedback examples when available (written weekly by feedback_trainer.py).
     feedback_section = ''
-    feedback_examples_file = CONFIG_DIR / 'feedback_examples.txt'
+    feedback_examples_file = config_loader.private_path('config/feedback_examples.txt')
     if feedback_examples_file.exists():
         try:
             feedback_text = feedback_examples_file.read_text(encoding='utf-8').strip()
@@ -6814,7 +6814,7 @@ ALSO_IN_NEWS_CREDIT = 'Also in the news'
 # goes through the Worker, which notes the click and forwards to the story, and the nightly
 # copies the clicks into CLICKS_DIR: beside the ratings, never as ratings. Either one unset:
 # plain links, nothing read. The signature must match the Worker's sign().
-CLICKS_DIR = os.path.join('feedback', 'clicks')
+CLICKS_DIR = str(config_loader.private_path('feedback/clicks'))
 CLICKS_MAX_URL_CHARS = 900       # the Worker's cap: the URL rides in 1 KB of KV metadata
 CLICKS_MAX_CATEGORY_CHARS = 80   # the Worker trims the category to this before checking
 CLICKS_FETCH_TIMEOUT = 20
@@ -7719,7 +7719,7 @@ def main():
 def _load_live_feedback() -> List[Tuple[str, List[Dict]]]:
     """(date, ratings) for every live `feedback/YYYY-MM-DD.json`, oldest first; unreadable files skipped."""
     days: List[Tuple[str, List[Dict]]] = []
-    for f in sorted(Path('feedback').glob('????-??-??.json')):
+    for f in sorted(config_loader.private_path('feedback').glob('????-??-??.json')):
         try:
             data = json.loads(f.read_text(encoding='utf-8'))
         except Exception:
@@ -7739,7 +7739,7 @@ def load_reviewed_urls() -> set:
     """
     reviewed_urls: set = set()
 
-    ledger_file = Path('feedback') / 'reviewed_urls.json'
+    ledger_file = config_loader.private_path('feedback/reviewed_urls.json')
     try:
         ledger = json.loads(ledger_file.read_text(encoding='utf-8'))
         reviewed_urls.update(ledger.get('urls', {}).keys())
@@ -7784,7 +7784,7 @@ def review_history_stats(today: str) -> Dict:
     """
     live = _load_live_feedback()
     try:
-        rollup = json.loads((Path('feedback') / 'feedback_rollup.json').read_text(encoding='utf-8'))
+        rollup = json.loads(config_loader.private_path('feedback/feedback_rollup.json').read_text(encoding='utf-8'))
         all_time = Counter(rollup.get('totals', {}))
     except Exception:
         all_time = Counter()
@@ -7999,7 +7999,7 @@ def _reader_model():
     try:
         import article_review_audit
         return article_review_audit.fit_reader_model(
-            article_review_audit.load_ratings(Path('feedback')))
+            article_review_audit.load_ratings(config_loader.private_path('feedback')))
     except Exception as e:
         print(f"⚠️  Reader model unavailable, review batch keeps selection order: {e}")
         return None

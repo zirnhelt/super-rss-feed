@@ -40,6 +40,7 @@ class TestEpisodeRowsAreNotArticleRatings:
         # A day with only an episode verdict is not a day of article review.
         _write_day(fb, '2026-10-13', [EPISODE])
         monkeypatch.chdir(tmp_path)
+        monkeypatch.setenv('CURATOR_DATA_DIR', str(tmp_path))
 
         stats = m.review_history_stats('2026-10-13')
 
@@ -80,6 +81,7 @@ class TestEpisodeRowsAreNotArticleRatings:
     def test_a_row_without_a_url_never_becomes_a_reviewed_url(self, tmp_path, monkeypatch):
         _write_day(tmp_path / 'feedback', '2026-10-12', [_article('u1'), EPISODE])
         monkeypatch.chdir(tmp_path)
+        monkeypatch.setenv('CURATOR_DATA_DIR', str(tmp_path))
 
         assert m.load_reviewed_urls() == {'u1'}
 
