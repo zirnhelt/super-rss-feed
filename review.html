@@ -543,7 +543,10 @@ const FEED_URL    = 'feed-review.json';
 // manager into the field at the bottom of the page. The page never stores it: a token baked
 // into this page's source was public from 2026-06-17 until it was revoked on 2026-09-23, and
 // one kept in browser storage would be readable by any script that ever ran on this origin.
+// Ratings are reader data and go to the private curator-data repo; roadmap decisions stay
+// in this repo. The token needs contents write on both.
 const GITHUB_CONTENTS = 'https://api.github.com/repos/zirnhelt/super-rss-feed/contents/';
+const FEEDBACK_CONTENTS = 'https://api.github.com/repos/zirnhelt/curator-data/contents/';
 const SAVE_ATTEMPTS   = 3;
 const SAVE_TIMEOUT_MS = 20000;
 
@@ -1212,7 +1215,7 @@ function feedbackKey(r, fallback) {
 // earlier ratings with the new ones.
 async function saveFeedbackEntries(entries) {
     const token   = readToken();
-    const fileUrl = `${GITHUB_CONTENTS}feedback/${todayKey}.json`;
+    const fileUrl = `${FEEDBACK_CONTENTS}feedback/${todayKey}.json`;
     const headers = {
         'Authorization':        `Bearer ${token}`,
         'Accept':               'application/vnd.github+json',
