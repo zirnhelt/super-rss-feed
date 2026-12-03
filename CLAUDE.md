@@ -39,7 +39,7 @@ Locally: `python3.11 -m venv venv && venv/bin/pip install -r requirements-lock.t
 | `super_rss_curator_json.py feeds.opml` | Haiku, Cohere; Brave/Kagi when `USE_SEARCH_APIS` isn't `false` | Every root cache, `output/` |
 | `super_rss_curator_json.py --bootstrap-feeds` | Re-scores the pool (Haiku/Cohere) | Feed files |
 | `--refresh-hot` / `--refresh-editorial` | Gate only / nothing | Feed files |
-| `feed_discovery.py` | 23 Brave queries + Haiku | Discovery report and cache |
+| `feed_discovery.py` | 27 Brave queries + Haiku | Discovery report and cache |
 | `integrate_discoveries.py --heal` / `--auto-add-threshold` | — | `feeds.opml` (`--dry-run` doesn't) |
 | `calibration_agent.py` | A Claude call | `config/` only if `CALIBRATION_DRY_RUN=false` (default `true`); always its logs |
 | `feedback_archive.py` | Haiku distil (`--no-distil` skips) | `feedback/` (`--dry-run` doesn't) |

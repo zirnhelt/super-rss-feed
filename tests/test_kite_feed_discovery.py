@@ -59,3 +59,13 @@ def test_a_fetch_failure_yields_no_candidates() -> None:
 def test_the_source_is_gated_like_kagi_small_web() -> None:
     gate = config_loader.load_source_preferences()['discovery_prescore_filter']
     assert fd.KITE_FEEDS_SOURCE in gate['sources']
+
+
+def test_discovery_searches_for_the_podcasts_starved_weeks():
+    """2026-12-03: Tuesday's Tourism week and Wednesday's household repair had no
+    source to draw on; the producer asked discovery to look for both."""
+    queries = " ".join(q for q, _ in fd.BRAVE_SEARCH_TOPICS).lower()
+    assert "tourism" in queries and "outfitters" in queries
+    assert "small engine" in queries and "appliance" in queries
+    known = set(config_loader.load_categories_config())
+    assert all(category in known for _, category in fd.BRAVE_SEARCH_TOPICS)

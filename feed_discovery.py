@@ -84,6 +84,14 @@ BRAVE_SEARCH_TOPICS = [
     ("backcountry hiking trail trip report BC wilderness blog rss feed", "outdoors"),
     ("canoe kayak paddling bikepacking cycle touring blog rss feed", "outdoors"),
     ("ski touring snowshoe backcountry safety route finding blog rss feed", "outdoors"),
+    # Tuesday's Tourism & the Outdoor Economy week had no source to draw on
+    # (the producer, 2026-12-03): feeds.opml carried no tourism outlet at all.
+    ("Cariboo Chilcotin Coast tourism guide outfitters lodges BC outdoor economy news rss feed", "local"),
+    ("BC tourism industry ski hills park visitor economy outdoor recreation business news rss feed", "outdoors"),
+    # Wednesday's Repair Culture pool is hobby electronics; household repair
+    # outlets (The Family Handyman) post mostly lifestyle and never reach it.
+    ("small engine chainsaw snowblower tractor farm equipment repair how-to blog rss feed", "homestead"),
+    ("home appliance furnace plumbing repair fix it yourself how-to blog rss feed", "homestead"),
 ]
 FEED_PROBE_PATHS = ["/feed", "/rss", "/atom.xml", "/feed.xml", "/index.xml", "/rss.xml"]
 
