@@ -47,11 +47,11 @@ def test_only_notes_on_bad_ratings_in_the_window_count(tmp_path, monkeypatch):
 
 
 def test_proposals_need_support_and_novelty():
-    standing = ["US domestic politics: partisan politics. KEEP direct Canadian effects."]
+    standing = ["Celebrity gossip: tabloid coverage. KEEP local profiles."]
     declined = ["Horoscopes: astrology columns."]
     proposals = [
         {"rule": "Horoscopes: astrology columns", "supporting_notes": 4},     # declined before
-        {"rule": "US domestic politics: partisan politics.", "supporting_notes": 5},  # already standing
+        {"rule": "Celebrity gossip: tabloid coverage.", "supporting_notes": 5},  # already standing
         {"rule": "Lottery results: draw numbers.", "supporting_notes": 1},   # one note is not a pattern
         {"rule": "Outlet homepages: a site's front page.", "supporting_notes": 2,
          "examples": ["Macleans.ca", "The Walrus"]},

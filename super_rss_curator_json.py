@@ -3723,7 +3723,7 @@ def _wildcard_screened(article) -> Optional[str]:
     if _show_verdict(article):
         return 'reader line'
     if (getattr(article, 'source', '') or '').lower() in WILDCARD_EXCLUDED_SOURCES:
-        return 'US-politics outlet'
+        return 'excluded outlet'
     if WILDCARD_BAD_NEWS_RE and WILDCARD_BAD_NEWS_RE.search(getattr(article, 'title', '') or ''):
         return 'bad news'
     return None
