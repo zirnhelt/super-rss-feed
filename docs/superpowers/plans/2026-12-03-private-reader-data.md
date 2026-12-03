@@ -223,8 +223,8 @@ def test_producer_from_env(monkeypatch):
     assert is_producer_sender('P <producer@example.test>', 'mx.google.com; dmarc=pass header.from=example.test')
 
 def test_no_personal_address_in_repo():
-    out = subprocess.run(['git', 'grep', '-l', 'zirnhelt@gmail'], capture_output=True, text=True).stdout
-    assert out == ''
+    # an allowlist of placeholder gmail addresses; never name the real one in a public file
+    assert found_gmail_addresses <= ALLOWED_GMAIL
 
 def test_review_scripts_reads_private_repo():
     assert review_scripts.FEEDBACK_REPO == 'zirnhelt/curator-data'
@@ -250,6 +250,6 @@ Done in order, with the producer, after Tasks 1–6 pass review. Not code; each 
 
 **Files:** Create `docs/runbooks/history-rewrite.md` (super-rss-feed).
 
-- [ ] **Step 1:** Write the runbook from the spec's five steps, with exact commands: `git clone --mirror`, `git filter-repo --invert-paths` with one `--path` per moved path (super-rss: every row of the Moved paths table; podcast: `podcasts/email_queue.json`), `--replace-text` file containing `zirnhelt@gmail.com==>producer@example.test`, the same over `gh-pages`, `git push --force --mirror`, re-enabling workflows, and the GitHub Support cache-purge request. Include the pre-flight check (Task 7 Step 4 done, `curator-data` diff empty) and a rollback (keep the mirror clone untouched until a week of green runs).
+- [ ] **Step 1:** Write the runbook from the spec's five steps, with exact commands: `git clone --mirror`, `git filter-repo --invert-paths` with one `--path` per moved path (super-rss: every row of the Moved paths table; podcast: `podcasts/email_queue.json`), `--replace-text` file mapping the producer's address (from a shell variable, never written in the repo) to `producer.test@gmail.com`, the same over `gh-pages`, `git push --force --mirror`, re-enabling workflows, and the GitHub Support cache-purge request. Include the pre-flight check (Task 7 Step 4 done, `curator-data` diff empty) and a rollback (keep the mirror clone untouched until a week of green runs).
 - [ ] **Step 2:** Dry-run the filter on a fresh mirror clone of super-rss-feed in the session (no push) and check `git log --all -- feedback/ | wc -l` is `0` and the test suite passes on the rewritten `main`.
 - [ ] **Step 3:** Commit the runbook — "Add history rewrite runbook".
