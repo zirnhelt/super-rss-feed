@@ -1,0 +1,11 @@
+# Example standing preferences. The live file is private (curator-data:
+# config/standing_preferences.txt).
+#
+# Each line that does not start with '#' is a subject the reader never wants to see. The
+# quality gate adds these lines to its reject rubric. A line that starts with "[show]" keeps
+# its subject off the podcast only.
+#
+# Write a line as "<Subject>: <what it covers>. KEEP <the exception>."
+
+Product reviews and buying guides: a review of one consumer product, "best X" guides, price-drop posts. KEEP hands-on technical depth: teardowns, repairs, measured testing.
+[show] Sports results: match reports and league standings. KEEP stories about community facilities.

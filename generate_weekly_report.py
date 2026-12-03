@@ -28,10 +28,12 @@ import requests
 import api_usage
 from api_usage import FLAT_COST_PER_CALL
 from cache import atomic_write_json, atomic_write_text
+from config_loader import private_path
 from sanitize import plain_text, sanitize_feed
 
 BASE_URL = "https://zirnhelt.github.io/super-rss-feed"
 GITHUB_REPO_URL = "https://github.com/zirnhelt/super-rss-feed"
+PRIVATE_REPO_URL = "https://github.com/zirnhelt/curator-data"  # the audit is reader data
 FEED_NEWS_URL = f"{BASE_URL}/feed-news.json"
 OUTPUT_DIR = Path("output")
 CATEGORY_ORDER = ["local", "ai-tech", "climate", "homelab", "homestead", "wellness", "science", "scifi", "design", "outdoors", "news"]
@@ -468,7 +470,7 @@ def get_quality_review() -> dict:
         except Exception as exc:
             print(f"  ⚠️  Could not read corpus_alignment_summary.json: {exc}")
 
-    audit_path = Path("article_review_audit_summary.json")
+    audit_path = private_path("article_review_audit_summary.json")
     if audit_path.exists():
         try:
             review["feedback_audit"] = json.loads(audit_path.read_text("utf-8"))
@@ -693,7 +695,7 @@ def build_noise_signal_html(nts_benchmarks: list) -> str:
 # light and dark; categorical slots are the validated order blue, aqua, violet, orange.
 # ---------------------------------------------------------------------------
 
-METRICS_PATH = Path("reports/weekly_metrics.jsonl")
+METRICS_PATH = private_path("reports/weekly_metrics.jsonl")
 VERDICT_SERIES = [
     ("good", "Good", "var(--s1)"),
     ("interesting", "Interesting", "var(--s2)"),
@@ -1286,7 +1288,7 @@ def build_quality_review_html(quality_review: dict, charts_html: str = "") -> st
         )
         report_date = str(feedback_audit.get("generated_at", "")).split(" ")[0]
         if re.match(r"^\d{4}-\d{2}-\d{2}$", report_date):
-            report_url = f"{GITHUB_REPO_URL}/blob/main/reports/ARTICLE_REVIEW_AUDIT_{report_date}.md"
+            report_url = f"{PRIVATE_REPO_URL}/blob/main/reports/ARTICLE_REVIEW_AUDIT_{report_date}.md"
             html += f' <a href="{report_url}">Full audit</a>.'
         html += "</p>\n"
         html += build_audit_findings_html(feedback_audit)
@@ -1650,7 +1652,7 @@ def main():
             "home_page_url": BASE_URL,
             "feed_url": f"{BASE_URL}/feed-news.json",
             "description": "AI-curated news articles",
-            "author": {"name": "Erich's AI Curator"},
+            "author": {"name": "Super RSS Feed Curator"},
             "items": [],
         }
 

@@ -42,7 +42,7 @@ import config_loader
 from cache import atomic_write_text
 
 BASE_DIR = Path(__file__).parent
-FEEDBACK_DIR = BASE_DIR / 'feedback'
+FEEDBACK_DIR = config_loader.private_path('feedback')
 CLICKS_DIR = FEEDBACK_DIR / 'clicks'   # digest clicks, written by the nightly; not ratings
 FEED_CLICK_PREFIX = 'feed:'   # category of a click on a feed article; the digest's are Kite labels. A test pins it to the curator's
 ALSO_IN_NEWS_LANE = 'also_in_news'   # the exposure ledger's mark on an Also in the news item; a test pins it
@@ -50,7 +50,7 @@ FEED_LOG_FILE = BASE_DIR / 'FEED_LOG.md'
 CALIBRATION_STATS_FILE = BASE_DIR / 'calibration_stats_cache.json'
 CALIBRATION_LOG_FILE = BASE_DIR / 'CALIBRATION_LOG.md'
 THEME_HOLDOVER_FILE = BASE_DIR / 'theme_holdover_cache.json'
-METRICS_HISTORY_FILE = BASE_DIR / 'reports' / 'weekly_metrics.jsonl'
+METRICS_HISTORY_FILE = config_loader.private_path('reports/weekly_metrics.jsonl')
 CHANGE_HISTORY_FILE = BASE_DIR / 'calibration_memory' / 'change_history.json'
 POOL_CACHE_FILE = BASE_DIR / 'podcast_articles_cache.json'
 CLAUDE_MD_FILE = BASE_DIR / 'CLAUDE.md'
@@ -2117,7 +2117,7 @@ def build_summary(audit: Dict[str, Any]) -> Dict[str, Any]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description='Audit user review ratings vs. pipeline behaviour (offline).')
-    default_output = f"reports/ARTICLE_REVIEW_AUDIT_{datetime.now(timezone.utc).strftime('%Y-%m-%d')}.md"
+    default_output = f"{config_loader.private_path('reports')}/ARTICLE_REVIEW_AUDIT_{datetime.now(timezone.utc).strftime('%Y-%m-%d')}.md"
     parser.add_argument('--output', default=default_output, help='Markdown report path')
     parser.add_argument('--json-summary', default=None, help='Optional compact JSON summary path')
     parser.add_argument('--metrics-history', default=None,

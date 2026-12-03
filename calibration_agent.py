@@ -44,7 +44,7 @@ RECURRING_ISSUES_FILE = MEMORY_DIR / 'recurring_issues.json'
 CHANGE_HISTORY_FILE = MEMORY_DIR / 'change_history.json'
 NOTES_FILE = MEMORY_DIR / 'notes.md'
 BENCHMARKS_FILE = MEMORY_DIR / 'benchmarks.json'
-FEEDBACK_AUDIT_FILE = BASE_DIR / 'article_review_audit_summary.json'
+FEEDBACK_AUDIT_FILE = config_loader.private_path('article_review_audit_summary.json')
 
 # Haiku 5.5 since 2026-10-08, at a twentieth of Sonnet 5's price. Thinking stays
 # off (the answer is one JSON object, and thinking would share max_tokens with

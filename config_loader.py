@@ -5,12 +5,49 @@ Loads all configuration from config/ directory with validation
 """
 
 import json
+import os
 import re
+import sys
 from functools import lru_cache
 from pathlib import Path
 from typing import Dict, List, Optional
 
-CONFIG_DIR = Path(__file__).parent / "config"
+BASE_DIR = Path(__file__).parent
+CONFIG_DIR = BASE_DIR / "config"
+
+# Reader data (ratings, taste files, audits) lives in the private curator-data repo.
+# CI checks it out into _data/ and sets CURATOR_DATA_DIR; unset, paths resolve against
+# this repo, so local runs and the tests need no env. The private repo mirrors this
+# repo's relative paths.
+DATA_DIR_ENV = "CURATOR_DATA_DIR"
+_warned_examples: set = set()
+
+
+def private_path(rel: str) -> Path:
+    """`rel` under $CURATOR_DATA_DIR when set, else under this repo.
+
+    A set but missing root raises: a failed checkout must not read as "no ratings".
+    """
+    root = os.environ.get(DATA_DIR_ENV)
+    if not root:
+        return BASE_DIR / rel
+    root_path = Path(root)
+    if not root_path.is_dir():
+        raise FileNotFoundError(f"{DATA_DIR_ENV}={root} does not exist (private data checkout failed?)")
+    return root_path / rel
+
+
+def private_config_path(name: str) -> Path:
+    """config/<name> from the private data, else the public example config/examples/<stem>.example.<ext>."""
+    path = private_path(f"config/{name}")
+    if path.exists():
+        return path
+    stem, _, suffix = name.rpartition(".")
+    example = CONFIG_DIR / "examples" / f"{stem}.example.{suffix}"
+    if os.environ.get(DATA_DIR_ENV) and name not in _warned_examples:
+        _warned_examples.add(name)
+        print(f"⚠️  {path} missing: using the example {example.name}", file=sys.stderr)
+    return example
 
 def load_system_config() -> Dict:
     """Load system configuration (URLs, cache settings)."""
@@ -54,7 +91,7 @@ def load_category_rules_config() -> Dict:
 
 def load_news_interests() -> str:
     """Load the personal interest profile used by the news head only."""
-    return (CONFIG_DIR / "news_interests.txt").read_text()
+    return private_config_path("news_interests.txt").read_text()
 
 def load_quality_charter() -> str:
     """Load the interest-independent newsworthiness rubric (quality gate + theme prompts)."""
@@ -72,7 +109,7 @@ def load_standing_preferences(scope: Optional[str] = None) -> List[str]:
     lines tagged ``[show]``. Missing file means no preferences, never a failed run:
     the gate still applies its built-in subjects.
     """
-    path = CONFIG_DIR / "standing_preferences.txt"
+    path = private_config_path("standing_preferences.txt")
     if not path.exists():
         return []
     lines: List[str] = []

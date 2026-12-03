@@ -3723,7 +3723,7 @@ def _wildcard_screened(article) -> Optional[str]:
     if _show_verdict(article):
         return 'reader line'
     if (getattr(article, 'source', '') or '').lower() in WILDCARD_EXCLUDED_SOURCES:
-        return 'US-politics outlet'
+        return 'excluded outlet'
     if WILDCARD_BAD_NEWS_RE and WILDCARD_BAD_NEWS_RE.search(getattr(article, 'title', '') or ''):
         return 'bad news'
     return None
@@ -3930,7 +3930,7 @@ def score_articles_with_claude_pure(articles: List[Article], api_key: str) -> Li
 
     # Load user feedback examples when available (written weekly by feedback_trainer.py).
     feedback_section = ''
-    feedback_examples_file = CONFIG_DIR / 'feedback_examples.txt'
+    feedback_examples_file = config_loader.private_path('config/feedback_examples.txt')
     if feedback_examples_file.exists():
         try:
             feedback_text = feedback_examples_file.read_text(encoding='utf-8').strip()
@@ -6700,7 +6700,7 @@ def generate_opml():
 
     opml = ET.Element('opml', version='1.0')
     head = ET.SubElement(opml, 'head')
-    ET.SubElement(head, 'title').text = "Erich's Curated Feeds"
+    ET.SubElement(head, 'title').text = "Curated Feeds"
     ET.SubElement(head, 'dateCreated').text = datetime.now().strftime('%a, %d %b %Y %H:%M:%S GMT')
 
     body = ET.SubElement(opml, 'body')
@@ -6814,7 +6814,7 @@ ALSO_IN_NEWS_CREDIT = 'Also in the news'
 # goes through the Worker, which notes the click and forwards to the story, and the nightly
 # copies the clicks into CLICKS_DIR: beside the ratings, never as ratings. Either one unset:
 # plain links, nothing read. The signature must match the Worker's sign().
-CLICKS_DIR = os.path.join('feedback', 'clicks')
+CLICKS_DIR = str(config_loader.private_path('feedback/clicks'))
 CLICKS_MAX_URL_CHARS = 900       # the Worker's cap: the URL rides in 1 KB of KV metadata
 CLICKS_MAX_CATEGORY_CHARS = 80   # the Worker trims the category to this before checking
 CLICKS_FETCH_TIMEOUT = 20
@@ -7719,7 +7719,7 @@ def main():
 def _load_live_feedback() -> List[Tuple[str, List[Dict]]]:
     """(date, ratings) for every live `feedback/YYYY-MM-DD.json`, oldest first; unreadable files skipped."""
     days: List[Tuple[str, List[Dict]]] = []
-    for f in sorted(Path('feedback').glob('????-??-??.json')):
+    for f in sorted(config_loader.private_path('feedback').glob('????-??-??.json')):
         try:
             data = json.loads(f.read_text(encoding='utf-8'))
         except Exception:
@@ -7739,7 +7739,7 @@ def load_reviewed_urls() -> set:
     """
     reviewed_urls: set = set()
 
-    ledger_file = Path('feedback') / 'reviewed_urls.json'
+    ledger_file = config_loader.private_path('feedback/reviewed_urls.json')
     try:
         ledger = json.loads(ledger_file.read_text(encoding='utf-8'))
         reviewed_urls.update(ledger.get('urls', {}).keys())
@@ -7784,7 +7784,7 @@ def review_history_stats(today: str) -> Dict:
     """
     live = _load_live_feedback()
     try:
-        rollup = json.loads((Path('feedback') / 'feedback_rollup.json').read_text(encoding='utf-8'))
+        rollup = json.loads(config_loader.private_path('feedback/feedback_rollup.json').read_text(encoding='utf-8'))
         all_time = Counter(rollup.get('totals', {}))
     except Exception:
         all_time = Counter()
@@ -7999,10 +7999,18 @@ def _reader_model():
     try:
         import article_review_audit
         return article_review_audit.fit_reader_model(
-            article_review_audit.load_ratings(Path('feedback')))
+            article_review_audit.load_ratings(config_loader.private_path('feedback')))
     except Exception as e:
         print(f"⚠️  Reader model unavailable, review batch keeps selection order: {e}")
         return None
+
+
+def save_review_stats(today: str) -> Path:
+    """review.html's stats panel, written to curator-data: rating counts and the reader's
+    frequent notes never go out in the public feed-review.json."""
+    path = config_loader.private_path('feedback/review_stats.json')
+    atomic_write_json(path, review_history_stats(today), indent=2, ensure_ascii=False)
+    return path
 
 
 def generate_review_feed(quality_articles: List[Article], scrubbed: List[Article],
@@ -8023,6 +8031,10 @@ def generate_review_feed(quality_articles: List[Article], scrubbed: List[Article
 
     now_local = datetime.now(ZoneInfo('America/Vancouver'))
     today_name = now_local.strftime('%A').lower()
+    try:
+        save_review_stats(now_local.strftime('%Y-%m-%d'))
+    except OSError as exc:   # the batch is worth more than the stats panel
+        print(f"  ⚠️ Review stats not saved: {exc}")
     today_label = ''
     day_labels: Dict[str, str] = {}
     if schedule_config and schedule_config.get('enabled'):
@@ -8150,7 +8162,6 @@ def generate_review_feed(quality_articles: List[Article], scrubbed: List[Article
             b: {"pool": _stratum_pool.get(b, 0), "sampled": _stratum_sampled.get(b, 0)}
             for b in (*REVIEW_QUOTAS, 'unfiltered')
         },
-        "_review_stats": review_history_stats(now_local.strftime('%Y-%m-%d')),
         "_categories": {
             slug: {"name": cfg["name"], "emoji": cfg.get("emoji", "")}
             for slug, cfg in CATEGORIES.items()
