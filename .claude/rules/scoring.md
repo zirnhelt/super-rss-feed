@@ -43,6 +43,8 @@ Read the podcast repo's [`docs/MANIFESTO.md`](https://github.com/zirnhelt/curate
 
 ## Feedback History (`feedback/`)
 
+All of it lives in the private `curator-data` repo (CLAUDE.md, "Reader data is private"); paths below are relative to it. Reach it through `config_loader.private_path()`.
+
 Ratings from `review.html` land in `feedback/YYYY-MM-DD.json`. They are the reader's data: never edit them by hand. `feedback_archive.py` keeps the directory bounded in three layers — **always distil before deleting**:
 
 | Layer | File | Lifetime |

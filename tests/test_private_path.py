@@ -96,3 +96,9 @@ def test_load_ratings_reads_data_dir(tmp_path):
     (tmp_path / 'feedback' / '2026-12-01.json').write_text(json.dumps(
         {'date': '2026-12-01', 'ratings': [{'url': 'https://a.test/x', 'rating': 'good'}]}))
     assert len(article_review_audit.load_ratings(tmp_path / 'feedback')) == 1
+
+
+@pytest.mark.parametrize('rel', ['config/feeds.json', 'index.html', 'feeds.opml', 'curated-feeds.opml',
+                                 'super_rss_curator_json.py', 'generate_weekly_report.py'])
+def test_published_titles_carry_no_personal_name(rel):
+    assert 'Erich' not in (REPO / rel).read_text(encoding='utf-8'), rel

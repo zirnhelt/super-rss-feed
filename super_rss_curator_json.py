@@ -6700,7 +6700,7 @@ def generate_opml():
 
     opml = ET.Element('opml', version='1.0')
     head = ET.SubElement(opml, 'head')
-    ET.SubElement(head, 'title').text = "Erich's Curated Feeds"
+    ET.SubElement(head, 'title').text = "Curated Feeds"
     ET.SubElement(head, 'dateCreated').text = datetime.now().strftime('%a, %d %b %Y %H:%M:%S GMT')
 
     body = ET.SubElement(opml, 'body')

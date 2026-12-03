@@ -1652,7 +1652,7 @@ def main():
             "home_page_url": BASE_URL,
             "feed_url": f"{BASE_URL}/feed-news.json",
             "description": "AI-curated news articles",
-            "author": {"name": "Erich's AI Curator"},
+            "author": {"name": "Super RSS Feed Curator"},
             "items": [],
         }
 

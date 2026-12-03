@@ -846,3 +846,8 @@ the last week. The audit playbook's "fix the rotation, not the quota" could not 
 producer chose among three options on the Proposals tab: (a) in_feed 3 and near_miss 6, (b) a
 coverage bar of 15, (c) leave it. They chose (a). The batch stays 12, the strata stay a partition
 and each item's stratum weight still reweights the sample; in_feed's lead (the canary) is unchanged.
+
+
+## Reader data moved to a private repo (2026-12-03)
+
+The repos were opened as a public showcase. Ratings, everything derived from them that reveals taste (the trainer's examples and log, the audit and its metrics, click history) and the reader's own config (`news_interests.txt`, `standing_preferences.txt`) moved to the private `zirnhelt/curator-data`, mirroring their old paths so the code change is one helper, `config_loader.private_path()`. Encrypting in place was rejected: crypto in every reader and in the browser, and a lost key loses the ratings. The public repo ships generic examples under `config/examples/`; `feedback_examples.txt` never falls back to its example, because it is pasted into the scoring prompt. Tests that named the reader's own preference lines moved verbatim to `curator-data/tests/` and run nightly; the public suite checks the same properties on the examples. Design: `docs/superpowers/specs/2026-12-03-private-reader-data-design.md`.
