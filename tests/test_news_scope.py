@@ -40,9 +40,10 @@ def test_show_lines_get_their_own_section_and_flag():
     assert 'never sets "x" by itself' in rubric
 
 
-def test_live_show_lines_sit_in_the_show_section_only():
+def test_loaded_show_lines_sit_in_the_show_section_only():
+    # Private file in CI runs, the example publicly; both carry [show] lines.
     show = config_loader.load_standing_preferences('show')
-    assert any(line.startswith('Warfare and military technology') for line in show)
+    assert show
     section = m.GATE_REJECT_RUBRIC[m.GATE_REJECT_RUBRIC.index('--- SHOW-ONLY SUBJECTS ---'):]
     head = m.GATE_REJECT_RUBRIC[:m.GATE_REJECT_RUBRIC.index('--- SHOW-ONLY SUBJECTS ---')]
     for line in show:

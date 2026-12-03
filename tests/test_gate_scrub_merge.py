@@ -190,8 +190,8 @@ def test_a_verdict_from_another_rubric_is_asked_again(monkeypatch, tmp_path):
 
 
 def test_canadian_politics_is_kept_by_the_rubric():
+    # The reader's own US-politics line is pinned in curator-data's live config test.
     assert 'KEEP Canadian politics at every level' in m.GATE_REJECT_RUBRIC
-    assert '(the United States only, never Canada)' in m.GATE_REJECT_RUBRIC
 
 
 def test_gate_returns_the_world_flag_in_the_same_call(monkeypatch, tmp_path):

@@ -19,11 +19,12 @@ def test_standing_lines_sit_in_the_gate_subject_list():
     assert rubric.index("UNWANTED SUBJECTS") < listed < rubric.index("Apply the fluff rule")
 
 
-def test_the_live_file_loads_and_skips_comments():
+def test_the_loaded_file_skips_comments_and_reaches_the_gate():
+    # The live file is private (curator-data); in a public checkout this loads the example.
+    # Its own lines are pinned in curator-data/tests/test_live_reader_config.py, run nightly.
     lines = config_loader.load_standing_preferences()
-    assert lines, "config/standing_preferences.txt is empty or missing"
+    assert lines, "standing preferences are empty or missing"
     assert not any(line.startswith("#") for line in lines)
-    assert any(line.startswith("US domestic politics") for line in lines)
     assert all(f"- {line}" in m.GATE_REJECT_RUBRIC for line in lines)
 
 

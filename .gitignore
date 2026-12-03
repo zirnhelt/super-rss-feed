@@ -40,3 +40,15 @@ standing_preferences_pr.md
 
 # Atomic-write temp files (cache.atomic_write_text); only left behind if a job is killed mid-write
 .*.tmp
+
+# Reader data lives in the private curator-data repo; CI checks it out into _data/.
+# See docs/superpowers/specs/2026-12-03-private-reader-data-design.md.
+_data/
+feedback/
+config/feedback_examples.txt
+config/standing_preferences.txt
+config/news_interests.txt
+FEEDBACK_TRAINING_LOG.md
+article_review_audit_summary.json
+reports/weekly_metrics.jsonl
+reports/ARTICLE_REVIEW_AUDIT_*.md

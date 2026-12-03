@@ -53,7 +53,7 @@ STATE_PATTERNS = [
     r"^[a-z_]+_cache\.json$", r"^feeds\.opml$", r"^curated-feeds\.opml$",
     r"^[A-Z_]+_LOG\.md$", r"^FEED_ERRORS\.md$", r"^weekly-state-article\.json$",
     r"^article_review_audit_summary\.json$", r"^feed_discovery_report\.json$",
-    r"^discovery_actions\.json$", r"^feedback/", r"^calibration_memory/", r"^reports/",
+    r"^discovery_actions\.json$", r"^feedback/", r"^_data/", r"^calibration_memory/", r"^reports/",
 ]
 CODE_PATTERNS = [r"\.py$", r"^config/", r"^tests/", r"^requirements"]
 

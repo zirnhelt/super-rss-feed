@@ -111,7 +111,7 @@ jobs:
         run: |
           pip install -q pytest
           python config_loader.py
-          python -m pytest tests/ -q
+          env -u CURATOR_DATA_DIR python -m pytest tests/ -q
 
       - name: Create Pull Request with discoveries
         id: cpr
@@ -184,7 +184,7 @@ jobs:
         run: |
           pip install -q pytest
           python config_loader.py
-          python -m pytest tests/ -q
+          env -u CURATOR_DATA_DIR python -m pytest tests/ -q
 
       - name: Commit feed health fixes to main branch
         run: |
@@ -208,12 +208,22 @@ jobs:
     needs: [discovery, feed-health]
     if: always() && (github.event_name == 'schedule' || inputs.run_calibration)
     runs-on: ubuntu-latest
+    env:
+      # Reader data lives in the private curator-data repo (docs/decisions/scoring.md).
+      CURATOR_DATA_DIR: ${{ github.workspace }}/_data
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: main
+
+      - name: Check out private reader data
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          repository: zirnhelt/curator-data
+          token: ${{ secrets.CURATOR_DATA_TOKEN }}
+          path: _data
 
       - name: Set up Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
@@ -237,7 +247,7 @@ jobs:
         run: |
           pip install -q pytest
           python config_loader.py
-          python -m pytest tests/ -q
+          env -u CURATOR_DATA_DIR python -m pytest tests/ -q
 
       - name: Commit calibration results to main branch
         run: |
@@ -256,12 +266,22 @@ jobs:
     needs: calibration
     if: always() && (github.event_name == 'schedule' || inputs.run_feedback_training)
     runs-on: ubuntu-latest
+    env:
+      # Reader data lives in the private curator-data repo (docs/decisions/scoring.md).
+      CURATOR_DATA_DIR: ${{ github.workspace }}/_data
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: main
+
+      - name: Check out private reader data
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          repository: zirnhelt/curator-data
+          token: ${{ secrets.CURATOR_DATA_TOKEN }}
+          path: _data
 
       - name: Set up Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
@@ -296,16 +316,16 @@ jobs:
         run: |
           pip install -q pytest
           python config_loader.py
-          python -m pytest tests/ -q
+          env -u CURATOR_DATA_DIR python -m pytest tests/ -q
 
       - name: Commit training results
         run: |
+          cd _data
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add config/feedback_examples.txt FEEDBACK_TRAINING_LOG.md 2>/dev/null || true
-          git add -A feedback 2>/dev/null || true
+          git add -A
           git diff --cached --quiet || git commit -m "Weekly feedback training run [skip ci]"
-          bash .github/scripts/git_push_retry.sh main
+          bash "$GITHUB_WORKSPACE/.github/scripts/git_push_retry.sh" main
         continue-on-error: true
 
   # Rating notes -> proposed standing preferences, as a PR the reader merges or
@@ -317,6 +337,9 @@ jobs:
     needs: feedback-training
     if: always() && (github.event_name == 'schedule' || inputs.run_standing_preferences)
     runs-on: ubuntu-latest
+    env:
+      # Reader data lives in the private curator-data repo (docs/decisions/scoring.md).
+      CURATOR_DATA_DIR: ${{ github.workspace }}/_data
 
     steps:
       - name: Checkout repository
@@ -324,12 +347,19 @@ jobs:
         with:
           ref: main
 
+      - name: Check out private reader data
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          repository: zirnhelt/curator-data
+          token: ${{ secrets.CURATOR_DATA_TOKEN }}
+          path: _data
+
       - name: Skip while a proposal PR is open
         id: pending
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.CURATOR_DATA_TOKEN }}
         run: |
-          open=$(gh pr list --head standing-preferences --state open --json number --jq 'length')
+          open=$(gh pr list -R zirnhelt/curator-data --head standing-preferences --state open --json number --jq 'length')
           echo "open=${open}" >> "$GITHUB_OUTPUT"
           if [ "${open}" != "0" ]; then echo "::notice::A standing-preferences PR is still open; merge or close it first."; fi
 
@@ -355,17 +385,19 @@ jobs:
       - name: Record proposals on main
         if: steps.pending.outputs.open == '0'
         run: |
+          cd _data
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add feedback/standing_proposals.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Record standing-preference proposals [skip ci]"
-          bash .github/scripts/git_push_retry.sh main
+          bash "$GITHUB_WORKSPACE/.github/scripts/git_push_retry.sh" main
 
       - name: Open the proposal PR
         if: steps.propose.outputs.proposed == '1'
         uses: peter-evans/create-pull-request@v5
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.CURATOR_DATA_TOKEN }}
+          path: _data
           add-paths: config/standing_preferences.txt
           commit-message: 'Propose standing preferences from rating notes'
           title: 'Standing preferences: new proposals from your rating notes'
@@ -378,12 +410,22 @@ jobs:
     needs: [calibration, feedback-training]
     if: always() && (github.event_name == 'schedule' || inputs.run_quality_review)
     runs-on: ubuntu-latest
+    env:
+      # Reader data lives in the private curator-data repo (docs/decisions/scoring.md).
+      CURATOR_DATA_DIR: ${{ github.workspace }}/_data
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: main
+
+      - name: Check out private reader data
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          repository: zirnhelt/curator-data
+          token: ${{ secrets.CURATOR_DATA_TOKEN }}
+          path: _data
 
       - name: Set up Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
@@ -437,8 +479,8 @@ jobs:
       # `git add reports/` below stages the deletions.
       - name: Run article review audit
         run: |
-          python article_review_audit.py --json-summary article_review_audit_summary.json \
-            --metrics-history reports/weekly_metrics.jsonl --prune-reports
+          python article_review_audit.py --json-summary _data/article_review_audit_summary.json \
+            --metrics-history _data/reports/weekly_metrics.jsonl --prune-reports
 
       - name: Upload reports as artifacts
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
@@ -447,19 +489,26 @@ jobs:
           path: |
             reports/FEED_REVIEW_*.md
             reports/CORPUS_ALIGNMENT_REPORT_*.md
-            reports/ARTICLE_REVIEW_AUDIT_*.md
             score_scrub_summary.json
             corpus_alignment_summary.json
-            article_review_audit_summary.json
           retention-days: 30
 
       - name: Commit reports to repository
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add reports/ article_review_audit_summary.json
-          git diff --cached --quiet || git commit -m "Add feed review, corpus alignment, and article review audit reports [skip ci]"
+          git add reports/
+          git diff --cached --quiet || git commit -m "Add feed review and corpus alignment reports [skip ci]"
           bash .github/scripts/git_push_retry.sh main
+
+      - name: Commit private reader data
+        run: |
+          cd _data
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Add article review audit [skip ci]"
+          bash "$GITHUB_WORKSPACE/.github/scripts/git_push_retry.sh" main
 
   filter-review:
     name: Filter & Priority Code Review
@@ -509,6 +558,9 @@ jobs:
     needs: [discovery, feed-health, calibration, feedback-training, quality-review, filter-review]
     if: always() && (github.event_name == 'schedule' || inputs.run_report)
     runs-on: ubuntu-latest
+    env:
+      # Reader data lives in the private curator-data repo (docs/decisions/scoring.md).
+      CURATOR_DATA_DIR: ${{ github.workspace }}/_data
 
     steps:
       - name: Checkout repository
@@ -517,6 +569,13 @@ jobs:
           ref: main
           # Enough history to diff feeds.opml across the past 7 days
           fetch-depth: 30
+
+      - name: Check out private reader data
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          repository: zirnhelt/curator-data
+          token: ${{ secrets.CURATOR_DATA_TOKEN }}
+          path: _data
 
       - name: Set up Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
