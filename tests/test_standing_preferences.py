@@ -87,3 +87,19 @@ def test_unchanged_notes_make_no_api_call(tmp_path, monkeypatch):
     monkeypatch.setattr(sp, "call_haiku", _no_call)
     monkeypatch.setattr(sys, "argv", ["standing_preferences.py"])
     assert sp.main() == 0
+
+
+def test_proposed_rules_stay_out_of_the_public_log(tmp_path, monkeypatch, capsys):
+    # Actions logs are public; the rules are the reader's taste (curator-data only).
+    monkeypatch.setattr(sp, "FEEDBACK_DIR", tmp_path)
+    monkeypatch.setattr(sp, "LEDGER_FILE", tmp_path / "standing_proposals.json")
+    _write_ratings(tmp_path, datetime.now(timezone.utc).date().isoformat(), [
+        {"rating": "bad", "note": "Horoscope", "title": "Stars", "source": "X", "category": "news"},
+        {"rating": "bad", "note": "Horoscope", "title": "More stars", "source": "X", "category": "news"},
+    ])
+    monkeypatch.setattr(sp, "call_haiku", lambda prompt: json.dumps(
+        {"rules": [{"rule": "Zodiac columns: daily astrology.", "supporting_notes": 2}]}))
+    monkeypatch.setattr(sys, "argv", ["standing_preferences.py", "--dry-run"])
+    assert sp.main() == 0
+    out = capsys.readouterr().out
+    assert "Proposals: 1" in out and "Zodiac" not in out

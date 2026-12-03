@@ -767,13 +767,7 @@ async function init() {
             populateExemplarCategories();
         }
         if (feed._day_labels) DAY_LABELS = feed._day_labels;
-        REVIEW_STATS = feed._review_stats || null;
         STRATA = feed._strata || null;
-        for (const [rating, list] of Object.entries(REVIEW_STATS?.reasons || {})) {
-            if (REASONS[rating] && list?.length) REASONS[rating] = list;
-        }
-        // Feeds written before per-rating reasons carried only the bad list.
-        if (!REVIEW_STATS?.reasons && REVIEW_STATS?.bad_reasons?.length) REASONS.bad = REVIEW_STATS.bad_reasons;
         articles = (feed.items || []).filter(a => SHOW_BUCKETS.has(a._selection_bucket));
         for (const art of articles) seedRating(art);
 
@@ -1162,6 +1156,36 @@ function updateProgress() {
 
 // ── Submission ────────────────────────────────────────────────────────────────
 const TOKEN_REJECTED = 'GitHub rejected the token (expired, revoked, or no Contents access to super-rss-feed)';
+
+// The stats panel and the reader's frequent reasons are ratings: they live in curator-data and
+// load once the token is filled in, never from the public feed-review.json.
+async function loadReviewStats() {
+    const token = (document.getElementById('gh-token')?.value || '').trim();
+    if (!token || REVIEW_STATS) return;
+    try {
+        const res = await githubFetch(`${FEEDBACK_CONTENTS}feedback/review_stats.json`, {
+            headers: {
+                'Authorization':        `Bearer ${token}`,
+                'Accept':               'application/vnd.github+json',
+                'X-GitHub-Api-Version': '2022-11-28',
+            },
+            cache: 'no-store',
+        });
+        if (!res.ok) return;
+        REVIEW_STATS = JSON.parse(decodeUtf8Base64((await res.json()).content));
+    } catch {
+        return;   // the defaults stand; the page works without the panel
+    }
+    for (const [rating, list] of Object.entries(REVIEW_STATS?.reasons || {})) {
+        if (REASONS[rating] && list?.length) REASONS[rating] = list;
+    }
+    renderStats();
+}
+document.addEventListener('DOMContentLoaded', () => {
+    const field = document.getElementById('gh-token');
+    field?.addEventListener('change', loadReviewStats);
+    field?.addEventListener('input', loadReviewStats);
+});
 
 function readToken() {
     const field = document.getElementById('gh-token');

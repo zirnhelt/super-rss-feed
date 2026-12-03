@@ -127,8 +127,13 @@ jobs:
           pip install -r requirements-lock.txt
 
       # The checks that name the reader's own preference lines live in the private repo.
+      # A warning, not a failure: wording drift in the reader's own file must not stop the
+      # feed. --tb=no keeps the reader's lines out of the public log.
       - name: Check the live reader config
-        run: python -m pytest _data/tests -q
+        run: |
+          pip install -q pytest
+          PYTHONDONTWRITEBYTECODE=1 python -m pytest _data/tests -q --tb=no -p no:cacheprovider \
+            || echo "::warning::curator-data/tests failed: check the reader config"
 
       - name: Download existing feeds from GitHub Pages
         run: |
@@ -364,12 +369,14 @@ jobs:
           git diff --cached --quiet || git commit -m "Update cache and feed log [skip ci]"
           bash .github/scripts/git_push_retry.sh main
 
+      # Not fatal: a missed push loses a day of click counts, never the deploy.
       - name: Commit private reader data
+        continue-on-error: true
         run: |
           cd _data
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A
+          git add -A feedback
           git diff --cached --quiet || git commit -m "Update digest clicks [skip ci]"
           bash "$GITHUB_WORKSPACE/.github/scripts/git_push_retry.sh" main
       

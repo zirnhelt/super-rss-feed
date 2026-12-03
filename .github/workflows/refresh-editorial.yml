@@ -21,9 +21,19 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    env:
+      # The gate rubric is built from the standing preferences in curator-data.
+      CURATOR_DATA_DIR: ${{ github.workspace }}/_data
     steps:
       - name: Checkout repository
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - name: Check out private reader data
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          repository: zirnhelt/curator-data
+          token: ${{ secrets.CURATOR_DATA_TOKEN }}
+          path: _data
 
       - name: Set up Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0

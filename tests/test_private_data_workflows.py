@@ -16,11 +16,15 @@ MOVED = ['feedback/2026-01-01.json', 'feedback/clicks/2026-01.json', 'config/fee
          'article_review_audit_summary.json', 'reports/weekly_metrics.jsonl',
          'reports/ARTICLE_REVIEW_AUDIT_2026-01-01.md', '_data/x']
 
-# Scripts that read or write reader data. The --refresh-hot / --refresh-editorial passes
-# import the curator but read no ratings and save no click exposure.
+# Scripts that read or write reader data.
 READERS = ('super_rss_curator_json.py feeds.opml', 'super_rss_curator_json.py --bootstrap-feeds',
            'article_review_audit.py', 'feedback_archive.py', 'feedback_trainer.py',
-           'standing_preferences.py', 'calibration_agent.py', 'generate_weekly_report.py')
+           'standing_preferences.py', 'calibration_agent.py', 'generate_weekly_report.py',
+           # The gate rubric is built at import from the standing preferences, and discovery
+           # scores candidates against the news interests: without the checkout both run on
+           # the generic examples.
+           'super_rss_curator_json.py --refresh-hot', 'super_rss_curator_json.py --refresh-editorial',
+           'feed_discovery.py')
 PRIVATE_REPO = 'zirnhelt/curator-data'
 
 
@@ -93,4 +97,16 @@ def test_nightly_checks_the_live_reader_config():
     names = [s.get('name') for s in build['steps']]
     check = names.index('Check the live reader config')
     assert names.index('Check out private reader data') < check < names.index('Generate RSS feed')
-    assert build['steps'][check]['run'].strip() == 'python -m pytest _data/tests -q'
+    run = build['steps'][check]['run']
+    assert 'pip install -q pytest' in run   # the nightly installs only the lock file
+    # --tb=no: an assertion message would print the reader's lines into the public log.
+    assert 'python -m pytest _data/tests -q --tb=no -p no:cacheprovider' in run
+    assert 'PYTHONDONTWRITEBYTECODE=1' in run
+    assert '::warning::' in run   # wording drift in the reader's file never stops the feed
+
+
+def test_the_private_commit_never_blocks_the_deploy():
+    build = yaml.safe_load((WORKFLOWS / 'generate-feed.yml').read_text(encoding='utf-8'))['jobs']['build']
+    step = next(s for s in build['steps'] if s.get('name') == 'Commit private reader data')
+    assert step.get('continue-on-error') is True
+    assert 'git add -A feedback' in step['run'] and 'git add -A\n' not in step['run'] + '\n'

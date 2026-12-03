@@ -228,3 +228,13 @@ def test_the_wildcard_is_its_own_stratum_and_never_also_in_feed(monkeypatch):
     assert pools['in_feed'] == [top]
     assert pools['near_miss'] == [cut]
     assert list(m.REVIEW_QUOTAS)[0] == 'wildcard', 'taken first, before a shared source blocks it'
+
+
+def test_rating_stats_are_saved_privately_not_published(tmp_path, monkeypatch):
+    monkeypatch.setenv('CURATOR_DATA_DIR', str(tmp_path))
+    (tmp_path / 'feedback').mkdir()
+    path = m.save_review_stats('2026-09-24')
+    assert path == tmp_path / 'feedback' / 'review_stats.json'
+    assert 'reasons' in json.loads(path.read_text())
+    src = (Path(m.__file__)).read_text(encoding='utf-8')
+    assert '"_review_stats"' not in src

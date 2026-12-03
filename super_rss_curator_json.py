@@ -8005,6 +8005,14 @@ def _reader_model():
         return None
 
 
+def save_review_stats(today: str) -> Path:
+    """review.html's stats panel, written to curator-data: rating counts and the reader's
+    frequent notes never go out in the public feed-review.json."""
+    path = config_loader.private_path('feedback/review_stats.json')
+    atomic_write_json(path, review_history_stats(today), indent=2, ensure_ascii=False)
+    return path
+
+
 def generate_review_feed(quality_articles: List[Article], scrubbed: List[Article],
                          schedule_config: Optional[Dict],
                          haiku_rejected: Optional[List[Article]] = None):
@@ -8023,6 +8031,10 @@ def generate_review_feed(quality_articles: List[Article], scrubbed: List[Article
 
     now_local = datetime.now(ZoneInfo('America/Vancouver'))
     today_name = now_local.strftime('%A').lower()
+    try:
+        save_review_stats(now_local.strftime('%Y-%m-%d'))
+    except OSError as exc:   # the batch is worth more than the stats panel
+        print(f"  ⚠️ Review stats not saved: {exc}")
     today_label = ''
     day_labels: Dict[str, str] = {}
     if schedule_config and schedule_config.get('enabled'):
@@ -8150,7 +8162,6 @@ def generate_review_feed(quality_articles: List[Article], scrubbed: List[Article
             b: {"pool": _stratum_pool.get(b, 0), "sampled": _stratum_sampled.get(b, 0)}
             for b in (*REVIEW_QUOTAS, 'unfiltered')
         },
-        "_review_stats": review_history_stats(now_local.strftime('%Y-%m-%d')),
         "_categories": {
             slug: {"name": cfg["name"], "emoji": cfg.get("emoji", "")}
             for slug, cfg in CATEGORIES.items()

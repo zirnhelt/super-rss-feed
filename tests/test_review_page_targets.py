@@ -18,3 +18,12 @@ def test_rejected_token_still_named():
     # A token without curator-data access must say so, not fail generically.
     save = SRC[SRC.index('async function saveFeedbackEntries'):SRC.index('async function saveDecisions')]
     assert 'throw new Error(TOKEN_REJECTED)' in save
+
+
+def test_rating_stats_come_from_the_private_repo():
+    # The stats panel is the reader's ratings: read with the token from curator-data, never
+    # from the public feed-review.json.
+    assert 'feed._review_stats' not in SRC
+    assert '`${FEEDBACK_CONTENTS}feedback/review_stats.json`' in SRC
+    loader = SRC[SRC.index('async function loadReviewStats'):]
+    assert "Bearer ${token}" in loader[:1500]

@@ -229,8 +229,7 @@ def main() -> int:
     proposals = select_proposals(parse_proposals(text), standing, declined)
 
     print(f"Proposals: {len(proposals)}")
-    for p in proposals:
-        print(f"  - {p['rule']} ({p['supporting_notes']} notes)")
+    # Counts only: Actions logs are public and the rules are the reader's (curator-data).
     if args.dry_run:
         return 0
 

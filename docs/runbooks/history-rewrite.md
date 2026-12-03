@@ -13,6 +13,15 @@ pip install git-filter-repo      # or: brew install git-filter-repo
 git filter-repo --version
 ```
 
+## 0b. Before you `git pull` the merged PR (any local clone)
+
+The PR untracks the taste files (`config/news_interests.txt`, `standing_preferences.txt`, `feedback_examples.txt`) and `feedback/`; pulling it deletes them from your working tree. Copy them aside first, then into your curator-data clone:
+
+```bash
+mkdir -p ../taste-backup && cp -r config/news_interests.txt config/standing_preferences.txt \
+  config/feedback_examples.txt feedback ../taste-backup/
+```
+
 ## 1. Pre-flight (stop if any fails)
 
 ```bash
@@ -23,7 +32,21 @@ gh api repos/zirnhelt/super-rss-feed/contents/feedback --jq 'length' 2>/dev/null
 gh api repos/zirnhelt/curator-data/contents/podcasts/email_queue.json --jq '.size'
 ```
 
-The two counts must match (or main's copy is already gone). The stale copy of the queue on the podcast's gh-pages must already be deleted (cutover step); check:
+The two counts must match (or main's copy is already gone).
+
+Copy the podcast's past review reports into curator-data before step 4 removes them (from 2026-10-18 they open with the verdict table and the producer's quoted notes):
+
+```bash
+git clone --depth 1 https://github.com/zirnhelt/curated-podcast-generator cpg-reviews
+cp cpg-reviews/reviews/review_*.md <your curator-data clone>/reviews/   # commit and push there
+```
+
+Delete the "Script Review" issues (32 on 2026-12-03; they carried the same table and notes). Deleting an issue is permanent and needs the repo owner:
+
+```bash
+gh issue list -R zirnhelt/curated-podcast-generator --label script-review --state all --limit 200 \
+  --json number --jq '.[].number' | xargs -n1 gh issue delete -R zirnhelt/curated-podcast-generator --yes
+``` The stale copy of the queue on the podcast's gh-pages must already be deleted (cutover step); check:
 
 ```bash
 curl -sI https://zirnhelt.github.io/curated-podcast-generator/podcasts/email_queue.json | head -1   # expect 404
@@ -57,14 +80,15 @@ article_review_audit_summary.json
 reports/weekly_metrics.jsonl
 glob:reports/ARTICLE_REVIEW_AUDIT_*.md
 glob:ARTICLE_REVIEW_AUDIT_*.md
+feed-review.json
 EOF
-git filter-repo --invert-paths --paths-from-file ../srf-paths.txt
-# The address also appears in this repo's docs of 2026-12-03: create ../producer-text.txt as
-# in step 4 first, then:
-git filter-repo --replace-text ../producer-text.txt
+# The address also appears in this repo's docs of 2026-12-03.
+read -r -p "Producer Gmail address: " PRODUCER_EMAIL   # never written into either repo
+printf '%s==>producer.test@gmail.com\n' "$PRODUCER_EMAIL" > ../producer-text.txt
+git filter-repo --invert-paths --paths-from-file ../srf-paths.txt --replace-text ../producer-text.txt
 ```
 
-`config/scoring_interests.txt` and the root-level audits are the files' older paths.
+`config/scoring_interests.txt` and the root-level audits are the files' older paths. `feed-review.json` lives only on gh-pages, where every copy before this change carried `_review_stats` (rating counts and the reader's frequent notes); the review page is empty until the next nightly writes it again.
 
 **Optional, before the push:** the interest profile was inline in code and docs before it moved to `config/` (commits up to `Refactor: Extract configuration to config/ directory`), and two tests named three preference lines for a few commits. Paths can't reach those; text replacement can. List the lines to blank in a file kept outside the repo, one `literal==>` per line, and run `git filter-repo --replace-text ../srf-text.txt`. Skip it if that era doesn't matter for the showcase.
 
@@ -76,18 +100,18 @@ cp -r cpg.git cpg-backup.git
 cd cpg.git
 # The queue's every path in history: filter all of them.
 git log --all --format= --name-only | grep -i email_queue | sort -u
-read -r -p "Producer Gmail address: " PRODUCER_EMAIL   # never written into either repo
-printf '%s==>producer.test@gmail.com\n' "$PRODUCER_EMAIL" > ../producer-text.txt
-git filter-repo --invert-paths --path podcasts/email_queue.json --replace-text ../producer-text.txt
+# ../producer-text.txt is the file step 3 wrote.
+git filter-repo --invert-paths --path podcasts/email_queue.json --path-glob 'reviews/review_*.md' \
+  --replace-text ../producer-text.txt
 ```
 
-Add a `--path` for any other path the `grep` lists.
+Add a `--path` for any other path the `grep` lists. The review reports go whole: the model's part also answered the producer's notes.
 
 ## 5. Verify, then push (both repos)
 
 ```bash
-git log --all --format= --name-only | grep -cE '^feedback/|ARTICLE_REVIEW_AUDIT_|news_interests|scoring_interests|standing_preferences.txt$|feedback_examples.txt$|TRAINING_LOG|audit_summary|weekly_metrics'   # super-rss: 0
-git log --all --format= --name-only | grep -c email_queue                                   # podcast: 0
+git log --all --format= --name-only | grep -cE '^feedback/|ARTICLE_REVIEW_AUDIT_|news_interests|scoring_interests|standing_preferences.txt$|feedback_examples.txt$|TRAINING_LOG|audit_summary|weekly_metrics|feed-review.json'   # super-rss: 0
+git log --all --format= --name-only | grep -cE 'email_queue|reviews/review_'                # podcast: 0
 git log --all -p | grep -c "$PRODUCER_EMAIL"                                              # both: 0
 ```
 
