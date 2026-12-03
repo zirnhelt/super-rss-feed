@@ -1,0 +1,26 @@
+# Example interest profile. The live one is private (curator-data: config/news_interests.txt).
+# The news head's scoring prompt reads this file; Cohere rerank reads the PRIMARY and
+# SECONDARY bullet lines. Keep the section headers: the parsers key on them.
+
+PRIMARY INTERESTS (High Relevance - Score 70-100):
+- Local and regional news for the reader's home region: councils, schools, roads, local business
+- Technology with a practical community application: connectivity, civic tech, emergency alerts
+- Science discoveries with concrete, reported findings
+
+SECONDARY INTERESTS (Medium Relevance - Score 40-69):
+- National policy that changes daily life in the region: housing, health care, transport
+- Environment and climate stories with local consequences
+- Hands-on making: repair, building, home projects
+
+CONTEXTUAL INTERESTS (Score Based on Quality - 20-60):
+- Major world events, scored on newsworthiness rather than interest
+
+SCORING NOTES:
+- Prefer original reporting over aggregation and commentary.
+
+AVOID (Score 0-20):
+- Celebrity gossip, product listicles, sports scores
+
+SCORE RANGE EXAMPLES:
+- "Town council approves new broadband plan" → 85
+- "Ten best gadgets this season" → 10

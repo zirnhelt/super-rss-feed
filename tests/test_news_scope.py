@@ -22,10 +22,11 @@ from tests.test_gate_scrub_merge import _article, _install
 # --- the scope tag -----------------------------------------------------------
 
 def test_scope_tag_splits_the_file_and_is_stripped(tmp_path, monkeypatch):
-    (tmp_path / 'standing_preferences.txt').write_text(
+    (tmp_path / 'config').mkdir()
+    (tmp_path / 'config' / 'standing_preferences.txt').write_text(
         '# comment\nHoroscopes: astrology. KEEP astronomy.\n'
         '[show] Warfare: wars anywhere.\n[SHOW]  US elections: races.\n', encoding='utf-8')
-    monkeypatch.setattr(config_loader, 'CONFIG_DIR', tmp_path)
+    monkeypatch.setenv('CURATOR_DATA_DIR', str(tmp_path))
     assert config_loader.load_standing_preferences('everywhere') == ['Horoscopes: astrology. KEEP astronomy.']
     assert config_loader.load_standing_preferences('show') == ['Warfare: wars anywhere.', 'US elections: races.']
     assert len(config_loader.load_standing_preferences()) == 3
