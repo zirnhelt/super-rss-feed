@@ -1,31 +1,43 @@
 {
-  "generated_at": "2026-12-02T14:06:17Z",
+  "generated_at": "2026-12-03T14:02:17Z",
   "items": [
     {
-      "id": "note:2026-12-02:repair-too-technical",
+      "id": "note:2026-12-03:guardians-keywords",
       "kind": "proposal",
       "repo": "curated-podcast-generator",
-      "title": "Wednesday's roundup was still too technical for a Cariboo DIYer",
-      "detail": "Your note: \"The articles are still too technical for a Cariboo DIYer.\" Thirteen theme stories aired, and several are specialist: amateur-radio firmware for a pocket computer (raw fit 52), an EEVblog oscilloscope teardown (45), laser repair of aircraft landing gear (48), and an OctoPrint plugin route (58). Upstream's Wednesday charter already asks whether a DIYer without an electronics lab could use a story, and it scored these in its 30-54 specialist band. But the pool had only 2 stories at 80+ and 14 at 55-79, so a weak pool ranked raw 45 at the 92nd percentile and the specialists filled the block. The other half is supply: The Family Handyman is in Wednesday's rescore list but isn't a subscribed feed at all.",
-      "fix": "Your call: (a) on Repair day, a theme story needs raw fit 55, the charter's own 'a capable DIYer can follow it' band. 12-02 would have moved the firmware, teardown and landing-gear stories to the tail; that leaves about 16 stories for 13 theme slots, so expect a thinner theme block on weak nights. (b) Add household-repair sources upstream (The Family Handyman first, then a small-engine or farm-equipment repair feed), a feeds.opml change. (c) Both. Approve with a comment naming (a), (b) or (c), or decline.",
-      "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-02.html",
-      "source": "Your episode note (12-02)",
-      "since": "2026-12-02",
+      "title": "Thursday's Guardians focus had the stories, but its keywords matched one",
+      "detail": "Your note: \"I think there were enough articles for the deep dive to focus on the weekly super cycle theme.\" They were there. The pool carried APTN's fire-stewardship story, Canada and the Lheidli T'enneh expanding Fraser River salmon conservation (raw fit 72), the Wild Salmon Alliance's push for the fish-farm ban (38), the Tyee on a pipeline threatening salmon streams (42), and a biocultural-heritage piece on community conservation (30). Only the fire story matched a Guardians keyword: the list has 'conservation area', 'restoration' and 'protected area', but not 'conservation' or 'salmon'. Cohere's rerank scored every candidate under 0.06, so the week's own focus fell back to the plain theme.",
+      "fix": "Add 'salmon' and 'conservation' to the Guardians & Land Stewardship keywords. On 12-03 that matches 6 stories at the charter floor instead of 1, and the focus would have centred the deep dive. A salmon-farm or pipeline story would then count as stewardship; say if you'd rather keep those out. No API cost.",
+      "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-03.html",
+      "source": "Your episode note (12-03)",
+      "since": "2026-12-03",
       "draft": false
     },
     {
-      "id": "note:2026-12-02:tourism-sources",
+      "id": "note:2026-12-03:wednesday-theme-config",
       "kind": "proposal",
-      "repo": "super-rss-feed",
-      "title": "Tuesday now admits tourism, but no feed carries it",
-      "detail": "Building (a) for the Tourism week showed the gap behind it. feeds.opml has no tourism or outdoor-economy source, and on 12-02 the podcast pool's 1,544 stories held one tourism mention (a museum in China). Tuesday's new charter and keywords will catch the local outlets' tourism stories when they run, but the next Tourism week (12-29) will likely be starved again.",
-      "fix": "Your call: (a) let the weekly feed discovery search for Cariboo and BC tourism and outdoor-economy feeds (a tourism association, a guide-outfitters' association, an outdoor-industry trade outlet) and propose them on its PR as usual; (b) leave it, and the Tourism week keeps borrowing a sibling focus when it's thin. Approve with (a) or (b), or decline.",
-      "source": "Your call on 12-01's note (the tourism build)",
-      "since": "2026-12-02",
+      "repo": "curated-podcast-generator",
+      "title": "The show's own Wednesday settings still describe Gear, Gadgets & Practical Tech",
+      "detail": "Found while building the Repair-day fix. Since upstream renamed Wednesday to Repair Culture & Practical Tech, the feed's name replaces the show's on that day, and the show's own Wednesday entry (keywords, source boosts, description) matches nothing, so it has quietly done nothing. Its keyword list is gadget-heavy (raspberry pi, Arduino, mechanical keyboard, headphone, smartphone), so simply renaming it would make Wednesdays more technical, not less.",
+      "fix": "Rename the entry to Repair Culture & Practical Tech and replace its gadget keywords with repair ones (right to repair, repair guide, spare parts, small engine, chainsaw, appliance repair, fix-it, repair café, maintenance), and trim the source boosts to repair outlets. That changes what counts as a Wednesday theme story; approve, or decline to leave it inert.",
+      "source": "Found while building 12-02's call",
+      "since": "2026-12-03",
       "draft": false
     }
   ],
   "done": [
+    {
+      "title": "Tuesday now admits tourism, but no feed carries it",
+      "outcome": "Built (a) and merged: weekly discovery now searches for Cariboo and BC tourism and outdoor-economy feeds, and proposes them on its PR as usual. Four more Brave calls a week.",
+      "at": "2026-12-03",
+      "url": "https://github.com/zirnhelt/super-rss-feed/pull/416"
+    },
+    {
+      "title": "Wednesday's roundup was still too technical for a Cariboo DIYer",
+      "outcome": "Built (c) with your plain-language ask. On Repair day a theme story needs raw fit 55, and the script prompt tells technical stories in plain words (https://github.com/zirnhelt/curated-podcast-generator/pull/614). Discovery searches for small-engine, farm-equipment and household repair feeds (https://github.com/zirnhelt/super-rss-feed/pull/416). A correction: I said The Family Handyman wasn't subscribed. It is, but its feed is mostly lifestyle and none of it reaches the pool, so discovery is the useful half.",
+      "at": "2026-12-03",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/614"
+    },
     {
       "title": "Standing preferences: three new reject rules from your rating notes (bot PR)",
       "outcome": "Merged at your approval: the two new lines filter podcast and channel promotion and an outlet's own fundraising, and each keeps real news about either.",
@@ -121,36 +133,6 @@
       "outcome": "merged by you on 11-26; this morning's feeds are the first built with it",
       "at": "2026-11-27",
       "url": "https://github.com/zirnhelt/super-rss-feed/pull/410"
-    },
-    {
-      "title": "The deep dive's debate summary was cut short (tonight's fix)",
-      "outcome": "merged: the deep dive's debate summary ran out of room at 1000 tokens on both paths and the memory got the keyword fallback; it now has 2000, which bills only what is used",
-      "at": "2026-11-26",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/598"
-    },
-    {
-      "title": "Tuesday's roundup went from mining to Remembrance Day and back to mining",
-      "outcome": "built and merged, as you approved: the Williams Lake story still leads, and the local story that shares a subject with the stories after the local block now closes it, so they follow it",
-      "at": "2026-11-26",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/596"
-    },
-    {
-      "title": "Every deep dive should reach the Cariboo, and say how, not imply it",
-      "outcome": "built and merged, as you approved, with your comment: the Cariboo beat says its link plainly, rests on a real story where there is one, and otherwise reasons from rural use to a likely benefit or challenge here, without inventing a named person, business or event",
-      "at": "2026-11-26",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/596"
-    },
-    {
-      "title": "The deep dive left the week's mining focus for four overseas farm stories",
-      "outcome": "built and merged, as you approved: a week whose own theme and bonus matches reach four keeps its focus, and those bonus stories join the deep-dive pool",
-      "at": "2026-11-26",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/595"
-    },
-    {
-      "title": "The episode review grades the script against its storyboard (another session's branch)",
-      "outcome": "merged before this run got to it (#594)",
-      "at": "2026-11-26",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/594"
     }
   ]
 }
