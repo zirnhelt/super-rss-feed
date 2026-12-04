@@ -1,6 +1,6 @@
 # Evolution policy: design
 
-*2026-12-04. Covers super-rss-feed and curated-podcast-generator. Builds on [docs/evolution-map.md](../../evolution-map.md). Status: awaiting approval. Nothing here is built.*
+*2026-12-04. Covers super-rss-feed and curated-podcast-generator. Builds on [docs/evolution-map.md](../../evolution-map.md). Status: **approved by the producer 2026-12-04.** Nothing here is built yet.*
 
 ## Intent
 
@@ -28,6 +28,8 @@ Priorities, in order: **reliability** (fewer failed runs, faster self-repair), t
 | Per-episode grade | **New pinned Haiku grader**, fixed JSON output. |
 | Spend cap (hard stop 3) | **$35/month**, both Anthropic keys combined. |
 | Existing actors | **Calibration agent comes under the policy** (it becomes the auto-tune proposer). **Feedback trainer and roadmap fixer keep working as today**, documented as approved exceptions. |
+| Lock scope | **Global across both repos** for grade-measured changes; run-health-only podcast changes may run in parallel. |
+| Discovery and feed health | **Keep running; their changes are recorded as confounders.** |
 
 ## Approaches considered
 
@@ -77,7 +79,7 @@ These paths are always out of bounds: `evolution/**`, `.github/**`, `requirement
 ### 4. One live change: the lock
 
 - **Lock = the ledger's last entry for that repo with `status: measuring`.** An open PR labelled `auto-tune` also counts. While either exists, the proposer stands down.
-- **Recommendation (needs your OK):** make the lock **global across both repos** for grade-measured changes. The episode grade depends on both the curator's pool and the podcast's run, so a curator change and a podcast change measured in the same week can't be told apart. Run-health-only podcast changes (timeouts, retries) may run in parallel, because they are measured by their own segment's health.
+- **The lock is global across both repos** for grade-measured changes (producer, 2026-12-04). The episode grade depends on both the curator's pool and the podcast's run, so a curator change and a podcast change measured in the same week can't be told apart. Run-health-only podcast changes (timeouts, retries) may run in parallel, because they are measured by their own segment's health.
 - **Confounders are recorded, not blocked.** During a measurement window, the evaluator lists every other commit to the envelope's files and to the trainer/fixer/discovery/heal outputs in the ledger entry. If the roadmap fixer touched an envelope file, the verdict becomes `inconclusive`, the change stays, and it's re-measured.
 
 ### 5. Evidence and rollback
@@ -104,7 +106,7 @@ These paths are always out of bounds: `evolution/**`, `.github/**`, `requirement
 
 - **Calibration agent:** under the policy, as above.
 - **Feedback trainer, roadmap fixer:** unchanged, listed in CLAUDE.md as approved exceptions. Their commits during a window are recorded as confounders.
-- **Discovery and feed health (my call):** heal (retire unrecoverable / restore reachable) is reliability self-repair and stays as it is. Discovery's auto-adds (about 4 a week) are recorded as confounders. Source enable/disable by the evolution system itself is proposal-only, because a new source bypasses the attribution review a human does when merging a feed.
+- **Discovery and feed health (producer, 2026-12-04):** heal (retire unrecoverable / restore reachable) is reliability self-repair and stays as it is. Discovery's auto-adds (about 4 a week) are recorded as confounders. Source enable/disable by the evolution system itself is proposal-only, because a new source bypasses the attribution review a human does when merging a feed.
 
 ### 7. Ledger: `evolution/ledger.jsonl` (one per repo)
 
@@ -145,7 +147,3 @@ Add a standing "Evolution policy" section to each repo's CLAUDE.md covering the 
 - The cost-delta estimate per cost-bearing knob.
 - Where `evolution.py` sits in the weekly workflow versus a new daily `evolution.yml`. The evaluator runs daily after the podcast's review, on GitHub cron, since a late check costs nothing.
 
-## Open for the producer
-
-1. Global lock across both repos for grade-measured changes (§4)? I recommend yes.
-2. Discovery's auto-adds recorded as confounders rather than throttled (§6)? I recommend yes, since throttling them slows source growth.
