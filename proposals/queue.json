@@ -1,31 +1,42 @@
 {
-  "generated_at": "2026-12-03T14:02:17Z",
+  "generated_at": "2026-12-04T14:03:01Z",
   "items": [
     {
-      "id": "note:2026-12-03:guardians-keywords",
+      "id": "note:2026-12-04:focus-matching-plan",
       "kind": "proposal",
       "repo": "curated-podcast-generator",
-      "title": "Thursday's Guardians focus had the stories, but its keywords matched one",
-      "detail": "Your note: \"I think there were enough articles for the deep dive to focus on the weekly super cycle theme.\" They were there. The pool carried APTN's fire-stewardship story, Canada and the Lheidli T'enneh expanding Fraser River salmon conservation (raw fit 72), the Wild Salmon Alliance's push for the fish-farm ban (38), the Tyee on a pipeline threatening salmon streams (42), and a biocultural-heritage piece on community conservation (30). Only the fire story matched a Guardians keyword: the list has 'conservation area', 'restoration' and 'protected area', but not 'conservation' or 'salmon'. Cohere's rerank scored every candidate under 0.06, so the week's own focus fell back to the plain theme.",
-      "fix": "Add 'salmon' and 'conservation' to the Guardians & Land Stewardship keywords. On 12-03 that matches 6 stories at the charter floor instead of 1, and the focus would have centred the deep dive. A salmon-farm or pipeline story would then count as stewardship; say if you'd rather keep those out. No API cost.",
-      "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-03.html",
-      "source": "Your episode note (12-03)",
-      "since": "2026-12-03",
+      "title": "A broader way to tell whether a story fits the week's focus",
+      "detail": "You asked for a broader plan instead of tuning focus keywords piece by piece. Today the focus decision is a stack of patches: per-focus keyword lists, confirm-only words, a Cohere rerank whose 0.30 cutoff no logged night has reached (best scores 0.01 to 0.05), and borrowing a sibling focus when the week is short. It missed the tourism week (no stories), Thursday's Guardians week (salmon and conservation stories with no matching keyword) and the climate week before its keywords were patched.",
+      "fix": "Pick one to be written up as a design for your review before anything is built. (a) Upstream scores each story's fit to the week's focus in the same Haiku call that already scores theme fit, one more number per story (needs the podcast's focus calendar upstream; a few cents a week). (b) The podcast asks Haiku once a night to rate the day's on-charter pool against the focus lens (about 60 stories, under $0.002 a night) and drops keywords and rerank for that decision. (c) Cohere similarity between the focus lens and each story from the vectors the run already computes, with a cutoff fitted from a week of logs (no new spend). Approve with (a), (b) or (c), or decline.",
+      "source": "Your comment on the Guardians proposal (12-04)",
+      "since": "2026-12-04",
       "draft": false
     },
     {
-      "id": "note:2026-12-03:wednesday-theme-config",
+      "id": "note:2026-12-04:horsefly-weather",
       "kind": "proposal",
       "repo": "curated-podcast-generator",
-      "title": "The show's own Wednesday settings still describe Gear, Gadgets & Practical Tech",
-      "detail": "Found while building the Repair-day fix. Since upstream renamed Wednesday to Repair Culture & Practical Tech, the feed's name replaces the show's on that day, and the show's own Wednesday entry (keywords, source boosts, description) matches nothing, so it has quietly done nothing. Its keyword list is gadget-heavy (raspberry pi, Arduino, mechanical keyboard, headphone, smartphone), so simply renaming it would make Wednesdays more technical, not less.",
-      "fix": "Rename the entry to Repair Culture & Practical Tech and replace its gadget keywords with repair ones (right to repair, repair guide, spare parts, small engine, chainsaw, appliance repair, fix-it, repair café, maintenance), and trim the source boosts to repair outlets. That changes what counts as a Wednesday theme story; approve, or decline to leave it inert.",
-      "source": "Found while building 12-02's call",
-      "since": "2026-12-03",
+      "title": "Horsefly loses its weather figure about one night in five",
+      "detail": "Open-Meteo's free tier caps requests per address per day, and GitHub's runners share addresses with other projects. On 11-21, 12-01 and 12-04 every Open-Meteo call timed out and Environment Canada stood in, as designed, but it has no Horsefly page, so the welcome led with Williams Lake. A retry can't get past a daily cap (the 2026-11-21 decision), so this isn't a code defect.",
+      "fix": "Your call: (a) when Open-Meteo is capped, ask a second free, keyless provider for Horsefly alone (MET Norway's location forecast, which wants an identifying user agent naming the show) before falling back; (b) a paid Open-Meteo plan, which counts by key, not by address; (c) leave it. Approve with (a), (b) or (c), or decline.",
+      "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-04.html",
+      "source": "Review 2026-12-04 (script/weather-fallback, 3 nights in 14)",
+      "since": "2026-12-04",
       "draft": false
     }
   ],
   "done": [
+    {
+      "title": "The show's own Wednesday settings still describe Gear, Gadgets & Practical Tech",
+      "outcome": "Built and merged: Wednesday's own theme entry carries the feed's name, repair keywords instead of the gadget list, repair outlets as source boosts, and a lens for a handy rural household.",
+      "at": "2026-12-04",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/616"
+    },
+    {
+      "title": "Thursday's Guardians focus had the stories, but its keywords matched one",
+      "outcome": "Declined and dropped. Your comment asked for a broader plan instead of keyword tuning; that is on the queue as focus-matching-plan.",
+      "at": "2026-12-04"
+    },
     {
       "title": "Tuesday now admits tourism, but no feed carries it",
       "outcome": "Built (a) and merged: weekly discovery now searches for Cariboo and BC tourism and outdoor-economy feeds, and proposes them on its PR as usual. Four more Brave calls a week.",
@@ -115,24 +126,6 @@
       "outcome": "built and merged, as you approved: when the budget cuts, a B.C. story at p80 or better takes the place of the weakest kept story from outside Canada, never the local block, the closing story or the theme floor; on Wednesday both B.C. stories would have aired in place of the two weakest overseas ones",
       "at": "2026-11-28",
       "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/602"
-    },
-    {
-      "title": "Plenty of stories fit Wednesday's Homestead & Off-Grid focus, but the keyword gate saw none",
-      "outcome": "marked ready and merged, as you approved the draft: a week still short of four keyword matches asks Cohere once, and four stories at or over the 0.3 cutoff keep the focus and centre the deep dive; every score is logged for a refit",
-      "at": "2026-11-27",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/600"
-    },
-    {
-      "title": "The review job stops waiting 15 minutes for nothing (another session's PR)",
-      "outcome": "merged by you on 11-26; this morning's review reached feed-local, and only feed-local",
-      "at": "2026-11-27",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/599"
-    },
-    {
-      "title": "Category keywords match whole words, not substrings (another session's PR)",
-      "outcome": "merged by you on 11-26; this morning's feeds are the first built with it",
-      "at": "2026-11-27",
-      "url": "https://github.com/zirnhelt/super-rss-feed/pull/410"
     }
   ]
 }
