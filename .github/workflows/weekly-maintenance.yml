@@ -73,6 +73,8 @@ concurrency:
 permissions:
   contents: write
   pull-requests: write
+  # The calibration job dispatches tests.yml on an auto-tune branch (evolution policy).
+  actions: write
 
 jobs:
   discovery:
@@ -249,6 +251,8 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CALIBRATION_DRY_RUN: ${{ inputs.calibration_dry_run && 'true' || 'false' }}
+          # Evolution policy: the agent proposes at most one change and names it here.
+          EVOLUTION_PROPOSAL_OUT: ${{ runner.temp }}/evolution_proposal.json
         run: python calibration_agent.py
 
       # Bot pushes use GITHUB_TOKEN and trigger no workflows, so tests.yml never
@@ -259,15 +263,38 @@ jobs:
           python config_loader.py
           env -u CURATOR_DATA_DIR python -m pytest tests/ -q
 
-      - name: Commit calibration results to main branch
+      # Evolution policy (docs/superpowers/specs/2026-12-04-evolution-policy-design.md):
+      # the config change no longer goes straight to main. It goes to an auto-tune
+      # branch and through evolution_policy.py, which validates it against
+      # evolution/tunables.yaml and, in live mode only, opens a PR, dispatches
+      # tests.yml on it, waits for pytest on that exact head and merges. In shadow
+      # mode it records "would_merge" in the ledger and deletes the branch.
+      # All of config/ is still staged (the agent can touch five files), on the branch.
+      - name: Propose the change through the evolution policy
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROPOSAL: ${{ runner.temp }}/evolution_proposal.json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          # All of config/, not a list of files: the agent can tune knobs in five
-          # of them (calibration_bounds.json), and this line naming only two left
-          # every feed_slots / source_preferences / scoring_modifiers change
-          # logged as applied and never committed (2026-09-06 to 09-20).
-          git add config/ calibration_memory/ CALIBRATION_LOG.md
+          field() { python -c 'import json,sys; print(json.load(open(sys.argv[1])).get(sys.argv[2]) or "")' "$PROPOSAL" "$1" 2>/dev/null || true; }
+          branch="$(field branch)"
+          if [ -n "$branch" ] && ! git diff --quiet -- config/; then
+            git checkout -b "$branch"
+            git add config/
+            git commit -m "auto-tune: $(field knob)"
+            git push -u origin "$branch"
+            git checkout main
+            python evolution_policy.py propose --branch "$branch" \
+              --hypothesis "$(field hypothesis)" --metric "$(field metric)"
+          else
+            echo "No config change to propose."
+            git checkout -- config/
+          fi
+
+      - name: Commit calibration memory and the evolution ledger to main
+        run: |
+          git add calibration_memory/ CALIBRATION_LOG.md evolution/
           git diff --cached --quiet || git commit -m "Weekly calibration agent run [skip ci]"
           bash .github/scripts/git_push_retry.sh main
 

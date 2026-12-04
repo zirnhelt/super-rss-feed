@@ -849,6 +849,7 @@ def propose(branch: str, hypothesis: str, metric: str, today: Optional[date] = N
             number = open_pr(repo, branch, f"Proposal: {verdict.get('knob') or branch}",
                              _pr_body(hypothesis, metric, verdict, history), "auto-tune-proposal", draft=True)
             return finish("proposal", "; ".join(verdict["reasons"]), pr=number)
+        delete_branch(repo, branch)
         return finish("proposal", "; ".join(verdict["reasons"]))
 
     holder = lock_holder(own, fetch_peer_ledger(env["peer_ledger_url"]), entry["signal"])
@@ -858,12 +859,12 @@ def propose(branch: str, hypothesis: str, metric: str, today: Optional[date] = N
         holder = {"id": f"open PR #{busy[0]['number']}"} if busy else None
     blocked = retry_blocked(own, entry["knob"], direction, today)
     if holder is not None or blocked is not None:
-        if env["mode"] == "live":
-            delete_branch(repo, branch)
+        delete_branch(repo, branch)
         why = f"lock held by {holder['id']}" if holder else f"retry blocked until {blocked.isoformat()}"
         return finish("skipped", why)
 
     if env["mode"] != "live":
+        delete_branch(repo, branch)   # the change never reaches main in shadow mode
         return finish("would_merge", "inside the envelope; shadow mode records instead of merging",
                       status="measuring", merged_at=_now_iso())
 

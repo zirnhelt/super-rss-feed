@@ -824,3 +824,22 @@ def test_weights_respect_the_scoring_rule(env):
     for name in ("scoring_weights.general", "scoring_weights.news"):
         quality = env["groups"][name]["members"]["w_quality"]
         assert quality["min"] >= 0.15 and quality["max"] <= 0.20, name
+
+
+def test_shadow_propose_deletes_the_pushed_branch(world, monkeypatch):
+    gh = _green_gh()
+    monkeypatch.setattr(ev, "gh", gh)
+    ev.propose("auto-tune/x", "h", "grade", today=date(2026, 12, 5))
+    assert gh.called("DELETE", f"repos/{REPO}/git/refs/heads/auto-tune/x")
+
+
+def test_shadow_proposal_and_skip_clean_up_their_branch(world, monkeypatch):
+    gh = _green_gh()
+    monkeypatch.setattr(ev, "gh", gh)
+    monkeypatch.setattr(ev, "branch_diff", lambda b: (["config/limits.json"], _limits_change(min_claude_score=40)))
+    assert ev.propose("auto-tune/x", "h", "grade", today=date(2026, 12, 5))["outcome"] == "proposal"
+    assert len(gh.called("DELETE", "git/refs/heads/auto-tune/x")) == 1
+    ev.append_entry(_entry(id="busy", repo=REPO), ev.LEDGER_PATH)
+    monkeypatch.setattr(ev, "branch_diff", lambda b: (["config/limits.json"], _limits_change(min_claude_score=28)))
+    assert ev.propose("auto-tune/x", "h", "grade", today=date(2026, 12, 5))["outcome"] == "skipped"
+    assert len(gh.called("DELETE", "git/refs/heads/auto-tune/x")) == 2
