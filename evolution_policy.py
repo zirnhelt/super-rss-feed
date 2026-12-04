@@ -371,3 +371,140 @@ def retry_blocked(ledger: list[dict], knob: str, direction: int, today: date) ->
         if blocked > today and (until is None or blocked > until):
             until = blocked
     return until
+
+
+# ── Evaluator ────────────────────────────────────────────────────────────────
+# Grades are {date, overall}; health rows are {date, failed, repair_minutes,
+# cost_per_episode}. Thresholds are the spec's (design §5).
+
+GRADE_FLOOR_DROP = 0.3          # points on the 1-5 scale
+GRADE_SD_MULTIPLE = 2.0
+CONSECUTIVE = 3
+REPAIR_MULTIPLE = 2.0
+COST_MULTIPLE = 1.15
+MAX_EXTENSION_DAYS = 3          # a sparse window may run to 7 + 3 days
+
+
+def _day(row: dict) -> date:
+    return date.fromisoformat(str(row["date"])[:10])
+
+
+def baseline_window(series: list[dict], merged_at: date, excluded: set[date], days: int = 7) -> list[dict]:
+    """The `days` before the merge day, minus days inside another change's window."""
+    start = merged_at - timedelta(days=days)
+    return [r for r in series if start <= _day(r) < merged_at and _day(r) not in excluded]
+
+
+def _mean(values: list[float]) -> Optional[float]:
+    return sum(values) / len(values) if values else None
+
+
+def _median(values: list[float]) -> Optional[float]:
+    if not values:
+        return None
+    ordered = sorted(values)
+    mid = len(ordered) // 2
+    return ordered[mid] if len(ordered) % 2 else (ordered[mid - 1] + ordered[mid]) / 2
+
+
+def grade_regressed(baseline: list[dict], after: list[dict], grader_sd: float) -> Optional[str]:
+    """Any 3 consecutive graded episodes averaging more than the threshold below reference.
+
+    Each episode's reference is the baseline episode on the same weekday when one
+    exists (themes rotate by weekday), else the baseline mean.
+    """
+    base_mean = _mean([r["overall"] for r in baseline if isinstance(r.get("overall"), (int, float))])
+    if base_mean is None:
+        return None
+    by_weekday = {_day(r).weekday(): r["overall"] for r in baseline if isinstance(r.get("overall"), (int, float))}
+    graded = sorted((r for r in after if isinstance(r.get("overall"), (int, float))), key=_day)
+    threshold = max(GRADE_FLOOR_DROP, GRADE_SD_MULTIPLE * grader_sd)
+    deficits = [by_weekday.get(_day(r).weekday(), base_mean) - r["overall"] for r in graded]
+    for i in range(len(deficits) - CONSECUTIVE + 1):
+        run = deficits[i:i + CONSECUTIVE]
+        if sum(run) / CONSECUTIVE > threshold + TOLERANCE:
+            dates = ", ".join(_day(r).isoformat() for r in graded[i:i + CONSECUTIVE])
+            return (f"grade fell {sum(run) / CONSECUTIVE:.2f} below baseline over {dates} "
+                    f"(threshold {threshold:.2f})")
+    return None
+
+
+def health_regressed(baseline: list[dict], after: list[dict]) -> Optional[str]:
+    """A new failed day, repair time over 2x baseline, or 3-day cost over 1.15x baseline."""
+    base_failed = sum(1 for r in baseline if r.get("failed"))
+    after_failed = [r for r in after if r.get("failed")]
+    if after_failed and base_failed == 0:
+        return f"failed run on {_day(after_failed[0]).isoformat()}; the baseline week had none"
+    if after_failed and len(after) >= CONSECUTIVE and baseline \
+            and len(after_failed) / len(after) > base_failed / len(baseline) + TOLERANCE:
+        return f"failure rate {len(after_failed)}/{len(after)} above baseline {base_failed}/{len(baseline)}"
+    base_repair = _median([r["repair_minutes"] for r in baseline if isinstance(r.get("repair_minutes"), (int, float))])
+    after_repair = _median([r["repair_minutes"] for r in after if isinstance(r.get("repair_minutes"), (int, float))])
+    if base_repair and after_repair is not None and after_repair > REPAIR_MULTIPLE * base_repair + TOLERANCE:
+        return f"median repair {after_repair:g} min, over {REPAIR_MULTIPLE:g}x baseline {base_repair:g}"
+    base_cost = _mean([r["cost_per_episode"] for r in baseline if isinstance(r.get("cost_per_episode"), (int, float))])
+    costs = [r for r in sorted(after, key=_day) if isinstance(r.get("cost_per_episode"), (int, float))]
+    if base_cost and len(costs) >= CONSECUTIVE:
+        for i in range(len(costs) - CONSECUTIVE + 1):
+            window = _mean([r["cost_per_episode"] for r in costs[i:i + CONSECUTIVE]])
+            if window > COST_MULTIPLE * base_cost + TOLERANCE:
+                return f"3-day cost per episode {window:.3f}, over {COST_MULTIPLE:g}x baseline {base_cost:.3f}"
+    return None
+
+
+def decide(entry: dict, grades: list[dict], health: list[dict], grader_sd: float, today: date,
+           confounders: list[dict], excluded: Optional[set[date]] = None, days: int = 7) -> tuple[str, str]:
+    """continue | revert | kept | inconclusive, with the reason.
+
+    A regression reverts even with confounders present (reverting a doubtful change
+    is safe); a clean window with an envelope-touching confounder is inconclusive.
+    """
+    merged = date.fromisoformat(str(entry["merged_at"])[:10])
+    excluded = excluded or set()
+    signal = entry.get("signal", "both")
+    use_grade = signal in GRADE_SIGNALS
+    use_health = signal in ("run_health", "both")
+
+    elapsed = (today - merged).days
+    graded_days = {_day(r) for r in grades if merged < _day(r) <= today}
+    missing = max(0, min(elapsed, days) - len([d for d in graded_days if d <= merged + timedelta(days=days)]))
+    window = days + (min(missing, MAX_EXTENSION_DAYS) if use_grade else 0)
+    end = merged + timedelta(days=window)
+
+    def after(series: list[dict]) -> list[dict]:
+        return [r for r in series if merged < _day(r) <= min(today, end)]
+
+    if use_grade:
+        reason = grade_regressed(baseline_window(grades, merged, excluded, days), after(grades), grader_sd)
+        if reason:
+            return "revert", reason
+    if use_health:
+        reason = health_regressed(baseline_window(health, merged, excluded, days), after(health))
+        if reason:
+            return "revert", reason
+
+    if today < end:
+        return "continue", f"day {elapsed} of {window}"
+    if use_grade and len(after(grades)) < CONSECUTIVE:
+        return "inconclusive", f"only {len(after(grades))} graded episodes in the window"
+    envelope_conf = [c for c in confounders if c.get("envelope")]
+    if envelope_conf:
+        return "inconclusive", "another change touched the envelope: " + ", ".join(c.get("sha", "?")[:7] for c in envelope_conf)
+    return "kept", f"no regression over {window} days"
+
+
+def backtest(change_history: list[dict], health: list[dict]) -> list[dict]:
+    """Replay past calibration changes against the run-health history (no grades existed)."""
+    if not health:
+        return []
+    today = max(_day(r) for r in health)
+    out = []
+    for change in change_history:
+        entry = {"id": f"backtest:{change.get('run_date')}:{change.get('knob')}",
+                 "merged_at": change["run_date"], "signal": "run_health"}
+        verdict, reason = decide(entry, [], health, 0.0, today, [])
+        outcome = {"revert": "reverted", "continue": "measuring"}.get(verdict, verdict)
+        out.append({"knob": change.get("knob"), "run_date": change["run_date"],
+                    "old": change.get("old_value"), "new": change.get("new_value"),
+                    "outcome": outcome, "reason": reason})
+    return out

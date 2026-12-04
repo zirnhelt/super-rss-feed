@@ -326,3 +326,130 @@ def test_retry_blocked_14_days_same_direction_only():
 def test_shadow_would_revert_also_blocks():
     ledger = [_entry(mode="shadow", status="closed", outcome="would_revert", blocked_until="2026-12-15")]
     assert ev.retry_blocked(ledger, "k", 1, date(2026, 12, 1)) == date(2026, 12, 15)
+
+
+# ── Task 4: evaluator ────────────────────────────────────────────────────────
+
+MERGED = date(2026, 12, 8)   # a Tuesday
+
+
+def _grades(start, values):
+    """One graded episode per day from `start`; None = no episode that day."""
+    rows = []
+    for i, v in enumerate(values):
+        if v is not None:
+            rows.append({"date": (start + timedelta(days=i)).isoformat(), "overall": v})
+    return rows
+
+
+def _health(start, rows):
+    out = []
+    for i, r in enumerate(rows):
+        out.append(dict({"date": (start + timedelta(days=i)).isoformat(), "failed": False,
+                         "repair_minutes": None, "cost_per_episode": 1.0}, **r))
+    return out
+
+
+BASE_GRADES = _grades(MERGED - timedelta(days=7), [3.8] * 7)
+BASE_HEALTH = _health(MERGED - timedelta(days=7), [{}] * 7)
+
+
+def _decide(grades=(), health=(), sd=0.1, days_after=3, signal="both", confounders=()):
+    entry = {"id": "e", "merged_at": MERGED.isoformat() + "T12:00:00Z", "signal": signal}
+    return ev.decide(entry, BASE_GRADES + list(grades), BASE_HEALTH + list(health), sd,
+                     MERGED + timedelta(days=days_after), list(confounders))
+
+
+AFTER = MERGED + timedelta(days=1)
+
+
+def test_baseline_window_excludes_days_and_merge_day():
+    rows = _grades(MERGED - timedelta(days=8), [1, 2, 3, 4, 5, 6, 7, 8, 9])
+    window = ev.baseline_window(rows, MERGED, {MERGED - timedelta(days=2)})
+    assert [r["overall"] for r in window] == [2, 3, 4, 5, 6, 8]
+
+
+def test_three_bad_episodes_revert():
+    assert _decide(_grades(AFTER, [3.3, 3.3, 3.3]))[0] == "revert"
+
+
+def test_two_bad_one_good_continues():
+    assert _decide(_grades(AFTER, [3.4, 3.4, 3.8]))[0] == "continue"   # mean drop 0.27 < 0.3
+
+
+def test_drop_within_noise_continues():
+    assert _decide(_grades(AFTER, [3.3, 3.3, 3.3]), sd=0.3)[0] == "continue"
+
+
+def test_weekday_compare_changes_the_verdict():
+    base = _grades(MERGED - timedelta(days=7), [2.8, 3.9, 3.9, 3.9, 3.9, 3.9, 3.9])  # Tue weak
+    after = _grades(MERGED, [2.8, 3.6, 3.6])   # Tue, Wed, Thu
+    assert ev.grade_regressed(base, after, 0.1) is None
+    no_tuesday = base[1:]   # without the weak Tuesday, the after-Tuesday reads as a drop
+    assert ev.grade_regressed(no_tuesday, after, 0.1) is not None
+
+
+def test_skipped_episode_does_not_count():
+    assert _decide(_grades(AFTER, [3.3, None, 3.3]))[0] == "continue"
+    assert _decide(_grades(AFTER, [3.3, None, 3.3, 3.3]), days_after=4)[0] == "revert"
+
+
+def test_window_extends_max_10_days():
+    sparse = _grades(AFTER, [3.8, None, None, 3.8, None, None, None, 3.8, None, None])
+    assert _decide(sparse, days_after=7)[0] == "continue"
+    assert _decide(sparse, days_after=10)[0] == "kept"
+
+
+def test_too_few_grades_at_end_inconclusive():
+    sparse = _grades(AFTER, [3.8, None, None, None, None, None, None, None, None, 3.8])
+    assert _decide(sparse, days_after=10)[0] == "inconclusive"
+
+
+def test_new_failed_day_reverts():
+    assert _decide(health=_health(AFTER, [{"failed": True}]), days_after=1)[0] == "revert"
+
+
+def test_failed_day_ignored_for_grade_signal():
+    assert _decide(health=_health(AFTER, [{"failed": True}]), days_after=1, signal="grade")[0] == "continue"
+
+
+def test_repair_time_doubles_reverts():
+    base = _health(MERGED - timedelta(days=7), [{"failed": True, "repair_minutes": 30}] + [{}] * 6)
+    after = _health(AFTER, [{"failed": True, "repair_minutes": 70}, {}, {}])
+    assert ev.health_regressed(base, after) is not None
+    after_ok = _health(AFTER, [{"failed": True, "repair_minutes": 50}, {}, {}, {}, {}, {}, {}])
+    assert ev.health_regressed(base, after_ok) is None
+
+
+def test_cost_up_16pct_reverts():
+    assert _decide(health=_health(AFTER, [{"cost_per_episode": 1.16}] * 3))[0] == "revert"
+    assert _decide(health=_health(AFTER, [{"cost_per_episode": 1.14}] * 3))[0] == "continue"
+
+
+def test_grades_ignored_for_health_signal():
+    assert _decide(_grades(AFTER, [3.3, 3.3, 3.3]), signal="run_health")[0] == "continue"
+
+
+def test_day7_kept():
+    assert _decide(_grades(AFTER, [3.8] * 7), _health(AFTER, [{}] * 7), days_after=7)[0] == "kept"
+
+
+def test_fixer_touched_envelope_file_inconclusive():
+    conf = [{"sha": "abc", "kind": "fixer", "paths": ["config/limits.json"], "envelope": True}]
+    out = _decide(_grades(AFTER, [3.8] * 7), _health(AFTER, [{}] * 7), days_after=7, confounders=conf)
+    assert out[0] == "inconclusive"
+
+
+def test_regression_still_reverts_with_confounder():
+    conf = [{"sha": "abc", "kind": "fixer", "paths": ["config/limits.json"], "envelope": True}]
+    assert _decide(_grades(AFTER, [3.3, 3.3, 3.3]), confounders=conf)[0] == "revert"
+
+
+def test_backtest_runs_on_change_history_shape():
+    history = [{"run_date": "2026-12-01", "knob": "limits.min_claude_score", "old_value": 13, "new_value": 16},
+               {"run_date": "2026-12-08", "knob": "limits.haiku_scrub_floor", "old_value": 13, "new_value": 10}]
+    health = _health(date(2026, 11, 24), [{}] * 15 + [{"failed": True}] + [{}] * 6)
+    out = ev.backtest(history, health)
+    assert [r["knob"] for r in out] == ["limits.min_claude_score", "limits.haiku_scrub_floor"]
+    assert out[0]["outcome"] == "kept"
+    assert out[1]["outcome"] == "reverted"
