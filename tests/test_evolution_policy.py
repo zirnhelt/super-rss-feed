@@ -243,3 +243,86 @@ def test_inherited_key_uses_baseline_as_old(env):
 def test_empty_change_is_not_auto(env):
     v = ev.validate_change(env, [], {}, None)
     assert not v["auto_ok"]
+
+
+# ── Task 3: ledger, lock, retry block ────────────────────────────────────────
+
+def _entry(**kw):
+    base = {"id": "e1", "repo": "zirnhelt/super-rss-feed", "mode": "live", "knob": "k", "old": 1, "new": 2,
+            "direction": 1, "signal": "both", "status": "measuring", "outcome": None}
+    return dict(base, **kw)
+
+
+def test_append_and_read_ledger(tmp_path):
+    path = tmp_path / "ledger.jsonl"
+    ev.append_entry(_entry(id="a"), path)
+    ev.append_entry(_entry(id="b"), path)
+    assert [e["id"] for e in ev.read_ledger(path)] == ["a", "b"]
+
+
+def test_read_ledger_skips_bad_lines(tmp_path):
+    path = tmp_path / "ledger.jsonl"
+    path.write_text('{"id": "a"}\nnot json\n\n{"id": "b"}\n')
+    assert [e["id"] for e in ev.read_ledger(path)] == ["a", "b"]
+
+
+def test_read_ledger_missing_file(tmp_path):
+    assert ev.read_ledger(tmp_path / "nope.jsonl") == []
+
+
+def test_ledger_latest_state_wins(tmp_path):
+    # An entry is re-appended with the same id when its status changes; the last row wins.
+    path = tmp_path / "ledger.jsonl"
+    ev.append_entry(_entry(id="a"), path)
+    ev.append_entry(_entry(id="a", status="closed", outcome="kept"), path)
+    assert ev.current_entries(ev.read_ledger(path)) == [_entry(id="a", status="closed", outcome="kept")]
+
+
+def test_lock_free_when_closed():
+    assert ev.lock_holder([_entry(status="closed", outcome="kept")], [], "both") is None
+
+
+def test_lock_held_by_own_measuring():
+    assert ev.lock_holder([_entry()], [], "run_health")["id"] == "e1"
+
+
+def test_lock_held_by_peer_grade_change():
+    assert ev.lock_holder([], [_entry(id="p", signal="grade")], "both")["id"] == "p"
+
+
+def test_peer_health_only_does_not_block_grade_change():
+    assert ev.lock_holder([], [_entry(id="p", signal="run_health")], "both") is None
+
+
+def test_peer_change_does_not_block_health_change():
+    assert ev.lock_holder([], [_entry(id="p", signal="both")], "run_health") is None
+
+
+def test_remote_ledger_failure_holds_lock():
+    assert ev.lock_holder([], None, "both")["id"] == "peer-unreachable"
+    assert ev.lock_holder([], None, "run_health") is None
+
+
+def test_fetch_peer_ledger_failure_returns_none(monkeypatch):
+    def boom(*a, **k):
+        raise OSError("down")
+    monkeypatch.setattr(ev.urllib.request, "urlopen", boom)
+    assert ev.fetch_peer_ledger("https://example.invalid/ledger.jsonl") is None
+    assert ev.fetch_peer_ledger("") is None
+
+
+def test_shadow_would_merge_holds_lock_in_shadow():
+    assert ev.lock_holder([_entry(mode="shadow", outcome="would_merge")], [], "both") is not None
+
+
+def test_retry_blocked_14_days_same_direction_only():
+    ledger = [_entry(knob="k", direction=1, status="closed", outcome="reverted", blocked_until="2026-12-15")]
+    assert ev.retry_blocked(ledger, "k", 1, date(2026, 12, 10)) == date(2026, 12, 15)
+    assert ev.retry_blocked(ledger, "k", -1, date(2026, 12, 10)) is None
+    assert ev.retry_blocked(ledger, "k", 1, date(2026, 12, 15)) is None
+    assert ev.retry_blocked(ledger, "other", 1, date(2026, 12, 10)) is None
+
+
+def test_shadow_would_revert_also_blocks():
+    ledger = [_entry(mode="shadow", status="closed", outcome="would_revert", blocked_until="2026-12-15")]
+    assert ev.retry_blocked(ledger, "k", 1, date(2026, 12, 1)) == date(2026, 12, 15)

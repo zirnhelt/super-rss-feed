@@ -23,6 +23,10 @@ from __future__ import annotations
 
 import json
 import math
+import os
+import ssl
+import urllib.request
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, Optional
 
@@ -261,3 +265,109 @@ def _cost_reasons(env: dict, knob: dict, old: Any, new: Any, projected: Optional
     if projected + delta > env["spend_cap_usd"] + TOLERANCE:
         return [f"projected ${projected + delta:.2f}/month exceeds the ${env['spend_cap_usd']:g} cap"]
     return []
+
+
+# ── Ledger, lock, retry block ────────────────────────────────────────────────
+# The ledger is append-only: a change is re-appended under the same id each time
+# its status moves (measuring → closed), so the file keeps the whole story and
+# `current_entries` reads the latest row per id.
+
+GRADE_SIGNALS = ("grade", "both")
+
+
+def _atomic_write_text(path: Path, text: str) -> None:
+    """Write via a temp file and rename (both repos' helpers do the same)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def read_ledger(path: Path = LEDGER_PATH) -> list[dict]:
+    """Every row, oldest first; unreadable lines are skipped, a missing file is empty."""
+    try:
+        lines = Path(path).read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return []
+    rows = []
+    for line in lines:
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(row, dict):
+            rows.append(row)
+    return rows
+
+
+def append_entry(entry: dict, path: Path = LEDGER_PATH) -> None:
+    """Append one row (read and rewrite whole, atomically: CI commits what is on disk)."""
+    path = Path(path)
+    existing = path.read_text(encoding="utf-8") if path.exists() else ""
+    if existing and not existing.endswith("\n"):
+        existing += "\n"
+    _atomic_write_text(path, existing + json.dumps(entry, sort_keys=True, ensure_ascii=False) + "\n")
+
+
+def current_entries(rows: list[dict]) -> list[dict]:
+    """The latest row per id, in first-seen order."""
+    latest: dict[str, dict] = {}
+    for row in rows:
+        latest[str(row.get("id"))] = row
+    return list(latest.values())
+
+
+def fetch_peer_ledger(url: str, timeout: float = 10) -> Optional[list[dict]]:
+    """The other repo's ledger, or None on any failure (the caller treats None as locked)."""
+    if not url:
+        return None
+    try:
+        cafile = os.environ.get("SSL_CERT_FILE") or os.environ.get("REQUESTS_CA_BUNDLE") or None
+        ctx = ssl.create_default_context(cafile=cafile)
+        with urllib.request.urlopen(url, timeout=timeout, context=ctx) as resp:
+            text = resp.read().decode("utf-8")
+    except Exception:  # noqa: BLE001 -- network, 404, TLS: all mean "can't tell"
+        return None
+    rows = []
+    for line in text.splitlines():
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:
+            return None   # a half-served file is not evidence the lock is free
+        if isinstance(row, dict):
+            rows.append(row)
+    return rows
+
+
+def lock_holder(own: list[dict], peer: Optional[list[dict]], signal: str) -> Optional[dict]:
+    """The entry that blocks a new change with this signal, or None when free.
+
+    One change at a time per repo, whatever its signal. Grade-measured changes are
+    also one at a time across both repos, because the episode grade depends on both.
+    An unreachable peer ledger blocks grade-measured changes.
+    """
+    for entry in current_entries(own):
+        if entry.get("status") == "measuring":
+            return entry
+    if signal not in GRADE_SIGNALS:
+        return None
+    if peer is None:
+        return {"id": "peer-unreachable", "reason": "peer ledger could not be read"}
+    for entry in current_entries(peer):
+        if entry.get("status") == "measuring" and entry.get("signal") in GRADE_SIGNALS:
+            return entry
+    return None
+
+
+def retry_blocked(ledger: list[dict], knob: str, direction: int, today: date) -> Optional[date]:
+    """The date a reverted knob+direction may be tried again, if that is still ahead."""
+    until: Optional[date] = None
+    for entry in current_entries(ledger):
+        if entry.get("knob") != knob or entry.get("direction") != direction:
+            continue
+        if entry.get("outcome") not in ("reverted", "would_revert") or not entry.get("blocked_until"):
+            continue
+        blocked = date.fromisoformat(entry["blocked_until"])
+        if blocked > today and (until is None or blocked > until):
+            until = blocked
+    return until
