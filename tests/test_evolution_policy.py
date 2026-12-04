@@ -77,7 +77,7 @@ def test_envelope_baselines_match_current_config(env):
 def test_weights_floor_and_sum(env):
     group = env["groups"]["scoring_weights.general"]
     old = {"w_quality": 0.20, "w_relevance": 0.60, "w_local": 0.20}
-    low_local = {"w_quality": 0.21, "w_relevance": 0.61, "w_local": 0.18}
+    low_local = {"w_quality": 0.18, "w_relevance": 0.62, "w_local": 0.20}
     assert ev.check_group(group, old, low_local) == []
     floor = dict(group, members={k: dict(v, min=0.0) for k, v in group["members"].items()})
     assert any("floor" in v for v in ev.check_group(floor, old, {"w_quality": 0.25, "w_relevance": 0.67, "w_local": 0.08}))
@@ -215,7 +215,7 @@ def test_proposal_only_knob(env):
 def test_weight_profile_counts_as_one(env):
     old = {"general": {"w_quality": 0.20, "w_relevance": 0.60, "w_local": 0.20},
            "news": {"w_quality": 0.15, "w_relevance": 0.65, "w_local": 0.20}}
-    new = {"general": {"w_quality": 0.22, "w_relevance": 0.58, "w_local": 0.20}, "news": old["news"]}
+    new = {"general": {"w_quality": 0.18, "w_relevance": 0.62, "w_local": 0.20}, "news": old["news"]}
     v = ev.validate_change(env, ["config/scoring_weights.json"],
                            {"config/scoring_weights.json": (old, new)}, None)
     assert v["auto_ok"], v["reasons"]
@@ -813,3 +813,14 @@ def test_envelope_names_its_signal_sources(env):
     assert raw["health_workflow"] == "generate-feed.yml"
     assert raw["cost_source"] == "calibration_stats"
     assert raw["grades_source"].endswith("/podcasts/grades.jsonl")
+
+
+def test_weights_respect_the_scoring_rule(env):
+    # .claude/rules/scoring.md: w_local stays where it is (an editorial commitment);
+    # w_quality stays within 0.15-0.20 in the general and news profiles.
+    for name in ("scoring_weights.general", "scoring_weights.news", "scoring_weights.podcast"):
+        local = env["groups"][name]["members"]["w_local"]
+        assert local["min"] == local["max"] == local["baseline"], name
+    for name in ("scoring_weights.general", "scoring_weights.news"):
+        quality = env["groups"][name]["members"]["w_quality"]
+        assert quality["min"] >= 0.15 and quality["max"] <= 0.20, name

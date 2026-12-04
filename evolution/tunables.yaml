@@ -511,7 +511,10 @@ knobs:
     signal: both            # review a human does when merging a feed
 
 # Scoring weights (producer decision 2026-12-04): tight bounds, one profile = one
-# change, members sum to 1.0, w_local never below 0.10.
+# change, members sum to 1.0. Inside that, .claude/rules/scoring.md still holds:
+# w_local is pinned (an editorial commitment; zeroing it disables the local bonus)
+# and w_quality stays within 0.15-0.20 in general and news. So in practice only
+# w_relevance (and w_theme / w_quality in the podcast profile) trade against each other.
 groups:
   scoring_weights.general:
     file: config/scoring_weights.json
@@ -522,9 +525,9 @@ groups:
     floors: {w_local: 0.10}
     signal: both
     members:
-      w_quality: {min: 0.12, max: 0.28, baseline: 0.2}
+      w_quality: {min: 0.15, max: 0.2, baseline: 0.2}
       w_relevance: {min: 0.52, max: 0.68, baseline: 0.6}
-      w_local: {min: 0.12, max: 0.28, baseline: 0.2}
+      w_local: {min: 0.2, max: 0.2, baseline: 0.2}
   scoring_weights.news:
     file: config/scoring_weights.json
     path: ["news"]
@@ -534,9 +537,9 @@ groups:
     floors: {w_local: 0.10}
     signal: both
     members:
-      w_quality: {min: 0.07, max: 0.23, baseline: 0.15}
+      w_quality: {min: 0.15, max: 0.2, baseline: 0.15}
       w_relevance: {min: 0.57, max: 0.73, baseline: 0.65}
-      w_local: {min: 0.12, max: 0.28, baseline: 0.2}
+      w_local: {min: 0.2, max: 0.2, baseline: 0.2}
   scoring_weights.podcast:
     file: config/scoring_weights.json
     path: ["podcast"]
@@ -548,5 +551,5 @@ groups:
     members:
       w_quality: {min: 0.17, max: 0.33, baseline: 0.25}
       w_relevance: {min: 0.0, max: 0.08, baseline: 0.0}
-      w_local: {min: 0.1, max: 0.18, baseline: 0.1}
+      w_local: {min: 0.1, max: 0.1, baseline: 0.1}
       w_theme: {min: 0.57, max: 0.73, baseline: 0.65}
