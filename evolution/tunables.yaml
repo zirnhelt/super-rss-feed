@@ -12,6 +12,10 @@ peer_repo: zirnhelt/curated-podcast-generator
 peer_ledger_url: https://raw.githubusercontent.com/zirnhelt/curated-podcast-generator/main/evolution/ledger.jsonl
 spend_cap_usd: 35          # hard stop 3: both Anthropic keys, per month
 measurement_days: 7
+# Where the evaluator reads its two signals (spec §5).
+health_workflow: generate-feed.yml       # run health: the nightly
+cost_source: calibration_stats           # list-price spend per day
+grades_source: https://raw.githubusercontent.com/zirnhelt/curated-podcast-generator/main/podcasts/grades.jsonl
 retry_block_days: 14
 
 # Hard stops by path. A PR touching any of these is always a proposal.

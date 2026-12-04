@@ -3,6 +3,7 @@
 Everything here is offline: the GitHub API and the peer ledger are stubbed.
 """
 import json
+import math
 import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -453,3 +454,362 @@ def test_backtest_runs_on_change_history_shape():
     assert [r["knob"] for r in out] == ["limits.min_claude_score", "limits.haiku_scrub_floor"]
     assert out[0]["outcome"] == "kept"
     assert out[1]["outcome"] == "reverted"
+
+
+# ── Task 5: GitHub ops and CLI ───────────────────────────────────────────────
+
+REPO = "zirnhelt/super-rss-feed"
+PEER = "zirnhelt/curated-podcast-generator"
+
+
+class FakeGH:
+    """Routes (method, path prefix) to handlers; records every call."""
+
+    def __init__(self):
+        self.calls = []
+        self.routes = []
+
+    def on(self, method, prefix, fn):
+        self.routes.append((method, prefix, fn))
+        return self
+
+    def __call__(self, method, path, body=None):
+        self.calls.append((method, path, body))
+        for m, p, fn in reversed(self.routes):
+            if m == method and path.startswith(p):
+                return fn(path, body)
+        return {}
+
+    def called(self, method, fragment):
+        return [c for c in self.calls if c[0] == method and fragment in c[1]]
+
+
+def _pr(number=7, sha="abc", draft=False, labels=("auto-tune",)):
+    return {"number": number, "draft": draft, "head": {"sha": sha, "ref": "auto-tune/x"},
+            "labels": [{"name": n} for n in labels]}
+
+
+def _green_gh(conclusion="success", merge_ok=True, head_sha="abc"):
+    gh = FakeGH()
+    gh.on("POST", f"repos/{REPO}/pulls", lambda p, b: _pr())
+    gh.on("GET", f"repos/{REPO}/pulls/7", lambda p, b: _pr(sha=head_sha))
+    gh.on("GET", f"repos/{REPO}/commits/abc/check-runs", lambda p, b: {"check_runs": [
+        {"name": "pytest", "status": "completed", "conclusion": conclusion}]})
+    gh.on("GET", f"repos/{REPO}/pulls?", lambda p, b: [])
+
+    def merge(p, b):
+        if not merge_ok:
+            raise ev.GhError(405, "Pull Request is not mergeable")
+        return {"merged": True, "sha": "m1"}
+    gh.on("PUT", f"repos/{REPO}/pulls/7/merge", merge)
+    return gh
+
+
+@pytest.fixture
+def world(monkeypatch, tmp_path, env):
+    """A sandboxed module: tmp ledger/health, no network, no sleeping, a valid one-knob diff."""
+    monkeypatch.setattr(ev, "LEDGER_PATH", tmp_path / "ledger.jsonl")
+    monkeypatch.setattr(ev, "HEALTH_PATH", tmp_path / "health.jsonl")
+    monkeypatch.setattr(ev, "fetch_peer_ledger", lambda url, timeout=10: [])
+    monkeypatch.setattr(ev, "_sleep", lambda s: None)
+    monkeypatch.setattr(ev, "projected_monthly_usd", lambda e: 20.0)
+    monkeypatch.setattr(ev, "branch_diff", lambda branch: (["config/limits.json"], _limits_change(min_claude_score=28)))
+    git_calls = []
+    monkeypatch.setattr(ev, "git", lambda *a: git_calls.append(a) or "")
+    state = {"env": dict(env, repo=REPO, peer_repo=PEER), "git": git_calls}
+    monkeypatch.setattr(ev, "load_envelope", lambda path=None: state["env"])
+    return state
+
+
+def _live(world):
+    world["env"] = dict(world["env"], mode="live")
+
+
+def test_shadow_never_calls_merge(world, monkeypatch):
+    gh = _green_gh()
+    monkeypatch.setattr(ev, "gh", gh)
+    entry = ev.propose("auto-tune/x", "raise the floor", "grade", today=date(2026, 12, 5))
+    assert entry["outcome"] == "would_merge"
+    assert entry["status"] == "measuring"
+    assert not gh.called("PUT", "/merge")
+    assert not gh.called("POST", "/pulls")
+    assert ev.read_ledger(ev.LEDGER_PATH)[-1]["outcome"] == "would_merge"
+
+
+def test_live_merges_only_on_green_current_head(world, monkeypatch):
+    _live(world)
+    gh = _green_gh()
+    monkeypatch.setattr(ev, "gh", gh)
+    entry = ev.propose("auto-tune/x", "raise the floor", "grade", today=date(2026, 12, 5))
+    assert entry["outcome"] is None and entry["status"] == "measuring"
+    assert entry["pr"] == 7 and entry["merge_sha"] == "m1"
+    merge = gh.called("PUT", "/merge")[0]
+    assert merge[2]["sha"] == "abc" and merge[2]["merge_method"] == "squash"
+    assert gh.called("POST", "actions/workflows/tests.yml/dispatches")
+
+
+def test_moved_head_is_not_merged(world, monkeypatch):
+    _live(world)
+    gh = _green_gh(head_sha="zzz")
+    monkeypatch.setattr(ev, "gh", gh)
+    entry = ev.propose("auto-tune/x", "h", "grade", today=date(2026, 12, 5))
+    assert entry["outcome"] == "proposal"
+    assert not gh.called("PUT", "/merge")
+
+
+def test_red_ci_becomes_proposal(world, monkeypatch):
+    _live(world)
+    gh = _green_gh(conclusion="failure")
+    monkeypatch.setattr(ev, "gh", gh)
+    entry = ev.propose("auto-tune/x", "h", "grade", today=date(2026, 12, 5))
+    assert entry["outcome"] == "proposal" and "CI" in entry["reason"]
+    assert not gh.called("PUT", "/merge")
+
+
+def test_ci_timeout_becomes_proposal(world, monkeypatch):
+    _live(world)
+    gh = _green_gh()
+    gh.on("GET", f"repos/{REPO}/commits/abc/check-runs", lambda p, b: {"check_runs": []})
+    monkeypatch.setattr(ev, "gh", gh)
+    entry = ev.propose("auto-tune/x", "h", "grade", today=date(2026, 12, 5))
+    assert entry["outcome"] == "proposal"
+
+
+def test_conflicting_pr_becomes_proposal(world, monkeypatch):
+    _live(world)
+    gh = _green_gh(merge_ok=False)
+    monkeypatch.setattr(ev, "gh", gh)
+    entry = ev.propose("auto-tune/x", "h", "grade", today=date(2026, 12, 5))
+    assert entry["outcome"] == "proposal" and "merge" in entry["reason"]
+    assert gh.called("PATCH", f"repos/{REPO}/pulls/7")   # closed
+
+
+def test_out_of_envelope_change_becomes_proposal(world, monkeypatch):
+    _live(world)
+    monkeypatch.setattr(ev, "branch_diff", lambda b: (["config/limits.json"], _limits_change(min_claude_score=40)))
+    gh = _green_gh()
+    monkeypatch.setattr(ev, "gh", gh)
+    entry = ev.propose("auto-tune/x", "h", "grade", today=date(2026, 12, 5))
+    assert entry["outcome"] == "proposal"
+    assert not gh.called("PUT", "/merge")
+    opened = gh.called("POST", f"repos/{REPO}/pulls")
+    assert opened and opened[0][2]["draft"] is True
+
+
+def test_lock_held_stands_down(world, monkeypatch):
+    _live(world)
+    ev.append_entry(_entry(id="busy", repo=REPO), ev.LEDGER_PATH)
+    gh = _green_gh()
+    monkeypatch.setattr(ev, "gh", gh)
+    entry = ev.propose("auto-tune/x", "h", "grade", today=date(2026, 12, 5))
+    assert entry["outcome"] == "skipped" and "busy" in entry["reason"]
+    assert not gh.called("POST", "/pulls")
+
+
+def test_open_auto_tune_pr_holds_lock(world, monkeypatch):
+    _live(world)
+    gh = _green_gh()
+    gh.on("GET", f"repos/{REPO}/pulls?", lambda p, b: [_pr(number=3)])
+    monkeypatch.setattr(ev, "gh", gh)
+    entry = ev.propose("auto-tune/x", "h", "grade", today=date(2026, 12, 5))
+    assert entry["outcome"] == "skipped"
+
+
+def test_retry_blocked_stands_down(world, monkeypatch):
+    ev.append_entry(_entry(knob="limits.min_claude_score", direction=1, status="closed",
+                           outcome="reverted", blocked_until="2026-12-15"), ev.LEDGER_PATH)
+    monkeypatch.setattr(ev, "gh", _green_gh())
+    entry = ev.propose("auto-tune/x", "h", "grade", today=date(2026, 12, 5))
+    assert entry["outcome"] == "skipped" and "2026-12-15" in entry["reason"]
+
+
+def test_merge_refuses_cross_repo_label_and_drafts(monkeypatch):
+    gh = FakeGH()
+    gh.on("GET", f"repos/{REPO}/pulls/9", lambda p, b: _pr(number=9, labels=("cross-repo-proposal",)))
+    gh.on("GET", f"repos/{REPO}/pulls/8", lambda p, b: _pr(number=8, draft=True))
+    monkeypatch.setattr(ev, "gh", gh)
+    assert ev.merge_pr(REPO, 9, "abc") is False
+    assert ev.merge_pr(REPO, 8, "abc") is False
+    assert not gh.called("PUT", "/merge")
+
+
+def test_cross_repo_proposal_is_draft_docs_only(monkeypatch):
+    gh = FakeGH()
+    gh.on("GET", f"repos/{PEER}/git/ref/heads/main", lambda p, b: {"object": {"sha": "base"}})
+    gh.on("POST", f"repos/{PEER}/pulls", lambda p, b: {"number": 41})
+    monkeypatch.setattr(ev, "gh", gh)
+    number = ev.open_cross_repo_proposal(PEER, "Widen the deep-dive pool", "Evidence…", today=date(2026, 12, 5))
+    assert number == 41
+    pr = gh.called("POST", f"repos/{PEER}/pulls")[0][2]
+    assert pr["draft"] is True
+    puts = gh.called("PUT", f"repos/{PEER}/contents/")
+    assert len(puts) == 1 and puts[0][1].startswith(f"repos/{PEER}/contents/docs/proposals/2026-12-05-")
+    labels = gh.called("POST", f"repos/{PEER}/issues/41/labels")[0][2]["labels"]
+    assert labels == ["cross-repo-proposal"]
+
+
+def test_confounders_classified(monkeypatch, env):
+    gh = FakeGH()
+    commits = [
+        {"sha": "a1", "commit": {"message": "Weekly feedback training [skip ci]", "author": {"name": "github-actions[bot]"}}},
+        {"sha": "b2", "commit": {"message": "Merge pull request #9 from zirnhelt/claude/roadmap-x", "author": {"name": "z"}}},
+        {"sha": "c3", "commit": {"message": "Weekly feed discovery", "author": {"name": "github-actions[bot]"}}},
+        {"sha": "d4", "commit": {"message": "Update caches [skip ci]", "author": {"name": "github-actions[bot]"}}},
+    ]
+    files = {"a1": ["config/feedback_examples.txt"], "b2": ["config/limits.json"], "c3": ["feeds.opml"],
+             "d4": ["scored_articles_cache.json"]}
+    gh.on("GET", f"repos/{REPO}/commits?", lambda p, b: commits)
+    gh.on("GET", f"repos/{REPO}/commits/", lambda p, b: {"files": [{"filename": f} for f in files[p.rsplit('/', 1)[1]]]})
+    monkeypatch.setattr(ev, "gh", gh)
+    out = ev.collect_confounders(REPO, datetime(2026, 12, 1, tzinfo=timezone.utc), env)
+    kinds = {c["sha"]: (c["kind"], c["envelope"]) for c in out}
+    assert kinds == {"a1": ("trainer", False), "b2": ("fixer", True), "c3": ("discovery", False)}
+
+
+def test_collect_health_failed_then_repaired(monkeypatch):
+    gh = FakeGH()
+    runs = {"workflow_runs": [
+        {"conclusion": "failure", "created_at": "2026-12-04T06:00:00Z", "updated_at": "2026-12-04T06:10:00Z"},
+        {"conclusion": "success", "created_at": "2026-12-04T07:00:00Z", "updated_at": "2026-12-04T07:25:00Z"},
+    ]}
+    gh.on("GET", f"repos/{REPO}/actions/workflows/generate-feed.yml/runs", lambda p, b: runs)
+    monkeypatch.setattr(ev, "gh", gh)
+    row = ev.collect_health(REPO, date(2026, 12, 4), "generate-feed.yml")
+    assert row["failed"] is False and row["repair_minutes"] == 85
+
+
+def test_collect_health_all_failed(monkeypatch):
+    gh = FakeGH()
+    gh.on("GET", f"repos/{REPO}/actions/workflows/generate-feed.yml/runs", lambda p, b: {"workflow_runs": [
+        {"conclusion": "failure", "created_at": "2026-12-04T06:00:00Z", "updated_at": "2026-12-04T06:10:00Z"}]})
+    monkeypatch.setattr(ev, "gh", gh)
+    row = ev.collect_health(REPO, date(2026, 12, 4), "generate-feed.yml")
+    assert row["failed"] is True and row["repair_minutes"] is None
+
+
+def test_grader_sd_from_pairs():
+    rows = [{"overall": 3.5, "pair_diff": d} for d in (0.2, -0.2, 0.2, -0.2, 0.2)]
+    assert ev.grader_sd(rows) == pytest.approx(math.sqrt(0.04 / 2))
+    assert ev.grader_sd(rows[:4]) == 0.3
+
+
+def _measuring(world, mode):
+    entry = _entry(id="chg", repo=REPO, mode=mode, knob="limits.min_claude_score", old=25, new=28,
+                   merged_at="2026-12-08T12:00:00Z", pr=7, merge_sha="m1", signal="both",
+                   outcome="would_merge" if mode == "shadow" else None)
+    ev.append_entry(entry, ev.LEDGER_PATH)
+    return entry
+
+
+def _regression_sources(monkeypatch):
+    """A simulated regression: three episodes 0.7 below a flat 3.8 baseline (past the
+    0.6 threshold that the default grader SD of 0.3 implies)."""
+    grades = BASE_GRADES + _grades(AFTER, [3.1, 3.1, 3.1])
+    monkeypatch.setattr(ev, "load_grades", lambda env: grades)
+    monkeypatch.setattr(ev, "collect_health", lambda repo, day, wf: {"date": day.isoformat(), "failed": False,
+                                                                     "repair_minutes": None, "cost_per_episode": 1.0})
+    monkeypatch.setattr(ev, "collect_confounders", lambda repo, since, env, exclude=(): [])
+    ev.HEALTH_PATH.write_text("".join(json.dumps(r) + "\n" for r in BASE_HEALTH))
+
+
+def test_evaluate_shadow_would_revert(world, monkeypatch):
+    _measuring(world, "shadow")
+    _regression_sources(monkeypatch)
+    gh = FakeGH()
+    monkeypatch.setattr(ev, "gh", gh)
+    ev.evaluate(today=MERGED + timedelta(days=4))
+    last = ev.current_entries(ev.read_ledger(ev.LEDGER_PATH))[-1]
+    assert last["outcome"] == "would_revert" and last["status"] == "closed"
+    assert last["blocked_until"] == (MERGED + timedelta(days=18)).isoformat()
+    assert last["after"]["grade_mean"] == pytest.approx(3.1)
+    assert not gh.calls and not world["git"]
+
+
+def test_evaluate_live_reverts_simulated_regression(world, monkeypatch):
+    _live(world)
+    _measuring(world, "live")
+    _regression_sources(monkeypatch)
+    gh = FakeGH()
+    gh.on("POST", f"repos/{REPO}/pulls", lambda p, b: _pr(number=12, sha="rev", labels=("auto-tune-revert",)))
+    gh.on("GET", f"repos/{REPO}/pulls/12", lambda p, b: _pr(number=12, sha="rev", labels=("auto-tune-revert",)))
+    gh.on("GET", f"repos/{REPO}/commits/rev/check-runs", lambda p, b: {"check_runs": [
+        {"name": "pytest", "status": "completed", "conclusion": "success"}]})
+    gh.on("PUT", f"repos/{REPO}/pulls/12/merge", lambda p, b: {"merged": True, "sha": "r1"})
+    monkeypatch.setattr(ev, "gh", gh)
+    ev.evaluate(today=MERGED + timedelta(days=4))
+    last = ev.current_entries(ev.read_ledger(ev.LEDGER_PATH))[-1]
+    assert last["outcome"] == "reverted" and last["revert_pr"] == 12
+    assert ("revert", "--no-edit", "m1") in world["git"]
+    assert gh.called("PUT", "pulls/12/merge")
+
+
+def test_revert_conflict_alerts(world, monkeypatch):
+    _live(world)
+    _measuring(world, "live")
+    _regression_sources(monkeypatch)
+
+    def git(*args):
+        world["git"].append(args)
+        if args[:1] == ("revert",):
+            raise ev.GitError("CONFLICT (content): Merge conflict in config/limits.json")
+        return ""
+    monkeypatch.setattr(ev, "git", git)
+    gh = FakeGH()
+    monkeypatch.setattr(ev, "gh", gh)
+    ev.evaluate(today=MERGED + timedelta(days=4))
+    last = ev.current_entries(ev.read_ledger(ev.LEDGER_PATH))[-1]
+    assert last["status"] == "stuck" and last["outcome"] == "proposal"
+    assert "revert failed" in last["reason"]
+    assert ev.lock_holder(ev.read_ledger(ev.LEDGER_PATH), [], "run_health")["id"] == "chg"
+    assert "revert failed" in ev.summary(days=7, today=MERGED + timedelta(days=4))
+
+
+def test_evaluate_appends_yesterdays_health_once(world, monkeypatch):
+    monkeypatch.setattr(ev, "load_grades", lambda env: [])
+    monkeypatch.setattr(ev, "collect_health", lambda repo, day, wf: {"date": day.isoformat(), "failed": False,
+                                                                     "repair_minutes": None, "cost_per_episode": None})
+    monkeypatch.setattr(ev, "gh", FakeGH())
+    ev.evaluate(today=date(2026, 12, 5))
+    ev.evaluate(today=date(2026, 12, 5))
+    rows = ev.read_ledger(ev.HEALTH_PATH)
+    assert [r["date"] for r in rows] == ["2026-12-04"]
+
+
+def test_cli_exits_zero_on_proposal(world, monkeypatch):
+    monkeypatch.setattr(ev, "branch_diff", lambda b: (["CLAUDE.md"], {}))
+    monkeypatch.setattr(ev, "gh", _green_gh())
+    assert ev.main(["propose", "--branch", "auto-tune/x", "--hypothesis", "h", "--metric", "grade"]) == 0
+
+
+def test_default_grader_sd_needs_point_six_drop():
+    # Until the shadow week measures the grader, a 0.5 drop is inside the noise.
+    assert _decide(_grades(AFTER, [3.3, 3.3, 3.3]), sd=ev.grader_sd([]))[0] == "continue"
+    assert _decide(_grades(AFTER, [3.1, 3.1, 3.1]), sd=ev.grader_sd([]))[0] == "revert"
+
+
+def test_revert_dispatches_tests_on_the_branch_it_pushed(world, monkeypatch):
+    _live(world)
+    entry = _entry(id="2026-12-08:limits.min_claude_score", repo=REPO, mode="live", knob="limits.min_claude_score",
+                   old=25, new=28, merged_at="2026-12-08T12:00:00Z", pr=7, merge_sha="m1", signal="both")
+    ev.append_entry(entry, ev.LEDGER_PATH)
+    _regression_sources(monkeypatch)
+    gh = FakeGH()
+    gh.on("POST", f"repos/{REPO}/pulls", lambda p, b: _pr(number=12, sha="rev", labels=("auto-tune-revert",)))
+    gh.on("GET", f"repos/{REPO}/pulls/12", lambda p, b: _pr(number=12, sha="rev", labels=("auto-tune-revert",)))
+    gh.on("GET", f"repos/{REPO}/commits/rev/check-runs", lambda p, b: {"check_runs": [
+        {"name": "pytest", "status": "completed", "conclusion": "success"}]})
+    gh.on("PUT", f"repos/{REPO}/pulls/12/merge", lambda p, b: {"merged": True, "sha": "r1"})
+    monkeypatch.setattr(ev, "gh", gh)
+    ev.evaluate(today=MERGED + timedelta(days=4))
+    pushed = [a for a in world["git"] if a[:1] == ("push",)][0][-1]
+    dispatched = gh.called("POST", "tests.yml/dispatches")[0][2]["ref"]
+    opened = gh.called("POST", f"repos/{REPO}/pulls")[0][2]["head"]
+    assert pushed == dispatched == opened
+    assert ":" not in pushed
+
+
+def test_envelope_names_its_signal_sources(env):
+    raw = ev.yaml.safe_load(ev.ENVELOPE_PATH.read_text())
+    assert raw["health_workflow"] == "generate-feed.yml"
+    assert raw["cost_source"] == "calibration_stats"
+    assert raw["grades_source"].endswith("/podcasts/grades.jsonl")

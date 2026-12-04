@@ -21,12 +21,18 @@ Spec: docs/superpowers/specs/2026-12-04-evolution-policy-design.md (super-rss-fe
 """
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import os
+import re
 import ssl
+import subprocess
+import sys
+import time
+import urllib.error
 import urllib.request
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Optional
 
@@ -273,6 +279,9 @@ def _cost_reasons(env: dict, knob: dict, old: Any, new: Any, projected: Optional
 # `current_entries` reads the latest row per id.
 
 GRADE_SIGNALS = ("grade", "both")
+# "stuck": a revert that failed. The change may still be live, so it keeps the lock
+# until the producer clears it.
+HOLDING_STATUSES = ("measuring", "stuck")
 
 
 def _atomic_write_text(path: Path, text: str) -> None:
@@ -347,14 +356,14 @@ def lock_holder(own: list[dict], peer: Optional[list[dict]], signal: str) -> Opt
     An unreachable peer ledger blocks grade-measured changes.
     """
     for entry in current_entries(own):
-        if entry.get("status") == "measuring":
+        if entry.get("status") in HOLDING_STATUSES:
             return entry
     if signal not in GRADE_SIGNALS:
         return None
     if peer is None:
         return {"id": "peer-unreachable", "reason": "peer ledger could not be read"}
     for entry in current_entries(peer):
-        if entry.get("status") == "measuring" and entry.get("signal") in GRADE_SIGNALS:
+        if entry.get("status") in HOLDING_STATUSES and entry.get("signal") in GRADE_SIGNALS:
             return entry
     return None
 
@@ -508,3 +517,504 @@ def backtest(change_history: list[dict], health: list[dict]) -> list[dict]:
                     "old": change.get("old_value"), "new": change.get("new_value"),
                     "outcome": outcome, "reason": reason})
     return out
+
+
+# ── GitHub and git ───────────────────────────────────────────────────────────
+
+API = "https://api.github.com/"
+MERGEABLE_LABELS = {"auto-tune", "auto-tune-revert"}
+LABELS = {"auto-tune": "0e8a16", "auto-tune-revert": "d93f0b", "auto-tune-proposal": "fbca04",
+          "cross-repo-proposal": "5319e7"}
+CI_TIMEOUT_S = 1500
+CI_POLL_S = 30
+_sleep = time.sleep
+
+
+class GhError(Exception):
+    def __init__(self, status: int, message: str):
+        super().__init__(f"{status}: {message}")
+        self.status = status
+
+
+class GitError(Exception):
+    pass
+
+
+def gh(method: str, path: str, body: Optional[dict] = None) -> Any:
+    """One GitHub REST call with the workflow's token. Raises GhError on HTTP errors."""
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(API + path, data=data, method=method, headers={
+        "Accept": "application/vnd.github+json", "Authorization": f"Bearer {token}",
+        "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json"})
+    cafile = os.environ.get("SSL_CERT_FILE") or os.environ.get("REQUESTS_CA_BUNDLE") or None
+    try:
+        with urllib.request.urlopen(req, timeout=15, context=ssl.create_default_context(cafile=cafile)) as resp:
+            raw = resp.read()
+    except urllib.error.HTTPError as exc:
+        raise GhError(exc.code, exc.read().decode("utf-8", "replace")[:300]) from exc
+    return json.loads(raw) if raw else {}
+
+
+def git(*args: str) -> str:
+    """Run git in the repo root; raise GitError with stderr on failure."""
+    proc = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+    if proc.returncode:
+        raise GitError((proc.stderr or proc.stdout).strip()[:500])
+    return proc.stdout
+
+
+def ensure_labels(repo: str) -> None:
+    for name, color in LABELS.items():
+        try:
+            gh("POST", f"repos/{repo}/labels", {"name": name, "color": color})
+        except GhError as exc:
+            if exc.status != 422:   # 422 = already exists
+                raise
+
+
+def open_pr(repo: str, branch: str, title: str, body: str, label: str, draft: bool = False) -> int:
+    pr = gh("POST", f"repos/{repo}/pulls", {"title": title, "head": branch, "base": "main",
+                                             "body": body, "draft": draft})
+    gh("POST", f"repos/{repo}/issues/{pr['number']}/labels", {"labels": [label]})
+    return int(pr["number"])
+
+
+def close_pr(repo: str, number: int, comment: str) -> None:
+    gh("POST", f"repos/{repo}/issues/{number}/comments", {"body": comment + FOOTER})
+    gh("PATCH", f"repos/{repo}/pulls/{number}", {"state": "closed"})
+
+
+def dispatch_tests(repo: str, ref: str) -> None:
+    """GITHUB_TOKEN can't trigger workflows by pushing, but workflow_dispatch is the exception."""
+    gh("POST", f"repos/{repo}/actions/workflows/tests.yml/dispatches", {"ref": ref})
+
+
+def wait_for_check(repo: str, sha: str, name: str = "pytest", timeout_s: int = CI_TIMEOUT_S) -> str:
+    """The named check's conclusion on exactly this SHA, or "timeout"."""
+    for _ in range(max(1, timeout_s // CI_POLL_S)):
+        runs = gh("GET", f"repos/{repo}/commits/{sha}/check-runs?per_page=100").get("check_runs", [])
+        done = [r for r in runs if r.get("name") == name and r.get("status") == "completed"]
+        if done:
+            return "success" if all(r.get("conclusion") == "success" for r in done) else done[-1].get("conclusion", "failure")
+        _sleep(CI_POLL_S)
+    return "timeout"
+
+
+def _merge(repo: str, number: int, sha: str) -> Optional[str]:
+    """Squash-merge only an auto-tune PR, not a draft, and only at this exact head SHA.
+    Returns the merge commit SHA, or None when refused."""
+    pr = gh("GET", f"repos/{repo}/pulls/{number}")
+    labels = {label.get("name") for label in pr.get("labels", [])}
+    if pr.get("draft") or not (labels & MERGEABLE_LABELS) or pr.get("head", {}).get("sha") != sha:
+        return None
+    try:
+        result = gh("PUT", f"repos/{repo}/pulls/{number}/merge", {"sha": sha, "merge_method": "squash"})
+    except GhError as exc:
+        if exc.status in (405, 409, 422):
+            return None
+        raise
+    return result.get("sha") if result.get("merged") else None
+
+
+def merge_pr(repo: str, number: int, sha: str) -> bool:
+    return _merge(repo, number, sha) is not None
+
+
+def delete_branch(repo: str, branch: str) -> None:
+    try:
+        gh("DELETE", f"repos/{repo}/git/refs/heads/{branch}")
+    except GhError:
+        pass
+
+
+def _ci_then_merge(repo: str, number: int, branch: str) -> tuple[bool, str, Optional[str]]:
+    """Dispatch tests on the branch, wait for pytest on the PR's head, merge at that head."""
+    head = gh("GET", f"repos/{repo}/pulls/{number}").get("head", {}).get("sha")
+    dispatch_tests(repo, branch)
+    conclusion = wait_for_check(repo, head)
+    if conclusion != "success":
+        return False, f"CI {conclusion} on {str(head)[:8]}", None
+    current = gh("GET", f"repos/{repo}/pulls/{number}").get("head", {}).get("sha")
+    if current != head:
+        return False, f"head moved from {str(head)[:8]} to {str(current)[:8]} after CI", None
+    merge_sha = _merge(repo, number, head)
+    if merge_sha is None:
+        return False, "merge refused (conflict, moved head or missing label)", None
+    return True, "merged", merge_sha
+
+
+FOOTER = "\n\n---\n_Generated by the evolution policy (`evolution_policy.py`)._"
+
+
+# ── Inputs: diffs, spend, health, grades, confounders ────────────────────────
+
+def branch_diff(branch: str) -> tuple[list[str], dict[str, tuple[dict, dict]]]:
+    """Changed files on the branch against origin/main, with JSON files parsed both sides."""
+    git("fetch", "--quiet", "origin", "main", branch)
+    files = [f for f in git("diff", "--name-only", f"origin/main...origin/{branch}").splitlines() if f]
+    docs: dict[str, tuple[dict, dict]] = {}
+    for path in files:
+        if not path.endswith(".json"):
+            continue
+        try:
+            old = json.loads(git("show", f"origin/main:{path}"))
+        except (GitError, json.JSONDecodeError):
+            old = {}
+        try:
+            new = json.loads(git("show", f"origin/{branch}:{path}"))
+        except (GitError, json.JSONDecodeError):
+            new = {}
+        docs[path] = (old, new)
+    return files, docs
+
+
+def _costs(rows: list[dict], days: int = 30) -> Optional[float]:
+    vals = [r["cost_per_episode"] for r in rows[-days:] if isinstance(r.get("cost_per_episode"), (int, float))]
+    return sum(vals) / len(vals) if vals else None
+
+
+def projected_monthly_usd(env: dict) -> Optional[float]:
+    """30 x the mean daily cost of both repos (list price, every vendor: a superset of
+    the Anthropic-only cap, so it errs toward proposals). None when either is unknown."""
+    own = _costs(read_ledger(HEALTH_PATH))
+    peer_url = env.get("peer_ledger_url", "").replace("ledger.jsonl", "health.jsonl")
+    peer_rows = fetch_peer_ledger(peer_url) if peer_url else None
+    peer = _costs(peer_rows) if peer_rows else None
+    if own is None or peer is None:
+        return None
+    return 30 * (own + peer)
+
+
+def _parse_ts(value: str) -> datetime:
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
+def collect_health(repo: str, day: date, workflow: str) -> dict:
+    """One day's run health from the Actions API (UTC day)."""
+    runs = gh("GET", f"repos/{repo}/actions/workflows/{workflow}/runs?created={day.isoformat()}&per_page=100")
+    rows = sorted((r for r in runs.get("workflow_runs", []) if r.get("conclusion") not in (None, "skipped", "cancelled")),
+                  key=lambda r: r["created_at"])
+    successes = [r for r in rows if r.get("conclusion") == "success"]
+    failures = [r for r in rows if r.get("conclusion") != "success"]
+    repair = None
+    if failures:
+        first_fail = _parse_ts(failures[0]["created_at"])
+        later = [r for r in successes if _parse_ts(r["created_at"]) > first_fail]
+        if later:
+            repair = round((_parse_ts(later[0]["updated_at"]) - first_fail).total_seconds() / 60, 1)
+    return {"date": day.isoformat(), "failed": bool(rows) and not successes,
+            "repair_minutes": repair, "runs": len(rows), "cost_per_episode": None}
+
+
+def day_cost(env: dict, day: date) -> Optional[float]:
+    """The day's spend at list price, from the repo's own records."""
+    source = env.get("cost_source")
+    try:
+        if source == "calibration_stats":
+            runs = json.loads((ROOT / "calibration_stats_cache.json").read_text())
+            vals = [r.get("api_usage", {}).get("est_cost_usd") for r in runs
+                    if str(r.get("timestamp", ""))[:10] == day.isoformat()]
+        elif source == "review_index":
+            index = json.loads((ROOT / "podcasts" / "reviews" / "index.json").read_text())
+            vals = [e.get("metrics", {}).get("cost_usd") for e in index if e.get("date") == day.isoformat()]
+        else:
+            return None
+    except (OSError, json.JSONDecodeError):
+        return None
+    vals = [v for v in vals if isinstance(v, (int, float))]
+    return round(sum(vals), 4) if vals else None
+
+
+def load_grades(env: dict) -> list[dict]:
+    """Per-episode grades: the podcast's podcasts/grades.jsonl (local path or raw URL)."""
+    source = env.get("grades_source", "")
+    if source.startswith("http"):
+        return fetch_peer_ledger(source) or []
+    return read_ledger(ROOT / source) if source else []
+
+
+def grader_sd(rows: list[dict]) -> float:
+    """The grader's own noise from double-graded episodes: sqrt(mean(d^2)/2); 0.3 until 5 pairs."""
+    diffs = [r["pair_diff"] for r in rows if isinstance(r.get("pair_diff"), (int, float))]
+    if len(diffs) < 5:
+        return 0.3
+    return math.sqrt(sum(d * d for d in diffs) / len(diffs) / 2)
+
+
+CONFOUNDER_KINDS = [("fixer", re.compile(r"roadmap", re.I)),
+                    ("trainer", re.compile(r"feedback|training", re.I)),
+                    ("discovery", re.compile(r"discover", re.I)),
+                    ("heal", re.compile(r"feed health|heal", re.I))]
+
+
+def envelope_files(env: dict) -> set[str]:
+    files = {k["file"] for k in env["knobs"].values() if not k.get("proposal_only")}
+    return files | {g["file"] for g in env["groups"].values()}
+
+
+def collect_confounders(repo: str, since: datetime, env: dict, exclude: tuple[str, ...] = ()) -> list[dict]:
+    """Other commits to main during a window that could move the same metrics."""
+    commits = gh("GET", f"repos/{repo}/commits?sha=main&since={since.isoformat()}&per_page=100") or []
+    watched = envelope_files(env)
+    out = []
+    for c in commits:
+        sha = c.get("sha", "")
+        if sha in exclude:
+            continue
+        message = c.get("commit", {}).get("message", "")
+        kind = next((k for k, rx in CONFOUNDER_KINDS if rx.search(message)), None)
+        files = [f.get("filename") for f in gh("GET", f"repos/{repo}/commits/{sha}").get("files", [])]
+        touches = any(f in watched for f in files)
+        if kind is None and not touches:
+            continue
+        out.append({"sha": sha, "kind": kind or "other", "paths": files, "envelope": touches,
+                    "message": message.splitlines()[0][:120]})
+    return out
+
+
+def open_cross_repo_proposal(repo: str, title: str, body: str, today: Optional[date] = None) -> int:
+    """A draft, docs-only PR in the other repo: never config, never auto-merged."""
+    today = today or date.today()
+    slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:48] or "proposal"
+    branch = f"evolution-proposal/{today.isoformat()}-{slug}"
+    base = gh("GET", f"repos/{repo}/git/ref/heads/main")["object"]["sha"]
+    gh("POST", f"repos/{repo}/git/refs", {"ref": f"refs/heads/{branch}", "sha": base})
+    import base64
+    text = f"# {title}\n\n{body}\n"
+    gh("PUT", f"repos/{repo}/contents/docs/proposals/{today.isoformat()}-{slug}.md",
+       {"message": f"Cross-repo proposal: {title}", "branch": branch,
+        "content": base64.b64encode(text.encode()).decode()})
+    pr = gh("POST", f"repos/{repo}/pulls", {"title": f"Cross-repo proposal: {title}", "head": branch,
+                                             "base": "main", "draft": True, "body": body + FOOTER})
+    gh("POST", f"repos/{repo}/issues/{pr['number']}/labels", {"labels": ["cross-repo-proposal"]})
+    return int(pr["number"])
+
+
+# ── Propose ──────────────────────────────────────────────────────────────────
+
+def _direction(verdict: dict) -> int:
+    old, new = verdict.get("old"), verdict.get("new")
+    if isinstance(old, dict) and isinstance(new, dict):
+        deltas = {k: new.get(k, 0) - old.get(k, 0) for k in new}
+        if not deltas:
+            return 0
+        member = max(deltas, key=lambda k: abs(deltas[k]))
+        return (1 if deltas[member] > 0 else -1) * (list(new).index(member) + 1)
+    if isinstance(old, (int, float)) and isinstance(new, (int, float)):
+        return (new > old) - (new < old)
+    return 0
+
+
+def _now_iso() -> str:
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def _pr_body(hypothesis: str, metric: str, verdict: dict, history: list[dict]) -> str:
+    lines = [f"**Hypothesis:** {hypothesis}", f"**Metric it should move:** {metric}",
+             f"**Change:** `{verdict.get('knob')}` {verdict.get('old')} → {verdict.get('new')}",
+             f"**Measured by:** {verdict.get('signal')} against a 7-day baseline; reverts on its own on regression."]
+    if verdict.get("reasons"):
+        lines.append("**Why this is a proposal, not an auto-merge:**\n" + "\n".join(f"- {r}" for r in verdict["reasons"]))
+    if history:
+        lines.append("**This knob's ledger history:**\n" + "\n".join(
+            f"- {h.get('merged_at', '')[:10]} {h.get('old')} → {h.get('new')}: {h.get('outcome')}" for h in history[-5:]))
+    return "\n\n".join(lines) + FOOTER
+
+
+def propose(branch: str, hypothesis: str, metric: str, today: Optional[date] = None) -> dict:
+    """Validate the branch's change and, in live mode and inside the envelope, merge it."""
+    today = today or date.today()
+    env = load_envelope()
+    repo = env["repo"]
+    own = read_ledger(LEDGER_PATH)
+    files, docs = branch_diff(branch)
+    verdict = validate_change(env, files, docs, projected_monthly_usd(env))
+    direction = _direction(verdict)
+    entry = {"id": f"{today.isoformat()}:{verdict.get('knob') or branch}", "repo": repo, "mode": env["mode"],
+             "knob": verdict.get("knob"), "old": verdict.get("old"), "new": verdict.get("new"),
+             "direction": direction, "signal": verdict.get("signal") or "both", "hypothesis": hypothesis,
+             "metric": metric, "expected_direction": metric, "branch": branch, "pr": None,
+             "proposed_at": _now_iso(), "merged_at": None, "status": "closed", "outcome": None,
+             "reason": None, "blocked_until": None, "reasons": verdict["reasons"]}
+    history = [e for e in current_entries(own) if e.get("knob") == verdict.get("knob")]
+
+    def finish(outcome: str, reason: str, status: str = "closed", **extra: Any) -> dict:
+        entry.update(outcome=outcome, reason=reason, status=status, **extra)
+        append_entry(entry, LEDGER_PATH)
+        return entry
+
+    if not verdict["auto_ok"]:
+        if env["mode"] == "live":
+            number = open_pr(repo, branch, f"Proposal: {verdict.get('knob') or branch}",
+                             _pr_body(hypothesis, metric, verdict, history), "auto-tune-proposal", draft=True)
+            return finish("proposal", "; ".join(verdict["reasons"]), pr=number)
+        return finish("proposal", "; ".join(verdict["reasons"]))
+
+    holder = lock_holder(own, fetch_peer_ledger(env["peer_ledger_url"]), entry["signal"])
+    if holder is None and env["mode"] == "live":
+        open_prs = gh("GET", f"repos/{repo}/pulls?state=open&per_page=100") or []
+        busy = [p for p in open_prs if {l.get("name") for l in p.get("labels", [])} & MERGEABLE_LABELS]
+        holder = {"id": f"open PR #{busy[0]['number']}"} if busy else None
+    blocked = retry_blocked(own, entry["knob"], direction, today)
+    if holder is not None or blocked is not None:
+        if env["mode"] == "live":
+            delete_branch(repo, branch)
+        why = f"lock held by {holder['id']}" if holder else f"retry blocked until {blocked.isoformat()}"
+        return finish("skipped", why)
+
+    if env["mode"] != "live":
+        return finish("would_merge", "inside the envelope; shadow mode records instead of merging",
+                      status="measuring", merged_at=_now_iso())
+
+    ensure_labels(repo)
+    number = open_pr(repo, branch, f"auto-tune: {entry['knob']} {entry['old']} → {entry['new']}",
+                     _pr_body(hypothesis, metric, verdict, history), "auto-tune")
+    entry["pr"] = number
+    ok, why, merge_sha = _ci_then_merge(repo, number, branch)
+    if not ok:
+        close_pr(repo, number, f"Not merged: {why}. Recorded in the evolution ledger as a proposal.")
+        return finish("proposal", why)
+    return finish(None, "merged; measuring", status="measuring", merged_at=_now_iso(), merge_sha=merge_sha)
+
+
+# ── Evaluate ─────────────────────────────────────────────────────────────────
+
+def _aggregate(grades: list[dict], health: list[dict]) -> dict:
+    g = [r["overall"] for r in grades if isinstance(r.get("overall"), (int, float))]
+    c = [r["cost_per_episode"] for r in health if isinstance(r.get("cost_per_episode"), (int, float))]
+    return {"grade_mean": round(sum(g) / len(g), 3) if g else None, "grade_n": len(g),
+            "failed_days": sum(1 for r in health if r.get("failed")), "health_days": len(health),
+            "cost_mean": round(sum(c) / len(c), 4) if c else None}
+
+
+def revert_branch(entry: dict) -> str:
+    return f"auto-tune-revert/{re.sub(r'[^A-Za-z0-9._-]+', '-', str(entry['id']))}"
+
+
+def open_revert_pr(repo: str, entry: dict) -> int:
+    """`git revert` of the change's merge commit on a fresh branch, pushed and opened."""
+    branch = revert_branch(entry)
+    git("fetch", "--quiet", "origin", "main")
+    git("checkout", "-B", branch, "origin/main")
+    try:
+        git("revert", "--no-edit", entry["merge_sha"])
+    except GitError:
+        try:
+            git("revert", "--abort")
+        except GitError:
+            pass
+        raise
+    git("push", "--force-with-lease", "-u", "origin", branch)
+    return open_pr(repo, branch, f"auto-tune-revert: {entry.get('knob')} back to {entry.get('old')}",
+                   f"Reverts #{entry.get('pr')}: {entry.get('reason')}" + FOOTER, "auto-tune-revert")
+
+
+def _excluded_days(entries: list[dict], current_id: str, days: int) -> set[date]:
+    out: set[date] = set()
+    for e in entries:
+        if e.get("id") == current_id or not e.get("merged_at"):
+            continue
+        start = date.fromisoformat(str(e["merged_at"])[:10])
+        out |= {start + timedelta(days=i) for i in range(days + 1)}
+    return out
+
+
+def evaluate(today: Optional[date] = None) -> list[dict]:
+    """Record yesterday's run health, then judge every change still being measured."""
+    today = today or date.today()
+    env = load_envelope()
+    repo = env["repo"]
+    yesterday = today - timedelta(days=1)
+    health = read_ledger(HEALTH_PATH)
+    if not any(r.get("date") == yesterday.isoformat() for r in health):
+        row = collect_health(repo, yesterday, env.get("health_workflow", "generate-feed.yml"))
+        if row.get("cost_per_episode") is None:
+            row["cost_per_episode"] = day_cost(env, yesterday)
+        append_entry(row, HEALTH_PATH)
+        health.append(row)
+    grades = load_grades(env)
+    sd = grader_sd(grades)
+    entries = current_entries(read_ledger(LEDGER_PATH))
+    closed = []
+    for entry in entries:
+        if entry.get("status") != "measuring" or not entry.get("merged_at"):
+            continue
+        merged = date.fromisoformat(str(entry["merged_at"])[:10])
+        conf = collect_confounders(repo, datetime.combine(merged, datetime.min.time(), timezone.utc), env,
+                                   exclude=tuple(x for x in (entry.get("merge_sha"),) if x))
+        excluded = _excluded_days(entries, entry["id"], env["measurement_days"])
+        verdict, reason = decide(entry, grades, health, sd, today, conf, excluded, env["measurement_days"])
+        if verdict == "continue":
+            continue
+        base = _aggregate(baseline_window(grades, merged, excluded), baseline_window(health, merged, excluded))
+        after_rows = [r for r in grades if merged < _day(r) <= today]
+        after = _aggregate(after_rows, [r for r in health if merged < _day(r) <= today])
+        row = dict(entry, baseline=base, after=after, confounders=conf, reason=reason,
+                   decided_at=_now_iso(), status="closed")
+        if verdict == "revert":
+            row["blocked_until"] = (today + timedelta(days=env["retry_block_days"])).isoformat()
+            if entry.get("mode") != "live" or env["mode"] != "live":
+                row["outcome"] = "would_revert"
+            else:
+                try:
+                    number = open_revert_pr(repo, entry)
+                    ok, why, _ = _ci_then_merge(repo, number, revert_branch(entry))
+                except (GitError, GhError) as exc:
+                    ok, why, number = False, str(exc)[:200], None
+                if ok:
+                    row.update(outcome="reverted", revert_pr=number)
+                else:
+                    row.update(outcome="proposal", status="stuck", revert_pr=number,
+                               reason=f"revert failed ({why}); the change may still be live: {reason}")
+        else:
+            row["outcome"] = verdict
+        append_entry(row, LEDGER_PATH)
+        closed.append(row)
+    return closed
+
+
+# ── Summary and CLI ──────────────────────────────────────────────────────────
+
+def summary(days: int = 7, today: Optional[date] = None) -> str:
+    """Markdown: what changed, what was kept or reverted, and anything stuck."""
+    today = today or date.today()
+    since = today - timedelta(days=days)
+    rows = [e for e in current_entries(read_ledger(LEDGER_PATH))
+            if str(e.get("decided_at") or e.get("proposed_at") or "")[:10] >= since.isoformat()
+            or e.get("status") in HOLDING_STATUSES]
+    env = load_envelope()
+    lines = [f"### Evolution ledger: {env['repo']} ({env['mode']} mode), {since.isoformat()} to {today.isoformat()}"]
+    if not rows:
+        lines.append("No changes proposed or measured.")
+    for e in rows:
+        state = e.get("outcome") or e.get("status")
+        lines.append(f"- **{e.get('knob') or e.get('branch')}** {e.get('old')} → {e.get('new')}: "
+                     f"{state}. {e.get('reason') or ''}".rstrip())
+    return "\n".join(lines) + "\n"
+
+
+def main(argv: Optional[list[str]] = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("propose")
+    p.add_argument("--branch", required=True)
+    p.add_argument("--hypothesis", required=True)
+    p.add_argument("--metric", required=True)
+    sub.add_parser("evaluate")
+    s = sub.add_parser("summary")
+    s.add_argument("--days", type=int, default=7)
+    args = parser.parse_args(argv)
+    if args.cmd == "propose":
+        entry = propose(args.branch, args.hypothesis, args.metric)
+        print(f"{entry['knob']}: {entry['outcome'] or entry['status']} ({entry['reason']})")
+    elif args.cmd == "evaluate":
+        for row in evaluate():
+            print(f"{row['knob']}: {row['outcome']} ({row['reason']})")
+    else:
+        print(summary(args.days))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
