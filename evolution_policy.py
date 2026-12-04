@@ -143,3 +143,121 @@ def check_group(group: dict, old: dict[str, float], new: dict[str, float]) -> li
     if not math.isclose(total, group.get("sum", 1.0), abs_tol=1e-6):
         out.append(f"members sum to {total:g}, not {group.get('sum', 1.0)}")
     return out
+
+
+# ── Hard-stop validator: the diff is the authority ───────────────────────────
+
+def json_changes(old_doc: Any, new_doc: Any, prefix: Optional[list[str]] = None) -> list[tuple[list[str], Any, Any]]:
+    """Leaf-level differences between two JSON documents: (path, old, new); None = absent."""
+    prefix = prefix or []
+    if isinstance(old_doc, dict) and isinstance(new_doc, dict):
+        out: list[tuple[list[str], Any, Any]] = []
+        for key in sorted(set(old_doc) | set(new_doc), key=str):
+            out += json_changes(old_doc.get(key), new_doc.get(key), prefix + [str(key)])
+        return out
+    if isinstance(old_doc, dict) and new_doc is None:
+        return [c for c in json_changes(old_doc, {}, prefix)]
+    if old_doc is None and isinstance(new_doc, dict):
+        return [c for c in json_changes({}, new_doc, prefix)]
+    return [] if old_doc == new_doc else [(prefix, old_doc, new_doc)]
+
+
+def _matches_any(path: str, patterns: list[str]) -> bool:
+    from fnmatch import fnmatch
+    return any(fnmatch(path, p) for p in patterns)
+
+
+def _get_path(doc: Any, path: list[str]) -> Any:
+    for part in path:
+        if not isinstance(doc, dict) or part not in doc:
+            return None
+        doc = doc[part]
+    return doc
+
+
+def validate_change(env: dict, changed_files: list[str], file_docs: dict[str, tuple[dict, dict]],
+                    projected_monthly_usd: Optional[float]) -> dict:
+    """Is this change auto-mergeable? Anything doubtful makes it a proposal.
+
+    `file_docs` maps each changed JSON file to (old, new) parsed content. Returns
+    {auto_ok, knob, old, new, signal, reasons}.
+    """
+    reasons: list[str] = []
+    touched: dict[str, tuple[Any, Any]] = {}   # knob/group name -> (old, new)
+    proposal_only_files = {k["file"]: n for n, k in env["knobs"].items() if k.get("proposal_only")}
+
+    if not changed_files:
+        reasons.append("no change")
+    for path in changed_files:
+        if _matches_any(path, env["forbidden_paths"]):
+            reasons.append(f"forbidden path: {path}")
+        elif path in proposal_only_files:
+            reasons.append(f"proposal_only knob: {proposal_only_files[path]}")
+        elif path not in file_docs:
+            reasons.append(f"file not in the envelope: {path}")
+
+    for path, (old_doc, new_doc) in file_docs.items():
+        if _matches_any(path, env["forbidden_paths"]):
+            continue
+        for key_path, old, new in json_changes(old_doc, new_doc):
+            name = _owner(env, path, key_path)
+            if name is None:
+                reasons.append(f"key not in the envelope: {path}:{'.'.join(key_path)}")
+                continue
+            if name in env["groups"]:
+                gpath = env["groups"][name]["path"]
+                touched[name] = (_get_path(old_doc, gpath) or {}, _get_path(new_doc, gpath) or {})
+            else:
+                knob = env["knobs"][name]
+                touched[name] = (knob.get("baseline") if old is None else old, new)
+
+    if len(touched) > 1:
+        reasons.append(f"more than one envelope entry changed: {sorted(touched)}")
+
+    knob_name = old_value = new_value = signal = None
+    if len(touched) == 1:
+        knob_name, (old_value, new_value) = next(iter(touched.items()))
+        if knob_name in env["groups"]:
+            group = env["groups"][knob_name]
+            signal = group["signal"]
+            reasons += check_group(group, old_value, new_value)
+        else:
+            knob = env["knobs"][knob_name]
+            signal = knob["signal"]
+            reasons += check_knob(knob, old_value, new_value)
+            reasons += _cost_reasons(env, knob, old_value, new_value, projected_monthly_usd)
+
+    return {"auto_ok": not reasons, "knob": knob_name, "old": old_value, "new": new_value,
+            "signal": signal, "reasons": reasons}
+
+
+def _owner(env: dict, path: str, key_path: list[str]) -> Optional[str]:
+    """The knob or group that owns a changed key, or None when the key is unlisted."""
+    for name, knob in env["knobs"].items():
+        if knob.get("file") == path and list(knob.get("path") or []) == key_path:
+            return name
+    for name, group in env["groups"].items():
+        gpath = list(group["path"])
+        if group["file"] == path and key_path[:len(gpath)] == gpath and len(key_path) == len(gpath) + 1 \
+                and key_path[-1] in group["members"]:
+            return name
+    return None
+
+
+def _cost_reasons(env: dict, knob: dict, old: Any, new: Any, projected: Optional[float]) -> list[str]:
+    """Hard stop 3: a cost-raising change that would or might break the monthly cap."""
+    if not knob.get("cost_bearing"):
+        return []
+    per_unit = knob.get("cost_per_unit_usd_month")
+    if per_unit is None:
+        return ["cost-bearing knob has no cost estimate"]
+    if not isinstance(old, (int, float)) or not isinstance(new, (int, float)):
+        return []
+    delta = per_unit * (new - old)
+    if delta <= 0:
+        return []
+    if projected is None:
+        return ["cost-bearing change with no spend projection"]
+    if projected + delta > env["spend_cap_usd"] + TOLERANCE:
+        return [f"projected ${projected + delta:.2f}/month exceeds the ${env['spend_cap_usd']:g} cap"]
+    return []
