@@ -919,3 +919,11 @@ def test_current_values_read_from_files(env, tmp_path, monkeypatch):
     (tmp_path / "config" / "podcast.json").write_text('{"runtime": {"storyboard_batch_timeout_s": 300}}')
     monkeypatch.setattr(ev, "ROOT", tmp_path)
     assert ev.current_values(_signal_env(env)) == {"runtime.storyboard_batch_timeout_s": 300}
+
+
+# Bump together with curated-podcast-generator's copy; a mismatch means the copies diverged.
+SHARED_MODULE_VERSION = "1.0.0"
+
+
+def test_module_copy_version():
+    assert ev.__version__ == SHARED_MODULE_VERSION
