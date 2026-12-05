@@ -6,13 +6,67 @@
 <atom:link href="https://zirnhelt.github.io/super-rss-feed/feed-local.xml" rel="self" type="application/rss+xml" />
 <description>AI-curated local news articles</description>
 <language>en</language>
-<lastBuildDate>Sat, 05 Dec 2026 06:17:07 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 10:10:42 +0000</lastBuildDate>
 <generator>Super RSS Feed Curator</generator>
 <image>
 <url>https://zirnhelt.github.io/super-rss-feed/favicon.ico</url>
 <title>🏔️ Williams Lake Local</title>
 <link>https://zirnhelt.github.io/super-rss-feed</link>
 </image>
+<item>
+<title>[Cariboo Signals Reviews] Episode Review — Cariboo Local Affairs, December 5, 2026</title>
+<link>https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fzirnhelt.github.io%2Fcurated-podcast-generator%2Fpodcasts%2Freviews%2Fepisode-review-2026-12-05.html&amp;c=feed%3Alocal&amp;d=2026-12-05&amp;s=067afc2ac2ae96dd6c901b49000cd684</link>
+<guid isPermaLink="false">https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-05.html</guid>
+<pubDate>Sat, 05 Dec 2026 10:06:10 +0000</pubDate>
+<dc:creator>Cariboo Signals Reviews</dc:creator>
+<category>local-priority</category>
+<description>&lt;p class=&quot;meta&quot;&gt;Theme: Cariboo Local Affairs. Run &lt;a href=&quot;https://github.com/zirnhelt/curated-podcast-generator/actions/runs/47497297594&quot;&gt;47497297594&lt;/a&gt;.&lt;/p&gt;
+&lt;div class=&quot;verdict lvl-good&quot;&gt;&lt;span class=&quot;icon&quot;&gt;✓&lt;/span&gt;&lt;div&gt;&lt;strong&gt;Shipped clean&lt;/strong&gt;Nothing broke and nothing fell back.&lt;/div&gt;&lt;/div&gt;
+&lt;h2&gt;What to do&lt;/h2&gt;
+&lt;p&gt;Nothing. The run needs no follow-up.&lt;/p&gt;
+&lt;h2&gt;What happened&lt;/h2&gt;
+&lt;h3&gt;Five held articles, zero released to focus routing&lt;/h3&gt;
+&lt;p&gt;Focus routing released nothing and held five articles. Four were held for Agriculture &amp;amp; Ranching or Discovery, Health &amp;amp; How Science Works, and one for Wildfire &amp;amp; Climate Resilience, with release dates of 2026-12-06, 2026-12-08 (three articles) and 2026-12-11. The held list is in the run data. The night&#x27;s episode was built from the theme feed and the bonus feed without any of them.&lt;/p&gt;
+&lt;p&gt;The held items are a timing decision, not a loss. The three Agriculture &amp;amp; Ranching items are due on 2026-12-08, so that is the first day they can air. Check that the Agriculture &amp;amp; Ranching focus schedule for that date is still set to what the routing expects.&lt;/p&gt;
+&lt;h3&gt;Roundup pool cut to 18 stories, 45 dropped by airtime budget&lt;/h3&gt;
+&lt;p&gt;The roundup pool kept 18 stories, 17 local and one theme, and 45 were dropped by the airtime budget (NEWS_ROUNDUP_COUNT). The pool is larger than one segment can air by design, and a cut story can come back on a better-matched day. Local stories available were 35 and local stories aired were 17, so the local pool was more than twice the aired count. The roundup opened on a local story, and no subject was split across items.&lt;/p&gt;
+&lt;p&gt;The script came in at 3159 words in the first draft against a target of 3400, and was sent back for one expand pass. It shipped at 3718 words. Under SHORT_EPISODE_WORDS a thin day is a problem; this run shipped above target, so nothing in the length path needs changing.&lt;/p&gt;
+&lt;h3&gt;Cold open repeats a recent greeting&lt;/h3&gt;
+&lt;p&gt;The cold open repeated a recent greeting: &quot;snow&#x27;s on the cariboo roofs and it&#x27;s friday so we&#x27;re on wildfire and climate resilience&quot;. The pipeline flagged it and is asking once more. The repetition is the only quality flag from the run; the AI-tell pattern count was 0 and the voice ratio, Casey over Riley, was 1.07.&lt;/p&gt;
+&lt;p&gt;If this recurs on consecutive episodes, the cold-open prompt needs an instruction to avoid reusing the previous episode&#x27;s weather-and-focus opener.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Script vs. storyboard: loosely kept.&lt;/strong&gt; The script keeps the central question, the stances and the landing, but the roundup drops the Blue Fins, merges the Kamloops-style framing and the Williams Lake forum beat is recast, and the deep dive adds substantial Cranbrook drone and RCMP material the plan put in its set-aside or never planned.&lt;/p&gt;
+&lt;h3&gt;The day&#x27;s triggers&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Trigger&lt;/th&gt;&lt;th&gt;Created&lt;/th&gt;&lt;th&gt;Drift&lt;/th&gt;&lt;th&gt;Outcome&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Primary (1:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;1:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;2:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review&#x27;s own run&lt;/td&gt;&lt;td&gt;3:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;running this review&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3&gt;What shipped&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Measure&lt;/th&gt;&lt;th&gt;Value&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Articles loaded&lt;/td&gt;&lt;td&gt;101&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Kept after dedup&lt;/td&gt;&lt;td&gt;67&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Held / released&lt;/td&gt;&lt;td&gt;0 released, 5 held&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Roundup pool&lt;/td&gt;&lt;td&gt;18 stories — local:17, theme:1&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Deep dive&lt;/td&gt;&lt;td&gt;5 articles&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Script&lt;/td&gt;&lt;td&gt;0 pattern hit(s), voice ratio 1.07, 3718 words&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Deep dive split&lt;/td&gt;&lt;td&gt;Casey 51% of the words&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Audio&lt;/td&gt;&lt;td&gt;22.8 min&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Audio size&lt;/td&gt;&lt;td&gt;20.8 MB&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Citations matched&lt;/td&gt;&lt;td&gt;16/18 roundup, 4/5 deep dive&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Feed&lt;/td&gt;&lt;td&gt;311 episodes&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;YouTube&lt;/td&gt;&lt;td&gt;ok — processed, public&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Anthropic input tokens&lt;/td&gt;&lt;td&gt;88,427&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;API calls&lt;/td&gt;&lt;td&gt;118 total: openai-tts 92 · claude 12 · kagi-extract 4 · brave-answers 4 · cohere 4 · brave-search 2&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Anthropic cost&lt;/td&gt;&lt;td&gt;$0.14 at list price (estimate)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Total cost&lt;/td&gt;&lt;td&gt;$0.66 at list price: OpenAI TTS $0.324 · Brave Answers $0.164 · Anthropic $0.141 · Kagi Extract $0.016 · Brave Search $0.010 · Cohere $0.001&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;</description>
+</item>
 <item>
 <title>[100 Mile Free Press] Retired South Cariboo businessman donates $70,000 to local causes</title>
 <link>https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2F100milefreepress.net%2F2026%2F12%2F04%2Fretired-south-cariboo-businessman-donates-70000-to-local-causes%2F&amp;c=feed%3Alocal&amp;d=2026-12-05&amp;s=c5168a03f95c3aa7ec2e8c70ffb04145</link>
