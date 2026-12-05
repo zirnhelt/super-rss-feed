@@ -165,7 +165,7 @@ def _log_writers(tmp_path, monkeypatch):
 
     def calibration(path):
         monkeypatch.setattr(calibration_agent, 'CALIBRATION_LOG_FILE', path)
-        calibration_agent.write_changelog(None, [], [], [], {}, True, reason='no_stats')
+        calibration_agent.write_changelog(None, [], [], [], {}, reason='no_stats')
 
     def calibration_notes(path):
         monkeypatch.setattr(calibration_agent, 'NOTES_FILE', path)
@@ -173,7 +173,7 @@ def _log_writers(tmp_path, monkeypatch):
         monkeypatch.setattr(calibration_agent, 'MEMORY_DIR', tmp_path)
         for name in ('BENCHMARKS_FILE', 'CHANGE_HISTORY_FILE', 'RECURRING_ISSUES_FILE'):
             monkeypatch.setattr(calibration_agent, name, tmp_path / f'{name}.json')
-        calibration_agent.write_changelog({'analysis': 'NEW'}, [], [], [], {}, True)
+        calibration_agent.write_changelog({'analysis': 'NEW'}, [], [], [], {})
 
     def trainer(path):
         monkeypatch.setattr(feedback_trainer, 'LOG_FILE', path)

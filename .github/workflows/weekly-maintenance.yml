@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       run_discovery:
-        description: 'Run feed discovery (find & auto-add new feeds)'
+        description: 'Run feed discovery (find new feeds; list candidates for the weekly auto-tune)'
         type: boolean
         default: true
       run_feed_health:
@@ -22,13 +22,9 @@ on:
         type: boolean
         default: false
       run_calibration:
-        description: 'Run the calibration agent (tune config from 14-day stats)'
+        description: 'Run the calibration agent (propose candidates from 14-day stats; never writes config)'
         type: boolean
         default: true
-      calibration_dry_run:
-        description: 'Calibration: analyze and log only, do not write config changes'
-        type: boolean
-        default: false
       run_feedback_training:
         description: 'Run the feedback trainer (process user article ratings)'
         type: boolean
@@ -109,11 +105,14 @@ jobs:
           DISCOVERY_MAX_NEW_CANDIDATES_PER_RUN: ${{ inputs.max_candidates }}
         run: python feed_discovery.py
 
-      - name: Auto-add high-confidence feeds to OPML
+      # Candidates only: feeds.opml changes through an auto-tune PR (evolution/evolve.py
+      # propose adds at most two per change, under the cross-repo lock).
+      - name: List source candidates for the auto-tune
         run: |
           python integrate_discoveries.py --auto-add-threshold 65 \
             --summary-file discovery_summary.md \
             --actions-file discovery_actions.json
+          cat discovery_summary.md >> "$GITHUB_STEP_SUMMARY"
 
       # Bot pushes use GITHUB_TOKEN and trigger no workflows, so tests.yml never
       # sees this change: validate here, before it reaches main.
@@ -123,24 +122,13 @@ jobs:
           python config_loader.py
           env -u CURATOR_DATA_DIR python -m pytest tests/ -q
 
-      - name: Create Pull Request with discoveries
-        id: cpr
-        if: success()
-        uses: peter-evans/create-pull-request@v5
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          commit-message: 'Weekly feed discoveries'
-          title: '🔍 Weekly Feed Discovery Report'
-          body-path: discovery_summary.md
-          branch: feed-discovery
-          delete-branch: true
-
-      - name: Auto-merge discovery PR
-        if: steps.cpr.outputs.pull-request-number
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit source candidates to main branch
         run: |
-          gh pr merge ${{ steps.cpr.outputs.pull-request-number }} --squash --delete-branch
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add evolution/source_candidates.json feed_discovery_report.json discovery_cache.json discovery_actions.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Weekly feed discovery candidates [skip ci]"
+          bash .github/scripts/git_push_retry.sh main
 
       - name: Upload discovery report as artifact
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
@@ -248,7 +236,6 @@ jobs:
       - name: Run calibration agent
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          CALIBRATION_DRY_RUN: ${{ inputs.calibration_dry_run && 'true' || 'false' }}
         run: python calibration_agent.py
 
       # Bot pushes use GITHUB_TOKEN and trigger no workflows, so tests.yml never
@@ -263,11 +250,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          # All of config/, not a list of files: the agent can tune knobs in five
-          # of them (calibration_bounds.json), and this line naming only two left
-          # every feed_slots / source_preferences / scoring_modifiers change
-          # logged as applied and never committed (2026-09-06 to 09-20).
-          git add config/ calibration_memory/ CALIBRATION_LOG.md
+          # Never config/: calibration only proposes. evolution/evolve.py propose turns the
+          # first candidate that passes the envelope check into one auto-tune PR.
+          git add evolution/calibration_candidates.json calibration_memory/ CALIBRATION_LOG.md
           git diff --cached --quiet || git commit -m "Weekly calibration agent run [skip ci]"
           bash .github/scripts/git_push_retry.sh main
 

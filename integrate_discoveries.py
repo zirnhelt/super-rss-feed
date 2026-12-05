@@ -3,7 +3,10 @@
 
 Two modes, both driven from the weekly maintenance workflow:
 
-  --auto-add-threshold N   add high-scoring feed_discovery.py candidates
+  --auto-add-threshold N   list feed_discovery.py candidates scoring >= N in
+                           evolution/source_candidates.json (never feeds.opml:
+                           `evolution/evolve.py propose` adds at most two per
+                           auto-tune PR, under the cross-repo lock)
   --heal                   repair feeds that have been failing, by evidence
 
 Healing exists because the daily pipeline can route *around* a broken feed
@@ -18,7 +21,7 @@ Every mutation is reversible and visible in the OPML diff — feeds are
 retired by flipping type="rss" to type="retired" (which parse_opml stops
 selecting) rather than deleted, and relocations record where they came from.
 
-Usage: python integrate_discoveries.py [--auto-add-threshold 80] [--heal]
+Usage: python integrate_discoveries.py [--auto-add-threshold 65] [--heal]
 """
 import json
 import os
@@ -841,40 +844,50 @@ def write_actions_file(path: str, feeds_added: List[Dict]):
     print(f"📝 Actions file written to {path}")
 
 
-def write_summary_file(path: str, feeds_added: List[Dict], threshold: float, report: Dict):
-    """Write a markdown summary of an auto-add run, e.g. for a notification PR body.
+def write_candidates_file(path: str, candidates: List[Dict]) -> None:
+    """Source candidates for `evolution/evolve.py propose`: [{xmlUrl, title, score, htmlUrl}]."""
+    os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
+    atomic_write_text(path, json.dumps(candidates, indent=2, ensure_ascii=False) + '\n')
+    print(f"📝 {len(candidates)} source candidate(s) written to {path}")
 
-    Always writes a summary — including a "nothing qualified" note — so the
-    notification reflects what actually happened on weeks with no additions.
+
+def write_summary_file(path: str, candidates: List[Dict], threshold: float, report: Dict,
+                       candidates_path: str = 'evolution/source_candidates.json'):
+    """Write a markdown summary of a discovery run for the job summary.
+
+    Always writes a summary — including a "nothing qualified" note — so it
+    reflects what actually happened on weeks with no candidates.
     """
     lines = []
-    if feeds_added:
-        lines.append(f"## 🔍 Weekly Feed Discovery — {len(feeds_added)} feed(s) auto-added\n")
-        lines.append(f"These scored {threshold:.0f}+ and were added to `feeds.opml` automatically:\n")
-        lines.append("| Feed | Category | Score | URL |")
-        lines.append("|---|---|---|---|")
-        for feed in feeds_added:
-            lines.append(f"| {feed['title']} | {feed.get('category', '—')} | {feed['average_score']:.1f} | {feed['url']} |")
-        lines.append("")
-        lines.append("These start contributing articles on the next curation run — prune any that don't fit by editing `feeds.opml`.")
+    if candidates:
+        lines.append(f"## 🔍 Weekly Feed Discovery — {len(candidates)} source candidate(s)\n")
+        lines.append(f"These scored {threshold:.0f}+ and are listed in `{candidates_path}`. "
+                     "`feeds.opml` is unchanged: the weekly auto-tune adds at most two per PR, "
+                     "under the cross-repo lock.\n")
+        lines.append("| Feed | Score | URL |")
+        lines.append("|---|---|---|")
+        for c in candidates:
+            lines.append(f"| {c['title']} | {c['score']:.1f} | {c['xmlUrl']} |")
     else:
-        lines.append("## 🔍 Weekly Feed Discovery — no feeds auto-added this week\n")
-        lines.append(f"No candidates scored {threshold:.0f}+ this run, so `feeds.opml` is unchanged.")
+        lines.append("## 🔍 Weekly Feed Discovery — no source candidates this week\n")
+        lines.append(f"No candidates scored {threshold:.0f}+ this run; `{candidates_path}` is empty.")
         min_score = report.get('min_score_threshold')
         if min_score is not None:
             lines.append(f"See `feed_discovery_report.json` for candidates that cleared the {min_score:.0f}-point recommendation bar but not the auto-add threshold.")
     lines.append("")
     lines.append("_`discovery_cache.json` and `feed_discovery_report.json` were refreshed with this run's evaluations._")
 
-    with open(path, 'w') as f:
-        f.write('\n'.join(lines) + '\n')
+    atomic_write_text(path, '\n'.join(lines) + '\n')
     print(f"📝 Summary written to {path}")
 
 
 def main():
     parser = argparse.ArgumentParser(description='Integrate discovered feeds into OPML')
     parser.add_argument('--auto-add-threshold', type=float, default=None,
-                       help='Automatically add feeds above this score threshold')
+                       help='List feeds scoring at least this as source candidates '
+                            '(--candidates-file); never edits the OPML')
+    parser.add_argument('--candidates-file', default='evolution/source_candidates.json',
+                       help='Where --auto-add-threshold writes source candidates')
     parser.add_argument('--opml-path', default='feeds.opml',
                        help='Path to OPML file (default: feeds.opml)')
     parser.add_argument('--category-name', default='Discovered Feeds',
@@ -882,11 +895,11 @@ def main():
     parser.add_argument('--dry-run', action='store_true',
                        help='Show what would be added without making changes')
     parser.add_argument('--summary-file', default=None,
-                       help='Write a markdown summary of auto-add results to this path '
-                            '(used as the body for the automated notification PR)')
+                       help='Write a markdown summary of the discovery run to this path')
     parser.add_argument('--actions-file', default=None,
                        help='Write a JSON list of feeds added this run to this path '
-                            '(used by the weekly report\'s actions/rollback section)')
+                            '(used by the weekly report\'s actions/rollback section; '
+                            'always empty with --auto-add-threshold, which adds nothing)')
 
     heal = parser.add_argument_group('feed health (--heal)')
     heal.add_argument('--heal', action='store_true',
@@ -928,17 +941,35 @@ def main():
     
     # Collect feeds to add
     feeds_to_add = []
-    
+
     if args.auto_add_threshold:
-        # Automatic mode
-        print(f"\n🤖 AUTO-ADD MODE (threshold: {args.auto_add_threshold})")
+        # Candidate mode: the OPML changes only through an auto-tune PR (evolve.py propose).
+        print(f"\n🤖 CANDIDATE MODE (threshold: {args.auto_add_threshold})")
+        candidates: List[Dict] = []
         for category, data in report['categories'].items():
             for feed in data['feeds']:
-                if (feed['average_score'] >= args.auto_add_threshold and
-                    feed['url'] not in existing_feeds):
-                    feed['category'] = category
-                    feeds_to_add.append(feed)
-                    print(f"  ✅ Auto-selected: {feed['title']} (score: {feed['average_score']})")
+                url = (feed.get('url') or '').strip()
+                if (feed['average_score'] < args.auto_add_threshold or not url
+                        or url in existing_feeds or any(c['xmlUrl'] == url for c in candidates)):
+                    continue
+                if is_comment_feed(url, feed.get('title', '')):
+                    print(f"   ✗ Skipping comment feed: {feed.get('title') or url}")
+                    continue
+                candidates.append({'xmlUrl': url, 'title': feed.get('title') or url,
+                                   'score': feed['average_score'],
+                                   'htmlUrl': feed.get('html_url') or ''})
+                print(f"  ✅ Candidate: {feed.get('title')} (score: {feed['average_score']})")
+        candidates.sort(key=lambda c: -c['score'])
+        if args.dry_run:
+            print("\n🔍 DRY RUN - No changes made")
+            return
+        write_candidates_file(args.candidates_file, candidates)
+        if args.summary_file:
+            write_summary_file(args.summary_file, candidates, args.auto_add_threshold, report,
+                               args.candidates_file)
+        if args.actions_file:
+            write_actions_file(args.actions_file, [])
+        return
     else:
         # Interactive mode
         if report['recommended_feeds'] == 0:
@@ -953,8 +984,6 @@ def main():
     
     if not feeds_to_add:
         print("\n❌ No feeds selected for addition")
-        if args.summary_file and args.auto_add_threshold:
-            write_summary_file(args.summary_file, [], args.auto_add_threshold, report)
         if args.actions_file:
             write_actions_file(args.actions_file, [])
         return
@@ -986,13 +1015,10 @@ def main():
     print(f"\n✅ Successfully added {added_count} feeds to {args.opml_path}")
     print(f"📂 Added under category: '{args.category_name}'")
 
-    if args.summary_file and args.auto_add_threshold:
-        write_summary_file(args.summary_file, feeds_to_add, args.auto_add_threshold, report)
-    else:
-        print(f"\n🚀 Next steps:")
-        print(f"1. Review the new feeds in your OPML")
-        print(f"2. Run your main curation script to test")
-        print(f"3. Adjust categories or remove feeds as needed")
+    print(f"\n🚀 Next steps:")
+    print(f"1. Review the new feeds in your OPML")
+    print(f"2. Run your main curation script to test")
+    print(f"3. Adjust categories or remove feeds as needed")
 
     if args.actions_file:
         write_actions_file(args.actions_file, feeds_to_add)

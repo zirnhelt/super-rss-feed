@@ -4,14 +4,16 @@
 Reviews the rolling `calibration_stats_cache.json` (written each pipeline
 run by `super_rss_curator_json.py::record_run_stats`) against the curator's
 stated interests, maintains cross-week memory of recurring issues in
-`calibration_memory/`, and proposes small, bounded adjustments to a
-whitelisted set of config knobs (`config/calibration_bounds.json`).
+`calibration_memory/`, and proposes small, bounded adjustments to the
+tunables in `evolution/tunables.yaml`.
 
-Proposed changes are clamped to safety bounds, checked against
-`global_caps` and a flip-flop guard, then either applied to
-`config/limits.json` / `config/podcast_schedule.json` (auto-apply mode) or
-left as a dry-run report. Every run appends a section to `CALIBRATION_LOG.md`
-and updates the memory files.
+It never writes config/. Proposed changes are clamped to the envelope, checked
+against `global_caps` and a flip-flop guard, and written, ranked as the model
+ranked them, to `evolution/calibration_candidates.json`. `evolution/evolve.py
+propose` takes the first one that passes `check_change`, under the cross-repo
+lock, as one auto-tune PR. Keyword-list ideas are editorial: they go to the
+log as human recommendations. Every run appends a section to
+`CALIBRATION_LOG.md` and updates the memory files.
 
 Runs as its own weekly GitHub Actions job, separate from the twice-daily
 pipeline. On any unexpected error this module logs "no changes" and exits 0
@@ -44,12 +46,15 @@ RECURRING_ISSUES_FILE = MEMORY_DIR / 'recurring_issues.json'
 CHANGE_HISTORY_FILE = MEMORY_DIR / 'change_history.json'
 NOTES_FILE = MEMORY_DIR / 'notes.md'
 BENCHMARKS_FILE = MEMORY_DIR / 'benchmarks.json'
+CALIBRATION_CANDIDATES_FILE = BASE_DIR / 'evolution' / 'calibration_candidates.json'
+TARGET_METRICS = ('grade', 'failed_nights', 'cost_usd', 'repair_minutes')
+CANDIDATE_KEYS = ('knob', 'new_value', 'rationale', 'target_metric', 'linked_issue')
 FEEDBACK_AUDIT_FILE = config_loader.private_path('article_review_audit_summary.json')
 
 # Haiku 5.5 since 2026-10-08, at a twentieth of Sonnet 5's price. Thinking stays
 # off (the answer is one JSON object, and thinking would share max_tokens with
 # it); effort `high` buys the stricter instruction following this agent needs
-# to stay inside calibration_bounds.json. `disabled` is accepted up to `high`.
+# to stay inside evolution/tunables.yaml. `disabled` is accepted up to `high`.
 MODEL = api_usage.HAIKU_MODEL
 EFFORT = "high"
 MAX_TOKENS = 8000
@@ -367,12 +372,16 @@ def _dated(heading: str) -> Optional[Tuple[str, str]]:
 
 
 def _log_line(day: str, suffix: str, body: str) -> str:
-    """One line for an old CALIBRATION_LOG.md entry: what it applied, or why it did not."""
+    """One line for an old CALIBRATION_LOG.md entry: what it applied or proposed, or why not."""
     label = f'- **{day}**' + (f' {suffix}' if suffix else '')
     applied = re.search(r'\*\*Changes applied[^\n]*\*\*\n(.*?)(?=\n\*\*|\Z)', body, re.DOTALL)
     if applied:
         items = re.findall(r'^- (`[^`]+`: .*?)(?: — .*)?$', applied.group(1), re.MULTILINE)
         return f'{label} — applied {"; ".join(items)}'
+    proposed = re.search(r'\*\*Candidates\*\*[^\n]*\n(.*?)(?=\n\*\*|\Z)', body, re.DOTALL)
+    if proposed:
+        items = re.findall(r'^- (`[^`]+` → .*?)(?: — .*)?$', proposed.group(1), re.MULTILINE)
+        return f'{label} — proposed {"; ".join(items)}'
     failed = re.search(r'^No changes:.*$', body, re.MULTILINE)
     if failed:
         return f'{label} — {failed.group(0).strip()}'
@@ -487,10 +496,8 @@ OUTPUT_SCHEMA = """Respond with a single JSON object (no markdown fences) with t
 {
   "analysis": "2-4 paragraph summary of what you observed in the audit window",
   "proposed_changes": [
-    {"knob": "limits.min_score_by_category.ai-tech", "new_value": 25, "rationale": "..."}
-  ],
-  "proposed_keyword_changes": [
-    {"knob": "podcast.schedule.saturday.anti_keywords", "additions": ["..."], "removals": ["..."], "rationale": "..."}
+    {"knob": "limits.min_score_by_category.ai-tech", "new_value": 25, "rationale": "...",
+     "target_metric": "grade|failed_nights|cost_usd|repair_minutes", "linked_issue": "issue id or null"}
   ],
   "issue_updates": [
     {"id": "tuesday-theme-score-collapse", "theme": "tuesday", "status": "open|monitoring|resolved",
@@ -501,9 +508,15 @@ OUTPUT_SCHEMA = """Respond with a single JSON object (no markdown fences) with t
     "Free-text recommendations for changes outside the auto-tunable whitelist (e.g. scoring_prompt rewrites, category definitions)."
   ]
 }
-Only propose changes for knobs listed in calibration_bounds.json's "knobs" or "keyword_lists" sections.
-Never propose changes to anything in the "forbidden" list — raise those as human_recommendations instead.
-If nothing needs to change, return empty lists for proposed_changes/proposed_keyword_changes/issue_updates,
+Only propose changes for knobs listed in the "knobs" section of the bounds (from evolution/tunables.yaml).
+Each proposed change carries exactly these five keys and no others. target_metric is the nightly measure
+you expect it to improve: grade (the podcast episode grade), failed_nights, cost_usd or repair_minutes.
+linked_issue is the id of an issue_updates entry it addresses, or null. List proposed_changes best first:
+they are candidates, not edits; each week at most one is tried, the first that passes the envelope check.
+Keyword lists (podcast.schedule.<day>.keywords / anti_keywords) are not tunable: put keyword ideas in
+human_recommendations. Never propose changes to anything in the "forbidden" list — raise those as
+human_recommendations instead.
+If nothing needs to change, return empty lists for proposed_changes/issue_updates,
 and still fill in "analysis"."""
 
 PHILOSOPHY = """You are the weekly calibration agent for a personal RSS/podcast curation pipeline.
@@ -524,7 +537,7 @@ after the 2026-06-15 rearchitecture; older records in the 14-day window will sho
 dimensional histograms — note the data transition when interpreting trends.
 
 Guidelines:
-- Be conservative. Prefer small steps (the bounds file enforces max_step, but you should usually
+- Be conservative. Prefer small steps (the envelope enforces max_step, but you should usually
   propose less than the max unless evidence is strong).
 - Use memory: don't propose reversing a change made in the last few runs unless you have new
   evidence the previous change made things worse. If a change you made previously hasn't had
@@ -535,7 +548,8 @@ Guidelines:
   signal (often caused by a scoring_prompt change) — flag it as a recurring issue. If lowering
   min_score/holdover_threshold won't fix a near-zero mean, say so and recommend a prompt review
   instead of just lowering thresholds repeatedly.
-- Keyword list changes should be small, specific, and grounded in what's plausible for the theme.
+- Keyword list ideas go to human_recommendations: small, specific, and grounded in what's plausible
+  for the theme.
 - When diagnosing low composite scores, check whether the issue is in a specific dimension (e.g.
   Q collapsing for a category, or L stuck at zero for articles that should be local). Propose
   dimensional modifier changes only if the histogram evidence is clear.
@@ -578,7 +592,7 @@ def build_audit_prompt(
     user_parts = [
         "## Curator interests/profile (for context, do not propose changes to this file)\n",
         interests_text.strip(),
-        "\n\n## Whitelisted knobs and bounds (config/calibration_bounds.json)\n",
+        "\n\n## Tunable knobs and bounds (evolution/tunables.yaml)\n",
         json.dumps(bounds, indent=2),
         "\n\n## Current values of relevant config\n",
         json.dumps({
@@ -723,14 +737,14 @@ def validate_and_clamp_changes(
     current_config: Dict,
     memory: Dict,
 ) -> Tuple[List[Dict], List[Dict], List[Dict]]:
-    """Validate proposed_changes/proposed_keyword_changes against calibration_bounds.json.
+    """Pre-filter proposed_changes against the envelope (evolution/tunables.yaml).
 
     Returns (accepted, rejected, clamping_notes). `accepted` entries have
-    'knob', 'file', 'path', 'old_value', 'new_value', 'rationale', and for
-    keyword lists 'additions'/'removals' instead of old/new value.
+    'knob', 'file', 'path', 'old_value', 'new_value', 'rationale',
+    'target_metric', 'linked_issue', in the model's order. evolve.py's
+    check_change is the real gate; this only drops what can never pass.
     """
     knobs = bounds.get('knobs', {})
-    keyword_lists = bounds.get('keyword_lists', {})
     forbidden = bounds.get('forbidden', [])
     global_caps = bounds.get('global_caps', {})
     flip_flop = bounds.get('flip_flop_guard', {})
@@ -754,8 +768,16 @@ def validate_and_clamp_changes(
 
         spec = knobs.get(knob)
         if not spec:
-            rejected.append({**change, 'reason': 'unknown knob (not in calibration_bounds.json)'})
+            rejected.append({**change, 'reason': 'unknown knob (not in evolution/tunables.yaml)'})
             continue
+
+        target_metric = change.get('target_metric')
+        if target_metric not in TARGET_METRICS:
+            rejected.append({**change, 'reason': f'target_metric must be one of {", ".join(TARGET_METRICS)}'})
+            continue
+        linked_issue = change.get('linked_issue')
+        if not isinstance(linked_issue, str) or not linked_issue.strip():
+            linked_issue = None
 
         old_value = _get_current_value(current_config, [_config_root(spec)] + spec['path'])
         if old_value is None:
@@ -813,72 +835,8 @@ def validate_and_clamp_changes(
             'old_value': old_value,
             'new_value': new_value,
             'rationale': rationale,
-        })
-        files_touched.add(spec['file'])
-
-    # --- keyword list knobs ---
-    for change in result.get('proposed_keyword_changes', []) or []:
-        knob = change.get('knob', '')
-        rationale = change.get('rationale', '')
-        additions = [a for a in (change.get('additions') or []) if isinstance(a, str)]
-        removals = [r for r in (change.get('removals') or []) if isinstance(r, str)]
-
-        if _is_forbidden(knob, forbidden):
-            rejected.append({**change, 'reason': 'forbidden knob'})
-            continue
-
-        # Match against templated keyword_lists, e.g. "podcast.schedule.saturday.keywords"
-        spec = None
-        spec_key = None
-        for template_key, template_spec in keyword_lists.items():
-            prefix, _, suffix = template_key.partition('<day>')
-            if not suffix:
-                continue
-            prefix = prefix.rstrip('.')
-            suffix = suffix.lstrip('.')
-            if knob.startswith(prefix + '.') and knob.endswith('.' + suffix):
-                day = knob[len(prefix) + 1: -(len(suffix) + 1)]
-                if day in template_spec.get('applies_to_days', []):
-                    spec = template_spec
-                    spec_key = (template_key, day)
-                break
-
-        if not spec:
-            rejected.append({**change, 'reason': 'unknown or inapplicable keyword list knob'})
-            continue
-
-        day = spec_key[1]
-        path = [p.format(day=day) for p in spec['path_template']]
-        old_list = _get_current_value(current_config, ['podcast_schedule'] + path)
-        if old_list is None:
-            old_list = []
-
-        max_add = spec.get('max_additions_per_run', 0)
-        max_rem = spec.get('max_removals_per_run', 0)
-
-        if spec.get('mode') == 'additions_only':
-            removals = []
-        if len(additions) > max_add:
-            clamping_notes.append({'knob': knob, 'note': f'additions truncated to {max_add}'})
-            additions = additions[:max_add]
-        if len(removals) > max_rem:
-            clamping_notes.append({'knob': knob, 'note': f'removals truncated to {max_rem}'})
-            removals = removals[:max_rem]
-
-        additions = [a for a in additions if a not in old_list]
-        removals = [r for r in removals if r in old_list]
-
-        if not additions and not removals:
-            rejected.append({**change, 'reason': 'no-op (no new valid additions/removals)'})
-            continue
-
-        accepted.append({
-            'knob': knob,
-            'file': spec['file'],
-            'path': path,
-            'additions': additions,
-            'removals': removals,
-            'rationale': rationale,
+            'target_metric': target_metric,
+            'linked_issue': linked_issue,
         })
         files_touched.add(spec['file'])
 
@@ -917,65 +875,39 @@ def _config_root(spec: Dict) -> str:
         return 'podcast_schedule'
     if spec['file'] == 'config/scoring_modifiers.json':
         return 'scoring_modifiers'
-    if spec['file'] == 'config/source_preferences.json':
-        return 'source_preferences'
     if spec['file'] == 'config/feed_slots.json':
         return 'feed_slots'
     return ''
 
 
 # ---------------------------------------------------------------------------
-# Apply changes
+# Candidates (evolve.py propose picks one under the lock)
 # ---------------------------------------------------------------------------
 
-def _set_path(node: Dict, path: List[str], value: Any) -> None:
-    for key in path[:-1]:
-        node = node.setdefault(key, {})
-    node[path[-1]] = value
+def write_candidates(accepted: List[Dict]) -> List[Dict]:
+    """Write the ranked candidates; an empty list too, so last week's never linger."""
+    candidates = [{k: c.get(k) for k in CANDIDATE_KEYS} for c in accepted]
+    doc = {'date': datetime.now(timezone.utc).date().isoformat(), 'candidates': candidates}
+    CALIBRATION_CANDIDATES_FILE.parent.mkdir(exist_ok=True)
+    atomic_write_text(CALIBRATION_CANDIDATES_FILE, json.dumps(doc, indent=2, ensure_ascii=False) + '\n')
+    return candidates
 
 
-def apply_bounded_adjustments(accepted: List[Dict], dry_run: bool) -> List[Dict]:
-    """Write accepted changes to their config files (unless dry_run).
-
-    Returns the list of applied changes (same shape as `accepted`, with
-    keyword changes resolved to their resulting before/after lists) for the
-    changelog, regardless of dry_run.
-    """
-    by_file: Dict[str, List[Dict]] = defaultdict(list)
-    for change in accepted:
-        by_file[change['file']].append(change)
-
-    applied: List[Dict] = []
-    for file_rel, changes in by_file.items():
-        file_path = BASE_DIR / file_rel
-        try:
-            with open(file_path, 'r', encoding='utf-8') as f:
-                config = json.load(f)
-        except Exception as e:
-            for change in changes:
-                applied.append({**change, 'error': f'failed to load {file_rel}: {e}'})
+def keyword_recommendations(result: Dict) -> List[str]:
+    """Keyword-list proposals are editorial: they become human recommendations."""
+    recs = []
+    for change in result.get('proposed_keyword_changes', []) or []:
+        if not isinstance(change, dict):
             continue
-
-        for change in changes:
-            path = change['path']
-            if 'new_value' in change:
-                _set_path(config, path, change['new_value'])
-                applied.append(change)
-            else:
-                current = _get_current_value(config, path) or []
-                updated = [v for v in current if v not in change.get('removals', [])]
-                updated.extend(change.get('additions', []))
-                _set_path(config, path, updated)
-                applied.append({**change, 'old_value': current, 'new_value': updated})
-
-        if not dry_run:
-            try:
-                atomic_write_text(file_path, json.dumps(config, indent=2, ensure_ascii=False) + '\n')
-            except Exception as e:
-                for change in changes:
-                    print(f"  ⚠️ Failed to write {file_rel}: {e}")
-
-    return applied
+        parts = []
+        if change.get('additions'):
+            parts.append(f"add {change['additions']}")
+        if change.get('removals'):
+            parts.append(f"remove {change['removals']}")
+        if parts:
+            recs.append(f"Keyword list `{change.get('knob', '?')}`: {'; '.join(parts)}"
+                        f" — {change.get('rationale', '')}".rstrip(' —'))
+    return recs
 
 
 # ---------------------------------------------------------------------------
@@ -984,17 +916,16 @@ def apply_bounded_adjustments(accepted: List[Dict], dry_run: bool) -> List[Dict]
 
 def write_changelog(
     result: Optional[Dict],
-    applied: List[Dict],
+    candidates: List[Dict],
     rejected: List[Dict],
     clamping_notes: List[Dict],
     audit_data: Dict,
-    dry_run: bool,
     reason: Optional[str] = None,
 ) -> None:
     now = datetime.now(timezone.utc)
     run_date = now.strftime('%Y-%m-%d')
 
-    lines = [f"\n## {run_date}{' (dry run)' if dry_run else ''}\n"]
+    lines = [f"\n## {run_date}\n"]
 
     if result is None:
         if reason == 'no_api_key':
@@ -1011,20 +942,12 @@ def write_changelog(
                       f"{audit_data.get('date_range', {}).get('last', '?')}).\n")
         lines.append(f"\n**Analysis**\n\n{result.get('analysis', '').strip()}\n")
 
-        if applied:
-            lines.append("\n**Changes applied" + (" (dry run, not written)" if dry_run else "") + "**\n")
-            for c in applied:
-                if 'additions' in c or 'removals' in c:
-                    parts = []
-                    if c.get('additions'):
-                        parts.append(f"+{c['additions']}")
-                    if c.get('removals'):
-                        parts.append(f"-{c['removals']}")
-                    lines.append(f"- `{c['knob']}`: {', '.join(parts)} — {c.get('rationale', '')}")
-                else:
-                    lines.append(f"- `{c['knob']}`: {c['old_value']} → {c['new_value']} — {c.get('rationale', '')}")
+        if candidates:
+            lines.append("\n**Candidates** (ranked; `evolve.py propose` tries them in order, at most one a week)\n")
+            for c in candidates:
+                lines.append(f"- `{c['knob']}` → {c['new_value']} ({c['target_metric']}) — {c.get('rationale', '')}")
         else:
-            lines.append("\nNo changes applied this run.\n")
+            lines.append("\nNo candidates this run.\n")
 
         if clamping_notes:
             lines.append("\n**Clamped**\n")
@@ -1071,20 +994,9 @@ def write_changelog(
     if result is None:
         return
 
-    # Update change_history.json
+    # change_history.json keeps its earlier applied changes (article_review_audit reads
+    # them); calibration applies nothing now, so it gains no rows.
     history = json.loads(CHANGE_HISTORY_FILE.read_text(encoding='utf-8')) if CHANGE_HISTORY_FILE.exists() else {'changes': []}
-    for c in applied:
-        if 'additions' in c or 'removals' in c:
-            continue
-        history['changes'].append({
-            'run_date': run_date,
-            'knob': c['knob'],
-            'old_value': c['old_value'],
-            'new_value': c['new_value'],
-            'delta': c['new_value'] - c['old_value'],
-            'rationale': c.get('rationale', ''),
-            'dry_run': dry_run,
-        })
     MEMORY_DIR.mkdir(exist_ok=True)
     atomic_write_text(CHANGE_HISTORY_FILE, json.dumps(history, indent=2, ensure_ascii=False) + '\n')
 
@@ -1122,7 +1034,7 @@ def write_changelog(
 
     # Append to notes.md
     notes = NOTES_FILE.read_text(encoding='utf-8') if NOTES_FILE.exists() else ''
-    atomic_write_text(NOTES_FILE, notes + f"\n## {run_date}{' (dry run)' if dry_run else ''}\n\n{result.get('analysis', '').strip()}\n")
+    atomic_write_text(NOTES_FILE, notes + f"\n## {run_date}\n\n{result.get('analysis', '').strip()}\n")
 
 # ---------------------------------------------------------------------------
 # Main
@@ -1130,17 +1042,18 @@ def write_changelog(
 
 def _run() -> None:
     api_key = os.environ.get('ANTHROPIC_API_KEY')
-    dry_run = os.environ.get('CALIBRATION_DRY_RUN', 'true').strip().lower() not in ('0', 'false', 'no')
 
     if not api_key:
         print("❌ ANTHROPIC_API_KEY not set; skipping calibration run")
-        write_changelog(None, [], [], [], {}, dry_run, reason='no_api_key')
+        write_candidates([])
+        write_changelog(None, [], [], [], {}, reason='no_api_key')
         return
 
     audit_data = gather_audit_data()
     if audit_data.get('run_count', 0) == 0:
         print("ℹ️ No calibration stats in window; skipping calibration run")
-        write_changelog(None, [], [], [], audit_data, dry_run, reason='no_stats')
+        write_candidates([])
+        write_changelog(None, [], [], [], audit_data, reason='no_stats')
         return
 
     compact_notes(api_key)
@@ -1150,7 +1063,6 @@ def _run() -> None:
         'podcast_schedule': config_loader.load_podcast_schedule_config(),
         'scoring_modifiers': config_loader.load_scoring_modifiers(),
         'scoring_weights': config_loader.load_scoring_weights(),
-        'source_preferences': config_loader.load_source_preferences(),
         'feed_slots': config_loader.load_feed_slots_config(),
     }
     bounds = config_loader.load_calibration_bounds()
@@ -1165,15 +1077,19 @@ def _run() -> None:
     result, error = call_claude_with_memory(system_prompt, user_prompt, api_key)
 
     if result is None:
-        write_changelog(None, [], [], [], audit_data, dry_run, reason=error)
+        write_candidates([])
+        write_changelog(None, [], [], [], audit_data, reason=error)
         return
 
+    result['human_recommendations'] = (list(result.get('human_recommendations') or [])
+                                       + keyword_recommendations(result))
+    result['proposed_keyword_changes'] = []
     accepted, rejected, clamping_notes = validate_and_clamp_changes(result, bounds, current_config, memory)
-    applied = apply_bounded_adjustments(accepted, dry_run)
-    write_changelog(result, applied, rejected, clamping_notes, audit_data, dry_run)
+    candidates = write_candidates(accepted)
+    write_changelog(result, candidates, rejected, clamping_notes, audit_data)
 
-    print(f"✅ Calibration run complete: {len(applied)} applied, {len(rejected)} rejected, {len(clamping_notes)} clamped"
-          + (" (dry run, not written)" if dry_run else ""))
+    print(f"✅ Calibration run complete: {len(candidates)} candidate(s) for evolve.py propose, "
+          f"{len(rejected)} rejected, {len(clamping_notes)} clamped (config/ untouched)")
     summary = api_usage.format_summary()
     if summary:
         print(summary)
@@ -1187,9 +1103,8 @@ def main():
     except Exception as e:
         print(f"❌ Calibration run aborted: {type(e).__name__}: {e}")
         traceback.print_exc()
-        dry_run = os.environ.get('CALIBRATION_DRY_RUN', 'true').strip().lower() not in ('0', 'false', 'no')
         try:
-            write_changelog(None, [], [], [], {}, dry_run,
+            write_changelog(None, [], [], [], {},
                             reason=f'unexpected error: {type(e).__name__}: {e}')
         except Exception:
             pass

@@ -5,11 +5,9 @@ import subprocess
 from dataclasses import asdict
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
-from types import SimpleNamespace
 
 import pytest
 
-import api_usage
 from evolution import evolve as ev
 
 TODAY = date(2026, 12, 5)
@@ -110,21 +108,16 @@ def repo(tmp_path, net):
     git(root, "config", "user.name", "t")
     git(root, "add", "-A")
     git(root, "commit", "-qm", "init")
+    cands(root, ("retries", 4))
     return root
 
 
-def good_client(tunable_id="retries", new=4, note=None):
-    reply = {"tunable_id": tunable_id, "new": new, "hypothesis": "h", "target_metric": "grade",
-             "expected_direction": "up", "sibling_note": note}
-
-    class C:
-        calls: list = []
-        messages = SimpleNamespace(create=lambda **kw: (C.calls.append(kw), SimpleNamespace(
-            content=[SimpleNamespace(type="text", text=json.dumps(reply))],
-            usage=SimpleNamespace(input_tokens=100, output_tokens=20,
-                                  cache_read_input_tokens=0, cache_creation_input_tokens=0)))[1])
-    C.calls = []
-    return C
+def cands(root: Path, *picks: tuple, made: str = "2026-12-05") -> None:
+    """Write calibration_candidates.json: ranked (knob, new_value[, target_metric])."""
+    rows = [{"knob": k[0], "new_value": k[1], "rationale": "h",
+             "target_metric": k[2] if len(k) > 2 else "grade", "linked_issue": None} for k in picks]
+    (root / "evolution" / "calibration_candidates.json").write_text(
+        json.dumps({"date": made, "candidates": rows}))
 
 
 def tunables():
@@ -136,55 +129,6 @@ def tunables():
 
 def ledger(root: Path) -> list[dict]:
     return ev.read_ledger((root / "evolution" / "ledger.jsonl").read_text())
-
-
-def test_legal_moves_respects_drift_and_direction():
-    t = tunables()
-    mv = ev.legal_moves(t, {"a": 3}, [], ev.Spend(10.0), TODAY)
-    assert {m["new"] for m in mv} == {2, 4}
-    mv = ev.legal_moves(t, {"a": 4}, [], ev.Spend(10.0), TODAY)  # 5 drifts past 1 from anchor
-    assert {m["new"] for m in mv} == {3}
-    t[0]["direction"] = "up_only"
-    assert {m["new"] for m in ev.legal_moves(t, {"a": 3}, [], ev.Spend(10.0), TODAY)} == {4}
-
-
-def test_legal_moves_blocks_cost_up_over_target():
-    t = [{**tunables()[0], "cost_when_raised": "up", "max_drift": 2}]
-    mv = ev.legal_moves(t, {"a": 3}, [], ev.Spend(30.0), TODAY)
-    assert {m["new"] for m in mv} == {2}
-
-
-def test_ask_proposer_rejects_illegal_move():
-    moves = [{"tunable_id": "retries", "old": 3, "new": 4}]
-    assert ev.ask_proposer(moves, [], [], good_client("retries", 9)) is None
-    assert ev.ask_proposer(moves, [], [], good_client("other", 4)) is None
-    pick = ev.ask_proposer(moves, [], [], good_client("retries", 4))
-    assert pick and pick["new"] == 4 and pick["old"] == 3
-
-
-def test_ask_proposer_failure_is_none():
-    bad = SimpleNamespace(messages=SimpleNamespace(create=lambda **kw: 1 / 0))
-    assert ev.ask_proposer([{"tunable_id": "r", "old": 1, "new": 2}], [], [], bad) is None
-
-
-def test_ask_proposer_call_shape_and_schema():
-    c = good_client()
-    ev.ask_proposer([{"tunable_id": "retries", "old": 3, "new": 4}], [], [], c)
-    kw = c.calls[0]
-    assert "thinking" not in kw and "output_config" not in kw  # anthropic==0.40.0 has neither kwarg
-    assert kw["model"] == api_usage.HAIKU_MODEL
-    assert kw["extra_body"] == {**api_usage.HAIKU_EXTRA_BODY, "output_config": {
-        "format": {"type": "json_schema", "schema": ev.PROPOSER_SCHEMA}}}
-    assert kw["system"][0]["cache_control"]
-
-    def walk(node):
-        if isinstance(node, dict):
-            if node.get("type") == "object":
-                assert node["additionalProperties"] is False
-                assert set(node["required"]) == set(node["properties"])
-            for v in node.values():
-                walk(v)
-    walk(ev.PROPOSER_SCHEMA)
 
 
 def test_trailing_spend_unknown_podcast_uses_25():
@@ -217,7 +161,7 @@ def test_effective_from_is_next_pacific_day():
 def test_propose_writes_blocked_when_locked(repo, net):
     sib = json.dumps({"change_id": "pod-1", "event": "merged", "at": "2026-12-01T00:00:00+00:00"})
     net.text[ev.SIBLING_LEDGER_URL] = sib
-    assert ev.propose("live", repo, good_client(), today=TODAY, runs_json=runs_path(repo)) == 0
+    assert ev.propose("live", repo, today=TODAY, runs_json=runs_path(repo)) == 0
     rows = ledger(repo)
     assert rows[-1]["event"] == "blocked" and "pod-1" in rows[-1]["reason"]
     assert git(repo, "branch", "--list", "auto-tune/*").strip() == ""
@@ -225,13 +169,13 @@ def test_propose_writes_blocked_when_locked(repo, net):
 
 def test_propose_blocked_when_sibling_unreachable(repo, net, capsys):
     net.text[ev.SIBLING_LEDGER_URL] = None
-    ev.propose("live", repo, good_client(), today=TODAY, runs_json=runs_path(repo))
+    ev.propose("live", repo, today=TODAY, runs_json=runs_path(repo))
     assert ledger(repo)[-1]["event"] == "blocked"
     assert capsys.readouterr().out.strip().splitlines()[-1] == "NONE"
 
 
 def test_propose_shadow_writes_shadow_row_and_config_only_branch(repo, capsys):
-    ev.propose("shadow", repo, good_client("retries", 4, note="try it in the podcast"), today=TODAY, runs_json=runs_path(repo))
+    ev.propose("shadow", repo, today=TODAY, runs_json=runs_path(repo))
     out = capsys.readouterr().out.strip().splitlines()
     assert out[-1] == "auto-tune/retries-2026-12-05"
     row = ledger(repo)[-1]
@@ -243,9 +187,7 @@ def test_propose_shadow_writes_shadow_row_and_config_only_branch(repo, capsys):
         "tunables"]["retries"] == 4
     assert git(repo, "rev-parse", "--abbrev-ref", "HEAD").strip() == "main"
     assert json.loads((repo / "config" / "limits.json").read_text())["tunables"]["retries"] == 3
-    cross = json.loads((repo / "evolution" / "cross_repo.json").read_text())
-    assert cross == [{"date": "2026-12-05", "note": "try it in the podcast",
-                      "evidence_change_id": "retries-2026-12-05"}]
+    assert not (repo / "evolution" / "cross_repo.json").exists()
     body = git(repo, "log", "-1", "--format=%b", "auto-tune/retries-2026-12-05")
     assert "EVOLUTION_MODE: shadow" in body and "Hypothesis: h" in body
     # the shadow row holds the lock
@@ -253,18 +195,21 @@ def test_propose_shadow_writes_shadow_row_and_config_only_branch(repo, capsys):
 
 
 def test_propose_live_writes_proposed(repo):
-    ev.propose("live", repo, good_client("retries", 2), today=TODAY, runs_json=runs_path(repo))
+    cands(repo, ("retries", 2))
+    ev.propose("live", repo, today=TODAY, runs_json=runs_path(repo))
     assert ledger(repo)[-1]["event"] == "proposed"
 
 
 def test_propose_no_proposal_is_blocked(repo, capsys):
-    ev.propose("live", repo, good_client("retries", 99), today=TODAY, runs_json=runs_path(repo))
+    cands(repo, ("retries", 99))
+    ev.propose("live", repo, today=TODAY, runs_json=runs_path(repo))
     assert ledger(repo)[-1]["event"] == "blocked"
+    assert ledger(repo)[-1]["reason"] == "no legal candidate"
     assert capsys.readouterr().out.strip().splitlines()[-1] == "NONE"
 
 
 def test_record_merge_freezes_baseline(repo, capsys):
-    ev.propose("live", repo, good_client(), today=TODAY, runs_json=runs_path(repo))
+    ev.propose("live", repo, today=TODAY, runs_json=runs_path(repo))
     merged = datetime(2026, 12, 5, 15, 0, tzinfo=timezone.utc)
     assert ev.record_merge(repo, "retries-2026-12-05", "abc123", merged, today=TODAY, runs_json=runs_path(repo)) == 0
     row = ledger(repo)[-1]
@@ -409,7 +354,6 @@ def test_summary_mentions_target_and_cap(repo, monkeypatch, capsys):
 
 
 def test_main_dispatch(repo, monkeypatch, capsys):
-    monkeypatch.setattr(ev, "_make_client", lambda: good_client())
     assert ev.main(["summary", "--days", "3"], root=repo) == 0
     assert "Evolution summary" in capsys.readouterr().out
 
@@ -417,7 +361,7 @@ def test_main_dispatch(repo, monkeypatch, capsys):
 def test_propose_dirty_tree_blocks_and_keeps_uncommitted_row(repo, capsys):
     p = repo / "evolution" / "ledger.jsonl"
     ev.append_event(p, {"change_id": "prior", "repo": "feed", "event": "kept"})
-    ev.propose("live", repo, good_client(), today=TODAY, runs_json=runs_path(repo))
+    ev.propose("live", repo, today=TODAY, runs_json=runs_path(repo))
     rows = ledger(repo)
     assert rows[0]["change_id"] == "prior"
     assert rows[-1]["event"] == "blocked" and rows[-1]["reason"] == "dirty tree"
@@ -435,7 +379,7 @@ def test_propose_rechecks_lock_after_proposer(repo, net, monkeypatch, capsys):
         calls.append(url)
         return "" if len(calls) == 1 else live
     monkeypatch.setattr(ev, "fetch_text", fetch)
-    ev.propose("live", repo, good_client(), today=TODAY, runs_json=runs_path(repo))
+    ev.propose("live", repo, today=TODAY, runs_json=runs_path(repo))
     assert len(calls) == 2
     assert ledger(repo)[-1]["reason"] == "lock taken during proposal"
     assert capsys.readouterr().out.strip().splitlines()[-1] == "NONE"
@@ -473,7 +417,7 @@ def test_propose_config_write_oserror_returns_to_main_and_blocks(repo, monkeypat
             raise OSError("disk full")
         return real(path, text)
     monkeypatch.setattr(ev, "atomic_write_text", flaky)
-    assert ev.propose("live", repo, good_client(), today=TODAY, runs_json=runs_path(repo)) == 0
+    assert ev.propose("live", repo, today=TODAY, runs_json=runs_path(repo)) == 0
     assert git(repo, "rev-parse", "--abbrev-ref", "HEAD").strip() == "main"
     rows = ledger(repo)
     assert rows[-1]["event"] == "blocked" and "disk full" in rows[-1]["reason"]
@@ -640,10 +584,10 @@ def test_evaluate_with_unreadable_grades_writes_nothing(repo, net, capsys):
 
 def test_propose_without_data_writes_nothing(repo, net, capsys):
     before = _tree(repo)
-    assert ev.propose("live", repo, good_client(), today=TODAY, runs_json=None) == 0
+    assert ev.propose("live", repo, today=TODAY, runs_json=None) == 0
     assert capsys.readouterr().out.strip().splitlines()[-1] == "NONE"
     net.text[ev.GRADES_URL] = None
-    assert ev.propose("live", repo, good_client(), today=TODAY, runs_json=runs_path(repo)) == 0
+    assert ev.propose("live", repo, today=TODAY, runs_json=runs_path(repo)) == 0
     assert capsys.readouterr().out.strip().splitlines()[-1] == "NONE"
     assert _tree(repo) == before and ledger(repo) == []
     assert git(repo, "branch", "--list", "auto-tune/*").strip() == ""
@@ -659,7 +603,7 @@ def test_failed_feed_night_triggers_run_health_revert(repo, capsys):
 
 
 def test_ledger_rows_say_feed(repo):
-    ev.propose("live", repo, good_client(), today=TODAY, runs_json=runs_path(repo))
+    ev.propose("live", repo, today=TODAY, runs_json=runs_path(repo))
     ev.evaluate_cmd("shadow", repo, today=TODAY, runs_json=runs_path(repo))
     assert {r["repo"] for r in ledger(repo)} == {"feed"}
 
@@ -693,3 +637,92 @@ def test_index_cost_30d_shared_rule():
     idx.append({"date": "2026-11-27", "metrics": {}})
     assert ev.index_cost_30d(idx, TODAY) == pytest.approx(16.0)
     assert ev.index_cost_30d(idx[1:-1], TODAY) is None
+
+
+# -- Task 9: propose picks from calibration candidates, then discovery sources ----------
+
+SOURCES_YAML = """  - {id: sources.add, file: feeds.opml, path: [outline], type: opml_add, min: 0, max: 2,
+     max_step: 2, max_drift: 2, anchor: 0, direction: up_only, cost_when_raised: up}
+"""
+OPML = """<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head><title>t</title></head>
+  <body>
+    <outline type="rss" text="A" title="A" xmlUrl="https://a.example/feed" htmlUrl="" />
+  </body>
+</opml>"""
+
+
+def with_sources(repo: Path, net: Net, cost: float = 0.1) -> None:
+    """Add sources.add, feeds.opml and source candidates; cheap nights so cost_up may pass."""
+    (repo / "evolution" / "tunables.yaml").write_text(TUNABLES_YAML + SOURCES_YAML)
+    (repo / "feeds.opml").write_text(OPML)
+    (repo / "FEED_LOG.md").write_text(make_feed_log(cost=cost))
+    (repo / "evolution" / "source_candidates.json").write_text(json.dumps([
+        {"xmlUrl": "https://a.example/feed", "title": "A", "score": 99, "htmlUrl": ""},
+        {"xmlUrl": "https://mid.example/feed", "title": "Mid & Co", "score": 70, "htmlUrl": ""},
+        {"xmlUrl": "https://top.example/feed", "title": "Top", "score": 90, "htmlUrl": "https://top.example"},
+        {"xmlUrl": "https://third.example/feed", "title": "Third", "score": 66, "htmlUrl": ""},
+    ]))
+    git(repo, "add", "-A", "evolution/tunables.yaml", "feeds.opml", "FEED_LOG.md",
+        "evolution/source_candidates.json")
+    git(repo, "commit", "-qm", "sources")
+    net.text[ev.PODCAST_INDEX_URL] = json.dumps(make_podcast_index(cost=cost))
+
+
+def test_propose_takes_first_candidate_that_passes(repo, capsys):
+    cands(repo, ("retries", 99), ("searches", 8, "cost_usd"), ("retries", 4))
+    ev.propose("live", repo, today=TODAY, runs_json=runs_path(repo))
+    assert capsys.readouterr().out.strip().splitlines()[-1] == "auto-tune/searches-2026-12-05"
+    row = ledger(repo)[-1]
+    assert (row["tunable"], row["old"], row["new"]) == ("searches", 12, 8)
+    assert row["target_metric"] == "cost_usd" and row["hypothesis"] == "h"
+
+
+def test_propose_ignores_stale_or_unreadable_candidates(repo, capsys):
+    cands(repo, ("retries", 4), made="2026-12-02")  # 3 days old
+    ev.propose("live", repo, today=TODAY, runs_json=runs_path(repo))
+    assert ledger(repo)[-1]["reason"] == "no legal candidate"
+    git(repo, "commit", "-qam", "blocked row")  # the workflow commits each ledger row
+    (repo / "evolution" / "calibration_candidates.json").write_text("{broken")
+    ev.propose("live", repo, today=TODAY, runs_json=runs_path(repo))
+    assert ledger(repo)[-1]["reason"] == "no legal candidate"
+    git(repo, "commit", "-qam", "blocked row")
+    cands(repo, ("retries", 4), made="2026-12-03")  # 2 days old: still fresh
+    ev.propose("live", repo, today=TODAY, runs_json=runs_path(repo))
+    assert capsys.readouterr().out.strip().splitlines()[-1] == "auto-tune/retries-2026-12-05"
+
+
+def test_propose_falls_back_to_sources(repo, net, capsys):
+    with_sources(repo, net)
+    cands(repo, ("retries", 99))
+    ev.propose("shadow", repo, today=TODAY, runs_json=runs_path(repo))
+    branch = "auto-tune/sources.add-2026-12-05"
+    assert capsys.readouterr().out.strip().splitlines()[-1] == branch
+    assert git(repo, "diff", "--name-only", f"main...{branch}").split() == ["feeds.opml"]
+    new = git(repo, "show", f"{branch}:feeds.opml")
+    assert "https://top.example/feed" in new and "https://mid.example/feed" in new
+    assert "https://third.example/feed" not in new and "Mid &amp; Co" in new
+    assert new.startswith(OPML.split("  </body>")[0])  # the rest of the file untouched
+    row = ledger(repo)[-1]
+    assert row["event"] == "shadow" and row["tunable"] == "sources.add"
+    assert row["target_metric"] == "grade" and (row["old"], row["new"]) == (1, 3)
+    assert "top.example" in row["hypothesis"]
+    assert (repo / "feeds.opml").read_text() == OPML
+    git(repo, "checkout", "-q", branch)
+    assert ev.check_cmd(repo, "main", today=TODAY) == 0
+    git(repo, "checkout", "-q", "main")
+
+
+def test_propose_sources_blocked_when_cost_is_high(repo, net):
+    with_sources(repo, net, cost=0.5)  # trailing $30 > $25 target: adding sources raises cost
+    (repo / "evolution" / "calibration_candidates.json").unlink()
+    ev.propose("live", repo, today=TODAY, runs_json=runs_path(repo))
+    assert ledger(repo)[-1]["reason"] == "no legal candidate"
+    assert git(repo, "branch", "--list", "auto-tune/*").strip() == ""
+
+
+def test_propose_makes_no_anthropic_call() -> None:
+    src = Path(ev.__file__).read_text()
+    assert "anthropic" not in src.lower().replace("anthropic.com", "")
+    assert not hasattr(ev, "ask_proposer") and not hasattr(ev, "_make_client")

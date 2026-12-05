@@ -129,10 +129,29 @@ def load_podcast_schedule_config() -> Dict:
     with open(CONFIG_DIR / "podcast_schedule.json", 'r') as f:
         return json.load(f)
 
+TUNABLES_FILE = BASE_DIR / "evolution" / "tunables.yaml"
+
+
 def load_calibration_bounds() -> Dict:
-    """Load calibration agent's whitelist of auto-tunable knobs and safety bounds."""
-    with open(CONFIG_DIR / "calibration_bounds.json", 'r') as f:
-        return json.load(f)
+    """Calibration's knobs and guards, built from `evolution/tunables.yaml`.
+
+    Knobs are the plain numeric tunables (no `fitting_only` weights, no `opml_add`);
+    `default` is the envelope anchor. Keyword lists are editorial, so none are tunable.
+    """
+    import yaml
+    from evolution.evolve import load_tunables  # lazy: config_loader is imported everywhere
+
+    raw = yaml.safe_load(TUNABLES_FILE.read_text(encoding="utf-8"))
+    cal = raw.get("calibration") or {}
+    knobs = {
+        t["id"]: {"file": t["file"], "path": t["path"], "type": t["type"], "min": t["min"],
+                  "max": t["max"], "max_step": t["max_step"], "default": t["anchor"]}
+        for t in load_tunables(TUNABLES_FILE)
+        if t["type"] in ("int", "float") and not t.get("fitting_only")
+    }
+    return {"knobs": knobs, "keyword_lists": {}, "forbidden": list(cal.get("forbidden", [])),
+            "global_caps": dict(cal.get("global_caps", {})),
+            "flip_flop_guard": dict(cal.get("flip_flop_guard", {}))}
 
 def load_scoring_modifiers() -> Dict:
     """Load scoring modifier values (local_keyword_bonus, wire_quality_penalty, etc.)."""

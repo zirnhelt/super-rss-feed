@@ -15,6 +15,8 @@ import sys
 import urllib.error
 import statistics
 import urllib.request
+import xml.etree.ElementTree as ET
+from xml.sax.saxutils import quoteattr
 from collections import Counter
 from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, timedelta, timezone
@@ -24,7 +26,6 @@ from zoneinfo import ZoneInfo
 
 import yaml
 
-import api_usage
 from cache import atomic_write_text
 
 TUNABLES_FILE = Path(__file__).resolve().parent / "tunables.yaml"
@@ -34,7 +35,7 @@ MISSING: object = object()
 _REQUIRED = ("id", "file", "path", "type", "min", "max", "max_step", "max_drift",
              "anchor", "direction", "cost_when_raised")
 _NUMERIC = ("min", "max", "max_step", "max_drift", "anchor")
-_TYPES = ("int", "float")
+_TYPES = ("int", "float", "opml_add")
 _DIRECTIONS = ("both", "up_only", "down_only")
 _COSTS = ("up", "down", "none")
 _EPS = 1e-9
@@ -42,6 +43,8 @@ _EPS = 1e-9
 SPEND_TARGET_USD = 25.0
 SPEND_CAP_USD = 35.0
 RETRY_BLOCK_DAYS = 14
+OPML_MIN_SCORE = 65  # an opml_add outline must be a source candidate scoring at least this
+FITTING_ONLY_REASON = "fitting_only: no fitter (fit_ref unsupported)"
 
 LEDGER_KEYS: tuple[str, ...] = (
     "change_id", "repo", "event", "tunable", "old", "new", "hypothesis",
@@ -116,6 +119,8 @@ def load_tunables(path: Path = TUNABLES_FILE) -> list[dict]:
             raise ValueError(f"tunable {tid}: bad direction {e['direction']!r}")
         if e["cost_when_raised"] not in _COSTS:
             raise ValueError(f"tunable {tid}: bad cost_when_raised {e['cost_when_raised']!r}")
+        if not isinstance(e.get("fitting_only", False), bool):
+            raise ValueError(f"tunable {tid}: fitting_only must be true or false")
     return entries
 
 
@@ -271,17 +276,76 @@ def _check_value(t: dict, old: Any, new: Any, reasons: list[str]) -> None:
         reasons.append(f"{tid}: down_only tunable cannot go up")
 
 
+def _canon(el: ET.Element) -> tuple:
+    """Order-preserving structure of an element; whitespace and tails ignored."""
+    return (el.tag, tuple(sorted(el.attrib.items())), (el.text or "").strip(),
+            tuple(_canon(c) for c in el))
+
+
+def opml_added(old_text: str, new_text: str) -> tuple[list[dict] | None, int, str | None]:
+    """(added outlines' attributes, old outline count, error).
+
+    Ok only when the new OPML is the old one plus childless outlines whose xmlUrl the
+    old file lacks: any removal, attribute or structure change is an error.
+    """
+    for text in (old_text, new_text):
+        if "<!DOCTYPE" in text or "<!ENTITY" in text:
+            return None, 0, "OPML with a DTD or entities refused"
+    try:
+        old_root, new_root = ET.fromstring(old_text), ET.fromstring(new_text)
+    except ET.ParseError as exc:
+        return None, 0, f"not valid OPML ({exc})"
+    old_n = sum(1 for _ in old_root.iter("outline"))
+    old_urls = {o.get("xmlUrl") for o in old_root.iter("outline")}
+    added: list[dict] = []
+    for parent in list(new_root.iter()):
+        for child in list(parent):
+            url = child.get("xmlUrl")
+            if child.tag != "outline" or not url or url in old_urls:
+                continue
+            if len(child):
+                return None, old_n, f"added outline {url} has children"
+            if any(a.get("xmlUrl") == url for a in added):
+                return None, old_n, f"{url} added twice"
+            added.append(dict(child.attrib))
+            parent.remove(child)
+    if _canon(old_root) != _canon(new_root):
+        return None, old_n, "OPML changed beyond added outlines"
+    return added, old_n, None
+
+
+def _check_opml(t: dict, added: list[dict], candidates: list[dict] | None,
+                reasons: list[str]) -> None:
+    tid = t["id"]
+    if len(added) > t["max_step"]:
+        reasons.append(f"{tid}: {len(added)} outlines added; at most {t['max_step']:g}")
+    scores: dict[str, Any] = {}
+    for c in candidates or []:
+        if isinstance(c, dict) and isinstance(c.get("xmlUrl"), str):
+            scores[c["xmlUrl"]] = c.get("score")
+    for a in added:
+        url = a.get("xmlUrl")
+        score = scores.get(url)
+        if url not in scores:
+            reasons.append(f"{tid}: {url} is not a source candidate")
+        elif not _is_num(score) or score < OPML_MIN_SCORE:
+            reasons.append(f"{tid}: {url} scores {score!r}, below {OPML_MIN_SCORE}")
+
+
 def check_change(
     changed: dict[str, tuple[str | None, str | None]],
     tunables: list[dict],
     events: list[dict],
     spend: Spend,
     today: date,
+    source_candidates: list[dict] | None = None,
 ) -> CheckResult:
     reasons: list[str] = []
-    by_loc = {(t["file"], tuple(t["path"])): t for t in tunables}
+    by_loc = {(t["file"], tuple(t["path"])): t for t in tunables if t["type"] != "opml_add"}
+    opml_by_file = {t["file"]: t for t in tunables if t["type"] == "opml_add"}
     files = {t["file"] for t in tunables}
     hits: dict[str, tuple[dict, Any, Any]] = {}
+    added: list[dict] = []
 
     for path, (old_text, new_text) in changed.items():
         if any(fnmatch.fnmatch(path, g) for g in PROTECTED):
@@ -292,6 +356,15 @@ def check_change(
             continue
         if old_text is None or new_text is None:
             reasons.append(f"{path}: file missing on one side")
+            continue
+        if path in opml_by_file:
+            got, old_n, err = opml_added(old_text, new_text)
+            if err or got is None:
+                reasons.append(f"{path}: {err}")
+            elif got:
+                t = opml_by_file[path]
+                added = got
+                hits[t["id"]] = (t, old_n, old_n + len(got))
             continue
         try:
             old_doc, new_doc = json.loads(old_text), json.loads(new_text)
@@ -319,7 +392,12 @@ def check_change(
         return _fail(reasons)
 
     tid, (t, old, new) = next(iter(hits.items()))
-    _check_value(t, old, new, reasons)
+    if t["type"] == "opml_add":
+        _check_opml(t, added, source_candidates, reasons)  # never the numeric leaf logic
+    elif t.get("fitting_only"):
+        reasons.append(f"{tid}: {FITTING_ONLY_REASON}")
+    else:
+        _check_value(t, old, new, reasons)
     if retry_blocked(events, tid, today):
         reasons.append(f"{tid}: reverted within the last {RETRY_BLOCK_DAYS} days")
 
@@ -519,18 +597,9 @@ PODCAST_INDEX_URL = (
 UNKNOWN_PODCAST_COST_USD = 25.0  # above the podcast's ~$21/month so unknown errs toward blocking
 UNKNOWN_FEED_COST_USD = 15.0  # no FEED_LOG.md: the podcast's figure for an unknown feed
 SHADOW_DAYS = 7
+CANDIDATE_MAX_AGE_DAYS = 2  # calibration runs Saturday 13:23 UTC; propose follows at 15:00
+SOURCES_PER_CHANGE = 2
 PACIFIC = ZoneInfo("America/Vancouver")
-
-PROPOSER_SYSTEM = (
-    "You tune one numeric setting of a nightly news-curation pipeline that feeds a daily "
-    "podcast. You are given a list of legal "
-    "moves, recent nightly grades (1-5) and run-health numbers, and recent ledger rows. Pick "
-    "exactly one move from the list, copying tunable_id and new unchanged. State a one-sentence "
-    "hypothesis, the metric you expect to move, and its direction. sibling_note is a finding "
-    "that applies to the other repo's settings, or null. Prefer moves that have not been tried "
-    "recently; never invent a value."
-)
-
 
 def _today() -> date:
     return datetime.now(PACIFIC).date()
@@ -562,31 +631,6 @@ def _projected_delta(t: dict, old: Any, new: Any, trailing: float) -> float:
     d = new - old
     cost_up = (d > 0 and t["cost_when_raised"] == "up") or (d < 0 and t["cost_when_raised"] == "down")
     return trailing * abs(d) / max(abs(old), 1) if cost_up else 0.0
-
-
-def legal_moves(tunables: list[dict], current: dict[str, Any], events: list[dict],
-                spend: Spend, today: date) -> list[dict]:
-    """For each tunable, the values one max_step up and down that pass check_change."""
-    moves: list[dict] = []
-    for t in tunables:
-        old = current.get(t["id"], MISSING)
-        if old is MISSING or not _is_num(old):
-            continue
-        seen: set = set()
-        for sign in (1, -1):
-            new = old + sign * t["max_step"]
-            new = int(new) if t["type"] == "int" else round(float(new), 6)
-            if new == old or new in seen:
-                continue
-            seen.add(new)
-            sp = Spend(spend.trailing_30d_usd, _projected_delta(t, old, new, spend.trailing_30d_usd))
-            res = check_change(
-                {t["file"]: (json.dumps(_nest(t["path"], old)), json.dumps(_nest(t["path"], new)))},
-                [t], events, sp, today)
-            if res.ok:
-                moves.append({"tunable_id": t["id"], "old": old, "new": new,
-                              "cost_up": res.cost_up, "projected_delta_usd": sp.projected_delta_usd})
-    return moves
 
 
 # -- feed adapters: FEED_LOG.md cost and generate-feed.yml runs -> review-index rows ---
@@ -748,73 +792,6 @@ def trailing_spend(feed_spans: list[tuple[str, str, float | None]] | None,
     return own + (UNKNOWN_PODCAST_COST_USD if podcast_cost_30d is None else podcast_cost_30d)
 
 
-def _object_schema(props: dict) -> dict:
-    return {"type": "object", "properties": props, "required": list(props),
-            "additionalProperties": False}
-
-
-PROPOSER_SCHEMA = _object_schema({
-    "tunable_id": {"type": "string"},
-    "new": {"type": "number"},
-    "hypothesis": {"type": "string"},
-    "target_metric": {"type": "string"},
-    "expected_direction": {"type": "string"},
-    "sibling_note": {"type": ["string", "null"]},
-})
-
-
-def _log_usage(response: Any) -> None:
-    u = getattr(response, "usage", None)
-    if u is None:
-        return
-    api_usage.record_claude_usage(u, stage="evolve")
-    print(f"evolve proposer usage: {api_usage.format_summary()}", file=sys.stderr)
-
-
-def ask_proposer(moves: list[dict], nights: list[Night], ledger_tail: list[dict],
-                 client: Any) -> dict | None:
-    """One Haiku call. None unless the reply is exactly one of ``moves``."""
-    if not moves:
-        return None
-    keys = ("change_id", "event", "tunable", "old", "new", "outcome", "reason")
-    payload = {
-        "legal_moves": [{k: m[k] for k in ("tunable_id", "old", "new")} for m in moves],
-        "nights": [{"date": n.date, "grade": n.grade, "failed": n.failed,
-                    "cost_usd": n.cost_usd, "repair_minutes": n.repair_minutes} for n in nights],
-        "ledger_tail": [{k: r.get(k) for k in keys} for r in ledger_tail],
-    }
-    try:
-        response = client.messages.create(
-            model=api_usage.HAIKU_MODEL,
-            max_tokens=600,
-            # anthropic==0.40.0 predates the thinking/output_config kwargs; send them raw.
-            extra_body={**api_usage.HAIKU_EXTRA_BODY,
-                        "output_config": {"format": {"type": "json_schema",
-                                                     "schema": PROPOSER_SCHEMA}}},
-            system=[{"type": "text", "text": PROPOSER_SYSTEM,
-                     "cache_control": {"type": "ephemeral"}}],
-            messages=[{"role": "user", "content": json.dumps(payload)}],
-        )
-        _log_usage(response)
-        reply = json.loads(api_usage.response_text(response))
-    except Exception as exc:  # noqa: BLE001 - fail closed: no proposal
-        print(f"evolve proposer failed: {exc}", file=sys.stderr)
-        return None
-    if not isinstance(reply, dict):
-        return None
-    for key in ("hypothesis", "target_metric", "expected_direction"):
-        if not isinstance(reply.get(key), str) or not reply[key].strip():
-            return None
-    note = reply.get("sibling_note")
-    if note is not None and not isinstance(note, str):
-        return None
-    new = reply.get("new")
-    for m in moves:
-        if m["tunable_id"] == reply.get("tunable_id") and _is_num(new) and new == m["new"]:
-            return {**reply, "new": m["new"], "old": m["old"]}
-    return None
-
-
 # -- data loading ---------------------------------------------------------------
 
 def _ledger_path(root: Path) -> Path:
@@ -927,20 +904,128 @@ def _baseline_text(b: Baseline | None) -> str:
 
 def build_pr_body(pick: dict, t: dict, baseline: Baseline | None, mode: str,
                   cost_delta: float) -> str:
-    drift = abs(pick["new"] - t["anchor"])
+    if t["type"] == "opml_add":
+        change = f"add {len(pick['urls'])} source(s): " + ", ".join(pick["urls"])
+        drift = f"Outline count: {pick['old']} -> {pick['new']} (at most {t['max_step']:g} added)"
+    else:
+        change = f"{pick['old']} -> {pick['new']}"
+        drift = (f"Anchor: {t['anchor']}; drift used: {abs(pick['new'] - t['anchor']):g} "
+                 f"of {t['max_drift']:g}")
     return "\n".join([
         f"Hypothesis: {pick['hypothesis']}",
-        f"Target metric: {pick['target_metric']} ({pick['expected_direction']})",
+        f"Target metric: {pick['target_metric']}",
         f"Tunable: {t['id']}",
-        f"Change: {pick['old']} -> {pick['new']}",
-        f"Anchor: {t['anchor']}; drift used: {drift:g} of {t['max_drift']:g}",
+        f"Change: {change}",
+        drift,
         f"Baseline: {_baseline_text(baseline)}",
         f"Cost effect: projected +${cost_delta:.2f}/30d" if cost_delta else "Cost effect: none expected",
         f"EVOLUTION_MODE: {mode}",
     ])
 
 
-def propose(mode: str, root: Path, client: Any, open_prs: int = 0,
+def _read_json(path: Path) -> Any:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def _source_candidates(root: Path) -> list[dict]:
+    rows = _read_json(root / "evolution" / "source_candidates.json")
+    return [r for r in rows if isinstance(r, dict)] if isinstance(rows, list) else []
+
+
+def _calibration_candidates(root: Path, today: date) -> list[dict]:
+    """calibration_candidates.json's ranked list; [] when unreadable or older than 2 days."""
+    doc = _read_json(root / "evolution" / "calibration_candidates.json")
+    if not isinstance(doc, dict) or not isinstance(doc.get("candidates"), list):
+        return []
+    try:
+        made = date.fromisoformat(str(doc.get("date")))
+    except ValueError:
+        return []
+    if not 0 <= (today - made).days <= CANDIDATE_MAX_AGE_DAYS:
+        return []
+    return [c for c in doc["candidates"] if isinstance(c, dict)]
+
+
+def _json_set(text: str, path: list[str], value: Any) -> str | None:
+    """The config text with ``path`` set to ``value``; None when the path is absent."""
+    try:
+        doc = json.loads(text)
+    except ValueError:
+        return None
+    parent = doc
+    for key in path[:-1]:
+        if not isinstance(parent, dict) or key not in parent:
+            return None
+        parent = parent[key]
+    if not isinstance(parent, dict) or path[-1] not in parent:
+        return None
+    parent[path[-1]] = value
+    return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
+
+
+def _opml_append(text: str, rows: list[dict]) -> str:
+    """Insert outlines before </body> as text, so the rest of the file stays byte-identical."""
+    lines = "".join(
+        "    <outline type=\"rss\" text=" + quoteattr(str(r.get("title") or r["xmlUrl"]))
+        + " title=" + quoteattr(str(r.get("title") or r["xmlUrl"]))
+        + " xmlUrl=" + quoteattr(r["xmlUrl"]) + " htmlUrl=" + quoteattr(str(r.get("htmlUrl") or ""))
+        + " />\n" for r in rows)
+    i = text.rindex("</body>")
+    return text[:i] + lines + text[i:]
+
+
+def _pick_change(root: Path, tunables: list[dict], events: list[dict], trailing: float,
+                 today: date) -> tuple[dict, dict, str, str, CheckResult] | None:
+    """The first calibration candidate that passes the check, else the first source set."""
+    sources = _source_candidates(root)
+    by_id = {t["id"]: t for t in tunables}
+    for c in _calibration_candidates(root, today):
+        t = by_id.get(c.get("knob"))
+        if t is None or t["type"] == "opml_add" or t.get("fitting_only"):
+            continue
+        f = root / t["file"]
+        old_text = f.read_text(encoding="utf-8") if f.exists() else None
+        new_text = _json_set(old_text, t["path"], c.get("new_value")) if old_text else None
+        if new_text is None:
+            continue
+        res = _check_spend({t["file"]: (old_text, new_text)}, tunables, events, trailing, today, sources)
+        if res.ok:
+            pick = {"hypothesis": str(c.get("rationale") or "").strip() or "calibration candidate",
+                    "target_metric": c.get("target_metric") or "grade",
+                    "old": res.old, "new": res.new}
+            return pick, t, old_text, new_text, res
+    opml_t = next((t for t in tunables if t["type"] == "opml_add"), None)
+    f = root / opml_t["file"] if opml_t else None
+    if opml_t is None or f is None or not f.exists():
+        return None
+    old_text = f.read_text(encoding="utf-8")
+    try:
+        known = {o.get("xmlUrl") for o in ET.fromstring(old_text).iter("outline")}
+    except ET.ParseError:
+        return None
+    fresh = sorted((c for c in sources if isinstance(c.get("xmlUrl"), str)
+                    and c["xmlUrl"] not in known and _is_num(c.get("score"))),
+                   key=lambda c: -c["score"])
+    seen: set[str] = set()
+    fresh = [c for c in fresh if not (c["xmlUrl"] in seen or seen.add(c["xmlUrl"]))]
+    for n in range(min(SOURCES_PER_CHANGE, int(opml_t["max_step"]), len(fresh)), 0, -1):
+        rows = fresh[:n]
+        new_text = _opml_append(old_text, rows)
+        res = _check_spend({opml_t["file"]: (old_text, new_text)}, tunables, events, trailing,
+                           today, sources)
+        if res.ok:
+            urls = [r["xmlUrl"] for r in rows]
+            pick = {"hypothesis": f"Add {n} discovery candidate(s) scoring >= {OPML_MIN_SCORE}: "
+                                  + ", ".join(urls),
+                    "target_metric": "grade", "old": res.old, "new": res.new, "urls": urls}
+            return pick, opml_t, old_text, new_text, res
+    return None
+
+
+def propose(mode: str, root: Path, open_prs: int = 0,
             today: date | None = None, runs_json: Path | None = None) -> int:
     today = today or _today()
     index, grades = _read_index(root, runs_json), _read_grades()
@@ -956,54 +1041,36 @@ def propose(mode: str, root: Path, client: Any, open_prs: int = 0,
     held, why = lock_held(events, fetch_text(SIBLING_LEDGER_URL), open_prs)
     if held:
         return _blocked(root, today, f"lock held: {why}")
-    spend = Spend(trailing_spend(_feed_log_spans(root), _podcast_cost_30d(today), today))
+    trailing = trailing_spend(_feed_log_spans(root), _podcast_cost_30d(today), today)
     tunables = load_tunables(root / "evolution" / "tunables.yaml")
-    current: dict[str, Any] = {}
-    for t in tunables:
-        f = root / t["file"]
-        if f.exists():
-            v = _get_path(json.loads(f.read_text(encoding="utf-8")), t["path"])
-            if v is not MISSING:
-                current[t["id"]] = v
-    moves = legal_moves(tunables, current, events, spend, today)
-    if not moves:
-        return _blocked(root, today, "no legal moves")
-    first = _first_index_date(index)
-    start = max(first, (today - timedelta(days=14)).isoformat()) if first else today.isoformat()
-    yesterday = (today - timedelta(days=1)).isoformat()
-    nights = nights_from(grades, index, start, yesterday) if start <= yesterday else []
-    pick = ask_proposer(moves, nights, events[-10:], client)
-    if pick is None:
-        return _blocked(root, today, "proposer returned no legal move")
-    t = next(x for x in tunables if x["id"] == pick["tunable_id"])
-    move = next(m for m in moves if m["tunable_id"] == t["id"] and m["new"] == pick["new"])
+    picked = _pick_change(root, tunables, events, trailing, today)
+    if picked is None:
+        return _blocked(root, today, "no legal candidate")
+    pick, t, _old_text, new_text, res = picked
     held, why = lock_held(_read_own_ledger(root), fetch_text(SIBLING_LEDGER_URL), open_prs)
     if held:
         return _blocked(root, today, "lock taken during proposal")
+    yesterday = (today - timedelta(days=1)).isoformat()
     eff = (today + timedelta(days=1)).isoformat()
     baseline = _baseline_for(index, grades, eff, yesterday)
     change_id = f"{t['id']}-{today.isoformat()}"
     branch = f"auto-tune/{change_id}"
-    body = build_pr_body(pick, t, baseline, mode, move["projected_delta_usd"])
+    cost_delta = _projected_delta(t, res.old, res.new, trailing) if res.cost_up else 0.0
+    body = build_pr_body(pick, t, baseline, mode, cost_delta)
     cfg = root / t["file"]
-    doc = json.loads(cfg.read_text(encoding="utf-8"))
-    parent = doc
-    for key in t["path"][:-1]:
-        parent = parent[key]
-    parent[t["path"][-1]] = pick["new"]
     orig = _git(root, "rev-parse", "--abbrev-ref", "HEAD").strip()
     if orig == "HEAD":
         orig = _git(root, "rev-parse", "HEAD").strip()
     try:
         _git(root, "checkout", "-b", branch)
         try:
-            atomic_write_text(cfg, json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
+            atomic_write_text(cfg, new_text)
             _git(root, "add", t["file"])
             _git(root, "commit", "-m", f"auto-tune: {t['id']} {pick['old']} -> {pick['new']}",
                  "-m", body, "--", t["file"])
         except (subprocess.CalledProcessError, OSError):
             _git(root, "checkout", orig)
-            _git(root, "checkout", orig, "--", t["file"])  # restore only the config file
+            _git(root, "checkout", orig, "--", t["file"])  # restore only the changed file
             raise
         _git(root, "checkout", orig)
     except (subprocess.CalledProcessError, OSError) as exc:
@@ -1015,12 +1082,6 @@ def propose(mode: str, root: Path, client: Any, open_prs: int = 0,
         "hypothesis": pick["hypothesis"], "target_metric": pick["target_metric"],
         "effective_from": eff, "baseline": asdict(baseline) if baseline else None,
         "reason": None if baseline else "baseline unavailable"})
-    note = pick.get("sibling_note")
-    if note and note.strip():
-        p = root / "evolution" / "cross_repo.json"
-        rows = json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
-        rows.append({"date": today.isoformat(), "note": note.strip(), "evidence_change_id": change_id})
-        atomic_write_text(p, json.dumps(rows, indent=2, ensure_ascii=False) + "\n")
     print(branch)
     return 0
 
@@ -1169,6 +1230,19 @@ def _changed_between(root: Path, base: str) -> dict[str, tuple[str | None, str |
     return {p: (_show(root, base, p), _show(root, "HEAD", p)) for p in names}
 
 
+def _check_spend(changed: dict[str, tuple[str | None, str | None]], tunables: list[dict],
+                 events: list[dict], trailing: float, today: date,
+                 sources: list[dict]) -> CheckResult:
+    """check_change, re-run with the projected cost delta when the change raises cost."""
+    res = check_change(changed, tunables, events, Spend(trailing), today, sources)
+    if res.cost_up and res.tunable_id:
+        t = next(x for x in tunables if x["id"] == res.tunable_id)
+        res = check_change(changed, tunables, events,
+                           Spend(trailing, _projected_delta(t, res.old, res.new, trailing)),
+                           today, sources)
+    return res
+
+
 def check_cmd(root: Path, base: str, today: date | None = None) -> int:
     today = today or _today()
     try:
@@ -1179,11 +1253,7 @@ def check_cmd(root: Path, base: str, today: date | None = None) -> int:
     except (subprocess.CalledProcessError, ValueError, OSError) as exc:
         print(f"check failed closed: {exc}")
         return 1
-    res = check_change(changed, tunables, events, Spend(trailing), today)
-    if res.cost_up and res.tunable_id:
-        t = next(x for x in tunables if x["id"] == res.tunable_id)
-        res = check_change(changed, tunables, events,
-                           Spend(trailing, _projected_delta(t, res.old, res.new, trailing)), today)
+    res = _check_spend(changed, tunables, events, trailing, today, _source_candidates(root))
     for r in res.reasons:
         print(r)
     if not res.ok:
@@ -1265,11 +1335,6 @@ def summary_cmd(root: Path, days: int, today: date | None = None,
     return 0
 
 
-def _make_client() -> Any:
-    import anthropic  # lazy: only propose needs it
-    return anthropic.Anthropic()
-
-
 def main(argv: list[str] | None = None, root: Path | None = None) -> int:
     root = Path(root) if root else ROOT
     ap = argparse.ArgumentParser(prog="evolution.evolve")
@@ -1296,7 +1361,7 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
     p.add_argument("--runs-json", type=Path)
     a = ap.parse_args(argv)
     if a.cmd == "propose":
-        return propose(a.mode, root, _make_client(), a.open_prs, runs_json=a.runs_json)
+        return propose(a.mode, root, a.open_prs, runs_json=a.runs_json)
     if a.cmd == "check":
         return check_cmd(root, a.base)
     if a.cmd == "check-revert":

@@ -33,7 +33,7 @@ ROOT = Path(os.environ.get("CLAUDE_PROJECT_DIR") or Path(__file__).resolve().par
 PAID_SCRIPTS: dict[str, str] = {
     "super_rss_curator_json.py": "Haiku + Cohere scoring, Brave/Kagi fallbacks, rewrites every root cache",
     "feed_discovery.py": "23 Brave queries on the cap shared with the podcast, plus Haiku",
-    "calibration_agent.py": "a Claude call; writes config/ unless CALIBRATION_DRY_RUN is true",
+    "calibration_agent.py": "a Claude call; writes evolution/calibration_candidates.json and its logs, never config/",
     "feedback_trainer.py": "a Claude call; rewrites config/feedback_examples.txt",
     "feedback_archive.py": "a Haiku distil call; moves feedback/ files",
     "standing_preferences.py": "a Haiku call; writes the proposal ledger",

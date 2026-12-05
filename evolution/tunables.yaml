@@ -1,0 +1,640 @@
+# Changing anything in this file is a producer-reviewed PR (hard stop 4).
+# auto-tune PRs that touch it fail `evolve.py check`.
+#
+# Knobs carried from the retired config/calibration_bounds.json (1c37a9c) by the envelope
+# rule: anchor = config value that day (inherited default where absent), max_drift =
+# 2 x max_step, min/max clipped to anchor -/+ max_drift. tests/test_calibration_proposer.py
+# re-derives every entry. Keyword lists are not here: they are editorial, so calibration
+# raises them as human_recommendations. Never put w_local, the world lane or the podcast
+# local lane in this file.
+tunables:
+  - id: limits.min_score_by_category.ai-tech
+    file: config/limits.json
+    path: [min_score_by_category, ai-tech]
+    type: int
+    min: 15
+    max: 25
+    max_step: 5
+    max_drift: 10
+    anchor: 15
+    direction: up_only
+    cost_when_raised: none
+    reason: "quality floor: auto-tune may only tighten it"
+  - id: limits.min_score_by_category.homestead
+    file: config/limits.json
+    path: [min_score_by_category, homestead]
+    type: int
+    min: 8
+    max: 18
+    max_step: 3
+    max_drift: 6
+    anchor: 12
+    direction: up_only
+    cost_when_raised: none
+    reason: "quality floor: auto-tune may only tighten it"
+  - id: limits.min_score_by_category.design
+    file: config/limits.json
+    path: [min_score_by_category, design]
+    type: int
+    min: 8
+    max: 18
+    max_step: 3
+    max_drift: 6
+    anchor: 12
+    direction: up_only
+    cost_when_raised: none
+    reason: "quality floor: auto-tune may only tighten it"
+  - id: limits.min_score_by_category.outdoors
+    file: config/limits.json
+    path: [min_score_by_category, outdoors]
+    type: int
+    min: 8
+    max: 18
+    max_step: 3
+    max_drift: 6
+    anchor: 12
+    direction: up_only
+    cost_when_raised: none
+    reason: "quality floor: auto-tune may only tighten it"
+  - id: limits.min_score_by_category.homelab
+    file: config/limits.json
+    path: [min_score_by_category, homelab]
+    type: int
+    min: 5
+    max: 25
+    max_step: 5
+    max_drift: 10
+    anchor: 15
+    direction: up_only
+    cost_when_raised: none
+    reason: "quality floor: auto-tune may only tighten it"
+  - id: limits.min_claude_score
+    file: config/limits.json
+    path: [min_claude_score]
+    type: int
+    min: 19
+    max: 30
+    max_step: 3
+    max_drift: 6
+    anchor: 25
+    direction: up_only
+    cost_when_raised: none
+    reason: "quality floor: auto-tune may only tighten it"
+  - id: limits.cohere_prefilter_threshold
+    file: config/limits.json
+    path: [cohere_prefilter_threshold]
+    type: float
+    min: 1.0
+    max: 4.5
+    max_step: 1.0
+    max_drift: 2.0
+    anchor: 2.5
+    direction: both
+    cost_when_raised: down
+    reason: "lower admits more to Haiku scoring"
+  - id: limits.quality_gate.gate_floor
+    file: config/limits.json
+    path: [quality_gate, gate_floor]
+    type: int
+    min: 19
+    max: 31
+    max_step: 3
+    max_drift: 6
+    anchor: 25
+    direction: up_only
+    cost_when_raised: none
+    reason: "quality floor: auto-tune may only tighten it"
+  - id: limits.quality_gate.podcast_floor
+    file: config/limits.json
+    path: [quality_gate, podcast_floor]
+    type: int
+    min: 14
+    max: 26
+    max_step: 3
+    max_drift: 6
+    anchor: 20
+    direction: up_only
+    cost_when_raised: none
+    reason: "quality floor: auto-tune may only tighten it"
+  - id: podcast.schedule.monday.min_score
+    file: config/podcast_schedule.json
+    path: [schedule, monday, min_score]
+    type: int
+    min: 20
+    max: 38
+    max_step: 5
+    max_drift: 10
+    anchor: 28
+    direction: up_only
+    cost_when_raised: none
+    reason: "quality floor: auto-tune may only tighten it"
+  - id: podcast.schedule.monday.holdover_threshold
+    file: config/podcast_schedule.json
+    path: [schedule, monday, holdover_threshold]
+    type: int
+    min: 10
+    max: 25
+    max_step: 5
+    max_drift: 10
+    anchor: 15
+    direction: both
+    cost_when_raised: none
+    reason: "carried from calibration_bounds.json"
+  - id: podcast.schedule.tuesday.min_score
+    file: config/podcast_schedule.json
+    path: [schedule, tuesday, min_score]
+    type: int
+    min: 20
+    max: 40
+    max_step: 5
+    max_drift: 10
+    anchor: 30
+    direction: up_only
+    cost_when_raised: none
+    reason: "quality floor: auto-tune may only tighten it"
+  - id: podcast.schedule.tuesday.holdover_threshold
+    file: config/podcast_schedule.json
+    path: [schedule, tuesday, holdover_threshold]
+    type: int
+    min: 10
+    max: 25
+    max_step: 5
+    max_drift: 10
+    anchor: 15
+    direction: both
+    cost_when_raised: none
+    reason: "carried from calibration_bounds.json"
+  - id: podcast.schedule.wednesday.min_score
+    file: config/podcast_schedule.json
+    path: [schedule, wednesday, min_score]
+    type: int
+    min: 20
+    max: 38
+    max_step: 5
+    max_drift: 10
+    anchor: 28
+    direction: up_only
+    cost_when_raised: none
+    reason: "quality floor: auto-tune may only tighten it"
+  - id: podcast.schedule.wednesday.holdover_threshold
+    file: config/podcast_schedule.json
+    path: [schedule, wednesday, holdover_threshold]
+    type: int
+    min: 10
+    max: 22
+    max_step: 5
+    max_drift: 10
+    anchor: 12
+    direction: both
+    cost_when_raised: none
+    reason: "carried from calibration_bounds.json"
+  - id: podcast.schedule.thursday.min_score
+    file: config/podcast_schedule.json
+    path: [schedule, thursday, min_score]
+    type: int
+    min: 20
+    max: 35
+    max_step: 5
+    max_drift: 10
+    anchor: 25
+    direction: up_only
+    cost_when_raised: none
+    reason: "quality floor: auto-tune may only tighten it"
+  - id: podcast.schedule.thursday.holdover_threshold
+    file: config/podcast_schedule.json
+    path: [schedule, thursday, holdover_threshold]
+    type: int
+    min: 10
+    max: 22
+    max_step: 5
+    max_drift: 10
+    anchor: 12
+    direction: both
+    cost_when_raised: none
+    reason: "carried from calibration_bounds.json"
+  - id: podcast.schedule.friday.min_score
+    file: config/podcast_schedule.json
+    path: [schedule, friday, min_score]
+    type: int
+    min: 20
+    max: 38
+    max_step: 5
+    max_drift: 10
+    anchor: 28
+    direction: up_only
+    cost_when_raised: none
+    reason: "quality floor: auto-tune may only tighten it"
+  - id: podcast.schedule.friday.holdover_threshold
+    file: config/podcast_schedule.json
+    path: [schedule, friday, holdover_threshold]
+    type: int
+    min: 10
+    max: 22
+    max_step: 5
+    max_drift: 10
+    anchor: 12
+    direction: both
+    cost_when_raised: none
+    reason: "carried from calibration_bounds.json"
+  - id: podcast.schedule.saturday.min_score
+    file: config/podcast_schedule.json
+    path: [schedule, saturday, min_score]
+    type: int
+    min: 10
+    max: 28
+    max_step: 5
+    max_drift: 10
+    anchor: 18
+    direction: up_only
+    cost_when_raised: none
+    reason: "quality floor: auto-tune may only tighten it"
+  - id: podcast.schedule.saturday.holdover_threshold
+    file: config/podcast_schedule.json
+    path: [schedule, saturday, holdover_threshold]
+    type: int
+    min: 5
+    max: 18
+    max_step: 5
+    max_drift: 10
+    anchor: 8
+    direction: both
+    cost_when_raised: none
+    reason: "carried from calibration_bounds.json"
+  - id: podcast.schedule.sunday.min_score
+    file: config/podcast_schedule.json
+    path: [schedule, sunday, min_score]
+    type: int
+    min: 20
+    max: 38
+    max_step: 5
+    max_drift: 10
+    anchor: 28
+    direction: up_only
+    cost_when_raised: none
+    reason: "quality floor: auto-tune may only tighten it"
+  - id: podcast.schedule.sunday.holdover_threshold
+    file: config/podcast_schedule.json
+    path: [schedule, sunday, holdover_threshold]
+    type: int
+    min: 10
+    max: 25
+    max_step: 5
+    max_drift: 10
+    anchor: 15
+    direction: both
+    cost_when_raised: none
+    reason: "carried from calibration_bounds.json"
+  - id: podcast.theme_routing_gap
+    file: config/podcast_schedule.json
+    path: [theme_routing_gap]
+    type: int
+    min: 10
+    max: 30
+    max_step: 5
+    max_drift: 10
+    anchor: 20
+    direction: both
+    cost_when_raised: none
+    reason: "carried from calibration_bounds.json"
+  - id: podcast.theme_routing_min_score
+    file: config/podcast_schedule.json
+    path: [theme_routing_min_score]
+    type: int
+    min: 32
+    max: 52
+    max_step: 5
+    max_drift: 10
+    anchor: 42
+    direction: up_only
+    cost_when_raised: none
+    reason: "quality floor: auto-tune may only tighten it"
+  - id: podcast.keyword_boost
+    file: config/podcast_schedule.json
+    path: [keyword_boost]
+    type: int
+    min: 5
+    max: 20
+    max_step: 5
+    max_drift: 10
+    anchor: 10
+    direction: both
+    cost_when_raised: none
+    reason: "carried from calibration_bounds.json"
+  - id: scoring_modifiers.local_keyword_bonus
+    file: config/scoring_modifiers.json
+    path: [local_keyword_bonus]
+    type: int
+    min: 15
+    max: 35
+    max_step: 5
+    max_drift: 10
+    anchor: 25
+    direction: both
+    cost_when_raised: none
+    reason: "carried from calibration_bounds.json"
+  - id: scoring_modifiers.wire_quality_penalty
+    file: config/scoring_modifiers.json
+    path: [wire_quality_penalty]
+    type: int
+    min: -20
+    max: 0
+    max_step: 5
+    max_drift: 10
+    anchor: -10
+    direction: down_only
+    cost_when_raised: none
+    reason: "a weaker wire penalty lets more wire copy through"
+  - id: limits.haiku_scrub_floor
+    file: config/limits.json
+    path: [haiku_scrub_floor]
+    type: int
+    min: 7
+    max: 19
+    max_step: 3
+    max_drift: 6
+    anchor: 13
+    direction: up_only
+    cost_when_raised: none
+    reason: "quality floor: auto-tune may only tighten it"
+  - id: limits.story_cluster_overlap_threshold
+    file: config/limits.json
+    path: [story_cluster_overlap_threshold]
+    type: float
+    min: 0.5
+    max: 0.7
+    max_step: 0.05
+    max_drift: 0.1
+    anchor: 0.6
+    direction: both
+    cost_when_raised: none
+    reason: "carried from calibration_bounds.json"
+  - id: limits.max_per_story_cluster
+    file: config/limits.json
+    path: [max_per_story_cluster]
+    type: int
+    min: 1
+    max: 4
+    max_step: 1
+    max_drift: 2
+    anchor: 2
+    direction: both
+    cost_when_raised: none
+    reason: "carried from calibration_bounds.json"
+  - id: feed_slots.max_slots.local
+    file: config/feed_slots.json
+    path: [local, max_slots]
+    type: int
+    min: 11
+    max: 15
+    max_step: 2
+    max_drift: 4
+    anchor: 15
+    direction: both
+    cost_when_raised: none
+    reason: "carried from calibration_bounds.json"
+  - id: feed_slots.max_slots.ai-tech
+    file: config/feed_slots.json
+    path: [ai-tech, max_slots]
+    type: int
+    min: 14
+    max: 18
+    max_step: 2
+    max_drift: 4
+    anchor: 18
+    direction: both
+    cost_when_raised: none
+    reason: "carried from calibration_bounds.json"
+  - id: feed_slots.max_slots.climate
+    file: config/feed_slots.json
+    path: [climate, max_slots]
+    type: int
+    min: 8
+    max: 12
+    max_step: 2
+    max_drift: 4
+    anchor: 12
+    direction: both
+    cost_when_raised: none
+    reason: "carried from calibration_bounds.json"
+  - id: feed_slots.max_slots.homelab
+    file: config/feed_slots.json
+    path: [homelab, max_slots]
+    type: int
+    min: 6
+    max: 10
+    max_step: 2
+    max_drift: 4
+    anchor: 10
+    direction: both
+    cost_when_raised: none
+    reason: "carried from calibration_bounds.json"
+  - id: feed_slots.max_slots.wellness
+    file: config/feed_slots.json
+    path: [wellness, max_slots]
+    type: int
+    min: 6
+    max: 10
+    max_step: 2
+    max_drift: 4
+    anchor: 10
+    direction: both
+    cost_when_raised: none
+    reason: "carried from calibration_bounds.json"
+  - id: feed_slots.max_slots.science
+    file: config/feed_slots.json
+    path: [science, max_slots]
+    type: int
+    min: 4
+    max: 8
+    max_step: 2
+    max_drift: 4
+    anchor: 8
+    direction: both
+    cost_when_raised: none
+    reason: "carried from calibration_bounds.json"
+  - id: feed_slots.max_slots.scifi
+    file: config/feed_slots.json
+    path: [scifi, max_slots]
+    type: int
+    min: 4
+    max: 6
+    max_step: 1
+    max_drift: 2
+    anchor: 6
+    direction: both
+    cost_when_raised: none
+    reason: "carried from calibration_bounds.json"
+  - id: feed_slots.max_slots.homestead
+    file: config/feed_slots.json
+    path: [homestead, max_slots]
+    type: int
+    min: 4
+    max: 10
+    max_step: 2
+    max_drift: 4
+    anchor: 8
+    direction: both
+    cost_when_raised: none
+    reason: "carried from calibration_bounds.json"
+  - id: feed_slots.max_slots.design
+    file: config/feed_slots.json
+    path: [design, max_slots]
+    type: int
+    min: 3
+    max: 8
+    max_step: 2
+    max_drift: 4
+    anchor: 6
+    direction: both
+    cost_when_raised: none
+    reason: "carried from calibration_bounds.json"
+  - id: feed_slots.max_slots.outdoors
+    file: config/feed_slots.json
+    path: [outdoors, max_slots]
+    type: int
+    min: 4
+    max: 10
+    max_step: 2
+    max_drift: 4
+    anchor: 8
+    direction: both
+    cost_when_raised: none
+    reason: "carried from calibration_bounds.json"
+  - id: feed_slots.max_slots.news
+    file: config/feed_slots.json
+    path: [news, max_slots]
+    type: int
+    min: 5
+    max: 15
+    max_step: 3
+    max_drift: 6
+    anchor: 10
+    direction: both
+    cost_when_raised: none
+    reason: "carried from calibration_bounds.json"
+  - id: scoring_weights.general.w_quality
+    file: config/scoring_weights.json
+    path: [general, w_quality]
+    type: float
+    min: 0.1
+    max: 0.3
+    max_step: 0.05
+    max_drift: 0.1
+    anchor: 0.2
+    direction: both
+    cost_when_raised: none
+    fitting_only: true
+    reason: "fitted against ratings; changes only through a fit (none exists yet)"
+  - id: scoring_weights.general.w_relevance
+    file: config/scoring_weights.json
+    path: [general, w_relevance]
+    type: float
+    min: 0.5
+    max: 0.7
+    max_step: 0.05
+    max_drift: 0.1
+    anchor: 0.6
+    direction: both
+    cost_when_raised: none
+    fitting_only: true
+    reason: "fitted against ratings; changes only through a fit (none exists yet)"
+  - id: scoring_weights.news.w_quality
+    file: config/scoring_weights.json
+    path: [news, w_quality]
+    type: float
+    min: 0.05
+    max: 0.25
+    max_step: 0.05
+    max_drift: 0.1
+    anchor: 0.15
+    direction: both
+    cost_when_raised: none
+    fitting_only: true
+    reason: "fitted against ratings; changes only through a fit (none exists yet)"
+  - id: scoring_weights.news.w_relevance
+    file: config/scoring_weights.json
+    path: [news, w_relevance]
+    type: float
+    min: 0.55
+    max: 0.75
+    max_step: 0.05
+    max_drift: 0.1
+    anchor: 0.65
+    direction: both
+    cost_when_raised: none
+    fitting_only: true
+    reason: "fitted against ratings; changes only through a fit (none exists yet)"
+  - id: scoring_weights.podcast.w_quality
+    file: config/scoring_weights.json
+    path: [podcast, w_quality]
+    type: float
+    min: 0.15
+    max: 0.35
+    max_step: 0.05
+    max_drift: 0.1
+    anchor: 0.25
+    direction: both
+    cost_when_raised: none
+    fitting_only: true
+    reason: "fitted against ratings; changes only through a fit (none exists yet)"
+  - id: scoring_weights.podcast.w_relevance
+    file: config/scoring_weights.json
+    path: [podcast, w_relevance]
+    type: float
+    min: 0.0
+    max: 0.1
+    max_step: 0.05
+    max_drift: 0.1
+    anchor: 0.0
+    direction: both
+    cost_when_raised: none
+    fitting_only: true
+    reason: "fitted against ratings; changes only through a fit (none exists yet)"
+  - id: scoring_weights.podcast.w_theme
+    file: config/scoring_weights.json
+    path: [podcast, w_theme]
+    type: float
+    min: 0.55
+    max: 0.75
+    max_step: 0.05
+    max_drift: 0.1
+    anchor: 0.65
+    direction: both
+    cost_when_raised: none
+    fitting_only: true
+    reason: "fitted against ratings; changes only through a fit (none exists yet)"
+  - id: sources.add
+    file: feeds.opml
+    path: [outline]
+    type: opml_add
+    min: 0
+    max: 2
+    max_step: 2
+    max_drift: 2
+    anchor: 0
+    direction: up_only
+    cost_when_raised: up
+    reason: "outlines added per change: discovery candidates scoring >= 65; never a removal"
+
+# Read by calibration_agent.py (via config_loader.load_calibration_bounds) as a pre-filter;
+# load_tunables ignores this block.
+calibration:
+  forbidden:
+    - "podcast.schedule.*.scoring_prompt"
+    - "podcast.schedule.*.theme_description"
+    - "podcast.schedule.*.description"
+    - "podcast.schedule.*.label"
+    - "podcast.schedule.*.categories"
+    - "news_interests.txt"
+    - "standing_preferences.txt"
+    - "quality_charter.txt"
+    - "feed_slots.world_slots.*"
+    - "podcast.local_lane_slots"
+    - "podcast.schedule.*.local_lane_slots"
+    - "podcast.schedule.*.local_lane_week"
+  global_caps:
+    max_total_changes_per_run: 6
+    max_config_files_touched_per_run: 3
+  flip_flop_guard:
+    lookback_runs: 4
+    lookback_weeks: 4

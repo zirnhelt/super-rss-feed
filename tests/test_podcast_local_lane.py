@@ -4,7 +4,6 @@ On 2026-10-28 the Wednesday (tech) feed's only local stories were five that had
 already aired that week, so the episode opened with no local news while
 feed-local held eight fresh Cariboo stories the theme-fit floor had dropped.
 """
-import json
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -58,9 +57,11 @@ def test_ranked_by_gate_score_capped_per_outlet_and_in_total():
 def test_lane_is_wired_into_the_feed_and_not_calibrated():
     src = Path(m.__file__).read_text()
     assert 'local_lane_candidates' in src and 'select_local_lane(' in src
-    bounds = json.loads((Path(m.__file__).parent / 'config' / 'calibration_bounds.json').read_text())
+    import config_loader
+    bounds = config_loader.load_calibration_bounds()
     assert 'podcast.local_lane_slots' in bounds['forbidden']
     assert 'podcast.schedule.*.local_lane_week' in bounds['forbidden']
+    assert not any('local_lane' in k for k in bounds['knobs'])
 
 
 # The local day's lane. On 2026-11-14 the Saturday feed carried 18 local stories the
