@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T15:06:12Z",
+  "generated_at": "2026-12-05T13:54:18Z",
   "items": [
     {
       "id": "note:2026-12-04:focus-matching-plan",
@@ -22,6 +22,39 @@
       "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-04.html",
       "source": "Review 2026-12-04 (script/weather-fallback, 3 nights in 14)",
       "since": "2026-12-04",
+      "draft": false
+    },
+    {
+      "id": "branch:curated-podcast-generator:claude/focused-hopper-vnfkd8",
+      "kind": "branch",
+      "repo": "curated-podcast-generator",
+      "title": "Evolution policy follow-up: fitting-only changes and feed additions in the shared check",
+      "detail": "19 commits ahead of main. Its last commit extends the shared evolution check (fitting_only, opml_add) and touches the evolution rule file, decision record, workflows (a new evolve.yml) and config/podcast.json. Another session pushed it about nine hours ago as part of the evolution-policy work (merged as podcast #618 and super-rss-feed #418) and opened no PR; it may still be in progress.",
+      "fix": "Approve to have it opened as a PR and merged on green, or decline to delete it. Best left until the session that wrote it opens its own PR or you hear from it.",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/tree/claude/focused-hopper-vnfkd8",
+      "since": "2026-12-05",
+      "draft": false
+    },
+    {
+      "id": "branch:super-rss-feed:claude/evolution-policy",
+      "kind": "branch",
+      "repo": "super-rss-feed",
+      "title": "Evolution policy follow-up: feed envelope; calibration and discovery propose under the lock",
+      "detail": "3 commits ahead of main. Widens the evolution envelope to the feed's calibration knobs and has calibration and discovery propose through the policy's lock (evolution/, calibration_agent.py, weekly-maintenance.yml). Another session pushed it about nine hours ago as part of the evolution-policy work (merged as podcast #618 and super-rss-feed #418) and opened no PR; it may still be in progress.",
+      "fix": "Approve to have it opened as a PR and merged on green, or decline to delete it. Best left until the session that wrote it opens its own PR.",
+      "url": "https://github.com/zirnhelt/super-rss-feed/tree/claude/evolution-policy",
+      "since": "2026-12-05",
+      "draft": false
+    },
+    {
+      "id": "branch:super-rss-feed:claude/laughing-mendel-lfbyya",
+      "kind": "branch",
+      "repo": "super-rss-feed",
+      "title": "Evolution runbook: the branch ruleset isn't available on a personal account",
+      "detail": "1 commit ahead of main, docs only: the runbook's ruleset step needs GitHub Enterprise for evaluate enforcement on a personal account. Another session pushed it about nine hours ago as part of the evolution-policy work (merged as podcast #618 and super-rss-feed #418) and opened no PR; it may still be in progress.",
+      "fix": "Approve to have it opened as a PR and merged on green, or decline to delete it.",
+      "url": "https://github.com/zirnhelt/super-rss-feed/tree/claude/laughing-mendel-lfbyya",
+      "since": "2026-12-05",
       "draft": false
     }
   ],
