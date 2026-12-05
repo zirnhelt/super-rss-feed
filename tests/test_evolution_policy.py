@@ -843,3 +843,79 @@ def test_shadow_proposal_and_skip_clean_up_their_branch(world, monkeypatch):
     monkeypatch.setattr(ev, "branch_diff", lambda b: (["config/limits.json"], _limits_change(min_claude_score=28)))
     assert ev.propose("auto-tune/x", "h", "grade", today=date(2026, 12, 5))["outcome"] == "skipped"
     assert len(gh.called("DELETE", "git/refs/heads/auto-tune/x")) == 2
+
+
+# ── Task 9: signal proposer (used by the podcast's copy) ─────────────────────
+
+def _signal_env(env):
+    knob = {"file": "config/podcast.json", "path": ["runtime", "storyboard_batch_timeout_s"], "type": "int",
+            "min": 120, "max": 900, "max_step": 120, "baseline": 300, "drift_budget": 240,
+            "signal": "run_health", "cost_bearing": False, "cost_per_unit_usd_month": None,
+            "proposal_only": False,
+            "raise_on": {"signal": "degraded:script/storyboard-batch", "evidence": "not finished in"}}
+    return dict(env, knobs={"runtime.storyboard_batch_timeout_s": knob})
+
+
+def _nights(*signal_maps, start=date(2026, 12, 4)):
+    return [{"date": (start - timedelta(days=i)).isoformat(), "signals": s} for i, s in enumerate(signal_maps)]
+
+
+TIMEOUT = {"degraded:script/storyboard-batch": "degrade() row: batch not finished in 300s; planned in real time"}
+
+
+def test_signal_twice_in_7_proposes_one_step(env):
+    out = ev.propose_from_signals(_nights(TIMEOUT, {}, TIMEOUT), _signal_env(env), {"runtime.storyboard_batch_timeout_s": 300})
+    assert out["knob"] == "runtime.storyboard_batch_timeout_s"
+    assert (out["old"], out["new"]) == (300, 420)
+    assert "2 of the last 7" in out["hypothesis"]
+
+
+def test_signal_once_no_proposal(env):
+    assert ev.propose_from_signals(_nights(TIMEOUT, {}, {}), _signal_env(env), {"runtime.storyboard_batch_timeout_s": 300}) is None
+
+
+def test_signal_older_than_7_nights_ignored(env):
+    nights = _nights(TIMEOUT, {}, {}, {}, {}, {}, {}, TIMEOUT)
+    assert ev.propose_from_signals(nights, _signal_env(env), {"runtime.storyboard_batch_timeout_s": 300}) is None
+
+
+def test_unmapped_signal_ignored(env):
+    other = {"degraded:script/weather-fallback": "degrade() row: Open-Meteo did not answer"}
+    assert ev.propose_from_signals(_nights(other, other), _signal_env(env), {"runtime.storyboard_batch_timeout_s": 300}) is None
+
+
+def test_evidence_must_match(env):
+    not_submitted = {"degraded:script/storyboard-batch": "degrade() row: batch not submitted (429); planned in real time"}
+    assert ev.propose_from_signals(_nights(not_submitted, not_submitted), _signal_env(env),
+                                   {"runtime.storyboard_batch_timeout_s": 300}) is None
+
+
+def test_at_max_no_proposal(env):
+    assert ev.propose_from_signals(_nights(TIMEOUT, TIMEOUT), _signal_env(env), {"runtime.storyboard_batch_timeout_s": 900}) is None
+
+
+def test_step_clamped_to_max(env):
+    out = ev.propose_from_signals(_nights(TIMEOUT, TIMEOUT), _signal_env(env), {"runtime.storyboard_batch_timeout_s": 840})
+    assert out["new"] == 900
+
+
+def test_apply_knob_text_changes_one_value(tmp_path):
+    path = tmp_path / "podcast.json"
+    original = '{\n  "title": "x",\n  "runtime": {\n    "batch_poll_timeout_s": 1200,\n    "storyboard_batch_timeout_s": 300\n  }\n}\n'
+    path.write_text(original)
+    ev.apply_knob_text(path, ["runtime", "storyboard_batch_timeout_s"], 420)
+    assert path.read_text() == original.replace('"storyboard_batch_timeout_s": 300', '"storyboard_batch_timeout_s": 420')
+
+
+def test_apply_knob_text_refuses_ambiguous_key(tmp_path):
+    path = tmp_path / "x.json"
+    path.write_text('{"a": {"k": 1}, "b": {"k": 2}}')
+    with pytest.raises(ValueError):
+        ev.apply_knob_text(path, ["a", "k"], 3)
+
+
+def test_current_values_read_from_files(env, tmp_path, monkeypatch):
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config" / "podcast.json").write_text('{"runtime": {"storyboard_batch_timeout_s": 300}}')
+    monkeypatch.setattr(ev, "ROOT", tmp_path)
+    assert ev.current_values(_signal_env(env)) == {"runtime.storyboard_batch_timeout_s": 300}

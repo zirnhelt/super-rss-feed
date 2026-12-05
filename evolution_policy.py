@@ -791,6 +791,104 @@ def open_cross_repo_proposal(repo: str, title: str, body: str, today: Optional[d
     return int(pr["number"])
 
 
+# ── Signal proposer (the podcast's run-health knobs) ─────────────────────────
+# A knob with `raise_on: {signal, evidence}` in tunables.yaml is raised one step
+# when that run signal, with evidence matching the regex, shows on 2 or more of
+# the last 7 reviewed nights. Only timeouts are mapped: a Brave limit biting
+# means the pool was thin, not that the run broke, so nothing raises spend here.
+
+SIGNAL_NIGHTS = 7
+SIGNAL_MIN_HITS = 2
+
+
+def current_values(env: dict) -> dict[str, Any]:
+    """Each numeric knob's value on disk right now."""
+    out: dict[str, Any] = {}
+    for name, knob in env["knobs"].items():
+        if knob.get("proposal_only") or not str(knob.get("file", "")).endswith(".json"):
+            continue
+        try:
+            doc = json.loads((ROOT / knob["file"]).read_text())
+        except (OSError, json.JSONDecodeError):
+            continue
+        value = _get_path(doc, list(knob["path"]))
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            out[name] = value
+    return out
+
+
+def propose_from_signals(index: list[dict], env: dict, values: dict[str, Any]) -> Optional[dict]:
+    """The first mapped knob whose signal fired on 2+ of the last 7 nights, one step up."""
+    nights = sorted(index, key=lambda e: str(e.get("date", "")), reverse=True)[:SIGNAL_NIGHTS]
+    for name, knob in env["knobs"].items():
+        rule = knob.get("raise_on")
+        if not rule or name not in values:
+            continue
+        pattern = re.compile(rule.get("evidence", ""), re.I)
+        hits = [n["date"] for n in nights
+                if rule["signal"] in (n.get("signals") or {})
+                and pattern.search(str(n["signals"][rule["signal"]]))]
+        if len(hits) < SIGNAL_MIN_HITS:
+            continue
+        old = values[name]
+        new = min(knob["max"], old + knob["max_step"])
+        if knob.get("type") == "int":
+            new = int(new)
+        if new <= old:
+            continue
+        return {"knob": name, "old": old, "new": new,
+                "hypothesis": (f"`{rule['signal']}` ({rule.get('evidence')}) fired on {len(hits)} of the last "
+                               f"{SIGNAL_NIGHTS} nights ({', '.join(sorted(hits))}); one step more headroom "
+                               f"should stop the fallback."),
+                "metric": "run health: the fallback stops firing; failure rate and cost per episode hold"}
+    return None
+
+
+def apply_knob_text(path: Path, key_path: list[str], new: Any) -> None:
+    """Change one number in a JSON file without reformatting it: the leaf key must
+    appear exactly once, and the parsed result must differ only at key_path."""
+    path = Path(path)
+    text = path.read_text(encoding="utf-8")
+    pattern = re.compile(r'("' + re.escape(key_path[-1]) + r'"\s*:\s*)(-?\d+(?:\.\d+)?)')
+    if len(pattern.findall(text)) != 1:
+        raise ValueError(f"{key_path[-1]} is not unique in {path}")
+    updated = pattern.sub(lambda m: m.group(1) + json.dumps(new), text)
+    before, after = json.loads(text), json.loads(updated)
+    changes = json_changes(before, after)
+    if [c[0] for c in changes] != list(map(list, [key_path])):
+        raise ValueError(f"edit to {path} changed {[c[0] for c in changes]}, expected {key_path}")
+    _atomic_write_text(path, updated)
+
+
+def propose_signals(today: Optional[date] = None) -> Optional[dict]:
+    """Daily (podcast): read the review index, and if a mapped timeout keeps firing,
+    put one step on an auto-tune branch and run it through `propose`."""
+    today = today or date.today()
+    env = load_envelope()
+    source = env.get("signals_index")
+    if not source:
+        return None
+    try:
+        index = json.loads((ROOT / source).read_text())
+    except (OSError, json.JSONDecodeError):
+        return None
+    found = propose_from_signals(index, env, current_values(env))
+    if not found:
+        return None
+    knob = env["knobs"][found["knob"]]
+    branch = f"auto-tune/{today.isoformat()}-{re.sub(r'[^A-Za-z0-9._-]+', '-', found['knob'])}"
+    git("fetch", "--quiet", "origin", "main")
+    git("checkout", "-B", branch, "origin/main")
+    try:
+        apply_knob_text(ROOT / knob["file"], list(knob["path"]), found["new"])
+        git("add", knob["file"])
+        git("commit", "-m", f"auto-tune: {found['knob']} {found['old']} -> {found['new']}")
+        git("push", "--force-with-lease", "-u", "origin", branch)
+    finally:
+        git("checkout", "main")
+    return propose(branch, found["hypothesis"], found["metric"], today=today)
+
+
 # ── Propose ──────────────────────────────────────────────────────────────────
 
 def _direction(verdict: dict) -> int:
@@ -1003,12 +1101,17 @@ def main(argv: Optional[list[str]] = None) -> int:
     p.add_argument("--hypothesis", required=True)
     p.add_argument("--metric", required=True)
     sub.add_parser("evaluate")
+    sub.add_parser("propose-signals")
     s = sub.add_parser("summary")
     s.add_argument("--days", type=int, default=7)
     args = parser.parse_args(argv)
     if args.cmd == "propose":
         entry = propose(args.branch, args.hypothesis, args.metric)
         print(f"{entry['knob']}: {entry['outcome'] or entry['status']} ({entry['reason']})")
+    elif args.cmd == "propose-signals":
+        entry = propose_signals()
+        print("No run signal calls for a change." if entry is None
+              else f"{entry['knob']}: {entry['outcome'] or entry['status']} ({entry['reason']})")
     elif args.cmd == "evaluate":
         for row in evaluate():
             print(f"{row['knob']}: {row['outcome']} ({row['reason']})")
