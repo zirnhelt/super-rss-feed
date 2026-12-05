@@ -1,0 +1,555 @@
+# Evolution envelope for super-rss-feed.
+# What the system may change without the producer. Anything not listed here is
+# out of bounds. This file is evolution machinery (hard stop 4): only the
+# producer edits it, and the auto-merge validator refuses any PR that touches it.
+# Spec: docs/superpowers/specs/2026-12-04-evolution-policy-design.md
+
+# shadow: propose, validate and measure, but never merge or revert (ledger only).
+# live:   merge and revert on their own. Only the producer flips this.
+mode: shadow
+repo: zirnhelt/super-rss-feed
+peer_repo: zirnhelt/curated-podcast-generator
+peer_ledger_url: https://raw.githubusercontent.com/zirnhelt/curated-podcast-generator/main/evolution/ledger.jsonl
+spend_cap_usd: 35          # hard stop 3: both Anthropic keys, per month
+measurement_days: 7
+# Where the evaluator reads its two signals (spec §5).
+health_workflow: generate-feed.yml       # run health: the nightly
+cost_source: calibration_stats           # list-price spend per day
+grades_source: https://raw.githubusercontent.com/zirnhelt/curated-podcast-generator/main/podcasts/grades.jsonl
+retry_block_days: 14
+
+# Hard stops by path. A PR touching any of these is always a proposal.
+forbidden_paths:
+  - "evolution/**"
+  - ".github/**"
+  - ".claude/**"
+  - "CLAUDE.md"
+  - "requirements*"
+  - "*.py"
+  - "tests/**"
+  - "config/prompts.json"
+  - "config/hosts.json"
+  - "config/themes.json"
+  - "config/calibration_bounds.json"
+  - "config/news_interests.txt"
+  - "config/standing_preferences.txt"
+  - "config/quality_charter.txt"
+  - "config/feedback_examples.txt"
+  - "config/standing_notes.txt"
+  - "feedback/**"
+  - "proposals/**"
+
+# Numeric knobs. Bounds and max_step are those of config/calibration_bounds.json;
+# baseline is the value on the day this file was written (2026-12-04). A knob may
+# not move further than drift_budget from baseline without a proposal.
+knobs:
+  limits.min_score_by_category.ai-tech:
+    file: config/limits.json
+    path: ["min_score_by_category", "ai-tech"]
+    type: int
+    min: 15
+    max: 45
+    max_step: 5
+    baseline: 15
+    drift_budget: 10
+    signal: both
+    cost_bearing: false
+  limits.min_score_by_category.homestead:
+    file: config/limits.json
+    path: ["min_score_by_category", "homestead"]
+    type: int
+    min: 8
+    max: 25
+    max_step: 3
+    baseline: 12
+    drift_budget: 6
+    signal: both
+    cost_bearing: false
+  limits.min_score_by_category.design:
+    file: config/limits.json
+    path: ["min_score_by_category", "design"]
+    type: int
+    min: 8
+    max: 25
+    max_step: 3
+    baseline: 12
+    drift_budget: 6
+    signal: both
+    cost_bearing: false
+  limits.min_score_by_category.outdoors:
+    file: config/limits.json
+    path: ["min_score_by_category", "outdoors"]
+    type: int
+    min: 8
+    max: 25
+    max_step: 3
+    baseline: 12
+    drift_budget: 6
+    signal: both
+    cost_bearing: false
+  limits.min_score_by_category.homelab:
+    file: config/limits.json
+    path: ["min_score_by_category", "homelab"]
+    type: int
+    min: 5
+    max: 30
+    max_step: 5
+    baseline: 15
+    drift_budget: 10
+    signal: both
+    cost_bearing: false
+  limits.min_claude_score:
+    file: config/limits.json
+    path: ["min_claude_score"]
+    type: int
+    min: 10
+    max: 30
+    max_step: 3
+    baseline: 25
+    drift_budget: 6
+    signal: both
+    cost_bearing: false
+  limits.cohere_prefilter_threshold:
+    file: config/limits.json
+    path: ["cohere_prefilter_threshold"]
+    type: float
+    min: 1.0
+    max: 10.0
+    max_step: 1.0
+    baseline: 2.5
+    drift_budget: 2.0
+    signal: both
+    cost_bearing: false
+  limits.quality_gate.gate_floor:
+    file: config/limits.json
+    path: ["quality_gate", "gate_floor"]
+    type: int
+    min: 15
+    max: 40
+    max_step: 3
+    baseline: 25
+    drift_budget: 6
+    signal: both
+    cost_bearing: false
+  limits.quality_gate.podcast_floor:
+    file: config/limits.json
+    path: ["quality_gate", "podcast_floor"]
+    type: int
+    min: 10
+    max: 35
+    max_step: 3
+    baseline: 20
+    drift_budget: 6
+    signal: both
+    cost_bearing: false
+  podcast.schedule.monday.min_score:
+    file: config/podcast_schedule.json
+    path: ["schedule", "monday", "min_score"]
+    type: int
+    min: 20
+    max: 60
+    max_step: 5
+    baseline: 28
+    drift_budget: 10
+    signal: both
+    cost_bearing: false
+  podcast.schedule.monday.holdover_threshold:
+    file: config/podcast_schedule.json
+    path: ["schedule", "monday", "holdover_threshold"]
+    type: int
+    min: 10
+    max: 40
+    max_step: 5
+    baseline: 15
+    drift_budget: 10
+    signal: both
+    cost_bearing: false
+  podcast.schedule.tuesday.min_score:
+    file: config/podcast_schedule.json
+    path: ["schedule", "tuesday", "min_score"]
+    type: int
+    min: 20
+    max: 60
+    max_step: 5
+    baseline: 30
+    drift_budget: 10
+    signal: both
+    cost_bearing: false
+  podcast.schedule.tuesday.holdover_threshold:
+    file: config/podcast_schedule.json
+    path: ["schedule", "tuesday", "holdover_threshold"]
+    type: int
+    min: 10
+    max: 40
+    max_step: 5
+    baseline: 15
+    drift_budget: 10
+    signal: both
+    cost_bearing: false
+  podcast.schedule.wednesday.min_score:
+    file: config/podcast_schedule.json
+    path: ["schedule", "wednesday", "min_score"]
+    type: int
+    min: 20
+    max: 60
+    max_step: 5
+    baseline: 28
+    drift_budget: 10
+    signal: both
+    cost_bearing: false
+  podcast.schedule.wednesday.holdover_threshold:
+    file: config/podcast_schedule.json
+    path: ["schedule", "wednesday", "holdover_threshold"]
+    type: int
+    min: 10
+    max: 40
+    max_step: 5
+    baseline: 12
+    drift_budget: 10
+    signal: both
+    cost_bearing: false
+  podcast.schedule.thursday.min_score:
+    file: config/podcast_schedule.json
+    path: ["schedule", "thursday", "min_score"]
+    type: int
+    min: 20
+    max: 60
+    max_step: 5
+    baseline: 25
+    drift_budget: 10
+    signal: both
+    cost_bearing: false
+  podcast.schedule.thursday.holdover_threshold:
+    file: config/podcast_schedule.json
+    path: ["schedule", "thursday", "holdover_threshold"]
+    type: int
+    min: 10
+    max: 40
+    max_step: 5
+    baseline: 12
+    drift_budget: 10
+    signal: both
+    cost_bearing: false
+  podcast.schedule.friday.min_score:
+    file: config/podcast_schedule.json
+    path: ["schedule", "friday", "min_score"]
+    type: int
+    min: 20
+    max: 60
+    max_step: 5
+    baseline: 28
+    drift_budget: 10
+    signal: both
+    cost_bearing: false
+  podcast.schedule.friday.holdover_threshold:
+    file: config/podcast_schedule.json
+    path: ["schedule", "friday", "holdover_threshold"]
+    type: int
+    min: 10
+    max: 40
+    max_step: 5
+    baseline: 12
+    drift_budget: 10
+    signal: both
+    cost_bearing: false
+  podcast.schedule.saturday.min_score:
+    file: config/podcast_schedule.json
+    path: ["schedule", "saturday", "min_score"]
+    type: int
+    min: 10
+    max: 50
+    max_step: 5
+    baseline: 18
+    drift_budget: 10
+    signal: both
+    cost_bearing: false
+  podcast.schedule.saturday.holdover_threshold:
+    file: config/podcast_schedule.json
+    path: ["schedule", "saturday", "holdover_threshold"]
+    type: int
+    min: 5
+    max: 35
+    max_step: 5
+    baseline: 8
+    drift_budget: 10
+    signal: both
+    cost_bearing: false
+  podcast.schedule.sunday.min_score:
+    file: config/podcast_schedule.json
+    path: ["schedule", "sunday", "min_score"]
+    type: int
+    min: 20
+    max: 60
+    max_step: 5
+    baseline: 28
+    drift_budget: 10
+    signal: both
+    cost_bearing: false
+  podcast.schedule.sunday.holdover_threshold:
+    file: config/podcast_schedule.json
+    path: ["schedule", "sunday", "holdover_threshold"]
+    type: int
+    min: 10
+    max: 40
+    max_step: 5
+    baseline: 15
+    drift_budget: 10
+    signal: both
+    cost_bearing: false
+  podcast.theme_routing_gap:
+    file: config/podcast_schedule.json
+    path: ["theme_routing_gap"]
+    type: int
+    min: 10
+    max: 35
+    max_step: 5
+    baseline: 20
+    drift_budget: 10
+    signal: both
+    cost_bearing: false
+  podcast.theme_routing_min_score:
+    file: config/podcast_schedule.json
+    path: ["theme_routing_min_score"]
+    type: int
+    min: 30
+    max: 70
+    max_step: 5
+    baseline: 42
+    drift_budget: 10
+    signal: both
+    cost_bearing: false
+  podcast.keyword_boost:
+    file: config/podcast_schedule.json
+    path: ["keyword_boost"]
+    type: int
+    min: 5
+    max: 25
+    max_step: 5
+    baseline: 10
+    drift_budget: 10
+    signal: both
+    cost_bearing: false
+  scoring_modifiers.local_keyword_bonus:
+    file: config/scoring_modifiers.json
+    path: ["local_keyword_bonus"]
+    type: int
+    min: 10
+    max: 40
+    max_step: 5
+    baseline: 25
+    drift_budget: 10
+    signal: both
+    cost_bearing: false
+  scoring_modifiers.wire_quality_penalty:
+    file: config/scoring_modifiers.json
+    path: ["wire_quality_penalty"]
+    type: int
+    min: -20
+    max: 0
+    max_step: 5
+    baseline: -10
+    drift_budget: 10
+    signal: both
+    cost_bearing: false
+  limits.haiku_scrub_floor:
+    file: config/limits.json
+    path: ["haiku_scrub_floor"]
+    type: int
+    min: 5
+    max: 25
+    max_step: 3
+    baseline: 13
+    drift_budget: 6
+    signal: both
+    cost_bearing: false
+  limits.story_cluster_overlap_threshold:
+    file: config/limits.json
+    path: ["story_cluster_overlap_threshold"]
+    type: float
+    min: 0.45
+    max: 0.8
+    max_step: 0.05
+    baseline: 0.6
+    drift_budget: 0.1
+    signal: both
+    cost_bearing: false
+  limits.max_per_story_cluster:
+    file: config/limits.json
+    path: ["max_per_story_cluster"]
+    type: int
+    min: 1
+    max: 5
+    max_step: 1
+    baseline: 2
+    drift_budget: 2
+    signal: both
+    cost_bearing: false
+  feed_slots.max_slots.local:
+    file: config/feed_slots.json
+    path: ["local", "max_slots"]
+    type: int
+    min: 5
+    max: 15
+    max_step: 2
+    baseline: 15
+    drift_budget: 4
+    signal: both
+    cost_bearing: false
+  feed_slots.max_slots.ai-tech:
+    file: config/feed_slots.json
+    path: ["ai-tech", "max_slots"]
+    type: int
+    min: 4
+    max: 18
+    max_step: 2
+    baseline: 18
+    drift_budget: 4
+    signal: both
+    cost_bearing: false
+  feed_slots.max_slots.climate:
+    file: config/feed_slots.json
+    path: ["climate", "max_slots"]
+    type: int
+    min: 4
+    max: 12
+    max_step: 2
+    baseline: 12
+    drift_budget: 4
+    signal: both
+    cost_bearing: false
+  feed_slots.max_slots.homelab:
+    file: config/feed_slots.json
+    path: ["homelab", "max_slots"]
+    type: int
+    min: 3
+    max: 10
+    max_step: 2
+    baseline: 10
+    drift_budget: 4
+    signal: both
+    cost_bearing: false
+  feed_slots.max_slots.wellness:
+    file: config/feed_slots.json
+    path: ["wellness", "max_slots"]
+    type: int
+    min: 3
+    max: 10
+    max_step: 2
+    baseline: 10
+    drift_budget: 4
+    signal: both
+    cost_bearing: false
+  feed_slots.max_slots.science:
+    file: config/feed_slots.json
+    path: ["science", "max_slots"]
+    type: int
+    min: 3
+    max: 8
+    max_step: 2
+    baseline: 8
+    drift_budget: 4
+    signal: both
+    cost_bearing: false
+  feed_slots.max_slots.scifi:
+    file: config/feed_slots.json
+    path: ["scifi", "max_slots"]
+    type: int
+    min: 2
+    max: 6
+    max_step: 1
+    baseline: 6
+    drift_budget: 2
+    signal: both
+    cost_bearing: false
+  feed_slots.max_slots.homestead:
+    file: config/feed_slots.json
+    path: ["homestead", "max_slots"]
+    type: int
+    min: 3
+    max: 10
+    max_step: 2
+    baseline: 8
+    drift_budget: 4
+    signal: both
+    cost_bearing: false
+  feed_slots.max_slots.design:
+    file: config/feed_slots.json
+    path: ["design", "max_slots"]
+    type: int
+    min: 3
+    max: 8
+    max_step: 2
+    baseline: 6
+    drift_budget: 4
+    signal: both
+    cost_bearing: false
+  feed_slots.max_slots.outdoors:
+    file: config/feed_slots.json
+    path: ["outdoors", "max_slots"]
+    type: int
+    min: 3
+    max: 10
+    max_step: 2
+    baseline: 8
+    drift_budget: 4
+    signal: both
+    cost_bearing: false
+  feed_slots.max_slots.news:
+    file: config/feed_slots.json
+    path: ["news", "max_slots"]
+    type: int
+    min: 5
+    max: 15
+    max_step: 3
+    baseline: 10
+    drift_budget: 6
+    signal: both
+    cost_bearing: false
+  source_enable:
+    file: feeds.opml
+    proposal_only: true     # a new or re-enabled source bypasses the attribution
+    signal: both            # review a human does when merging a feed
+
+# Scoring weights (producer decision 2026-12-04): tight bounds, one profile = one
+# change, members sum to 1.0. Inside that, .claude/rules/scoring.md still holds:
+# w_local is pinned (an editorial commitment; zeroing it disables the local bonus)
+# and w_quality stays within 0.15-0.20 in general and news. So in practice only
+# w_relevance (and w_theme / w_quality in the podcast profile) trade against each other.
+groups:
+  scoring_weights.general:
+    file: config/scoring_weights.json
+    path: ["general"]
+    max_step: 0.03
+    drift_budget: 0.06
+    sum: 1.0
+    floors: {w_local: 0.10}
+    signal: both
+    members:
+      w_quality: {min: 0.15, max: 0.2, baseline: 0.2}
+      w_relevance: {min: 0.52, max: 0.68, baseline: 0.6}
+      w_local: {min: 0.2, max: 0.2, baseline: 0.2}
+  scoring_weights.news:
+    file: config/scoring_weights.json
+    path: ["news"]
+    max_step: 0.03
+    drift_budget: 0.06
+    sum: 1.0
+    floors: {w_local: 0.10}
+    signal: both
+    members:
+      w_quality: {min: 0.15, max: 0.2, baseline: 0.15}
+      w_relevance: {min: 0.57, max: 0.73, baseline: 0.65}
+      w_local: {min: 0.2, max: 0.2, baseline: 0.2}
+  scoring_weights.podcast:
+    file: config/scoring_weights.json
+    path: ["podcast"]
+    max_step: 0.03
+    drift_budget: 0.06
+    sum: 1.0
+    floors: {w_local: 0.10}
+    signal: both
+    members:
+      w_quality: {min: 0.17, max: 0.33, baseline: 0.25}
+      w_relevance: {min: 0.0, max: 0.08, baseline: 0.0}
+      w_local: {min: 0.1, max: 0.1, baseline: 0.1}
+      w_theme: {min: 0.57, max: 0.73, baseline: 0.65}

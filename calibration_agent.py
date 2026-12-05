@@ -33,6 +33,7 @@ import anthropic
 
 import api_usage
 import config_loader
+import evolution_policy
 from cache import atomic_write_text
 
 BASE_DIR = Path(__file__).parent
@@ -722,8 +723,14 @@ def validate_and_clamp_changes(
     bounds: Dict,
     current_config: Dict,
     memory: Dict,
+    envelope: Optional[Dict] = None,
 ) -> Tuple[List[Dict], List[Dict], List[Dict]]:
     """Validate proposed_changes/proposed_keyword_changes against calibration_bounds.json.
+
+    With an evolution `envelope` (evolution/tunables.yaml), at most one change is
+    accepted, scalar knobs must also sit inside the envelope's drift budget, and
+    scoring-weight profiles (`scoring_weights.<profile>`, never in
+    calibration_bounds.json) are accepted when `evolution_policy.check_group` passes.
 
     Returns (accepted, rejected, clamping_notes). `accepted` entries have
     'knob', 'file', 'path', 'old_value', 'new_value', 'rationale', and for
@@ -747,6 +754,19 @@ def validate_and_clamp_changes(
         knob = change.get('knob', '')
         rationale = change.get('rationale', '')
         new_value = change.get('new_value')
+
+        if envelope and knob in envelope.get('groups', {}):
+            group = envelope['groups'][knob]
+            old_profile = _get_current_value(current_config, ['scoring_weights'] + list(group['path'])) or {}
+            problems = (evolution_policy.check_group(group, old_profile, new_value)
+                        if isinstance(new_value, dict) else ['new_value is not a weight profile'])
+            if problems:
+                rejected.append({**change, 'reason': 'outside the evolution envelope: ' + '; '.join(problems)})
+                continue
+            accepted.append({'knob': knob, 'file': group['file'], 'path': list(group['path']),
+                             'old_value': old_profile, 'new_value': new_value, 'rationale': rationale})
+            files_touched.add(group['file'])
+            continue
 
         if _is_forbidden(knob, forbidden):
             rejected.append({**change, 'reason': 'forbidden knob'})
@@ -804,6 +824,12 @@ def validate_and_clamp_changes(
             has_issue_evidence = bool(result.get('issue_updates'))
             if last_delta and this_delta and (last_delta > 0) != (this_delta > 0) and not has_issue_evidence:
                 rejected.append({**change, 'reason': 'flip-flop guard: reverses a recent change with no new evidence'})
+                continue
+
+        if envelope and knob in envelope.get('knobs', {}):
+            problems = evolution_policy.check_knob(envelope['knobs'][knob], old_value, new_value)
+            if problems:
+                rejected.append({**change, 'reason': 'outside the evolution envelope: ' + '; '.join(problems)})
                 continue
 
         accepted.append({
@@ -884,11 +910,15 @@ def validate_and_clamp_changes(
 
     # --- global caps ---
     max_total = global_caps.get('max_total_changes_per_run')
+    if envelope:
+        max_total = 1
     if max_total is not None and len(accepted) > max_total:
         overflow = accepted[max_total:]
         accepted = accepted[:max_total]
+        cap_reason = ('evolution policy: one change at a time' if envelope
+                      else f'exceeded global cap of {max_total} changes per run')
         for change in overflow:
-            rejected.append({**change, 'reason': f'exceeded global cap of {max_total} changes per run'})
+            rejected.append({**change, 'reason': cap_reason})
 
     max_files = global_caps.get('max_config_files_touched_per_run')
     if max_files is not None:
@@ -976,6 +1006,23 @@ def apply_bounded_adjustments(accepted: List[Dict], dry_run: bool) -> List[Dict]
                     print(f"  ⚠️ Failed to write {file_rel}: {e}")
 
     return applied
+
+
+def write_evolution_proposal(applied: List[Dict], path: Path) -> None:
+    """Hand the one applied change to the workflow, which commits it to a branch and
+    runs `evolution_policy.py propose`. An empty object means nothing to propose."""
+    if not applied:
+        atomic_write_text(path, '{}\n')
+        return
+    change = applied[0]
+    day = datetime.now(timezone.utc).strftime('%Y-%m-%d')
+    slug = re.sub(r'[^A-Za-z0-9._-]+', '-', change['knob'])
+    atomic_write_text(path, json.dumps({
+        'knob': change['knob'], 'old': change.get('old_value'), 'new': change.get('new_value'),
+        'hypothesis': change.get('rationale') or 'calibration agent proposal',
+        'metric': 'episode grade and run health (7-day baseline)',
+        'branch': f'auto-tune/{day}-{slug}',
+    }, indent=2, ensure_ascii=False) + '\n')
 
 
 # ---------------------------------------------------------------------------
@@ -1168,8 +1215,13 @@ def _run() -> None:
         write_changelog(None, [], [], [], audit_data, dry_run, reason=error)
         return
 
-    accepted, rejected, clamping_notes = validate_and_clamp_changes(result, bounds, current_config, memory)
+    envelope = evolution_policy.load_envelope() if evolution_policy.ENVELOPE_PATH.exists() else None
+    accepted, rejected, clamping_notes = validate_and_clamp_changes(
+        result, bounds, current_config, memory, envelope=envelope)
     applied = apply_bounded_adjustments(accepted, dry_run)
+    proposal_out = os.environ.get('EVOLUTION_PROPOSAL_OUT')
+    if envelope and proposal_out:
+        write_evolution_proposal([a for a in applied if 'error' not in a], Path(proposal_out))
     write_changelog(result, applied, rejected, clamping_notes, audit_data, dry_run)
 
     print(f"✅ Calibration run complete: {len(applied)} applied, {len(rejected)} rejected, {len(clamping_notes)} clamped"
