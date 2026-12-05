@@ -22,9 +22,28 @@ def test_evolution_workflow_runs_daily_and_on_demand():
     assert wf["permissions"] == {"contents": "write", "pull-requests": "write", "actions": "write"}
 
 
-def test_evolution_workflow_validates_before_committing():
-    text = (ROOT / ".github" / "workflows" / "evolution.yml").read_text()
-    assert text.index("evolution_policy.py evaluate") < text.index("python -m pytest") < text.index("git_push_retry.sh")
+def _ledger_commit_follows(steps, command):
+    """The step after `command` pushes the ledger to main whatever happened (audit X2/E4):
+    a merged change or revert without its row is never measured and holds no lock."""
+    i = next(i for i, s in enumerate(steps) if command in s.get("run", ""))
+    commit = steps[i + 1]
+    assert commit.get("if") == "always()", commit["name"]
+    run = commit["run"]
+    # HEAD back on main and nothing else staged, so only the ledger can reach main.
+    assert run.index("git checkout main") < run.index("git reset --quiet") < run.index("git add evolution/")
+    assert "git_push_retry.sh main" in run
+    return i + 1
+
+
+def test_evolution_workflow_commits_the_ledger_before_validation():
+    steps = _wf("evolution.yml")["jobs"]["evaluate"]["steps"]
+    commit = _ledger_commit_follows(steps, "evolution_policy.py evaluate")
+    assert not any("python -m pytest" in s.get("run", "") for s in steps[:commit])
+
+
+def test_calibration_job_commits_the_ledger_right_after_propose():
+    steps = _wf("weekly-maintenance.yml")["jobs"]["calibration"]["steps"]
+    _ledger_commit_follows(steps, "evolution_policy.py propose")
 
 
 def test_calibration_job_shares_the_evolution_lock_group():

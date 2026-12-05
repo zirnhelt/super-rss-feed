@@ -44,6 +44,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-lock.txt
 
+      # The ledger reaches main before anything else runs, even when `evaluate` fails
+      # (audit E4): a merged revert without its row is re-decided and goes stuck. A
+      # stuck revert makes `evaluate` exit 1, so the run goes red.
       - name: Evaluate measured changes
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -51,18 +54,27 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           python evolution_policy.py evaluate
-          git checkout main
-          python evolution_policy.py summary --days 7 >> "$GITHUB_STEP_SUMMARY"
 
-      # Bot pushes trigger no workflows, so tests.yml never sees this commit.
-      - name: Validate before committing
+      # HEAD back on main and nothing else staged: only the ledger can reach main.
+      - name: Commit the ledger and health record
+        if: always()
+        run: |
+          git checkout main
+          git reset --quiet
+          git add evolution/ledger.jsonl evolution/health.jsonl
+          if ! git diff --cached --quiet; then
+            git commit -m "Evolution ledger $(date -u +%F) [skip ci]"
+            bash .github/scripts/git_push_retry.sh main
+          fi
+
+      - name: Summary
+        if: always()
+        run: python evolution_policy.py summary --days 7 >> "$GITHUB_STEP_SUMMARY"
+
+      # Gates nothing now (the ledger is already on main); it only shows a red main.
+      # Bot pushes trigger no workflows, so tests.yml never sees the ledger commit.
+      - name: Check main is green
         run: |
           pip install -q pytest
           python config_loader.py
           env -u CURATOR_DATA_DIR python -m pytest tests/ -q
-
-      - name: Commit the ledger and health record
-        run: |
-          git add evolution/ledger.jsonl evolution/health.jsonl
-          git diff --cached --quiet || git commit -m "Evolution ledger $(date -u +%F) [skip ci]"
-          bash .github/scripts/git_push_retry.sh main
