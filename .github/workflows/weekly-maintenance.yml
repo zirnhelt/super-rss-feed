@@ -217,6 +217,10 @@ jobs:
 
   calibration:
     name: Calibration Agent
+    # Shares the evolution evaluator's group: one writer of evolution/ledger.jsonl at a time.
+    concurrency:
+      group: evolution
+      cancel-in-progress: false
     needs: [discovery, feed-health]
     if: always() && (github.event_name == 'schedule' || inputs.run_calibration)
     runs-on: ubuntu-latest

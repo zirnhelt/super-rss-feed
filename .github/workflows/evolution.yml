@@ -1,0 +1,68 @@
+name: Evolution policy
+
+# Daily evaluator for the evolution policy (docs/runbooks/evolution.md):
+# records yesterday's run health, then judges every auto-tune change still being
+# measured against its 7-day baseline: kept, reverted (live mode) or would_revert
+# (shadow mode). Proposals come from the weekly calibration job, which shares the
+# `evolution` concurrency group so the ledger has one writer at a time.
+#
+# GitHub cron, not the Worker: a late evaluation costs nothing. 17:47 UTC is after
+# the podcast's episode review and its grade have landed on the podcast's main.
+
+on:
+  schedule:
+    - cron: '47 17 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write   # dispatch tests.yml on a revert branch (GITHUB_TOKEN pushes trigger nothing)
+
+concurrency:
+  group: evolution
+  cancel-in-progress: false
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: main
+          fetch-depth: 0   # a revert needs the change's merge commit
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-lock.txt
+
+      - name: Evaluate measured changes
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          python evolution_policy.py evaluate
+          git checkout main
+          python evolution_policy.py summary --days 7 >> "$GITHUB_STEP_SUMMARY"
+
+      # Bot pushes trigger no workflows, so tests.yml never sees this commit.
+      - name: Validate before committing
+        run: |
+          pip install -q pytest
+          python config_loader.py
+          env -u CURATOR_DATA_DIR python -m pytest tests/ -q
+
+      - name: Commit the ledger and health record
+        run: |
+          git add evolution/ledger.jsonl evolution/health.jsonl
+          git diff --cached --quiet || git commit -m "Evolution ledger $(date -u +%F) [skip ci]"
+          bash .github/scripts/git_push_retry.sh main

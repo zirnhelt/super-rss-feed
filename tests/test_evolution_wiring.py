@@ -1,0 +1,60 @@
+"""The evolution policy's wiring: workflow, shared lock group, CLAUDE.md, hooks."""
+import re
+import sys
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+
+def _wf(name):
+    return yaml.safe_load((ROOT / ".github" / "workflows" / name).read_text())
+
+
+def test_evolution_workflow_runs_daily_and_on_demand():
+    wf = _wf("evolution.yml")
+    on = wf[True] if True in wf else wf["on"]
+    assert "workflow_dispatch" in on
+    assert on["schedule"][0]["cron"] == "47 17 * * *"
+    assert wf["concurrency"]["group"] == "evolution"
+    assert wf["permissions"] == {"contents": "write", "pull-requests": "write", "actions": "write"}
+
+
+def test_evolution_workflow_validates_before_committing():
+    text = (ROOT / ".github" / "workflows" / "evolution.yml").read_text()
+    assert text.index("evolution_policy.py evaluate") < text.index("python -m pytest") < text.index("git_push_retry.sh")
+
+
+def test_calibration_job_shares_the_evolution_lock_group():
+    job = _wf("weekly-maintenance.yml")["jobs"]["calibration"]
+    assert job["concurrency"]["group"] == "evolution"
+
+
+def test_claude_md_states_policy():
+    text = (ROOT / "CLAUDE.md").read_text()
+    assert "## Evolution policy" in text
+    for phrase in ("evolution/tunables.yaml", "$35/month", "evolution/ledger.jsonl", "shadow",
+                   "never auto-merged", "feedback trainer", "roadmap fixer"):
+        assert phrase in text, phrase
+
+
+def test_claude_md_never_line_moves_weights_to_the_envelope():
+    text = (ROOT / "CLAUDE.md").read_text()
+    assert re.search(r"calibration_bounds\.json.*weights live in `evolution/tunables\.yaml`", text)
+
+
+def test_guard_treats_evolution_records_as_state():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("guard", ROOT / ".claude" / "hooks" / "guard.py")
+    guard = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(guard)
+    for path in ("evolution/ledger.jsonl", "evolution/health.jsonl"):
+        assert any(re.search(p, path) for p in guard.STATE_PATTERNS), path
+
+
+def test_runbook_tells_the_producer_how_to_go_live():
+    text = (ROOT / "docs" / "runbooks" / "evolution.md").read_text()
+    for phrase in ("ruleset", "bypass", "mode: live", "pytest"):
+        assert phrase in text, phrase
