@@ -12,3 +12,5 @@ requests==2.34.2
 beautifulsoup4==4.15.0
 cohere>=7.2.0,<8.0.0
 tzdata==2026.4
+# evolution/evolve.py reads evolution/tunables.yaml (already in the lock as a transitive pin).
+PyYAML==6.0.3
