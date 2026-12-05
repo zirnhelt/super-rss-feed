@@ -59,12 +59,11 @@ SIBLING_LEDGER_URL = (
 
 PROTECTED: tuple[str, ...] = (
     "evolution/*", ".github/*", "requirements*", "CLAUDE.md", ".claude/*", "docs/*",
-    "*.py",
-    "config/news_interests.txt", "config/standing_preferences.txt", "config/quality_charter.txt",
-    "config/feedback_examples.txt", "config/categories.json", "config/category_rules.json",
-    "config/filters.json", "config/source_preferences.json", "config/system.json",
-    "config/topic_queries.json", "config/calibration_bounds.json",
-    "proposals/*", "feedback/*", "reports/*", "webapp/*", "review.html",
+    "*.py", "config/standing_*", "config/*interests*", "config/quality_charter*",
+    "config/feedback_*", "config/categor*", "config/filters*", "config/source_preferences*",
+    "config/system*", "config/topic_queries*", "config/calibration_*", "config/examples/*",
+    "calibration_memory/*", "proposals/*", "feedback/*", "reports/*", "webapp/*", "tools/*",
+    "review.html", "curated-feeds.opml",
 )
 
 
@@ -594,36 +593,62 @@ def legal_moves(tunables: list[dict], current: dict[str, Any], events: list[dict
 
 _LOG_DAY = re.compile(r"^## (\d{4}-\d{2}-\d{2}) \(\w+\)\s*$")
 _LOG_WEEK = re.compile(r"^## Week of (\d{4}-\d{2}-\d{2})(?:\D+(\d{4}-\d{2}-\d{2}))?")
-_LOG_COST = re.compile(r"est\. cost \$([\d.]+)")
+_LOG_RUN_TIME = re.compile(r"\((\d{1,2}):(\d{2}) ([AP]M) Pacific\)")
+_LOG_COST = re.compile(r"est\. cost \$(\d+(?:\.\d+)?)")
+
+
+def _next_day(d: str) -> str:
+    return (date.fromisoformat(d) + timedelta(days=1)).isoformat()
+
+
+def _run_night(pacific_day: str, header: str) -> str:
+    """UTC date (the night key, = the episode the run feeds) of a "#### ... (H:MM PM Pacific)" run."""
+    found = _LOG_RUN_TIME.findall(header)
+    if not found:
+        return _next_day(pacific_day)  # no time: assume the evening run, like a time-less fold
+    hh, mm, ampm = found[-1]
+    hour = int(hh) % 12 + (12 if ampm == "PM" else 0)
+    local = datetime.combine(date.fromisoformat(pacific_day), datetime.min.time(),
+                             tzinfo=PACIFIC).replace(hour=hour, minute=int(mm))
+    return local.astimezone(timezone.utc).date().isoformat()
 
 
 def feed_log_spans(text: str) -> list[tuple[str, str, float | None]]:
-    """(first date, last date, summed est. cost or None) per FEED_LOG.md section.
+    """(first night, last night, summed est. cost or None), nights as UTC dates.
 
-    Day sections ("## 2026-12-03 (Thursday)") and the weekly folds of older days
-    ("## Week of A–B") both carry `est. cost $X` lines; every line under a heading
-    belongs to that heading's dates.
+    FEED_LOG.md headings are Pacific dates. Each "#### ... (H:MM PM Pacific)" run under
+    a day heading is its own span, converted to UTC (the nightly 10 PM run is the next
+    UTC date, the episode it feeds). The weekly folds of older days carry no times, so
+    their dates shift by one day, as the evening run's would.
     """
     spans: list[list] = []
     cur: list | None = None
+    day: str | None = None
     for line in text.splitlines():
         m = _LOG_DAY.match(line)
         w = None if m else _LOG_WEEK.match(line)
-        if m or w:
-            first = (m or w).group(1)
-            last = first if m else (w.group(2) or first)
-            cur = [first, last, None]
+        if m:
+            day = m.group(1)
+            cur = [_next_day(day), _next_day(day), None]
+            spans.append(cur)
+        elif w:
+            day = None
+            cur = [_next_day(w.group(1)), _next_day(w.group(2) or w.group(1)), None]
             spans.append(cur)
         elif line.startswith("## "):
-            cur = None
+            cur = day = None
+        elif day is not None and line.startswith("####"):
+            night = _run_night(day, line)
+            cur = [night, night, None]
+            spans.append(cur)
         elif cur is not None:
             for c in _LOG_COST.findall(line):
-                cur[2] = (cur[2] or 0.0) + float(c.rstrip("."))
+                cur[2] = (cur[2] or 0.0) + float(c)
     return [tuple(s) for s in spans]  # type: ignore[misc]
 
 
 def feed_night_costs(spans: list[tuple[str, str, float | None]]) -> dict[str, float]:
-    """Cost per Pacific date; a multi-day weekly fold cannot be pinned to one night."""
+    """Cost per night (UTC date); a multi-day weekly fold cannot be pinned to one night."""
     out: dict[str, float] = {}
     for first, last, cost in spans:
         if first == last and cost is not None:
@@ -645,18 +670,25 @@ def _ts(value: Any) -> datetime | None:
     return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
 
 
-def runs_index(runs: list[dict], spans: list[tuple[str, str, float | None]]) -> list[dict]:
-    """Review-index rows (the podcast's shape) from generate-feed.yml runs, by Pacific date.
+_RUN_FAILED = ("failure", "timed_out", "startup_failure")
+_RUN_IGNORED = ("cancelled", "skipped")  # superseded in the shared concurrency group: no verdict
 
-    A date with no run, or whose last run is not `success`, is failed (summary level
-    "bad", which nights_from reads). repair_minutes runs from the first failed run to
-    the end of the first later success that date.
+
+def runs_index(runs: list[dict], spans: list[tuple[str, str, float | None]]) -> list[dict]:
+    """Review-index rows (the podcast's shape) from generate-feed.yml runs, by UTC date.
+
+    The UTC date is the one the workflow's own coverage check uses and the episode the
+    run feeds: the 06:00 primary, 07:00 backup and 10:00 backstop are one night. A date
+    with no run, or whose last run (cancelled/skipped ignored) is not `success`, is failed
+    (summary level "bad", which nights_from reads). repair_minutes follows the podcast's
+    episode_review.repair_minutes: 0.0 when the first verdict was a success, minutes from
+    the first failure to the end of the first success after it, None when nothing succeeded.
     """
     by_day: dict[str, list[tuple[datetime, dict]]] = {}
     for r in runs:
         start = _ts(r.get("created_at")) if isinstance(r, dict) else None
         if start is not None:
-            by_day.setdefault(start.astimezone(PACIFIC).date().isoformat(), []).append((start, r))
+            by_day.setdefault(start.astimezone(timezone.utc).date().isoformat(), []).append((start, r))
     if not by_day:
         return []
     costs = feed_night_costs(spans)
@@ -664,19 +696,48 @@ def runs_index(runs: list[dict], spans: list[tuple[str, str, float | None]]) -> 
     day, last = date.fromisoformat(min(by_day)), date.fromisoformat(max(by_day))
     while day <= last:
         d = day.isoformat()
-        rows = sorted(by_day.get(d, []), key=lambda x: x[0])
+        rows = [x for x in sorted(by_day.get(d, []), key=lambda x: x[0])
+                if x[1].get("conclusion") not in _RUN_IGNORED]
         failed = not rows or rows[-1][1].get("conclusion") != "success"
-        repair = None
-        bad = next((x for x in rows if x[1].get("conclusion") not in ("success", None)), None)
-        if bad is not None:
-            fix = next((x for x in rows if x[0] > bad[0] and x[1].get("conclusion") == "success"), None)
-            if fix is not None:
-                end = _ts(fix[1].get("updated_at")) or fix[0]
-                repair = round((end - bad[0]).total_seconds() / 60, 1)
+        win = next((x for x in rows if x[1].get("conclusion") == "success"), None)
+        fail = next((x for x in rows if x[1].get("conclusion") in _RUN_FAILED), None)
+        repair: float | None = None
+        if win is not None:
+            if fail is None or fail[0] >= win[0]:
+                repair = 0.0
+            else:
+                end = _ts(win[1].get("updated_at")) or win[0]
+                repair = round((end - fail[0]).total_seconds() / 60, 1)
         out.append({"date": d, "failed": failed, "summary": {"level": "bad" if failed else "ok"},
                     "metrics": {"cost_usd": costs.get(d), "repair_minutes": repair}})
         day += timedelta(days=1)
     return out
+
+
+COST_MIN_ROWS = 7
+
+
+def index_cost_30d(index: list[dict], today: date) -> float | None:
+    """metrics.cost_usd over the last 30 days of a review index.
+
+    A row without a cost is imputed at the mean of the rows that carry one (a $0 row
+    would understate spend). None when fewer than 7 rows carry a cost or any cost is
+    not a finite number: the caller then counts the unknown figure.
+    """
+    floor = (today - timedelta(days=30)).isoformat()
+    rows = [e for e in index if isinstance(e, dict) and str(e.get("date", "")) > floor]
+    costs: list[float] = []
+    for e in rows:
+        metrics = e.get("metrics")
+        v = metrics.get("cost_usd") if isinstance(metrics, dict) else None
+        if v is None:
+            continue
+        if not (_is_num(v) and math.isfinite(v)):
+            return None
+        costs.append(float(v))
+    if len(costs) < COST_MIN_ROWS:
+        return None
+    return sum(costs) + statistics.mean(costs) * (len(rows) - len(costs))
 
 
 def trailing_spend(feed_spans: list[tuple[str, str, float | None]] | None,
@@ -782,7 +843,7 @@ def _read_index(root: Path, runs_json: Path | None) -> list[dict] | None:
         runs = runs.get("workflow_runs")
     if not isinstance(runs, list):
         return None
-    return runs_index(runs, _feed_log_spans(root) or [])
+    return runs_index(runs, _feed_log_spans(root) or []) or None  # no dated runs = no data
 
 
 def _read_grades() -> list[dict] | None:
@@ -797,7 +858,7 @@ def _read_grades() -> list[dict] | None:
 
 
 def _podcast_cost_30d(today: date) -> float | None:
-    """The podcast's last 30 days of metrics.cost_usd; None on any doubt."""
+    """The podcast's last 30 days of metrics.cost_usd (index_cost_30d); None on any doubt."""
     text = fetch_text(PODCAST_INDEX_URL)
     if not text:
         return None
@@ -805,20 +866,7 @@ def _podcast_cost_30d(today: date) -> float | None:
         index = json.loads(text)
     except ValueError:
         return None
-    if not isinstance(index, list):
-        return None
-    floor = (today - timedelta(days=30)).isoformat()
-    total = 0.0
-    for e in index:
-        if not isinstance(e, dict) or str(e.get("date", "")) <= floor:
-            continue
-        v = (e.get("metrics") or {}).get("cost_usd")
-        if v is None:
-            continue
-        if not (_is_num(v) and math.isfinite(v)):
-            return None
-        total += float(v)
-    return total
+    return index_cost_30d(index, today) if isinstance(index, list) else None
 
 
 def _first_index_date(index: list[dict]) -> str | None:
@@ -1014,9 +1062,8 @@ def evaluate_cmd(mode: str, root: Path, today: date | None = None,
     yesterday = today - timedelta(days=1)  # never today: its episode may not be graded yet
     index, grades = _read_index(root, runs_json), _read_grades()
     if index is None or grades is None:
-        # Fail closed and write nothing: no keep, no revert, no noise row without data.
         print("no data: runs or grades unreadable", file=sys.stderr)
-        print("OK")
+        print(_no_data_close(root, yesterday))
         return 0
     ledger = _ledger_path(root)
     events = _read_own_ledger(root)
@@ -1058,6 +1105,30 @@ def evaluate_cmd(mode: str, root: Path, today: date | None = None,
         _noise_row(root, ledger, index, grades, today)
     print(last_line)
     return 0
+
+
+def _no_data_close(root: Path, yesterday: date) -> str:
+    """Without runs or grades: never a keep or a noise row, but a live change cannot hold
+    the lock forever. Past INCONCLUSIVE_DAYS it closes as it would with no graded nights:
+    merged -> reverted (inconclusive), shadow -> shadow-closed (would_revert)."""
+    live = live_change(_read_own_ledger(root))
+    eff = (live or {}).get("effective_from")
+    if live is None or not eff or not live.get("change_id"):
+        return "OK"
+    try:
+        days = (yesterday - date.fromisoformat(eff)).days + 1
+    except ValueError:
+        return "OK"
+    if days < INCONCLUSIVE_DAYS:
+        return "OK"
+    common = {"change_id": live["change_id"], "repo": "feed", "tunable": live.get("tunable"),
+              "old": live.get("old"), "new": live.get("new"), "sha": live.get("sha"),
+              "effective_from": eff, "reason": "no data"}
+    if live.get("event") == "merged":
+        append_event(_ledger_path(root), {**common, "event": "reverted", "outcome": "inconclusive"})
+        return f"REVERT {live['change_id']} {live.get('sha')}"
+    append_event(_ledger_path(root), {**common, "event": "shadow-closed", "outcome": "would_revert"})
+    return "OK"
 
 
 def _evaluated_once(ledger: Path, events: list[dict], today: date, common: dict,

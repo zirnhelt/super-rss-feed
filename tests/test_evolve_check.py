@@ -178,11 +178,13 @@ def test_non_numeric_and_bool_rejected(tun: list[dict]) -> None:
     "config/category_rules.json", "config/filters.json", "config/source_preferences.json",
     "config/system.json", "config/topic_queries.json", "config/calibration_bounds.json",
     "proposals/queue.json", "feedback/ratings.json", "reports/x.md", "webapp/app.js",
-    "review.html",
+    "review.html", "calibration_memory/notes.json", "config/examples/news_interests.txt",
+    "tools/filter_priority_review.md", "curated-feeds.opml", "config/feedback_ledger.json",
+    "config/category_new.json", "config/calibration_bounds_v2.json",
 ])
 def test_protected_path_rejected(tun: list[dict], path: str) -> None:
     r = check_change({path: ("a", "b")}, tun, [], Spend(0.0), TODAY)
-    assert not r.ok
+    assert not r.ok and any("protected" in x for x in r.reasons)
 
 
 def test_protected_alongside_valid_change_rejected(tun: list[dict]) -> None:
@@ -264,3 +266,12 @@ def test_tunables_file_loaded_lazily(tmp_path: Path) -> None:
         load_tunables(tmp_path / "absent.yaml")
     assert evolve.TUNABLES_FILE.name == "tunables.yaml"
     assert isinstance(CheckResult(True, []), CheckResult)
+
+
+@pytest.mark.parametrize("path", [
+    "config/limits.json", "config/podcast_schedule.json", "config/feed_slots.json",
+    "config/scoring_weights.json", "config/scoring_modifiers.json", "feeds.opml",
+])
+def test_tunable_files_not_protected(path: str) -> None:
+    import fnmatch
+    assert not any(fnmatch.fnmatch(path, g) for g in evolve.PROTECTED)

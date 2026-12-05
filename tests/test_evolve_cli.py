@@ -32,10 +32,10 @@ def _days(first: str, last: str):
         d += timedelta(days=1)
 
 
-def run_at(d: date, hh: int = 22, mm: int = 0, conclusion: str = "success",
+def run_at(d: date, hh: int = 6, mm: int = 0, conclusion: str = "success",
            minutes: int = 20) -> dict:
-    """One generate-feed.yml run row as `gh api` gives it, started at hh:mm Pacific."""
-    start = datetime.combine(d, time(hh, mm), tzinfo=ev.PACIFIC).astimezone(timezone.utc)
+    """One generate-feed.yml run row as `gh api` gives it, started at hh:mm UTC on d."""
+    start = datetime.combine(d, time(hh, mm), tzinfo=timezone.utc)
     end = start + timedelta(minutes=minutes)
     return {"created_at": start.strftime("%Y-%m-%dT%H:%M:%SZ"), "conclusion": conclusion,
             "updated_at": end.strftime("%Y-%m-%dT%H:%M:%SZ")}
@@ -46,8 +46,10 @@ def make_runs(first: str = "2026-11-01", last: str = "2026-12-04") -> list[dict]
 
 
 def make_feed_log(first: str = "2026-11-01", last: str = "2026-12-04", cost: float = 0.5) -> str:
+    """Nights first..last (UTC dates): each logged under the Pacific evening before."""
     parts = ["# Feed Generation Log\n\n_Auto-updated._\n\n"]
     for d in sorted(_days(first, last), reverse=True):
+        d -= timedelta(days=1)  # 10:14 PM Pacific on d-1 is 06:14 UTC on d
         parts.append(f"## {d.isoformat()} ({d.strftime('%A')})\n\n"
                      "#### 🔧 Manual Run (10:14 PM Pacific)\n"
                      f"- API calls: Claude:82 · 938,204 Claude tokens · est. cost ${cost:.4f}\n\n\n---\n\n")
@@ -196,7 +198,7 @@ def test_trailing_spend_unknown_podcast_uses_25():
 
 def test_podcast_cost_30d_reads_index_and_fails_to_none(net):
     assert ev._podcast_cost_30d(TODAY) == pytest.approx(29 * 0.5)  # dates after 11-05
-    for bad in (None, "", "{not json", json.dumps({"a": 1}),
+    for bad in (None, "", "{not json", json.dumps({"a": 1}), json.dumps([]),
                 json.dumps([{"date": "2026-12-01", "metrics": {"cost_usd": "x"}}])):
         net.text[ev.PODCAST_INDEX_URL] = bad
         assert ev._podcast_cost_30d(TODAY) is None
@@ -502,52 +504,73 @@ def test_summary_counts_real_inconclusive_noise_row(repo, capsys):
 
 # --- Feed adapters: generate-feed.yml runs and FEED_LOG.md -> synthetic review index ---
 
-def test_feed_log_spans_attribute_cost_by_heading():
+def test_feed_log_spans_attribute_cost_to_utc_night():
     text = (
         "# Feed Generation Log\n\n"
         "## 2026-12-03 (Thursday)\n\n#### 🔧 Manual Run (10:14 PM Pacific)\n"
         "- API calls: Claude:82 · est. cost $0.2000\n\n#### 🔧 Manual Run (11:30 PM Pacific)\n"
-        "- API calls: Claude:10 · est. cost $0.0500\n\n---\n\n"
+        "- API calls: Claude:10 · est. cost $0.0500\n\n"
+        "#### 🌅 4:30 AM Pacific (4:31 AM Pacific)\n- API calls: Claude:5 · est. cost $0.0100\n\n---\n\n"
         "## 2026-12-02 (Wednesday)\n\n#### 🔧 Manual Run (10:16 PM Pacific)\n"
         "- Fetched **2020**\n\n---\n\n"
-        "## Week of 2026-11-25–2026-11-25\n- 1 runs\n- API calls: Claude:82 · est. cost $0.1926\n\n---\n\n"
+        "## Week of 2026-11-25–2026-11-25\n- 1 runs\n- API calls: Claude:82 · est. cost $0.1926.\n\n---\n\n"
         "## Week of 2026-11-10–2026-11-16\n- 7 runs\n- API calls: Claude:500 · est. cost $1.4000\n"
     )
     spans = ev.feed_log_spans(text)
-    assert spans == [("2026-12-03", "2026-12-03", pytest.approx(0.25)),
-                     ("2026-12-02", "2026-12-02", None),
-                     ("2026-11-25", "2026-11-25", pytest.approx(0.1926)),
-                     ("2026-11-10", "2026-11-16", pytest.approx(1.4))]
+    # evening Pacific runs are the next UTC night (the episode they feed); 4:31 AM stays on 12-03
     costs = ev.feed_night_costs(spans)
-    # a multi-day week cannot be pinned to one night; a day with no cost line is unknown
-    assert costs == {"2026-12-03": pytest.approx(0.25), "2026-11-25": pytest.approx(0.1926)}
-    # but the 30-day spend counts every span that ends inside the window
-    assert ev.feed_cost_30d(spans, date(2026, 12, 5)) == pytest.approx(0.25 + 0.1926 + 1.4)
-    assert ev.feed_cost_30d(spans, date(2026, 12, 20)) == pytest.approx(0.25 + 0.1926)
+    assert costs == {"2026-12-04": pytest.approx(0.25), "2026-12-03": pytest.approx(0.01),
+                     "2026-11-26": pytest.approx(0.1926)}  # time-less fold: +1 day
+    assert ("2026-11-11", "2026-11-17", pytest.approx(1.4)) in spans  # multi-day fold shifted too
+    assert ev.feed_cost_30d(spans, date(2026, 12, 5)) == pytest.approx(0.26 + 0.1926 + 1.4)
+    assert ev.feed_cost_30d(spans, date(2026, 12, 20)) == pytest.approx(0.26 + 0.1926)
 
 
-def test_runs_index_failed_nights_and_repair_minutes():
+def test_feed_log_cost_regex_needs_digits():
+    spans = ev.feed_log_spans("## 2026-12-03 (Thursday)\n#### Run (10:00 PM Pacific)\n"
+                              "- est. cost $.\n- est. cost $0.30.\n")
+    assert ev.feed_night_costs(spans) == {"2026-12-04": pytest.approx(0.30)}
+
+
+def test_runs_index_dates_by_utc_and_repairs():
     d = date(2026, 12, 1)
     runs = [
         run_at(d),                                               # 12-01 clean
-        run_at(d + timedelta(days=1), 22, 0, "failure"),         # 12-02 failed, fixed 22:50
-        run_at(d + timedelta(days=1), 22, 40, "success", minutes=10),
-        run_at(d + timedelta(days=2), 2, 0, "success"),          # 12-03 backstop ok ...
-        run_at(d + timedelta(days=2), 22, 0, "failure"),         # ... but the last run failed
+        run_at(d + timedelta(days=1), 6, 0, "failure"),          # 12-02 primary fails ...
+        run_at(d + timedelta(days=1), 7, 0, "success"),          # ... 07:00 rung repairs it
+        run_at(d + timedelta(days=2), 6, 0, "failure"),          # 12-03 fails, backstop too
+        run_at(d + timedelta(days=2), 10, 0, "failure"),
         # 12-04: no run at all
-        run_at(d + timedelta(days=4)),                           # 12-05 clean
+        run_at(d + timedelta(days=4), 6, 0, "cancelled"),        # 12-05 superseded, then ok
+        run_at(d + timedelta(days=4), 6, 5, "success"),
     ]
     spans = [("2026-12-01", "2026-12-01", 0.2), ("2026-12-02", "2026-12-02", 0.3)]
     idx = {e["date"]: e for e in ev.runs_index(runs, spans)}
     assert sorted(idx) == ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05"]
     assert [idx[k]["failed"] for k in sorted(idx)] == [False, False, True, True, False]
-    assert idx["2026-12-02"]["metrics"] == {"cost_usd": 0.3, "repair_minutes": 50.0}
-    assert idx["2026-12-01"]["metrics"] == {"cost_usd": 0.2, "repair_minutes": None}
+    assert idx["2026-12-02"]["metrics"] == {"cost_usd": 0.3, "repair_minutes": 80.0}
+    assert idx["2026-12-01"]["metrics"] == {"cost_usd": 0.2, "repair_minutes": 0.0}  # clean
     assert idx["2026-12-03"]["metrics"]["repair_minutes"] is None  # never repaired
-    # nights_from (unchanged from the podcast) reads the same rows
+    assert idx["2026-12-04"]["metrics"]["repair_minutes"] is None
+    assert idx["2026-12-05"]["metrics"]["repair_minutes"] == 0.0  # a cancel is not a failure
     nights = ev.nights_from([], ev.runs_index(runs, spans), "2026-12-01", "2026-12-06")
     assert [n.failed for n in nights] == [False, False, True, True, False, True]
-    assert nights[1].repair_minutes == 50.0 and nights[0].cost_usd == 0.2
+    assert nights[1].repair_minutes == 80.0 and nights[0].cost_usd == 0.2
+
+
+def test_backstop_repair_is_same_night():
+    # PDT: the 06:00 UTC primary fails, the 10:00 UTC backstop succeeds: one night, repaired.
+    d = date(2026, 7, 10)
+    idx = ev.runs_index([run_at(d, 6, 0, "failure"), run_at(d, 10, 0, "success", minutes=30)], [])
+    assert len(idx) == 1 and idx[0]["date"] == "2026-07-10" and not idx[0]["failed"]
+    assert idx[0]["metrics"]["repair_minutes"] == 270.0
+
+
+def test_clean_nights_feed_the_repair_baseline(repo):
+    idx = ev._read_index(repo, runs_path(repo))
+    grades = ev._read_grades()
+    b = ev._baseline_for(idx, grades, "2026-11-20", "2026-11-19")
+    assert b is not None and b.repair_median == 0.0
 
 
 def test_runs_index_accepts_gh_api_envelope(repo):
@@ -559,6 +582,9 @@ def test_runs_index_accepts_gh_api_envelope(repo):
 def test_read_index_unavailable_is_none(repo):
     assert ev._read_index(repo, None) is None
     assert ev._read_index(repo, repo / "nope.json") is None
+    for empty in ([], {"workflow_runs": []}, [{"created_at": "garbage"}]):
+        runs_path(repo).write_text(json.dumps(empty))
+        assert ev._read_index(repo, runs_path(repo)) is None
     runs_path(repo).write_text("{broken")
     assert ev._read_index(repo, runs_path(repo)) is None
 
@@ -568,7 +594,7 @@ def _tree(repo: Path) -> str:
 
 
 def test_evaluate_without_runs_json_writes_nothing(repo, capsys):
-    _merged_row(repo, eff="2026-11-20")
+    _merged_row(repo, eff="2026-11-28")
     before = (repo / "evolution" / "ledger.jsonl").read_text()
     assert ev.evaluate_cmd("live", repo, today=TODAY, runs_json=None) == 0
     assert ev.evaluate_cmd("shadow", repo, today=TODAY, runs_json=None) == 0
@@ -576,8 +602,34 @@ def test_evaluate_without_runs_json_writes_nothing(repo, capsys):
     assert capsys.readouterr().out.strip().splitlines()[-1] == "OK"
 
 
+def test_no_data_reverts_merged_change_after_inconclusive_days(repo, net, capsys):
+    _merged_row(repo, eff="2026-11-27")  # day 8 by yesterday: not yet
+    net.text[ev.GRADES_URL] = None
+    before = (repo / "evolution" / "ledger.jsonl").read_text()
+    ev.evaluate_cmd("live", repo, today=TODAY, runs_json=runs_path(repo))
+    assert (repo / "evolution" / "ledger.jsonl").read_text() == before
+    assert capsys.readouterr().out.strip().splitlines()[-1] == "OK"
+    ev.evaluate_cmd("shadow", repo, today=date(2026, 12, 7), runs_json=None)  # day 10
+    row = ledger(repo)[-1]
+    assert row["event"] == "reverted" and row["outcome"] == "inconclusive"
+    assert row["reason"] == "no data" and row["repo"] == "feed"
+    assert capsys.readouterr().out.strip().splitlines()[-1] == "REVERT retries-x deadbeef"
+    assert ev.live_change(ledger(repo)) is None
+    assert not any(r["change_id"].startswith("noise-") for r in ledger(repo))
+
+
+def test_no_data_closes_stale_shadow_change(repo, net, capsys):
+    _merged_row(repo, eff="2026-11-20", event="shadow")
+    net.text[ev.GRADES_URL] = None
+    ev.evaluate_cmd("shadow", repo, today=TODAY, runs_json=runs_path(repo))
+    row = ledger(repo)[-1]
+    assert row["event"] == "shadow-closed" and row["outcome"] == "would_revert"
+    assert row["reason"] == "no data"
+    assert capsys.readouterr().out.strip().splitlines()[-1] == "OK"
+
+
 def test_evaluate_with_unreadable_grades_writes_nothing(repo, net, capsys):
-    _merged_row(repo, eff="2026-11-20")
+    _merged_row(repo, eff="2026-11-28")  # day 7: short of the no-data revert
     before = (repo / "evolution" / "ledger.jsonl").read_text()
     for bad in (None, "", "{broken"):
         net.text[ev.GRADES_URL] = bad
@@ -620,3 +672,24 @@ def test_main_passes_runs_json(repo, monkeypatch, capsys):
     assert ledger(repo)[-1]["change_id"] == "noise-2026-12-05"
     assert ev.main(["summary", "--runs-json", str(runs_path(repo))], root=repo) == 0
     assert "Evolution summary" in capsys.readouterr().out
+
+
+def test_podcast_cost_imputes_missing_rows(net):
+    idx = make_podcast_index("2026-11-20", "2026-12-04", cost=1.0)  # 15 rows in window
+    for e in idx[:5]:
+        del e["metrics"]["cost_usd"]
+    net.text[ev.PODCAST_INDEX_URL] = json.dumps(idx)
+    assert ev._podcast_cost_30d(TODAY) == pytest.approx(15.0)  # 10 carried + 5 imputed at 1.0
+    for e in idx[:9]:
+        e["metrics"].pop("cost_usd", None)
+    net.text[ev.PODCAST_INDEX_URL] = json.dumps(idx)
+    assert ev._podcast_cost_30d(TODAY) is None  # 6 carrying rows < 7
+    assert ev.trailing_spend([], ev._podcast_cost_30d(TODAY), TODAY) == ev.UNKNOWN_PODCAST_COST_USD
+
+
+def test_index_cost_30d_shared_rule():
+    idx = make_podcast_index("2026-11-28", "2026-12-04", cost=2.0)  # exactly 7
+    assert ev.index_cost_30d(idx, TODAY) == pytest.approx(14.0)
+    idx.append({"date": "2026-11-27", "metrics": {}})
+    assert ev.index_cost_30d(idx, TODAY) == pytest.approx(16.0)
+    assert ev.index_cost_30d(idx[1:-1], TODAY) is None
