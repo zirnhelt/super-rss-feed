@@ -237,7 +237,7 @@
   - Concurrency group `evolution`. Permissions: `contents: write`, `pull-requests: write`, `actions: write`.
   - Steps: checkout `main`, Python 3.11, install the lock, `python evolution_policy.py evaluate`, validate (`config_loader.py` + pytest), commit `evolution/` via `git_push_retry.sh`.
 - **`docs/runbooks/evolution.md`**, three sections:
-  - Producer steps: a repository ruleset on `main` requiring the `pytest` check for pull requests, with **GitHub Actions in the bypass list**, tried first on a scratch branch rule.
+  - Producer steps: a repository ruleset on `main` requiring the `pytest` check for pull requests, with **GitHub Actions in the bypass list**, tried first on a scratch branch rule. *(Superseded 2026-12-05: not possible on a personal account; see `docs/runbooks/evolution.md`.)*
   - How to flip `mode: live`.
   - How to read the ledger.
 - **CLAUDE.md:**

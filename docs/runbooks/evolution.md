@@ -6,12 +6,11 @@ Design: [`docs/superpowers/specs/2026-12-04-evolution-policy-design.md`](../supe
 
 Repo settings are yours, not a bot's or a session's.
 
-1. **Branch ruleset on `main`, in both repos** (Settings → Rules → Rulesets → New branch ruleset):
-   - Target: the default branch.
-   - Rule: **Require status checks to pass**, with check `pytest`.
-   - **Bypass list: add the GitHub Actions app ("Repository admin" role alone is not enough).** The nightly cache commits, the weekly jobs, the podcast's state commits and this ledger all push straight to `main`; a ruleset without that bypass stops every one of them, which is the first priority (reliability) broken.
-   - Try it first with the ruleset's enforcement set to **Evaluate**, then read the rule insights after one nightly: a bot push listed as "would have been blocked" means the bypass is wrong. Switch to **Active** only when the insights are clean.
-   - If the bypass can't be made to work, leave the ruleset off. The job-side gate still holds: `evolution_policy.py` merges only when `pytest` is green on the exact head SHA, and refuses drafts, unlabelled PRs and moved heads.
+1. **Branch ruleset on `main`, in both repos: optional, and not available on personal-account repos today.** Both repos sit under a personal account (checked 2026-12-05 in Settings → Rules → Rulesets → New branch ruleset), where two things this runbook first assumed do not exist:
+   - **Enforcement has only Active and Disabled.** "Evaluate" (dry run with rule insights) needs GitHub Enterprise, so a ruleset cannot be trialled before it bites.
+   - **The bypass list does not offer the GitHub Actions app.** The nightly cache commits, the weekly jobs, the podcast's state commits and this ledger all push straight to `main` as that app; an Active ruleset requiring `pytest` would stop every one of them, which is the first priority (reliability) broken. The "Repository admin" role does not cover those pushes.
+   - **So: leave no ruleset in place** (none exists in either repo). The job-side gate is the control: `evolution_policy.py` merges only when `pytest` is green on the exact head SHA, and refuses drafts, unlabelled PRs and moved heads. What is lost is GitHub-side enforcement on human PRs.
+   - **To get a real ruleset**, move the repos into a GitHub organization, where Actions can be a bypass actor. That moves the Pages URL the podcast reads its feeds from, plus secrets, the Cloudflare Worker config, cross-repo references and the `curator-data` token scopes, so treat it as its own project. If you do it, add `pytest` as the required check, add the Actions app to the bypass list, enable it on a test branch rule first, and confirm one bot push lands before targeting the default branch.
 2. Labels are created on first live use (`auto-tune`, `auto-tune-revert`, `auto-tune-proposal`, `cross-repo-proposal`).
 
 ## Shadow week → live
