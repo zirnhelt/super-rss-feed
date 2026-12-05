@@ -13,8 +13,160 @@
   "language": "en",
   "items": [
     {
+      "id": "https://jakubnowosad.com/posts/2026-12-06-predictiondomain-bp1/",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fjakubnowosad.com%2Fposts%2F2026-12-06-predictiondomain-bp1%2F&c=feed%3Ascience&d=2026-12-05&s=b077f362463d7b468ff04ef8b33c385a",
+      "title": "[Jakub Nowosad] A prediction-domain adaptive approach to spatial machine learning model evaluation",
+      "content_html": "<img src=\"https://www.google.com/s2/favicons?domain=jakubnowosad.com&amp;sz=128\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p>Spatial machine learning is used to predict phenomena at locations where we do not have observations. It uses information about the phenomenon at observed locations (the <em>outcome variable</em>) and relationships between the outcome and its <em>predictors</em> to make predictions at new locations.</p>\n<p>Spatial machine learning can be used for various purposes, including prediction and understanding spatial patterns or relationships between variables. Here, I focus on prediction: our goal is to create a continuous map of the phenomenon of interest based on information from observed locations.</p>\n<div class=\"callout callout-style-simple callout-note callout-titled\">\n<div class=\"callout-header d-flex align-content-center\">\n<div class=\"callout-icon-container\">\n<i class=\"callout-icon\"></i>\n</div>\n<div class=\"callout-title-container flex-fill\">\n<span class=\"screen-reader-only\">Note</span>References\n</div>\n</div>\n<div class=\"callout-body-container callout-body\">\n<p>This blog post summarizes the main ideas from our recent paper, <a href=\"https://doi.org/10.1002/ecog.08938\">Moving beyond spatial and random cross-validation in environmental modelling: a call for prediction-domain adaptive evaluation</a>.</p>\n<p>It also uses figures from my talk at the Machine Learning for Earth Observation (ML4EO) 2026 conference. You can find <a href=\"https://jakubnowosad.com/ml4eo2026/\">my slides</a> and <a href=\"https://youtu.be/swWqxLznbP4\">a recording of the talk</a> online.</p>\n</div>\n</div>\n<section class=\"level2\">\n<h2 class=\"anchored\">Evaluation</h2>\n<p>When making spatial machine learning predictions, our goal is often to create the most accurate map possible. This requires good measurements of the phenomenon, high-quality and well-selected predictors, and a model that captures the relationships between the phenomenon and its predictors. Even when we have all of these<sup>1</sup>, we still need one more thing: <strong>we need to know how much we can trust the predictions</strong>. That is the role of model evaluation.</p>\n<div class=\"quarto-figure quarto-figure-center\">\n<figure class=\"figure\">\n<p><img class=\"img-fluid figure-img\" src=\"https://jakubnowosad.com/posts/2026-12-06-predictiondomain-bp1/fig1.png\"/></p>\n<figcaption>An example of sampling locations and the prediction domain</figcaption>\n</figure>\n</div>\n<p>Model evaluation needs to reflect the goal of the model. If we want to make predictions for a specific area (the <strong>prediction domain</strong>), then we need to evaluate performance in a way that represents that area.<sup>2</sup> An important aspect of model evaluation is that we usually have observations at only some locations, but want to assess performance across the whole prediction domain.</p>\n<div class=\"callout callout-style-simple callout-note callout-titled\">\n<div class=\"callout-header d-flex align-content-center\">\n<div class=\"callout-icon-container\">\n<i class=\"callout-icon\"></i>\n</div>\n<div class=\"callout-title-container flex-fill\">\n<span class=\"screen-reader-only\">Note</span>TL;DR\n</div>\n</div>\n<div class=\"callout-body-container callout-body\">\n<p>In (spatial) machine learning, it is easy to misestimate model performance when the validation data do not represent the conditions encountered across the prediction domain. Instead, we should evaluate the model in the context of its goal. Here, the goal is to make predictions for a specific area, and we want to know how well the model will perform there. To do this, we need to match the evaluation approach to our prediction goal and account for how the locations of our observations relate to the prediction domain.</p>\n</div>\n</div>\n</section>\n<section class=\"level2\">\n<h2 class=\"anchored\">Relationship between the prediction domain and the locations where we have observations</h2>\n<p>Let’s start with a fairly simple case: we have randomly distributed observations across the prediction domain and want to make predictions for the whole area. Instead of focusing only on the locations where we have observations, we can focus on the locations where we want to make predictions. In this case, we want to make predictions for many raster cells in the prediction domain.</p>\n<div class=\"quarto-figure quarto-figure-center\">\n<figure class=\"figure\">\n<p><img class=\"img-fluid figure-img\" src=\"https://jakubnowosad.com/posts/2026-12-06-predictiondomain-bp1/fig2.png\"/></p>\n<figcaption>Random sampling locations (left) and the distribution of distances to the nearest observation for sampling locations (sample-to-sample) and prediction raster cells (prediction-to-sample) (right)</figcaption>\n</figure>\n</div>\n<p>We can characterize both the prediction domain and the observed locations by their distances to the nearest observation. For example, we can measure how far each raster cell is from the nearest observed location. Here, we use distance as a proxy for prediction difficulty: we assume that predicting at a raster cell farther from an observation is more difficult. With random sampling, the distributions of distances from raster cells and from observed locations to their nearest observation are similar. We can therefore expect model performance at the observed locations to resemble performance at the prediction locations. In this case, evaluation at observed locations held out from model training can represent performance at the locations where we want to make predictions.</p>\n<p>Now, take a look at a different situation: we have clustered observations, and we want to make predictions for the whole area.</p>\n<div class=\"quarto-figure quarto-figure-center\">\n<figure class=\"figure\">\n<p><img class=\"img-fluid figure-img\" src=\"https://jakubnowosad.com/posts/2026-12-06-predictiondomain-bp1/fig3.png\"/></p>\n<figcaption>Clustered sampling locations (left) and the distribution of distances to the nearest observation for sampling locations (sample-to-sample) and prediction raster cells (prediction-to-sample) (right)</figcaption>\n</figure>\n</div>\n<p>Here, distances from raster cells to the nearest observation are usually much greater than distances from observed locations to their nearest observation. Thus, many raster locations are far from the nearest observation, and we can expect the model to perform worse at those locations than at the observed locations. In this case, evaluation at the observed locations will not represent performance at the locations where we want to make predictions. So, how can we evaluate the model appropriately in this case? </p>\n</section>\n<section class=\"level2\">\n<h2 class=\"anchored\">Evaluation approaches</h2>\n<p>An independent probability sample of the prediction area is preferable for estimating map accuracy. However, such a sample is often unavailable, and we need to evaluate the model using the available observations. Then, one common option is k-fold cross-validation, in which we split the data into folds. We train the model on some folds and evaluate it on the remaining fold, repeating this process until each fold has been held out. We can then combine the held-out predictions from all folds and calculate an error metric.</p>\n<p>The main question is how to split the data into folds. One option is to split the data randomly, a common approach in machine learning. Observations are assigned to folds without considering their locations. Another option is to create folds based on spatial proximity. Nearby observations may be grouped together so that farther-away observations are in different folds. The first approach is called <strong>random cross-validation</strong>, and the second is called <strong>spatial cross-validation</strong><sup>3</sup>.</p>\n<p>Importantly, there is an interplay between the spatial distribution of the observed locations and the choice of validation method.</p>\n<div class=\"quarto-figure quarto-figure-center\">\n<figure class=\"figure\">\n<p><img class=\"img-fluid figure-img\" src=\"https://jakubnowosad.com/posts/2026-12-06-predictiondomain-bp1/fig4.png\"/></p>\n<figcaption>Relationship between sampling pattern and validation method. Colors represent different folds.</figcaption>\n</figure>\n</div>\n<p>If observations are randomly distributed across the prediction domain, random cross-validation is appropriate because it provides an evaluation representative of model performance at the prediction locations. However, with clustered observations, random cross-validation will often place nearby observations in different folds. Nearby observations are often more similar than observations farther apart. Held-out observations close to the training observations can therefore be easier to predict than locations farther away, making the evaluation overly optimistic for the prediction domain as a whole.</p>\n<p>Conversely, with clustered observations, spatial cross-validation<sup>4</sup> can provide an evaluation representative of performance at the prediction locations. Grouping nearby observations in the same fold can increase the distance from held-out locations to the training data. With random sampling, spatial cross-validation may instead create folds whose held-out observations are farther from the training data than most prediction locations (raster cells) are. In that case, the evaluation can be overly pessimistic.</p>\n<p>In short, the choice of validation method should depend on the sampling pattern in relation to the prediction domain. Real sampling patterns often fall between these two examples, so the separation needed between training and held-out locations depends on where we want to predict.</p>\n</section>\n<section class=\"level2\">\n<h2 class=\"anchored\">Adaptive evaluation</h2>\n<p><strong>Prediction-domain adaptive evaluation</strong> uses the intended prediction task to guide how we evaluate a model. There are several ways to put this into practice. These include NNDM (nearest-neighbor distance matching), kNNDM (k-fold nearest-neighbor distance matching), DA-CV (dissimilarity-adaptive cross-validation), and others.<sup>5</sup></p>\n<p>Let’s focus on <strong>kNNDM</strong> here. The kNN distance matching approach compares how far prediction locations (e.g., raster cells) are from observed locations with how far held-out observations are from the training data. It then creates folds so that the distances for held-out observations resemble those for prediction locations. In other words, we want to evaluate the model under conditions with similar difficulty to the prediction task. Here, we use distance to the nearest observation as a measure of that difficulty.</p>\n<p>The figure below shows how kNN distance matching works in practice. With random sampling across the prediction domain, distances to the nearest observation are similar for observed and prediction locations. The folds created by kNN distance matching are therefore similar to those from random cross-validation. With clustered sampling, distances to the nearest observation are generally greater for prediction locations, so the resulting folds are more similar to those from spatial cross-validation.</p>\n<div class=\"quarto-figure quarto-figure-center\">\n<figure class=\"figure\">\n<p><img class=\"img-fluid figure-img\" src=\"https://jakubnowosad.com/posts/2026-12-06-predictiondomain-bp1/fig5.png\"/></p>\n<figcaption>Folds assigned by kNNDM for random and clustered sampling</figcaption>\n</figure>\n</div>\n</section>\n<section class=\"level2\">\n<h2 class=\"anchored\">Comparison of evaluation methods</h2>\n<p>To compare cross-validation methods, I created a separate simulation in which the true outcome is known across the entire prediction domain. This makes it possible to compare each method’s error estimate with the actual prediction error across all raster cells, as well as with errors at sampled locations. The prediction domain is Germany, and the simulated outcome is generated from four predictors: temperature, precipitation, elevation, and slope. In each of 99 runs, random and clustered sampling designs each consist of 500 observations. A random-forest model is evaluated using 10-fold random, spatial, and kNN distance matching cross-validation, and RMSE is calculated for each method. The figure compares each estimated RMSE with the true RMSE across the full domain. A value of zero on the y-axis indicates that the cross-validation estimate equals the true RMSE. Positive values mean the estimate is larger (too pessimistic), and negative values mean it is smaller (too optimistic).</p>\n<div class=\"quarto-figure quarto-figure-center\">\n<figure class=\"figure\">\n<p><img class=\"img-fluid figure-img\" src=\"https://jakubnowosad.com/posts/2026-12-06-predictiondomain-bp1/fig6.png\"/></p>\n<figcaption>Relationship between cross-validation estimates and true RMSE for different sampling designs and cross-validation approaches</figcaption>\n</figure>\n</div>\n<p>In this simulation, random cross-validation estimates were close to the true RMSE with random sampling and overly optimistic with clustered sampling. The spatial cross-validation method used here came closer to the true RMSE than random cross-validation with clustered sampling but was overly pessimistic with random sampling. The kNN distance matching approach adapts to the sampling pattern in relation to the prediction domain and is designed to evaluate the model at a difficulty similar to that of the prediction task. The kNNDM estimates were centered near the true RMSE for both sampling designs, with more variation under clustered sampling. However, when predictions involve conditions that cannot be represented by the available observations, such as full extrapolation to a substantially different area, even adaptive evaluation may not provide a reliable estimate of prediction performance.</p>\n</section>\n<section class=\"level2\">\n<h2 class=\"anchored\">Related topics</h2>\n<p>Evaluation metrics for a specific domain can also be made more representative by weighting validation points according to how often their conditions occur in the prediction domain. For example, if the prediction domain is mostly forest but many observations are from urban areas, we can give more weight to validation in forest areas and less weight to validation in urban areas. This approach is explained in a preprint by <a href=\"https://arxiv.org/abs/2603.29981v3\">Brenning and Suesse</a> and implemented in the R package <a href=\"https://github.com/JanLinnenbrink/domainleveler\"><strong>domainleveler</strong></a>.</p>\n<p>Another related topic is the model’s area of applicability (AoA), which indicates how similar predictor values in the prediction domain are to those in the training data (<a href=\"https://doi.org/10.1111/2041-210X.13650\">Meyer and Pebesma</a>). It identifies the part of the prediction domain for which the model was trained under similar conditions and where the validation performance can therefore be considered applicable.</p>\n<p>This blog post focuses on the spatial prediction domain, but the same ideas can be applied to other types of prediction domains, such as predictor space. For example, instead of measuring distances to the nearest observation in geographic space, we can measure distances in predictor space and use them to create cross-validation folds that resemble the prediction task. </p>\n</section>\n<section class=\"level2\">\n<h2 class=\"anchored\">Conclusions</h2>\n<p>The evaluation of spatial machine learning models should reflect the final goal, which is often to make predictions for a specific area. In such cases, the evaluation approach should be adapted to the prediction domain and designed to evaluate the model at a difficulty similar to that of the prediction task. Several approaches can do this, including kNN distance matching, which creates cross-validation folds that resemble the prediction task. As a result, the evaluation is intended to represent model performance at the locations where we want to make predictions.</p>\n<p>Prediction-domain adaptive evaluation is a general approach that can be applied to various types of prediction domains, including geographic space, predictor space, and others. However, it is not a silver bullet<sup>6</sup>, and it does not replace the need to carefully consider the sampling design, predictors, model, evaluation metrics, uncertainty quantification, and interpretation of the results.</p>\n<p>For a more detailed discussion of prediction-domain adaptive evaluation, read our recent paper <a href=\"https://doi.org/10.1002/ecog.08938\">Moving beyond spatial and random cross-validation in environmental modelling: a call for prediction-domain adaptive evaluation</a>. The paper includes a reproducible appendix demonstrating prediction-domain adaptive evaluation in practice, available <a href=\"https://loek-rs.github.io/prediction-domain-adaptive-validation/output/appendix.html\">online</a>. I also presented this work at the Machine Learning for Earth Observation (ML4EO) 2026 conference. You can find <a href=\"https://jakubnowosad.com/ml4eo2026/\">my slides</a> and <a href=\"https://youtu.be/swWqxLznbP4\">a recording of the talk</a>.</p>\n</section>\n<div class=\"default\"><section class=\"footnotes footnotes-end-of-document\"><h2 class=\"anchored quarto-appendix-heading\">Footnotes</h2>\n<ol>\n<li><p>…and often we don’t↩︎</p></li>\n<li><p>Similarly, if we want to make predictions in other areas or under different conditions, we need an evaluation approach that represents those areas or conditions.↩︎</p></li>\n<li><p>There are many ways to create spatial folds, so spatial cross-validation is actually a family of methods.↩︎</p></li>\n<li><p>(With well-designed spatial folds.)↩︎</p></li>\n<li><p>Visit the <a href=\"https://github.com/JanLinnenbrink/PDAV\">PDAV repository</a> for a list of methods and their implementations in R.↩︎</p></li>\n<li><p>Sadly.↩︎</p></li>\n</ol>\n</section><section class=\"quarto-appendix-contents\"><h2 class=\"anchored quarto-appendix-heading\">Citation</h2><div><div class=\"quarto-appendix-secondary-label\">BibTeX citation:</div><div class=\"code-copy-outer-scaffold\"><pre class=\"sourceCode quarto-appendix-bibtex code-with-copy\"><code class=\"sourceCode bibtex\">@online{nowosad2026,\n  author = {Nowosad, Jakub},\n  title = {A Prediction-Domain Adaptive Approach to Spatial Machine\n    Learning Model Evaluation},\n  date = {2026-12-06},\n  url = {https://jakubnowosad.com/posts/2026-12-06-predictiondomain-bp1/},\n  langid = {en}\n}\n</code></pre></div><div class=\"quarto-appendix-secondary-label\">For attribution, please cite this work as:</div><div class=\"csl-entry quarto-appendix-citeas\">\nNowosad, Jakub. 2026. <span>“A Prediction-Domain Adaptive Approach to\nSpatial Machine Learning Model Evaluation.”</span> December 6. <a href=\"https://jakubnowosad.com/posts/2026-12-06-predictiondomain-bp1/\">https://jakubnowosad.com/posts/2026-12-06-predictiondomain-bp1/</a>.\n</div></div></section></div>",
+      "date_published": "2026-12-06T00:00:00+00:00",
+      "authors": [
+        {
+          "name": "Jakub Nowosad",
+          "url": "https://jakubnowosad.com"
+        }
+      ],
+      "image": "https://www.google.com/s2/favicons?domain=jakubnowosad.com&sz=128",
+      "_score": 29,
+      "_quality": 55,
+      "_relevance": 30,
+      "_local_score": 0,
+      "_content_type": "analysis",
+      "external_url": "https://jakubnowosad.com/posts/2026-12-06-predictiondomain-bp1/"
+    },
+    {
+      "id": "https://www.sciencedaily.com/releases/2026/11/261130075031.htm",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261130075031.htm&c=feed%3Ascience&d=2026-12-05&s=57caeddccc46817afb8ebe44bd686580",
+      "title": "[ScienceDaily] Scientists discover a hidden rule of chemistry that could make fuel cells cheaper",
+      "content_html": "<img src=\"https://www.sciencedaily.com/images/1920/chemical-bonds-illustration.webp\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nScientists have uncovered a hidden chemical principle that explains why pairs of atoms can outperform individual atoms in critical energy conversion reactions. The discovery, combined with AI-powered material design, could unlock cheaper, more efficient fuel cells and accelerate the transition to clean energy.",
+      "date_published": "2026-12-04T23:09:11+00:00",
+      "authors": [
+        {
+          "name": "ScienceDaily",
+          "url": "https://www.sciencedaily.com"
+        }
+      ],
+      "image": "https://www.sciencedaily.com/images/1920/chemical-bonds-illustration.webp",
+      "_score": 49,
+      "_quality": 80,
+      "_relevance": 55,
+      "_local_score": 0,
+      "_content_type": "analysis",
+      "external_url": "https://www.sciencedaily.com/releases/2026/11/261130075031.htm"
+    },
+    {
+      "id": "https://www.forbes.com/sites/williamhaseltine/2026/12/04/gene-therapy-for-a-rare-liver-disease/",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.forbes.com%2Fsites%2Fwilliamhaseltine%2F2026%2F12%2F04%2Fgene-therapy-for-a-rare-liver-disease%2F&c=feed%3Ascience&d=2026-12-05&s=f52514503216615b661f22ae6be4ddcc",
+      "title": "🔓 [Forbes Innovation] Gene Therapy For A Rare Liver Disease",
+      "content_html": "<img src=\"https://imageio.forbes.com/specials-images/imageserve/6b05ba22498b7d4c3beb8ce4/0x0.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nTwo patients with Crigler-Najjar syndrome remained off daily light therapy four years after gene therapy, highlighting its promise and questions about durability.",
+      "date_published": "2026-12-04T16:23:00+00:00",
+      "authors": [
+        {
+          "name": "Forbes Innovation",
+          "url": "https://www.forbes.com/innovation"
+        }
+      ],
+      "image": "https://imageio.forbes.com/specials-images/imageserve/6b05ba22498b7d4c3beb8ce4/0x0.jpg",
+      "_score": 48,
+      "_quality": 75,
+      "_relevance": 55,
+      "_local_score": 0,
+      "_content_type": "analysis",
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "Apple News+",
+      "external_url": "https://www.forbes.com/sites/williamhaseltine/2026/12/04/gene-therapy-for-a-rare-liver-disease/"
+    },
+    {
+      "id": "https://www.quantamagazine.org/they-should-be-dead-how-snow-insects-survive-freezing-temps-20261204/",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.quantamagazine.org%2Fthey-should-be-dead-how-snow-insects-survive-freezing-temps-20261204%2F&c=feed%3Ascience&d=2026-12-05&s=4c070e0a4c6dade6955a105c6419d05d",
+      "title": "[Quanta Magazine] ‘They Should Be Dead’: How Snow Insects Survive Freezing Temps",
+      "content_html": "<img src=\"https://www.quantamagazine.org/wp-content/uploads/2026/12/ColdResistance-crOlgaAleksandrova-Default.webp\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nSnow flies stay alive and active in temperatures that kills most other life. To do it, they recruit antifreeze strategies from across the animal kingdom.            <p>The post <a href=\"https://www.quantamagazine.org/they-should-be-dead-how-snow-insects-survive-freezing-temps-20261204/\" rel=\"noopener noreferrer\" target=\"_blank\">‘They Should Be Dead’: How Snow Insects Survive Freezing Temps</a> first appeared on <a href=\"https://www.quantamagazine.org\" rel=\"noopener noreferrer\" target=\"_blank\">Quanta Magazine</a></p>",
+      "date_published": "2026-12-04T15:16:26+00:00",
+      "authors": [
+        {
+          "name": "Quanta Magazine",
+          "url": "https://www.quantamagazine.org"
+        }
+      ],
+      "image": "https://www.quantamagazine.org/wp-content/uploads/2026/12/ColdResistance-crOlgaAleksandrova-Default.webp",
+      "_score": 48,
+      "_quality": 75,
+      "_relevance": 55,
+      "_local_score": 0,
+      "_content_type": "feature",
+      "external_url": "https://www.quantamagazine.org/they-should-be-dead-how-snow-insects-survive-freezing-temps-20261204/"
+    },
+    {
+      "id": "https://www.popularmechanics.com/science/a74559765/room-temperature-supersolid/",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.popularmechanics.com%2Fscience%2Fa74559765%2Froom-temperature-supersolid%2F&c=feed%3Ascience&d=2026-12-05&s=ce128de6b900dedc2da1182508565664",
+      "title": "🔓 [Popular Mechanics] Scientists Just Created a Quantum State That Shouldn't Exist—and Proved a 60-Year-Old Theory Right",
+      "content_html": "<img src=\"https://hips.hearstapps.com/hmg-prod/images/970e5cca-0668-478e-a24c-002a0d091218.jpeg?crop=1xw:0.667xh;0xw,0.186xh&amp;resize=1200:*\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p class=\"rte-simple-html-paragraph\">Quantum systems usually need temperatures approaching absolute zero, but this new quantum supersolid works up to nearly 140 degrees Fahrenheit.</p>",
+      "date_published": "2026-12-04T14:00:00+00:00",
+      "authors": [
+        {
+          "name": "Popular Mechanics",
+          "url": "https://www.popularmechanics.com"
+        }
+      ],
+      "image": "https://hips.hearstapps.com/hmg-prod/images/970e5cca-0668-478e-a24c-002a0d091218.jpeg?crop=1xw:0.667xh;0xw,0.186xh&resize=1200:*",
+      "_score": 57,
+      "_quality": 70,
+      "_relevance": 72,
+      "_local_score": 0,
+      "_content_type": "analysis",
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "Apple News+",
+      "external_url": "https://www.popularmechanics.com/science/a74559765/room-temperature-supersolid/"
+    },
+    {
+      "id": "https://www.scientificamerican.com/article/astronomers-watch-as-exoworlds-collide/",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.scientificamerican.com%2Farticle%2Fastronomers-watch-as-exoworlds-collide%2F&c=feed%3Ascience&d=2026-12-05&s=9a7cb6b72ac29515ec5598eed4d078a2",
+      "title": "🔓 [Scientific American] Astronomers watch as exoworlds collide",
+      "content_html": "<img src=\"https://static.scientificamerican.com/dam/asset/d9849970-7e8d-424c-83ec-bb0d745cd874/worlds-collide.jpg?m=1796332063.564&amp;w=1200\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p>Huge clouds of dust orbiting nearby stars hint at colliding planets—and offer lessons on Earth’s ancient history</p>",
+      "date_published": "2026-12-04T11:45:00+00:00",
+      "authors": [
+        {
+          "name": "Scientific American",
+          "url": "https://www.scientificamerican.com"
+        }
+      ],
+      "image": "https://static.scientificamerican.com/dam/asset/d9849970-7e8d-424c-83ec-bb0d745cd874/worlds-collide.jpg?m=1796332063.564&w=1200",
+      "_score": 52,
+      "_quality": 80,
+      "_relevance": 60,
+      "_local_score": 0,
+      "_content_type": "analysis",
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "Apple News+",
+      "external_url": "https://www.scientificamerican.com/article/astronomers-watch-as-exoworlds-collide/"
+    },
+    {
+      "id": "https://3dprintingindustry.com/news/caltech-and-harvard-researchers-turn-microalgae-into-3d-printable-composites-257705/?utm_source=rss&utm_medium=rss&utm_campaign=caltech-and-harvard-researchers-turn-microalgae-into-3d-printable-composites",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2F3dprintingindustry.com%2Fnews%2Fcaltech-and-harvard-researchers-turn-microalgae-into-3d-printable-composites-257705%2F%3Futm_source%3Drss%26utm_medium%3Drss%26utm_campaign%3Dcaltech-and-harvard-researchers-turn-microalgae-into-3d-printable-composites&c=feed%3Ascience&d=2026-12-05&s=e3a7f2712adde6be3f0e0134ed6a82de",
+      "title": "[3D Printing Industry] Caltech and Harvard researchers turn microalgae into 3D printable composites",
+      "content_html": "<img src=\"https://3dprintingindustry.com/wp-content/uploads/2026/12/Chlorella3Dprinting-150x100.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nResearchers from the California Institute of Technology (Caltech) and Harvard University have developed a 3D printable biocomposite using Chlorella vulgaris, a freshwater microalga, as a feedstock for structural materials. Published in Advanced Materials, the study combines microalgae with hydroxyethyl cellulose (HEC) to produce lightweight biocomposites through direct ink writing (DIW) at room temperature, without petroleum-based…",
+      "date_published": "2026-12-04T11:24:13+00:00",
+      "authors": [
+        {
+          "name": "3D Printing Industry",
+          "url": "https://3dprintingindustry.com"
+        }
+      ],
+      "image": "https://3dprintingindustry.com/wp-content/uploads/2026/12/Chlorella3Dprinting-150x100.jpg",
+      "_score": 54,
+      "_quality": 72,
+      "_relevance": 66,
+      "_local_score": 0,
+      "_content_type": "analysis",
+      "external_url": "https://3dprintingindustry.com/news/caltech-and-harvard-researchers-turn-microalgae-into-3d-printable-composites-257705/?utm_source=rss&utm_medium=rss&utm_campaign=caltech-and-harvard-researchers-turn-microalgae-into-3d-printable-composites"
+    },
+    {
       "id": "https://www.scientificamerican.com/article/these-tiny-bobtail-squid-have-a-bizarre-method-for-growing-their-brains/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.scientificamerican.com%2Farticle%2Fthese-tiny-bobtail-squid-have-a-bizarre-method-for-growing-their-brains%2F&c=feed%3Ascience&d=2026-12-04&s=a9ce32f2245266d5c2273cb6c0634f9e",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.scientificamerican.com%2Farticle%2Fthese-tiny-bobtail-squid-have-a-bizarre-method-for-growing-their-brains%2F&c=feed%3Ascience&d=2026-12-05&s=16183c6b0ff3df0f754f804129e35116",
       "title": "🔓 [Scientific American] These tiny bobtail squid have a bizarre method for growing their brains",
       "content_html": "<img src=\"https://static.scientificamerican.com/dam/asset/db328e83-e471-4a73-aca7-682f5b43f4b9/Adult-Hummingbird-Bobtail-Squid.jpg?m=1796305910.305&amp;w=1200\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p>Scientists saw how hummingbird bobtail squid grow brains so quickly—they build the cells in specialized “neural fountains”</p>",
       "date_published": "2026-12-03T19:00:00+00:00",
@@ -38,7 +190,7 @@
     },
     {
       "id": "https://www.404media.co/alien-life-on-mars-could-be-hiding-underground-scientists-say/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.404media.co%2Falien-life-on-mars-could-be-hiding-underground-scientists-say%2F&c=feed%3Ascience&d=2026-12-04&s=956d42fa382f89a706f084e2ab48105a",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.404media.co%2Falien-life-on-mars-could-be-hiding-underground-scientists-say%2F&c=feed%3Ascience&d=2026-12-05&s=088e24dd5f6429ffbc1670cd87406c9e",
       "title": "[404 Media] Alien Life on Mars Could Be Hiding Underground, Scientists Say",
       "content_html": "<img src=\"https://storage.ghost.io/c/0f/76/0f76b548-bc58-4f25-abc3-3f5ebca07da4/content/images/2026/12/data-src-image-de09aa07-23f9-4e04-914d-2d84a8f40703-1-1.jpeg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nA comprehensive review of Mars past and present habitability suggests that “thousands of sites…could be examined for evidence for ancient life” and “localized niches” of the red planet may still be habitable today.",
       "date_published": "2026-12-03T19:00:00+00:00",
@@ -57,8 +209,48 @@
       "external_url": "https://www.404media.co/alien-life-on-mars-could-be-hiding-underground-scientists-say/"
     },
     {
+      "id": "https://www.science.org/doi/10.1126/science.aeh5214",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.science.org%2Fdoi%2F10.1126%2Fscience.aeh5214&c=feed%3Ascience&d=2026-12-05&s=62f77d2b415b886d0614651a8c480834",
+      "title": "[science.org] 42,000-year-old bones suggest humans ferried wallabies to Indonesia",
+      "content_html": "<img src=\"https://kagiproxy.com/img/wPROSg3hW7ptgnwmcQWWdCyRrwQYA-fio2ZbS6o5qILsxyKrq69cCvaSDAG-NhqEeKf2QCHx7SXar4FRBtySJ51ph925sXQjk_4Ldm5ezCofvsIlCWrWwRWkyRaAjvc5\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nArchaeologists say people likely carried agile wallabies and pademelons by boat to Fordata Island in Indonesia about 42,000 years ago, making the remains the earliest known evidence of humans transporting animals by sea. The animals’ nearest source was the Sahul landmass, more than 100 kilometres away across open water; researchers say natural arrival is unlikely because wallabies are poor long-distance swimmers.\n\nThe finding pushes the known practice back by about 20,000 years from earlier examples involving cuscus and wild boar. Researchers suggest the wallabies could have supplied meat on an island with few large land animals, but their precise role—food, companions or both—remains uncertain. The evidence also points to people travelling west from Sahul into eastern Indonesia, rather than only eastward toward Australia.",
+      "date_published": "2026-12-03T14:01:00+00:00",
+      "authors": [
+        {
+          "name": "science.org",
+          "url": "https://www.science.org"
+        }
+      ],
+      "image": "https://kagiproxy.com/img/wPROSg3hW7ptgnwmcQWWdCyRrwQYA-fio2ZbS6o5qILsxyKrq69cCvaSDAG-NhqEeKf2QCHx7SXar4FRBtySJ51ph925sXQjk_4Ldm5ezCofvsIlCWrWwRWkyRaAjvc5",
+      "_score": 51,
+      "_quality": 75,
+      "_relevance": 60,
+      "_local_score": 0,
+      "_content_type": "analysis",
+      "external_url": "https://www.science.org/doi/10.1126/science.aeh5214"
+    },
+    {
+      "id": "https://www.science.org/doi/10.1126/science.aee8374",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.science.org%2Fdoi%2F10.1126%2Fscience.aee8374&c=feed%3Ascience&d=2026-12-05&s=2a15a89d82dce352d25f759aeca94477",
+      "title": "[science.org] Squid brain growth traced to neuron-producing organs outside the brain",
+      "content_html": "<img src=\"https://kagiproxy.com/img/QOGdpYF78xAjyujYZ3wmgTwGxzADYo_pINklmdGyCaC2YUUIGU62-aCKE0uWgpsQ9UVRMJBa1o5Vqe8tNOtw4ST4ZsJAbutLwlTo3NgiC35Ep3gsjHUyPbP870cEq2oj\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nResearchers have found that newly hatched hummingbird bobtail squid produce many of their brain’s neurons in anterior chamber organs beside the eyes. The neurons then migrate into the brain along two routes. The finding identifies an external source of neurons for the species’ rapid post-hatching brain growth, rather than production inside the brain, as researchers had expected based on vertebrate examples.\n\nThe team tracked dividing cells and found that tissue at the front of each organ supplies the central brain, while tissue at the back supplies the visual-processing optic lobe. Removing either region reduced the number of new neurons in its corresponding destination, and transplanted tissue sent cells to matching regions. The researchers call such distant neuron-producing tissues “fontes neurales,” or neural fountains. Whether the organs keep producing neurons in adult squid or serve the same role in other cephalopods remains unclear.",
+      "date_published": "2026-12-03T14:01:00+00:00",
+      "authors": [
+        {
+          "name": "science.org",
+          "url": "https://www.science.org"
+        }
+      ],
+      "image": "https://kagiproxy.com/img/QOGdpYF78xAjyujYZ3wmgTwGxzADYo_pINklmdGyCaC2YUUIGU62-aCKE0uWgpsQ9UVRMJBa1o5Vqe8tNOtw4ST4ZsJAbutLwlTo3NgiC35Ep3gsjHUyPbP870cEq2oj",
+      "_score": 47,
+      "_quality": 72,
+      "_relevance": 55,
+      "_local_score": 0,
+      "_content_type": "analysis",
+      "external_url": "https://www.science.org/doi/10.1126/science.aee8374"
+    },
+    {
       "id": "https://earthsky.org/space/gaia-data-release-2-billion-stars-black-holes-planets/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fearthsky.org%2Fspace%2Fgaia-data-release-2-billion-stars-black-holes-planets%2F&c=feed%3Ascience&d=2026-12-04&s=bb942f4339e5529a4fac771c334a8d3b",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fearthsky.org%2Fspace%2Fgaia-data-release-2-billion-stars-black-holes-planets%2F&c=feed%3Ascience&d=2026-12-05&s=97dc84a77de12e748c159c3b922ec2c8",
       "title": "[EarthSky] Landmark Gaia data release! New closest black hole to Earth, and much more",
       "content_html": "<img src=\"https://earthsky.org/upl/2026/12/dormant-black-holes-collage-ESA-Gaia-DPAC.png\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p>The 1st principal data release from Gaia unveils billions of stars, new black holes and strange planets, plus a better look at our galactic neighbors.</p>\n<p>The post <a href=\"https://earthsky.org/space/gaia-data-release-2-billion-stars-black-holes-planets/\">Landmark Gaia data release! New closest black hole to Earth, and much more</a> first appeared on <a href=\"https://earthsky.org\">EarthSky</a>.</p>",
       "date_published": "2026-12-03T11:12:17+00:00",
@@ -78,7 +270,7 @@
     },
     {
       "id": "https://www.sciencedaily.com/releases/2026/11/261129061037.htm",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261129061037.htm&c=feed%3Ascience&d=2026-12-04&s=f9c6820946bfa4a3fbb6c91e0779e454",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261129061037.htm&c=feed%3Ascience&d=2026-12-05&s=fc69486fe9d6cbfa7ea33f6f7e5e4c64",
       "title": "[ScienceDaily] Just 20 minutes of exercise triggers a burst of brain waves linked to memory",
       "content_html": "<img src=\"https://www.sciencedaily.com/images/1920/translucent-glowing-human-brain-signals-waves.webp\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nA single 20-minute workout can trigger a surge of activity in brain networks involved in learning and memory. Using implanted electrodes, scientists directly observed exercise-induced bursts of brain waves traveling from the hippocampus to other regions associated with cognitive function. The discovery offers an unprecedented glimpse into how physical activity may sharpen the mind.",
       "date_published": "2026-12-03T10:22:30+00:00",
@@ -98,9 +290,9 @@
     },
     {
       "id": "https://www.smallfarmcanada.ca/news/could-wood-waste-become-the-next-farm-packaging-material/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.smallfarmcanada.ca%2Fnews%2Fcould-wood-waste-become-the-next-farm-packaging-material%2F&c=feed%3Ascience&d=2026-12-04&s=e038a20af54ad452a361ca22437a7c4b",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.smallfarmcanada.ca%2Fnews%2Fcould-wood-waste-become-the-next-farm-packaging-material%2F&c=feed%3Ascience&d=2026-12-05&s=3c0af1c10c5d5bd04074ca454d533f92",
       "title": "[Small Farm Canada] Could Wood Waste Become the Next Farm Packaging Material?",
-      "content_html": "<img src=\"https://www.smallfarmcanada.ca/downloads/5391/download/Yale-William_DicinFoam-Pilot-Plant-2048x1152-1.jpeg?cb=b7c8af3a3cd31d3a1fd24c70460343a7\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🪶 🌲 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.smallfarmcanada.ca%2Fnews%2Fcould-wood-waste-become-the-next-farm-packaging-material%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nResearchers at UBC and an Indigenous-led business are turning forestry residues into lightweight, biodegradable wood foam. Now being produced at a Vancouver pilot plant, the material could eventually give small farms, food businesses and rural commun",
+      "content_html": "<img src=\"https://www.smallfarmcanada.ca/downloads/5391/download/Yale-William_DicinFoam-Pilot-Plant-2048x1152-1.jpeg?cb=b7c8af3a3cd31d3a1fd24c70460343a7\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🪶 🌲 🏔️ <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.smallfarmcanada.ca%2Fnews%2Fcould-wood-waste-become-the-next-farm-packaging-material%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nResearchers at UBC and an Indigenous-led business are turning forestry residues into lightweight, biodegradable wood foam. Now being produced at a Vancouver pilot plant, the material could eventually give small farms, food businesses and rural commun",
       "date_published": "2026-12-03T05:00:00+00:00",
       "authors": [
         {
@@ -118,7 +310,7 @@
     },
     {
       "id": "https://www.sciencedaily.com/releases/2026/12/261202080901.htm",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F12%2F261202080901.htm&c=feed%3Ascience&d=2026-12-04&s=7c96e75e4fc4734a4e68698eb0123f4b",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F12%2F261202080901.htm&c=feed%3Ascience&d=2026-12-05&s=b618d3203f555ca68444d2c656531bcf",
       "title": "[ScienceDaily] Oxford scientists discover a material that breaks a fundamental rule of solar energy",
       "content_html": "<img src=\"https://www.sciencedaily.com/images/1920/inspecting-new-solar-cell.webp\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nScientists have discovered an unusual semiconductor that strongly absorbs sunlight while reducing the rate of electrical charge loss by approximately 75% compared with conventional materials with similar light absorption. The breakthrough challenges a fundamental limitation of solar energy and could unlock a new generation of more efficient solar panels.",
       "date_published": "2026-12-03T03:23:42+00:00",
@@ -138,7 +330,7 @@
     },
     {
       "id": "https://www.scimex.org/newsfeed/stable-microbes-shifting-ground-where-arctic-methane-will-really-come-from",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.scimex.org%2Fnewsfeed%2Fstable-microbes-shifting-ground-where-arctic-methane-will-really-come-from&c=feed%3Ascience&d=2026-12-04&s=1c7ed81281ff2acb8413b62e75cf7f99",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.scimex.org%2Fnewsfeed%2Fstable-microbes-shifting-ground-where-arctic-methane-will-really-come-from&c=feed%3Ascience&d=2026-12-05&s=c5207076e85be121a42e9c75fcaa6071",
       "title": "[scimex.org] Seven-year Arctic study links methane risk to thawing peatland habitats",
       "content_html": "<img src=\"https://www.google.com/s2/favicons?domain=www.scimex.org&amp;sz=128\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nA seven-year study of Arctic peatlands found that warming soil by 5°C barely changed microbial communities, suggesting future methane emissions will depend more on frozen permafrost mounds becoming wetter bogs and fens. Researchers said these wetland transitions create conditions for methane-producing processes; at Sweden’s Stordalen Mire, fen coverage has doubled over 50 years.\n\nThe team identified nearly 2,000 microbial species and their potential roles in peat breakdown and carbon cycling. Researchers say tracking when and where thaw changes habitats could improve methane forecasts. They say the next step is to examine microbial changes as that transition unfolds.",
       "date_published": "2026-12-03T02:23:00+00:00",
@@ -158,7 +350,7 @@
     },
     {
       "id": "https://phys.org/news/2026-12-phosphorus-compounds-bennu-samples-hint.html",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fphys.org%2Fnews%2F2026-12-phosphorus-compounds-bennu-samples-hint.html&c=feed%3Ascience&d=2026-12-04&s=927ca5b01c9b27af9499833cf0d92dc8",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fphys.org%2Fnews%2F2026-12-phosphorus-compounds-bennu-samples-hint.html&c=feed%3Ascience&d=2026-12-05&s=a47d88596b3909a1cf8c64c601b0f9f3",
       "title": "[phys.org] Bennu asteroid samples reveal phosphoesters formed without life",
       "content_html": "<img src=\"https://www.google.com/s2/favicons?domain=phys.org&amp;sz=128\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌲 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fphys.org%2Fnews%2F2026-12-phosphorus-compounds-bennu-samples-hint.html\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nAn international team led by Yuta Hirakawa of the Japan Agency for Marine-Earth Science and Technology found methyl and ethyl phosphoesters in samples returned from asteroid Bennu by NASA’s OSIRIS-REx mission. The compounds contain carbon–oxygen–phosphorus bonds found in DNA, RNA, ATP and cell membranes. Their detection in asteroid material provides evidence that these building blocks can form without living organisms.\n\nThe researchers propose that phosphate-rich water interacted with organic compounds in Bennu’s parent body, before evaporation concentrated the ingredients and enabled phosphoesters to form. Laboratory tests produced methyl phosphate from inorganic phosphate and methanol, supporting—but not proving—that proposed pathway. The findings do not indicate life on Bennu. The compounds could have supplied ingredients for prebiotic chemistry on early Earth. Researchers say future work can examine samples from other bodies, including asteroid Ryugu.",
       "date_published": "2026-12-03T00:10:01+00:00",
@@ -178,7 +370,7 @@
     },
     {
       "id": "https://news.mit.edu/2026/protective-casing-microbes-may-enable-bacterial-vaginosis-therapies-1202",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fnews.mit.edu%2F2026%2Fprotective-casing-microbes-may-enable-bacterial-vaginosis-therapies-1202&c=feed%3Ascience&d=2026-12-04&s=ff1c02c3a9b70e191a6325f7d197dc89",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fnews.mit.edu%2F2026%2Fprotective-casing-microbes-may-enable-bacterial-vaginosis-therapies-1202&c=feed%3Ascience&d=2026-12-05&s=7bdee85638160d38a0af3c06c3e25451",
       "title": "[MIT News] Protective casing for microbes may enable therapies for bacterial vaginosis, improving women’s health globally",
       "content_html": "<img src=\"https://news.mit.edu/sites/default/files/styles/news_article__cover_image__original/public/images/202612/MIT-Stabilized%20Lactobacillus-01-press.jpg?itok=swk2D4GS\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nA new formulation improves the viability of therapeutic bacteria that could restore balance to the vaginal microbiome, reducing the risk of STIs and preterm birth.",
       "date_published": "2026-12-02T19:00:00+00:00",
@@ -198,7 +390,7 @@
     },
     {
       "id": "https://www.livescience.com/archaeology/human-evolution/23-000-year-old-skeleton-of-woman-found-in-france-reveals-genetic-ties-with-siberians-and-neanderthals",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.livescience.com%2Farchaeology%2Fhuman-evolution%2F23-000-year-old-skeleton-of-woman-found-in-france-reveals-genetic-ties-with-siberians-and-neanderthals&c=feed%3Ascience&d=2026-12-04&s=f564eea6c32adc193617f22da2494314",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.livescience.com%2Farchaeology%2Fhuman-evolution%2F23-000-year-old-skeleton-of-woman-found-in-france-reveals-genetic-ties-with-siberians-and-neanderthals&c=feed%3Ascience&d=2026-12-05&s=cdce5657c56c4a14dac347d6851a1762",
       "title": "[livescience.com] Six ancient French genomes reveal repeated Ice Age migrations and Siberian ancestry",
       "content_html": "<img src=\"https://kagiproxy.com/img/HY_R88mHPK1zq0LhnskyIYoTTSQRRbYtTNna8qok-b0v-lHr9bS9SQVCIIG56VC7sb95MPBGsAnelMzBV2UdvXZ2tv5FKfKMW_ObfEp8sQc7r0mx5xlIuYNKeBs2ezabzcNWH93yCHgjAecqmPllDj_fVBLNTLoqVi2eqY4CM_sXLVVXGUs\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nResearchers sequenced six genomes from people who lived in what is now southwestern France between about 23,000 and 13,000 years ago, finding that repeated arrivals reshaped the region’s Ice Age population rather than leaving it as a single isolated group. The oldest individual, buried at Cuzoul de Vers about 23,000 years ago, carried ancestry linked to local Franco-Iberian groups, southern Europe and Siberia—the earliest reported Siberian-related ancestry in Ice Age western Europe.\n\nThe genomes also show an influx of people from southern Europe around 19,000 years ago who mixed with local people. Researchers identified another migration around 14,000 years ago. The six individuals carried more Neanderthal ancestry than researchers had expected: about 2.9% in the Franco-Iberian group and 2.3% in the Balko-Italian group. The researchers suggested that periods of relative isolation could explain those levels. The study was published in Nature on Dec. 2.",
       "date_published": "2026-12-02T16:00:00+00:00",
@@ -218,7 +410,7 @@
     },
     {
       "id": "https://www.scientificamerican.com/article/astronomers-are-aghast-at-spacexs-one-million-satellite-starmind-plan/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.scientificamerican.com%2Farticle%2Fastronomers-are-aghast-at-spacexs-one-million-satellite-starmind-plan%2F&c=feed%3Ascience&d=2026-12-04&s=9f637f4a7c2086b6bb17d733090bba44",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.scientificamerican.com%2Farticle%2Fastronomers-are-aghast-at-spacexs-one-million-satellite-starmind-plan%2F&c=feed%3Ascience&d=2026-12-05&s=148c5070f239aea42ba18689e9a8cb0a",
       "title": "🔓 [Scientific American] Astronomers are aghast at SpaceX’s one-million-satellite ‘Starmind’ plan",
       "content_html": "<img src=\"https://static.scientificamerican.com/dam/asset/601bd51c-9044-447a-a069-3f4b236c7ba6/starmind.jpg?m=1796226990.957&amp;w=1200\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p>Soaring numbers of satellites are already causing major problems for space science, but some experts say a newly approved proposal for a million more poses an existential threat</p>",
       "date_published": "2026-12-02T16:00:00+00:00",
@@ -242,7 +434,7 @@
     },
     {
       "id": "https://www.quantamagazine.org/with-a-counterexample-mathematicians-show-that-its-an-unfair-world-20261202/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.quantamagazine.org%2Fwith-a-counterexample-mathematicians-show-that-its-an-unfair-world-20261202%2F&c=feed%3Ascience&d=2026-12-04&s=20e330665144b182d8de28077d12ec83",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.quantamagazine.org%2Fwith-a-counterexample-mathematicians-show-that-its-an-unfair-world-20261202%2F&c=feed%3Ascience&d=2026-12-05&s=2fe70f7d2874aea7595f3de30f01f180",
       "title": "[Quanta Magazine] With a Counterexample, Mathematicians Show That It’s an Unfair World",
       "content_html": "<img src=\"https://www.quantamagazine.org/wp-content/uploads/2026/12/FairDivision-crKristinaArmitage-srcNicolasPoussin-Default.webp\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nA widely studied benchmark of fairness and envy cannot always be achieved, mathematicians now know.            <p>The post <a href=\"https://www.quantamagazine.org/with-a-counterexample-mathematicians-show-that-its-an-unfair-world-20261202/\" rel=\"noopener noreferrer\" target=\"_blank\">With a Counterexample, Mathematicians Show That It’s an Unfair World</a> first appeared on <a href=\"https://www.quantamagazine.org\" rel=\"noopener noreferrer\" target=\"_blank\">Quanta Magazine</a></p>",
       "date_published": "2026-12-02T14:55:39+00:00",
@@ -262,7 +454,7 @@
     },
     {
       "id": "https://www.sciencedaily.com/releases/2026/11/261129014723.htm",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261129014723.htm&c=feed%3Ascience&d=2026-12-04&s=ba74c2c85238fd120ebb41fc2c30c046",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261129014723.htm&c=feed%3Ascience&d=2026-12-05&s=ed9edd3b0c3c29e35ed370f4cbd7a5d4",
       "title": "[ScienceDaily] AI reveals why deadly brain cancer may be so difficult to stop",
       "content_html": "<img src=\"https://www.sciencedaily.com/images/1920/glioblastoma-cells-invading-living-brain-tissue.webp\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nA new AI-powered technology reveals how aggressive brain cancer cells change their shape and movement as they invade healthy tissue and respond to treatment. The findings could help scientists develop more effective ways to stop glioblastoma from spreading and returning.",
       "date_published": "2026-12-02T12:25:20+00:00",
@@ -282,7 +474,7 @@
     },
     {
       "id": "https://www.scientificamerican.com/article/gaias-latest-greatest-data-release-is-a-gold-mine-of-galactic-discovery/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.scientificamerican.com%2Farticle%2Fgaias-latest-greatest-data-release-is-a-gold-mine-of-galactic-discovery%2F&c=feed%3Ascience&d=2026-12-04&s=53f0320932a383bffd062b184adcf867",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.scientificamerican.com%2Farticle%2Fgaias-latest-greatest-data-release-is-a-gold-mine-of-galactic-discovery%2F&c=feed%3Ascience&d=2026-12-05&s=470ab97e8a7facc98dd8b671dfbbe27d",
       "title": "🔓 [Scientific American] Gaia’s latest, greatest data release is a gold mine of galactic discovery",
       "content_html": "<img src=\"https://static.scientificamerican.com/dam/m/74d56e0b5b14a7c9/original/Milky-Way-map-Gaia.jpg?m=1796159110.897&amp;w=1200\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p>Although this European mission to map the Milky Way ended last year, it’s set to shape astronomy for generations to come with newfound exoplanets, black holes, and much more from its vast catalog</p>",
       "date_published": "2026-12-02T09:00:00+00:00",
@@ -306,7 +498,7 @@
     },
     {
       "id": "https://www.sciencedaily.com/releases/2026/11/261128014310.htm",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261128014310.htm&c=feed%3Ascience&d=2026-12-04&s=6f7b06168ec41dd56ddeaf0ab7e3d001",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261128014310.htm&c=feed%3Ascience&d=2026-12-05&s=88be4679fbcc8a6acc2bbef4a07f4b79",
       "title": "[ScienceDaily] Scientists create an “invisibility cloak” that could transform diabetes treatment",
       "content_html": "<img src=\"https://www.sciencedaily.com/images/1920/glucose-and-insulin-molecules-in-blood.webp\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nScientists have developed an ultrathin “invisibility cloak” inspired by human egg cells that protects transplanted insulin-producing cells from immune attacks. The technology kept most treated diabetic mice diabetes-free for over 100 days without continuous immunosuppression, offering a promising new direction for diabetes treatment.",
       "date_published": "2026-12-02T02:02:51+00:00",
@@ -326,9 +518,9 @@
     },
     {
       "id": "https://blog.adafruit.com/2026/12/01/a-portable-visible-light-spectrometer-built-with-an-stm32-and-a-tcd1304-ccd/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fblog.adafruit.com%2F2026%2F12%2F01%2Fa-portable-visible-light-spectrometer-built-with-an-stm32-and-a-tcd1304-ccd%2F&c=feed%3Ascience&d=2026-12-04&s=17169d1f0b2e8a15a4acd2108a6a8a35",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fblog.adafruit.com%2F2026%2F12%2F01%2Fa-portable-visible-light-spectrometer-built-with-an-stm32-and-a-tcd1304-ccd%2F&c=feed%3Ascience&d=2026-12-05&s=581317364d4e18e83fc2f21ad4614f0e",
       "title": "[Adafruit Blog] A portable visible-light spectrometer built with an STM32 and a TCD1304 CCD",
-      "content_html": "<img src=\"https://www.google.com/s2/favicons?domain=blog.adafruit.com&amp;sz=128\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 🌲 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fblog.adafruit.com%2F2026%2F12%2F01%2Fa-portable-visible-light-spectrometer-built-with-an-stm32-and-a-tcd1304-ccd%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nCurious Scientist built a portable visible-light spectrometer. It shows the spectrum graph on its own display. Light enters through an optical fiber. A diffraction grating splits the light by color. A mirror focuses that light onto the sensor. The sensor is a TCD1304 linear CCD. Each spot along it matches one wavelength. Reading the pixels […]",
+      "content_html": "<img src=\"https://www.google.com/s2/favicons?domain=blog.adafruit.com&amp;sz=128\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 🌲 🏔️ <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fblog.adafruit.com%2F2026%2F12%2F01%2Fa-portable-visible-light-spectrometer-built-with-an-stm32-and-a-tcd1304-ccd%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nCurious Scientist built a portable visible-light spectrometer. It shows the spectrum graph on its own display. Light enters through an optical fiber. A diffraction grating splits the light by color. A mirror focuses that light onto the sensor. The sensor is a TCD1304 linear CCD. Each spot along it matches one wavelength. Reading the pixels […]",
       "date_published": "2026-12-01T19:22:56+00:00",
       "authors": [
         {
@@ -346,7 +538,7 @@
     },
     {
       "id": "https://hackaday.com/2026/12/01/what-happened-to-the-cultivated-meat-revolution/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F01%2Fwhat-happened-to-the-cultivated-meat-revolution%2F&c=feed%3Ascience&d=2026-12-04&s=8035618fc374d103f06af020d668d6b2",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F01%2Fwhat-happened-to-the-cultivated-meat-revolution%2F&c=feed%3Ascience&d=2026-12-05&s=cff24ef7e8b5c95f96ca923532db74f7",
       "title": "[Hackaday] What Happened to the Cultivated Meat Revolution?",
       "content_html": "<img src=\"https://hackaday.com/wp-content/uploads/2026/11/CultivatedMeat.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<div><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"484\" src=\"https://hackaday.com/wp-content/uploads/2026/11/CultivatedMeat.jpg?w=800\" style=\"margin:0 auto;margin-bottom:15px;\" width=\"800\"/></div>A quiet war involving meat and dairy products has been raging on store shelves for many years now, as consumers are weighing the moral, ethical and environmental factors of such <a class=\"read-more\" href=\"https://hackaday.com/2026/12/01/what-happened-to-the-cultivated-meat-revolution/\">…read more</a>",
       "date_published": "2026-12-01T15:00:00+00:00",
@@ -366,7 +558,7 @@
     },
     {
       "id": "https://www.sciencedaily.com/releases/2026/11/261130004243.htm",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261130004243.htm&c=feed%3Ascience&d=2026-12-04&s=84ce62cf547bb917c03dea889343a586",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261130004243.htm&c=feed%3Ascience&d=2026-12-05&s=245ca6b9c635c1d5a19e0d984707d450",
       "title": "[ScienceDaily] A star exploded nearly 850 years ago but somehow survived",
       "content_html": "<img src=\"https://www.sciencedaily.com/images/1920/supernova-remnant-pa-30.webp\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nAstronomers have captured the most detailed view yet of a mysterious supernova remnant created by a stellar explosion witnessed in 1181. Its spectacular, firework-like streaks are actually chains of enormous gas knots resembling pearls on a string, each spanning several times the width of our solar system’s planetary region. A surviving “zombie star” sits almost perfectly at its center, providing intriguing clues about the rare explosion.",
       "date_published": "2026-12-01T13:26:31+00:00",
@@ -386,7 +578,7 @@
     },
     {
       "id": "https://www.sciencedaily.com/releases/2026/11/261130230713.htm",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261130230713.htm&c=feed%3Ascience&d=2026-12-04&s=49f0fc4ce33fe173a5ba2bb29b578466",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261130230713.htm&c=feed%3Ascience&d=2026-12-05&s=c69aa8bf3eb187d89347640c12e61e0e",
       "title": "[ScienceDaily] New drug burns fat even on a diet packed with fat and sugar",
       "content_html": "<img src=\"https://www.sciencedaily.com/images/1920/happy-skinny-woman-eating-cheesecake.webp\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nResearchers have developed an experimental drug that keeps mice slim and healthy despite a lifelong diet rich in sugar and fat. The drug works by limiting magnesium transport into mitochondria, effectively releasing a hidden brake on metabolism and allowing cells to process fats and sugars more efficiently. The discovery could lead to new treatments for obesity, fatty liver disease, and related metabolic conditions.",
       "date_published": "2026-12-01T12:56:20+00:00",
@@ -406,7 +598,7 @@
     },
     {
       "id": "https://earthsky.org/space/huge-new-lava-tubes-on-the-moon-grail-gravity-data/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fearthsky.org%2Fspace%2Fhuge-new-lava-tubes-on-the-moon-grail-gravity-data%2F&c=feed%3Ascience&d=2026-12-04&s=75a987de0f174d767a81604fa6a1132c",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fearthsky.org%2Fspace%2Fhuge-new-lava-tubes-on-the-moon-grail-gravity-data%2F&c=feed%3Ascience&d=2026-12-05&s=20748e6d8f76a3343aa7e03d44d9e92b",
       "title": "[EarthSky] Huge lava tubes on the moon detected in gravity data",
       "content_html": "<img src=\"https://earthsky.org/upl/2024/07/lunar-lava-tube-Mare-Tranquillitatis-LRO-artist-concept-July-15-2024-e1796087351730.png\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p>Researchers have identified 4 new possible lava tubes on the moon. All of them would be over 1 kilometer wide and about 100 meters below the surface.</p>\n<p>The post <a href=\"https://earthsky.org/space/huge-new-lava-tubes-on-the-moon-grail-gravity-data/\">Huge lava tubes on the moon detected in gravity data</a> first appeared on <a href=\"https://earthsky.org\">EarthSky</a>.</p>",
       "date_published": "2026-12-01T12:34:00+00:00",
@@ -426,7 +618,7 @@
     },
     {
       "id": "https://www.sciencealert.com/scientists-find-evidence-of-a-vast-mysterious-blob-of-heat-inside-the-moon",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sciencealert.com%2Fscientists-find-evidence-of-a-vast-mysterious-blob-of-heat-inside-the-moon&c=feed%3Ascience&d=2026-12-04&s=020eeffc8c9a2241e01809a6e89a2f90",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sciencealert.com%2Fscientists-find-evidence-of-a-vast-mysterious-blob-of-heat-inside-the-moon&c=feed%3Ascience&d=2026-12-05&s=62640da1cd13ae27e8f487c883dd316a",
       "title": "[ScienceAlert] Scientists Find Evidence of a Vast, Mysterious Blob of Heat Inside The Moon",
       "content_html": "<img src=\"https://www.sciencealert.com/images/2026/11/moon-1200x675.png\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p><img alt=\"Scientists Find Evidence of a Vast, Mysterious Blob of Heat Inside The Moon\" class=\"attachment-large size-large wp-post-image\" height=\"675\" src=\"https://www.sciencealert.com/images/2026/11/moon-1200x675.png\" style=\"float:left;margin:0 15px 15px 0;\" width=\"1200\"/>Ew why is it so warm.</p><p><a href=\"https://www.sciencealert.com/newsletter?utm_source=rss_feed&amp;utm_medium=feed&amp;utm_campaign=rss_feed_promo\" rel=\"noopener noreferrer\" target=\"_blank\">ScienceAlert stories are written, fact-checked, and edited by humans, never generated by AI. Don't miss a story, subscribe here.</a></p>",
       "date_published": "2026-12-01T06:00:00+00:00",
@@ -446,7 +638,7 @@
     },
     {
       "id": "https://news.mit.edu/2026/new-study-improves-error-correction-in-quantum-systems-1201",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fnews.mit.edu%2F2026%2Fnew-study-improves-error-correction-in-quantum-systems-1201&c=feed%3Ascience&d=2026-12-04&s=6448c00dde4f47dc61d3d19600434c8f",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fnews.mit.edu%2F2026%2Fnew-study-improves-error-correction-in-quantum-systems-1201&c=feed%3Ascience&d=2026-12-05&s=b4442dcdd7d93d707792eed1f2bb4355",
       "title": "[MIT News] New study improves error correction in quantum systems",
       "content_html": "<img src=\"https://news.mit.edu/sites/default/files/styles/news_article__cover_image__original/public/images/202611/MIT-QuantumCodes-01-press.jpg?itok=GI-A7wLW\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nResearchers introduce SOGRAND, a faster, more accurate way to fix errors in long, complex quantum computations.",
       "date_published": "2026-12-01T05:00:00+00:00",
@@ -466,7 +658,7 @@
     },
     {
       "id": "https://www.sciencedaily.com/releases/2026/11/261128193137.htm",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261128193137.htm&c=feed%3Ascience&d=2026-12-04&s=fcd230dcbb1586f2cd2e4f272c7b5bc7",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261128193137.htm&c=feed%3Ascience&d=2026-12-05&s=862e502dad413d85f789f167fc4dcaf0",
       "title": "[ScienceDaily] Revolutionary multi-organ chip reveals how cancer spreads through the human body",
       "content_html": "<img src=\"https://www.sciencedaily.com/images/1920/cancer-spread-organ-on-chip.webp\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nScientists at Columbia University have developed a groundbreaking multi-organ chip that recreates how cancer spreads through the bloodstream and invades distant organs. Using miniature human bone and lung tissues connected by a simulated circulatory system, the researchers observed how breast cancer cells cross blood vessel barriers, infiltrate healthy tissues, and establish themselves in new locations.",
       "date_published": "2026-12-01T00:56:43+00:00",
@@ -486,7 +678,7 @@
     },
     {
       "id": "https://singularityhub.com/2026/11/30/scientists-wired-a-digital-fruit-fly-brain-to-a-body-and-took-it-for-a-walk/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fsingularityhub.com%2F2026%2F11%2F30%2Fscientists-wired-a-digital-fruit-fly-brain-to-a-body-and-took-it-for-a-walk%2F&c=feed%3Ascience&d=2026-12-04&s=16dd7262773535c4986f19636766edb2",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fsingularityhub.com%2F2026%2F11%2F30%2Fscientists-wired-a-digital-fruit-fly-brain-to-a-body-and-took-it-for-a-walk%2F&c=feed%3Ascience&d=2026-12-05&s=6dad98d3b3d5eb319d4741647f24c207",
       "title": "[Singularity Hub] Scientists Wired a Digital Fruit Fly Brain to a Body and Took It for a Walk",
       "content_html": "<img src=\"https://singularityhub.com/uploads/2026/11/fruit-fly-close-up-1.jpeg?auto=webp\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p>The work could help explain how animals move so deftly and, in turn, prove useful for engineers designing robots.</p>\n<p>The post <a href=\"https://singularityhub.com/2026/11/30/scientists-wired-a-digital-fruit-fly-brain-to-a-body-and-took-it-for-a-walk/\">Scientists Wired a Digital Fruit Fly Brain to a Body and Took It for a Walk</a> appeared first on <a href=\"https://singularityhub.com\">SingularityHub</a>.</p>",
       "date_published": "2026-11-30T21:08:55+00:00",
@@ -506,7 +698,7 @@
     },
     {
       "id": "https://nautil.us/from-solving-to-digesting-how-mathematicians-can-adapt-to-the-dramatic-changes-ai-has-brought-to-their-field-1287177/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fnautil.us%2Ffrom-solving-to-digesting-how-mathematicians-can-adapt-to-the-dramatic-changes-ai-has-brought-to-their-field-1287177%2F&c=feed%3Ascience&d=2026-12-04&s=8950ac828f52e1090e2439eae36922f4",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fnautil.us%2Ffrom-solving-to-digesting-how-mathematicians-can-adapt-to-the-dramatic-changes-ai-has-brought-to-their-field-1287177%2F&c=feed%3Ascience&d=2026-12-05&s=0337848228dd3444fd8f1d85325746cc",
       "title": "[Nautilus] From Solving to “Digesting”: How Mathematicians Can Adapt to the Dramatic Changes AI Has Brought to Their Field",
       "content_html": "<img src=\"https://lede-admin.nautil.us/wp-content/uploads/sites/70/2026/11/AdobeStock_455944123.jpeg?w=564\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p>The field of mathematics is at a crossroads with the popularity and widespread use of AI</p>\n<p>The post <a href=\"https://nautil.us/from-solving-to-digesting-how-mathematicians-can-adapt-to-the-dramatic-changes-ai-has-brought-to-their-field-1287177/\">From Solving to “Digesting”: How Mathematicians Can Adapt to the Dramatic Changes AI Has Brought to Their Field</a> appeared first on <a href=\"https://nautil.us\">Nautilus</a>.</p>",
       "date_published": "2026-11-30T18:30:00+00:00",
@@ -526,7 +718,7 @@
     },
     {
       "id": "https://www.sci.news/space/hera-crater-asteroid-moonlet-dimorphos-15224.html",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sci.news%2Fspace%2Fhera-crater-asteroid-moonlet-dimorphos-15224.html&c=feed%3Ascience&d=2026-12-04&s=1c97c5b3566ad46c9c129d545615c468",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sci.news%2Fspace%2Fhera-crater-asteroid-moonlet-dimorphos-15224.html&c=feed%3Ascience&d=2026-12-05&s=7c30d63ed0d6a4c2ebb0a9392406e6c2",
       "title": "[sci.news] European Hera probe reveals stadium-sized crater from asteroid-deflection test",
       "content_html": "<img src=\"https://cdn.sci.news/images/2026/11/image_15224-Hera-Didymos-Dimorphos.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nThe European Space Agency’s Hera probe has sent back its first close-up images of Dimorphos, showing that the 2022 impact by NASA’s DART spacecraft carved a crater spanning the asteroid moonlet’s width, flattened one side and left it tumbling chaotically. Hera also detected hundreds of previously unknown boulders orbiting Dimorphos and the larger asteroid Didymos.\n\nThe observations reveal physical changes DART alone could not measure and will help scientists link the impact to the shift in Dimorphos’ orbit. Hera will move closer to the asteroids and deploy two small spacecraft: Juventas will use radar to examine Dimorphos’ interior, while Milani will study dust and surface material.",
       "date_published": "2026-11-30T14:20:14+00:00",
@@ -546,7 +738,7 @@
     },
     {
       "id": "https://www.popsci.com/science/skygazing-guide-december-2026/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.popsci.com%2Fscience%2Fskygazing-guide-december-2026%2F&c=feed%3Ascience&d=2026-12-04&s=00fc5ff8b7e304f42f42e3c0793417f4",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.popsci.com%2Fscience%2Fskygazing-guide-december-2026%2F&c=feed%3Ascience&d=2026-12-05&s=4f5ffceee7b837f464b84cce008b807b",
       "title": "[popsci.com] European Space Agency prepares Gaia catalog of nearly two billion Milky Way stars",
       "content_html": "<img src=\"https://kagiproxy.com/img/JSvZ_4OsA5gYjNaKYGAGqhLKN2QAQVMzKn66H4qewlo9FSFeS99ouFusndJMr1TVKkJeeBivbCgQbjoUCSJ1pFzDlFVpi2GHPo2E7DbZiGgK_-YH4GYqe7KPklr1vgMbfNBMAmdZOwOgKwjLjRBHQk_RCUuXvb7mR-w5gXU9CQ\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nThe European Space Agency plans to release a full catalog from its Gaia space telescope on Dec. 2, with precise distances and movements for nearly two billion stars. Researchers expect the data to help refine maps of the Milky Way and could use it to identify previously unknown planets and black holes, said Jackie Faherty, an astrophysicist at the American Museum of Natural History.\n\nThe Geminid meteor shower is forecast to peak overnight Dec. 13-14. Under dark skies, NASA says observers could see as many as 120 meteors an hour; a thin crescent moon should leave the peak relatively free of moonlight. The shower’s debris comes from asteroid 3200 Phaethon, unlike most meteor showers, which originate from comet debris.\n\nThe year’s closest full moon, December’s Cold Moon, reaches peak illumination Dec. 23 at 8:28 p.m. Eastern time and is expected to appear about 7% larger than an average full moon. A public presentation of Gaia’s new three-dimensional data set is scheduled for Dec. 8 at New York’s Hayden Planetarium.",
       "date_published": "2026-11-30T14:00:00+00:00",
@@ -566,7 +758,7 @@
     },
     {
       "id": "https://www.sciencedaily.com/releases/2026/11/261130004225.htm",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261130004225.htm&c=feed%3Ascience&d=2026-12-04&s=21b0dc8bb1465faf3e2cbf394777aabb",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261130004225.htm&c=feed%3Ascience&d=2026-12-05&s=20240e7314885b21bd92a64895758da6",
       "title": "[ScienceDaily] This bullet-stopping metal foam could make cars dramatically safer",
       "content_html": "<img src=\"https://www.sciencedaily.com/images/1920/composite-metal-foam-car-collision.webp\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nA lightweight metal foam could revolutionize automotive safety, with simulations showing reductions in crash severity of up to 94% compared with conventional designs. The material absorbs impact energy more effectively without adding weight and could also help protect electric vehicle batteries from damage and fire.",
       "date_published": "2026-11-30T12:45:40+00:00",
@@ -586,7 +778,7 @@
     },
     {
       "id": "https://www.sciencedaily.com/releases/2026/11/261130004227.htm",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261130004227.htm&c=feed%3Ascience&d=2026-12-04&s=e8798410b628ae3f72f01eb1be21aac4",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261130004227.htm&c=feed%3Ascience&d=2026-12-05&s=64fbece2f0665e01b1e235d0d7b5ad18",
       "title": "[ScienceDaily] Scientists challenge a Nobel Prize-winning theory of how we hear",
       "content_html": "<img src=\"https://www.sciencedaily.com/images/1920/senior-woman-sound-waves-ear-hearing.webp\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nNew research challenges a Nobel Prize-winning understanding of hearing, revealing that low-frequency sounds trigger synchronized vibrations across distant regions of the inner ear. The discovery could transform scientists’ understanding of how we process sound and lead to significant improvements in cochlear implant technology.",
       "date_published": "2026-11-30T12:34:53+00:00",
@@ -603,190 +795,6 @@
       "_local_score": 0,
       "_content_type": "analysis",
       "external_url": "https://www.sciencedaily.com/releases/2026/11/261130004227.htm"
-    },
-    {
-      "id": "https://www.sciencealert.com/weird-pulsar-anomaly-hints-at-a-clump-of-dark-matter-lurking-near-the-sun",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sciencealert.com%2Fweird-pulsar-anomaly-hints-at-a-clump-of-dark-matter-lurking-near-the-sun&c=feed%3Ascience&d=2026-12-04&s=4080585b3024d350aa2acf5e7e59ad88",
-      "title": "[ScienceAlert] Weird Pulsar Anomaly Hints at a Clump of Dark Matter Lurking Near The Sun",
-      "content_html": "<img src=\"https://www.sciencealert.com/images/2026/11/dark-matter-halo-1200x675.png\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p><img alt=\"Weird Pulsar Anomaly Hints at a Clump of Dark Matter Lurking Near The Sun\" class=\"attachment-large size-large wp-post-image\" height=\"675\" src=\"https://www.sciencealert.com/images/2026/11/dark-matter-halo-1200x675.png\" style=\"float:left;margin:0 15px 15px 0;\" width=\"1200\"/>How do you see the invisible?</p><p><a href=\"https://www.sciencealert.com/newsletter?utm_source=rss_feed&amp;utm_medium=feed&amp;utm_campaign=rss_feed_promo\" rel=\"noopener noreferrer\" target=\"_blank\">ScienceAlert stories are written, fact-checked, and edited by humans, never generated by AI. Don't miss a story, subscribe here.</a></p>",
-      "date_published": "2026-11-30T06:00:00+00:00",
-      "authors": [
-        {
-          "name": "ScienceAlert",
-          "url": "https://www.sciencealert.com"
-        }
-      ],
-      "image": "https://www.sciencealert.com/images/2026/11/dark-matter-halo-1200x675.png",
-      "_score": 60,
-      "_quality": 75,
-      "_relevance": 75,
-      "_local_score": 0,
-      "_content_type": "analysis",
-      "external_url": "https://www.sciencealert.com/weird-pulsar-anomaly-hints-at-a-clump-of-dark-matter-lurking-near-the-sun"
-    },
-    {
-      "id": "https://www.sciencedaily.com/releases/2026/11/261128014306.htm",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261128014306.htm&c=feed%3Ascience&d=2026-12-04&s=c5c9727b6253d20a885917fb6e18ad67",
-      "title": "[ScienceDaily] Scientists discover something unexpected in 1,000-year-old melon seeds",
-      "content_html": "<img src=\"https://www.sciencedaily.com/images/1920/waterlogged-melon-seed-remain.webp\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261128014306.htm\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nAncient melon seeds recovered from a medieval Chinese port reveal that melons grown centuries ago were likely far less sweet than modern varieties and originated in South Asia. Their jade-green flesh also hints at a remarkable connection between the evolution of crops and ancient Chinese artistic traditions.",
-      "date_published": "2026-11-30T01:02:24+00:00",
-      "authors": [
-        {
-          "name": "ScienceDaily",
-          "url": "https://www.sciencedaily.com"
-        }
-      ],
-      "image": "https://www.sciencedaily.com/images/1920/waterlogged-melon-seed-remain.webp",
-      "_score": 46,
-      "_quality": 74,
-      "_relevance": 52,
-      "_local_score": 0,
-      "_content_type": "analysis",
-      "external_url": "https://www.sciencedaily.com/releases/2026/11/261128014306.htm"
-    },
-    {
-      "id": "https://www.sciencedaily.com/releases/2026/11/261128010154.htm",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261128010154.htm&c=feed%3Ascience&d=2026-12-04&s=26c613a9de31d349740da3cab3cd9d48",
-      "title": "[ScienceDaily] A single injection could lubricate joints and fight osteoarthritis for weeks",
-      "content_html": "<img src=\"https://www.sciencedaily.com/images/1920/human-anatomy-knee-joint-treatment-osteoarthritis-injection.webp\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nResearchers at the University at Buffalo have developed an innovative injectable hydrogel that could transform the treatment of osteoarthritis by simultaneously lubricating damaged joints and delivering medication for weeks at a time. After a single injection, the liquid transforms into a slippery, semi-solid gel at body temperature, creating a reservoir that gradually releases therapeutic compounds directly into the joint.",
-      "date_published": "2026-11-29T13:26:57+00:00",
-      "authors": [
-        {
-          "name": "ScienceDaily",
-          "url": "https://www.sciencedaily.com"
-        }
-      ],
-      "image": "https://www.sciencedaily.com/images/1920/human-anatomy-knee-joint-treatment-osteoarthritis-injection.webp",
-      "_score": 50,
-      "_quality": 70,
-      "_relevance": 60,
-      "_local_score": 0,
-      "_content_type": "analysis",
-      "external_url": "https://www.sciencedaily.com/releases/2026/11/261128010154.htm"
-    },
-    {
-      "id": "https://www.sciencedaily.com/releases/2026/11/261127203633.htm",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261127203633.htm&c=feed%3Ascience&d=2026-12-04&s=271bddfc38c75e7529ab6cd6725544ea",
-      "title": "[ScienceDaily] Tiny vibrations hidden in airplane wings could slash fuel consumption",
-      "content_html": "<img src=\"https://www.sciencedaily.com/images/1920/large-aiplane-wing.webp\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nMicroscopic vibrations hidden beneath airplane wings could hold the key to dramatically reducing aircraft fuel consumption. Researchers have achieved two major breakthroughs that allow specially engineered materials to suppress the development of turbulence across larger surfaces and a wider range of frequencies. The technology could reduce drag without changing an aircraft’s shape or requiring powered moving components.",
-      "date_published": "2026-11-29T13:07:19+00:00",
-      "authors": [
-        {
-          "name": "ScienceDaily",
-          "url": "https://www.sciencedaily.com"
-        }
-      ],
-      "image": "https://www.sciencedaily.com/images/1920/large-aiplane-wing.webp",
-      "_score": 46,
-      "_quality": 65,
-      "_relevance": 55,
-      "_local_score": 0,
-      "_content_type": "analysis",
-      "external_url": "https://www.sciencedaily.com/releases/2026/11/261127203633.htm"
-    },
-    {
-      "id": "https://www.sciencedaily.com/releases/2026/11/261127203631.htm",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261127203631.htm&c=feed%3Ascience&d=2026-12-04&s=c7f97d3d7911bcf0ed50df23cbe9fcae",
-      "title": "[ScienceDaily] Ice at Mars’ north pole is far cleaner than scientists thought",
-      "content_html": "<img src=\"https://www.sciencedaily.com/images/1920/perspective-view-of-mars-north-polar-ice-cap.webp\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌲 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261127203631.htm\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nThe ice at Mars’ north pole contains far less dust than scientists previously believed, potentially revealing new clues about the planet’s ancient climate. Researchers discovered layers of relatively clean ice separated by dustier layers, with dust concentrations closer to 3% rather than 25% in exposed older ice. These frozen deposits could hold valuable records of dramatic Martian ice ages.",
-      "date_published": "2026-11-29T12:55:28+00:00",
-      "authors": [
-        {
-          "name": "ScienceDaily",
-          "url": "https://www.sciencedaily.com"
-        }
-      ],
-      "image": "https://www.sciencedaily.com/images/1920/perspective-view-of-mars-north-polar-ice-cap.webp",
-      "_score": 63,
-      "_quality": 75,
-      "_relevance": 80,
-      "_local_score": 0,
-      "_content_type": "analysis",
-      "external_url": "https://www.sciencedaily.com/releases/2026/11/261127203631.htm"
-    },
-    {
-      "id": "https://www.sciencealert.com/physicists-sent-a-quantum-probe-into-a-black-hole-it-never-reached-the-center",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sciencealert.com%2Fphysicists-sent-a-quantum-probe-into-a-black-hole-it-never-reached-the-center&c=feed%3Ascience&d=2026-12-04&s=16fa6a9edceeca304e7c93e91444a0b5",
-      "title": "[ScienceAlert] Physicists Sent a Quantum Probe Into a Black Hole. It Never Reached The Center.",
-      "content_html": "<img src=\"https://www.sciencealert.com/images/2026/11/Untitled-Design-21.png\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🪶 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.sciencealert.com%2Fphysicists-sent-a-quantum-probe-into-a-black-hole-it-never-reached-the-center\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"Physicists Sent a Quantum Probe Into a Black Hole. It Never Reached The Center.\" class=\"attachment-large size-large wp-post-image\" height=\"675\" src=\"https://www.sciencealert.com/images/2026/11/Untitled-Design-21-1200x675.png\" style=\"float:left;margin:0 15px 15px 0;\" width=\"1200\"/>Perhaps there are things we can never discover.</p><p><a href=\"https://www.sciencealert.com/newsletter?utm_source=rss_feed&amp;utm_medium=feed&amp;utm_campaign=rss_feed_promo\" rel=\"noopener noreferrer\" target=\"_blank\">ScienceAlert stories are written, fact-checked, and edited by humans, never generated by AI. Don't miss a story, subscribe here.</a></p>",
-      "date_published": "2026-11-29T12:00:00+00:00",
-      "authors": [
-        {
-          "name": "ScienceAlert",
-          "url": "https://www.sciencealert.com"
-        }
-      ],
-      "image": "https://www.sciencealert.com/images/2026/11/Untitled-Design-21.png",
-      "_score": 64,
-      "_quality": 80,
-      "_relevance": 80,
-      "_local_score": 0,
-      "_content_type": "analysis",
-      "external_url": "https://www.sciencealert.com/physicists-sent-a-quantum-probe-into-a-black-hole-it-never-reached-the-center"
-    },
-    {
-      "id": "https://www.sciencedaily.com/releases/2026/11/261126063330.htm",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261126063330.htm&c=feed%3Ascience&d=2026-12-04&s=96c1fe81d1d1c2829bda199306100a95",
-      "title": "[ScienceDaily] Black hole collisions may obey a surprisingly simple law of nature",
-      "content_html": "<img src=\"https://www.sciencedaily.com/images/1920/colliding-black-holes-merger.webp\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nPhysicists may have uncovered a surprisingly simple rule governing one of the universe’s most violent phenomena: black hole collisions. Instead of relying on enormously complex calculations, researchers found that the principle of maximizing entropy could predict the mass and spin of the resulting black hole with remarkable accuracy.",
-      "date_published": "2026-11-29T11:03:12+00:00",
-      "authors": [
-        {
-          "name": "ScienceDaily",
-          "url": "https://www.sciencedaily.com"
-        }
-      ],
-      "image": "https://www.sciencedaily.com/images/1920/colliding-black-holes-merger.webp",
-      "_score": 53,
-      "_quality": 78,
-      "_relevance": 62,
-      "_local_score": 0,
-      "_content_type": "analysis",
-      "external_url": "https://www.sciencedaily.com/releases/2026/11/261126063330.htm"
-    },
-    {
-      "id": "https://www.scientificamerican.com/article/amateur-astronomers-and-ai-spot-a-potential-dwarf-planet/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.scientificamerican.com%2Farticle%2Famateur-astronomers-and-ai-spot-a-potential-dwarf-planet%2F&c=feed%3Ascience&d=2026-12-04&s=bf31f8f1e71cac102b7db4b1f1e19cc1",
-      "title": "🔓 [Scientific American] Amateur astronomers and AI spot a potential dwarf planet",
-      "content_html": "<img src=\"https://static.scientificamerican.com/dam/asset/9bdf29cb-96ca-4fd5-abf9-368f9d08bbf0/Planet_nine_artistic_plain.jpg?m=1795640209.45&amp;w=1200\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌲 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.scientificamerican.com%2Farticle%2Famateur-astronomers-and-ai-spot-a-potential-dwarf-planet%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>A software engineer and his colleagues used large language models to find what could be a hidden world</p>",
-      "date_published": "2026-11-29T11:00:00+00:00",
-      "authors": [
-        {
-          "name": "Scientific American",
-          "url": "https://www.scientificamerican.com"
-        }
-      ],
-      "image": "https://static.scientificamerican.com/dam/asset/9bdf29cb-96ca-4fd5-abf9-368f9d08bbf0/Planet_nine_artistic_plain.jpg?m=1795640209.45&w=1200",
-      "_score": 62,
-      "_quality": 85,
-      "_relevance": 75,
-      "_local_score": 0,
-      "_content_type": "feature",
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "Apple News+",
-      "external_url": "https://www.scientificamerican.com/article/amateur-astronomers-and-ai-spot-a-potential-dwarf-planet/"
-    },
-    {
-      "id": "https://www.sciencedaily.com/releases/2026/11/261129014716.htm",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261129014716.htm&c=feed%3Ascience&d=2026-12-04&s=ef788cf0a78da666830df2754df5b841",
-      "title": "[ScienceDaily] LSD and psilocybin leave surprisingly different marks on the brain",
-      "content_html": "<img src=\"https://www.sciencedaily.com/images/1920/magic-mushrooms-psilocybin-brain-therapy.webp\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nPsychedelic drugs may have far more distinct effects on the brain than scientists previously realized. Researchers from the University of Southern Denmark compared LSD, psilocybin, and 2C-B using brain scans in rats, discovering that each drug produced a unique pattern of brain activity, with differences still detectable a week later.",
-      "date_published": "2026-11-29T09:13:43+00:00",
-      "authors": [
-        {
-          "name": "ScienceDaily",
-          "url": "https://www.sciencedaily.com"
-        }
-      ],
-      "image": "https://www.sciencedaily.com/images/1920/magic-mushrooms-psilocybin-brain-therapy.webp",
-      "_score": 52,
-      "_quality": 72,
-      "_relevance": 62,
-      "_local_score": 0,
-      "_content_type": "analysis",
-      "external_url": "https://www.sciencedaily.com/releases/2026/11/261129014716.htm"
     }
   ]
 }
