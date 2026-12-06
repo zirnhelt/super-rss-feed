@@ -6,13 +6,77 @@
 <atom:link href="https://zirnhelt.github.io/super-rss-feed/feed-local.xml" rel="self" type="application/rss+xml" />
 <description>AI-curated local news articles</description>
 <language>en</language>
-<lastBuildDate>Sun, 06 Dec 2026 06:08:49 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 10:10:35 +0000</lastBuildDate>
 <generator>Super RSS Feed Curator</generator>
 <image>
 <url>https://zirnhelt.github.io/super-rss-feed/favicon.ico</url>
 <title>🏔️ Williams Lake Local</title>
 <link>https://zirnhelt.github.io/super-rss-feed</link>
 </image>
+<item>
+<title>[Cariboo Signals Reviews] Episode Review — Science, Wonder &amp; the Natural World, December 6, 2026</title>
+<link>https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fzirnhelt.github.io%2Fcurated-podcast-generator%2Fpodcasts%2Freviews%2Fepisode-review-2026-12-06.html&amp;c=feed%3Alocal&amp;d=2026-12-06&amp;s=b5458cd100fa0eb4fa55796e8209e28a</link>
+<guid isPermaLink="false">https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-06.html</guid>
+<pubDate>Sun, 06 Dec 2026 10:06:16 +0000</pubDate>
+<dc:creator>Cariboo Signals Reviews</dc:creator>
+<category>local-priority</category>
+<description>&lt;p class=&quot;meta&quot;&gt;Theme: Science, Wonder &amp;amp; the Natural World. Focus: Discovery, Health &amp;amp; How Science Works (week 4 of 5). Run &lt;a href=&quot;https://github.com/zirnhelt/curated-podcast-generator/actions/runs/47626064519&quot;&gt;47626064519&lt;/a&gt;.&lt;/p&gt;
+&lt;div class=&quot;verdict lvl-warn&quot;&gt;&lt;span class=&quot;icon&quot;&gt;▲&lt;/span&gt;&lt;div&gt;&lt;strong&gt;Shipped, needs a look&lt;/strong&gt;2 things to look at before tomorrow&#x27;s run.&lt;/div&gt;&lt;/div&gt;
+&lt;h2&gt;Evolution ledger (shadow mode)&lt;/h2&gt;
+&lt;ul&gt;&lt;li&gt;No changes proposed or measured this week.&lt;/li&gt;&lt;/ul&gt;
+&lt;h2&gt;What to do&lt;/h2&gt;
+&lt;ol class=&quot;actions&quot;&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;script/cold-open-greeting&lt;/code&gt; fell back. Search the run log for &lt;code&gt;Degraded &#x27;script/cold-open-greeting&#x27;&lt;/code&gt; and decide whether the fallback is acceptable or the cause needs fixing.&lt;/strong&gt;&lt;br/&gt;&lt;span class=&quot;evidence&quot;&gt;degrade() row: the cold open still repeats a greeting from the past week: &#x27;morning from the cariboo where the frost is sitting thick on the fence rails this saturday&#x27;&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;script/pronunciation&lt;/code&gt; fell back. Search the run log for &lt;code&gt;Degraded &#x27;script/pronunciation&#x27;&lt;/code&gt; and decide whether the fallback is acceptable or the cause needs fixing.&lt;/strong&gt;&lt;br/&gt;&lt;span class=&quot;evidence&quot;&gt;degrade() row: 1 name(s) with no entry in config/pronunciations.json: Kw&#x27;alaams&lt;/span&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2&gt;What happened&lt;/h2&gt;
+&lt;h3&gt;Two of nine held stories released, three held on the Wildfire focus&lt;/h3&gt;
+&lt;p&gt;The focus routing released 9 held articles and kept 3 back. The 3 held are all targeted at the Wildfire &amp;amp; Climate Resilience focus with a release date of 2026-12-11, which is a future date. They will wait for that focus, not drop. The 9 released were held from earlier dates, from 2026-11-25 through 2026-12-03, and went out on the Discovery, Health &amp;amp; How Science Works focus this cycle.&lt;/p&gt;
+&lt;p&gt;The roundup pool kept 18 stories and cut 53 for the airtime budget (NEWS_ROUNDUP_COUNT). The 53 cut are by design and can resurface on a better-matched day. The 4 local stories available all aired, and the roundup opened on local news.&lt;/p&gt;
+&lt;h3&gt;The script shipped 4,156 words against a 3,400-word target after one expand pass&lt;/h3&gt;
+&lt;p&gt;The first draft came in at 3,344 words, under the 3,400 target, and was sent back for one expand pass. The shipped script is 4,156 words. A thin day shipping under target is intended, but here the draft was already short and the expand pass took it well past target. Under the configured rule this is a problem only if it exceeds SHORT_EPISODE_WORDS, which the facts do not show. The script still ran over target, so the expand pass is worth checking against that setting.&lt;/p&gt;
+&lt;p&gt;Citation alignment is uneven. 11 of 18 roundup citations matched, while all 4 deep-dive citations matched. The roundup is where the sourcing slipped.&lt;/p&gt;
+&lt;h3&gt;The cold open repeated a recent greeting and the pipeline asked once more&lt;/h3&gt;
+&lt;p&gt;The cold open repeats a greeting from the past week (&quot;morning from the cariboo where the frost is sitting thick on the fence rails this saturday&quot;). A second warning flagged a near-identical repeat (&quot;snow&#x27;s on the cariboo roofs and it&#x27;s friday so we&#x27;re on wildfire and climate resilience&quot;). The pipeline asked for a rewrite once more. The listener hears the same opening line the week before. The cold-open prompt should track recent greetings and reject any that recur within the week.&lt;/p&gt;
+&lt;h3&gt;One name had no pronunciation entry and was read unchecked&lt;/h3&gt;
+&lt;p&gt;Kw&#x27;alaams has no entry in config/pronunciations.json, so it went through without a configured pronunciation. Add the entry before the next cycle that mentions it.&lt;/p&gt;
+&lt;h3&gt;Three TTS takes came back short and one retry stayed short&lt;/h3&gt;
+&lt;p&gt;Three TTS takes came back shorter than their word count predicts. Each was retried once, and one retry was still short. The longer of the two takes was kept for each, so the retry count does not measure segments missing from the episode. The audio ran 26.9 minutes.&lt;/p&gt;
+&lt;h3&gt;The YouTube upload processed and is public&lt;/h3&gt;
+&lt;p&gt;The video is processed and public (video ID YJi6fDSWMQY). The run used the fallback path, and the primary run at 1:05 AM Pacific completed on time.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Script vs. storyboard: loosely kept.&lt;/strong&gt; The roundup and deep dive hold the plan&#x27;s shape, but the Cariboo beat is reframed around a generic monitoring-gap argument and the landing is only partly the plan&#x27;s, with the reviewer question kept open as planned. The biggest gap is the deep dive&#x27;s extra material on the EU study, hatchery and Europa, which expands well beyond the plan&#x27;s beats.&lt;/p&gt;
+&lt;h3&gt;The day&#x27;s triggers&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Trigger&lt;/th&gt;&lt;th&gt;Created&lt;/th&gt;&lt;th&gt;Drift&lt;/th&gt;&lt;th&gt;Outcome&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Primary (1:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;1:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;2:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review&#x27;s own run&lt;/td&gt;&lt;td&gt;3:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;running this review&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3&gt;What shipped&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Measure&lt;/th&gt;&lt;th&gt;Value&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Articles loaded&lt;/td&gt;&lt;td&gt;85&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Kept after dedup&lt;/td&gt;&lt;td&gt;69&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Held / released&lt;/td&gt;&lt;td&gt;9 released, 3 held&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Roundup pool&lt;/td&gt;&lt;td&gt;18 stories — theme:12, local:4, standalone:2&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Deep dive&lt;/td&gt;&lt;td&gt;4 articles&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Script&lt;/td&gt;&lt;td&gt;1 pattern hit(s), voice ratio 0.92, 4156 words&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Deep dive split&lt;/td&gt;&lt;td&gt;Casey 47% of the words&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Audio&lt;/td&gt;&lt;td&gt;26.9 min&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Audio size&lt;/td&gt;&lt;td&gt;24.6 MB&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Citations matched&lt;/td&gt;&lt;td&gt;11/18 roundup, 4/4 deep dive&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Feed&lt;/td&gt;&lt;td&gt;312 episodes&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;YouTube&lt;/td&gt;&lt;td&gt;ok — processed, public&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Anthropic input tokens&lt;/td&gt;&lt;td&gt;99,295&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;API calls&lt;/td&gt;&lt;td&gt;153 total: openai-tts 124 · claude 14 · cohere 5 · brave-search 4 · kagi-extract 3 · brave-answers 3&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Anthropic cost&lt;/td&gt;&lt;td&gt;$0.15 at list price (estimate)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Total cost&lt;/td&gt;&lt;td&gt;$0.69 at list price: OpenAI TTS $0.387 · Anthropic $0.148 · Brave Answers $0.123 · Brave Search $0.020 · Kagi Extract $0.012 · Cohere $0.003&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;</description>
+</item>
 <item>
 <title>🔓 [Williams Lake Tribune] LETTER: Friends of Williams Lake Library raise funds for furniture for young readers</title>
 <link>https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwltribune.com%2F2026%2F12%2F05%2Fletter-friends-of-williams-lake-library-raise-funds-for-furniture-for-young-readers%2F&amp;c=feed%3Alocal&amp;d=2026-12-06&amp;s=bdf7ec63b4813af4bd6b6429b20babb1</link>
