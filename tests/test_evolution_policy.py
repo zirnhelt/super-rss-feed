@@ -4,6 +4,7 @@ Everything here is offline: the GitHub API and the peer ledger are stubbed.
 """
 import json
 import math
+import re
 import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -922,8 +923,206 @@ def test_current_values_read_from_files(env, tmp_path, monkeypatch):
 
 
 # Bump together with curated-podcast-generator's copy; a mismatch means the copies diverged.
-SHARED_MODULE_VERSION = "1.0.0"
+SHARED_MODULE_VERSION = "1.1.0"
 
 
 def test_module_copy_version():
     assert ev.__version__ == SHARED_MODULE_VERSION
+
+
+# ── Ledger integrity (fix pair 1: audits X1, X2, X3, #10, feed E4) ───────────
+# Identical block in both repos: a synthetic envelope and a fake GitHub, so the
+# shared module's ledger behaviour is pinned wherever the module ships.
+
+LEDGER_DAY = date(2026, 12, 8)
+LEDGER_ENV = {"repo": "o/r", "mode": "shadow", "peer_ledger_url": "", "measurement_days": 7,
+              "retry_block_days": 14}
+LEDGER_VERDICT = {"auto_ok": True, "knob": "runtime.k", "old": 1, "new": 2, "signal": "run_health",
+                  "reasons": []}
+
+
+class _Hub:
+    """A fake GitHub that remembers PRs: opened, labelled, CI green, merged."""
+
+    def __init__(self):
+        self.prs = {}
+
+    def _view(self, n):
+        pr = self.prs[n]
+        return dict(pr, head={"sha": f"h{n}"}, labels=[{"name": x} for x in pr["labels"]],
+                    user={"login": pr.get("author", "github-actions[bot]")})
+
+    def __call__(self, method, path, body=None):
+        m = re.match(r"repos/o/r/(pulls|issues)/(\d+)(/merge|/labels)?$", path)
+        if method == "POST" and path == "repos/o/r/pulls":
+            n = len(self.prs) + 1
+            self.prs[n] = {"number": n, "body": body["body"], "draft": body["draft"], "labels": [],
+                           "merged_at": None, "merge_commit_sha": None}
+            return {"number": n}
+        if m and m.group(3) == "/labels":
+            self.prs[int(m.group(2))]["labels"] += body["labels"]
+            return {}
+        if m and m.group(3) == "/merge":
+            n = int(m.group(2))
+            self.prs[n].update(merged_at=f"{LEDGER_DAY.isoformat()}T12:00:00Z", merge_commit_sha=f"m{n}")
+            return {"merged": True, "sha": f"m{n}"}
+        if method == "GET" and m:
+            return self._view(int(m.group(2)))
+        if method == "GET" and "/check-runs" in path:
+            return {"check_runs": [{"name": "pytest", "status": "completed", "conclusion": "success"}]}
+        if method == "GET" and path.startswith("repos/o/r/pulls?state=closed"):
+            return [self._view(n) for n in self.prs if self.prs[n]["merged_at"]]
+        if method == "GET" and path.startswith("repos/o/r/pulls?"):
+            return []
+        return {}
+
+
+@pytest.fixture
+def ledger_world(monkeypatch, tmp_path):
+    state = {"env": dict(LEDGER_ENV), "git": []}
+    monkeypatch.setattr(ev, "LEDGER_PATH", tmp_path / "ledger.jsonl")
+    monkeypatch.setattr(ev, "HEALTH_PATH", tmp_path / "health.jsonl")
+    monkeypatch.setattr(ev, "load_envelope", lambda path=None: state["env"])
+    monkeypatch.setattr(ev, "branch_diff", lambda branch: ([], {}))
+    monkeypatch.setattr(ev, "projected_monthly_usd", lambda env: 0.0)
+    monkeypatch.setattr(ev, "validate_change", lambda *a: dict(LEDGER_VERDICT))
+    monkeypatch.setattr(ev, "fetch_peer_ledger", lambda url, timeout=10: [])
+    monkeypatch.setattr(ev, "git", lambda *a: state["git"].append(a) or "")
+    monkeypatch.setattr(ev, "gh", lambda *a, **k: {})
+    monkeypatch.setattr(ev, "_sleep", lambda s: None)
+    monkeypatch.setattr(ev, "collect_health", lambda repo, day, wf: {
+        "date": day.isoformat(), "failed": False, "repair_minutes": None, "cost_per_episode": 1.0})
+    monkeypatch.setattr(ev, "load_grades", lambda env: [])
+    monkeypatch.setattr(ev, "collect_confounders", lambda *a, **k: [])
+    monkeypatch.setattr(ev, "decide", lambda *a, **k: ("continue", ""))
+    return state
+
+
+def _hub(world, monkeypatch):
+    world["env"]["mode"] = "live"
+    hub = _Hub()
+    monkeypatch.setattr(ev, "gh", hub)
+    return hub
+
+
+def test_same_day_rerun_never_masks_a_measuring_change(ledger_world):
+    # X1: the second run's `skipped` row used to share the id and release the lock.
+    first = ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
+    second = ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
+    assert first["status"] == "measuring" and second["outcome"] == "skipped"
+    assert second["id"] != first["id"]
+    assert ev.lock_holder(ev.read_ledger(ev.LEDGER_PATH), [], "run_health")["id"] == first["id"]
+
+
+def test_every_proposal_gets_its_own_id(ledger_world):
+    ids = {ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)["id"] for _ in range(3)}
+    assert len(ids) == 3
+
+
+@pytest.mark.parametrize("own", [
+    [{"status": "closed"}],                                   # no id
+    [{"status": "measuring"}, {"status": "closed"}],          # id-less rows never collapse
+    [{"id": "a", "status": "merging"}],                       # unknown status
+    [{"id": "a"}],                                            # no status
+])
+def test_lock_fails_closed_on_own_rows(own):
+    assert ev.lock_holder(own, [], "run_health") is not None
+
+
+@pytest.mark.parametrize("peer", [
+    [{"id": "p", "status": "measuring"}],                     # no signal
+    [{"id": "p", "status": "measuring", "signal": "typo"}],   # unknown signal
+    [{"id": "p", "status": "merging", "signal": "grade"}],    # unknown status
+    [{"status": "closed", "signal": "run_health"}],           # no id
+])
+def test_lock_fails_closed_on_peer_rows(peer):
+    assert ev.lock_holder([], peer, "both") is not None
+
+
+def test_lock_free_only_on_known_closed_rows():
+    own = [{"id": "a", "status": "measuring"}, {"id": "a", "status": "closed", "outcome": "kept"}]
+    peer = [{"id": "p", "status": "measuring", "signal": "run_health"}, {"id": "q", "status": "closed"}]
+    assert ev.lock_holder(own, peer, "both") is None
+
+
+def test_unreadable_peer_ledger_holds_grade_changes(monkeypatch):
+    class Resp:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self):
+            return b'{"id": "p", "status": "closed"}\nnot json\n'
+    monkeypatch.setattr(ev.urllib.request, "urlopen", lambda *a, **k: Resp())
+    assert ev.fetch_peer_ledger("https://example.invalid/ledger.jsonl") is None
+    assert ev.lock_holder([], None, "both") is not None
+
+
+def test_x2_merged_change_survives_a_lost_ledger_commit(ledger_world, monkeypatch):
+    # X2 / E4: live merge, then the workflow's commit step fails, so main never gets
+    # the row. The next run rebuilds it from the merged PR and the lock holds.
+    hub = _hub(ledger_world, monkeypatch)
+    entry = ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
+    assert entry["status"] == "measuring" and hub.prs[entry["pr"]]["merged_at"]
+    ev.LEDGER_PATH.unlink()
+    ev.evaluate(today=LEDGER_DAY)
+    rows = ev.current_entries(ev.read_ledger(ev.LEDGER_PATH))
+    assert [(r["id"], r["status"], r["merge_sha"]) for r in rows] == [(entry["id"], "measuring", "m1")]
+    assert ev.lock_holder(ev.read_ledger(ev.LEDGER_PATH), [], "run_health")["id"] == entry["id"]
+    again = ev.propose("auto-tune/b", "h", "m", today=LEDGER_DAY)
+    assert again["outcome"] == "skipped" and again["id"] != entry["id"]
+    assert len(hub.prs) == 1
+
+
+def test_x2_merged_revert_survives_a_lost_ledger_commit(ledger_world, monkeypatch):
+    # The revert merged, its row was lost: the next run records `reverted` and does
+    # not try to revert a second time (which would fail and leave the row stuck).
+    hub = _hub(ledger_world, monkeypatch)
+    ev.append_entry({"id": "chg", "mode": "live", "knob": "runtime.k", "old": 1, "new": 2, "direction": 1,
+                     "signal": "run_health", "status": "measuring", "outcome": None, "pr": 0,
+                     "merged_at": "2026-12-01T12:00:00Z", "merge_sha": "m0"}, ev.LEDGER_PATH)
+    before = ev.LEDGER_PATH.read_text()
+    monkeypatch.setattr(ev, "decide", lambda *a, **k: ("revert", "health regressed"))
+    assert ev.evaluate(today=LEDGER_DAY)[0]["outcome"] == "reverted"
+    ev.LEDGER_PATH.write_text(before)
+    ledger_world["git"].clear()
+    ev.evaluate(today=LEDGER_DAY)
+    row = ev.current_entries(ev.read_ledger(ev.LEDGER_PATH))[-1]
+    assert (row["id"], row["status"], row["outcome"], row["revert_pr"]) == ("chg", "closed", "reverted", 1)
+    assert row["blocked_until"] == "2026-12-22"
+    assert not [c for c in ledger_world["git"] if c[0] == "revert"] and len(hub.prs) == 1
+
+
+def test_reconcile_ignores_a_marker_in_a_human_pr(ledger_world, monkeypatch):
+    # A PR body is editable text: only the workflow bot's merged PRs rebuild rows,
+    # so a hand-made PR carrying a marker can neither add a row nor close a live one.
+    hub = _hub(ledger_world, monkeypatch)
+    entry = ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
+    hub.prs[entry["pr"]]["author"] = "someone"
+    ev.LEDGER_PATH.unlink()
+    assert ev.reconcile(ledger_world["env"], LEDGER_DAY) == []
+    assert ev.read_ledger(ev.LEDGER_PATH) == []
+
+
+def test_evaluate_exits_nonzero_while_a_revert_is_stuck(ledger_world, capsys):
+    # X3: a stuck revert used to leave the job green for up to six days.
+    assert ev.main(["evaluate"]) == 0
+    ev.append_entry({"id": "s", "knob": "runtime.k", "status": "stuck", "outcome": "proposal",
+                     "reason": "revert failed (CI failure)"}, ev.LEDGER_PATH)
+    assert ev.main(["evaluate"]) != 0
+    assert "::error::" in capsys.readouterr().out
+
+
+def test_failed_revert_push_returns_to_main(ledger_world, monkeypatch):
+    # The workflow's always() commit pushes HEAD to main: HEAD must never be the revert branch.
+    def git(*args):
+        ledger_world["git"].append(args)
+        if args[0] == "push":
+            raise ev.GitError("rejected")
+        return ""
+    monkeypatch.setattr(ev, "git", git)
+    with pytest.raises(ev.GitError):
+        ev.open_revert_pr("o/r", {"id": "x", "merge_sha": "m"})
+    assert ledger_world["git"][-1] == ("checkout", "main")

@@ -34,7 +34,9 @@ Repo settings are yours, not a bot's or a session's.
 | `proposal` | Outside the envelope, CI red, or merge refused: yours to decide |
 | `skipped` | Lock held or retry-blocked; nothing was opened |
 
-**`status: stuck`** means a revert failed (conflict or red CI). The change may still be live, and it holds the lock for both repos until you revert it by hand and append a row with the same `id` and `"status": "closed"`.
+**`status: stuck`** means a revert failed (conflict or red CI). The change may still be live, and it holds the lock for both repos until you revert it by hand and append a row with the same `id` and `"status": "closed"`. Until then `evaluate` exits 1, so `evolution.yml` is red every day.
+
+The lock fails closed: any row without an `id`, or with a status other than `closed`, holds it (a peer row also holds grade changes unless its `signal` is `run_health`). Every proposal gets its own `id` (`date:knob:n`). The PR body of every live merge and revert carries its ledger entry, so when a run merges but its ledger commit never lands, the next run rebuilds the row from the merged PR (`reason` ends "rebuilt from PR #n").
 
 ## Commands
 

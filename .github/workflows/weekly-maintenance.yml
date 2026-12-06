@@ -296,6 +296,20 @@ jobs:
             git checkout -- config/
           fi
 
+      # The ledger row reaches main even when propose or the push above failed
+      # (audit E4): a merged change without its row is never measured and holds no
+      # lock. HEAD back on main and nothing else staged, so config/ cannot ride along.
+      - name: Commit the evolution ledger
+        if: always()
+        run: |
+          git checkout main
+          git reset --quiet
+          git add evolution/ledger.jsonl
+          if ! git diff --cached --quiet; then
+            git commit -m "Evolution ledger $(date -u +%F) [skip ci]"
+            bash .github/scripts/git_push_retry.sh main
+          fi
+
       - name: Commit calibration memory and the evolution ledger to main
         run: |
           git add calibration_memory/ CALIBRATION_LOG.md evolution/
