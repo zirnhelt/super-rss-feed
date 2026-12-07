@@ -3,6 +3,24 @@
 _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds, errors, or warnings appear here. Full detail kept for the last 7 days; older entries are compressed to weekly summaries._
 
 
+## 2026-12-06 (Sunday)
+
+#### 🔧 Manual Run (10:08 PM Pacific)
+- ⚠️ **Civil Eats** failed — `520 Server Error: <none> for url: https://civileats.com/feed/`
+- ⚠️ **Wildfire Today** failed — `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))`
+- ⚠️ **Canadian Architect** failed — `520 Server Error: <none> for url: https://canadianarchitect.com/feed/`
+- ⚠️ **GN Dwell** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en&gl=CA&ceid=CA:en`
+- ⚠️ **Wikipedia  - Recent changes [en]** failed — `429 Client Error: We suspect this request is automated: if so, please respect our robot policy. If you think you were in`
+- ⚠️ **Neuroscience News** failed — `520 Server Error: <none> for url: https://neurosciencenews.com/feed/`
+- ⚠️ **Logging and Sawmilling Journal** failed — `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))`
+- ⚠️ Google News fallback failed for wildfiretoday.com: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site%3Awildfiretoday.com%20when%3A3d&hl=en-CA&gl=CA&ceid=CA:en
+- ⚠️ Kite News: not in this batch: 3d printing, climate change, cloud computing, diplomacy
+
+
+---
+
+
+
 ## 2026-12-05 (Saturday)
 
 #### 🔧 Manual Run (10:08 PM Pacific)
@@ -118,20 +136,6 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds
 - ⚠️ **GN Consumer Reports** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:consumerreports.org&hl=en&gl=CA&c`
 - ⚠️ **Wikipedia  - Recent changes [en]** failed — `429 Client Error: We suspect this request is automated: if so, please respect our robot policy. If you think you were in`
 - ⚠️ Kite News: not in this batch: 3d printing, canada | british columbia, cloud computing, diplomacy
-
-
----
-
-
-
-## 2026-11-28 (Saturday)
-
-#### 🔧 Manual Run (10:09 PM Pacific)
-- ⚠️ **Civil Eats** failed — `520 Server Error: <none> for url: https://civileats.com/feed/`
-- ⚠️ **GN Consumer Reports** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:consumerreports.org&hl=en&gl=CA&c`
-- ⚠️ **Wikipedia  - Recent changes [en]** failed — `429 Client Error: We suspect this request is automated: if so, please respect our robot policy. If you think you were in`
-- ⚠️ **Neuroscience News** failed — `520 Server Error: <none> for url: https://neurosciencenews.com/feed/`
-- ⚠️ Kite News: not in this batch: canada | british columbia, cloud computing, diplomacy
 
 
 ---
@@ -2092,6 +2096,19 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds
 - ⚠️ Automated Home failed — 415 Client Error: Unsupported Media Type for url: https://automatedhome.com/feed/
 - ⚠️ The Council of Canadians failed — 415 Client Error: Unsupported Media Type for url: https://canadians.org/feed
 - ⚠️ Kite News: not in this batch: canada | british columbia, diplomacy
+
+
+---
+
+
+
+## Week of 2026-11-28–2026-11-28
+- 5 issues recorded
+- ⚠️ Civil Eats failed — 520 Server Error: <none> for url: https://civileats.com/feed/
+- ⚠️ GN Consumer Reports failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:c
+- ⚠️ Wikipedia  - Recent changes [en] failed — 429 Client Error: We suspect this request is automated: if so, please respe
+- ⚠️ Neuroscience News failed — 520 Server Error: <none> for url: https://neurosciencenews.com/feed/
+- ⚠️ Kite News: not in this batch: canada | british columbia, cloud computing, diplomacy
 
 
 ---
