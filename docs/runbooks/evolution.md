@@ -26,11 +26,11 @@ Repo settings are yours, not a bot's or a session's.
 
 | `outcome` | Meaning |
 |---|---|
-| `null` + `status: measuring` | Merged (live), inside its 7-day window |
+| `null` + `status: measuring` | Merged (live), inside its window (day 7, waiting up to day 14 for evidence) |
 | `would_merge` | Shadow: would have merged; measured as if it had |
-| `kept` | No regression over the window |
-| `reverted` / `would_revert` | Regressed; `reason` says which signal; `blocked_until` is +14 days |
-| `inconclusive` | Too few graded episodes, or another change touched the envelope |
+| `kept` | No regression, with 7 graded nights and 7 health rows, against a baseline of 5+ nights from the same grader model and rubric |
+| `reverted` / `would_revert` | Regressed, or inconclusive (`reason` starts `inconclusive:`); `reason` says why; `blocked_until` is +14 days |
+| `inconclusive` | Rows from before v1.3.0 only. Too little evidence by day 14, a thin baseline, or an envelope confounder is now reverted |
 | `proposal` | Outside the envelope, CI red, or merge refused: yours to decide |
 | `skipped` | Lock held or retry-blocked; nothing was opened |
 
