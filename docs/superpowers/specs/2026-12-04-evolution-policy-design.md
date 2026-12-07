@@ -80,7 +80,7 @@ These paths are always out of bounds: `evolution/**`, `.github/**`, `requirement
 
 - **Lock = the ledger's last entry for that repo with `status: measuring`.** An open PR labelled `auto-tune` also counts. While either exists, the proposer stands down.
 - **The lock is global across both repos** for grade-measured changes (producer, 2026-12-04). The episode grade depends on both the curator's pool and the podcast's run, so a curator change and a podcast change measured in the same week can't be told apart. Run-health-only podcast changes (timeouts, retries) may run in parallel, because they are measured by their own segment's health.
-- **Confounders are recorded, not blocked.** During a measurement window, the evaluator lists every other commit to the envelope's files and to the trainer/fixer/discovery/heal outputs in the ledger entry. If the roadmap fixer touched an envelope file, the verdict becomes `inconclusive`, the change stays, and it's re-measured.
+- **Confounders are recorded, not blocked.** During a measurement window, the evaluator lists every other commit to the envelope's files and to the trainer/fixer/discovery/heal outputs in the ledger entry. If the roadmap fixer touched an envelope file, the verdict becomes `inconclusive`, which reverts like a regression (v1.3.0).
 
 ### 5. Evidence and rollback
 
@@ -97,7 +97,7 @@ These paths are always out of bounds: `evolution/**`, `.github/**`, `requirement
 - **Baseline:** the 7 days before the merge, minus days that were themselves inside another change's window. Seven days gives one episode per theme.
 - **Early revert, grade:** the `overall` mean of 3 consecutive episodes falls more than `max(0.3, 2 × grader SD)` below the baseline mean, **compared per weekday where a baseline episode exists**.
 - **Early revert, health:** any failed day the baseline didn't have, a repair time over 2× the baseline median, or 3-day cost per episode more than 15% above baseline.
-- **Final verdict at day 7:** `kept`, `reverted` or `inconclusive`.
+- **Final verdict from day 7, at the latest day 14:** `kept` or `reverted`. `kept` needs 7 graded nights and 7 health rows, against baselines of 5+ nights (grades from the same grader model and rubric); otherwise `inconclusive`, which reverts (v1.3.0).
 - **Revert path:** `evolution.py revert` opens a `git revert` PR labelled `auto-tune-revert`, runs the same CI gate, then merges. Revert merging is allowed past the lock. If the revert conflicts or CI is red, it opens a proposal and alerts in the nightly review.
 - **Retry block:** the knob **and direction** are blocked for 14 days. The proposer reads the block from the ledger; the existing flip-flop guard stays as well.
 - **Test:** a simulated regression fixture (synthetic `grades.jsonl` / `health.jsonl`) drives revert end to end against a stubbed GitHub API.
