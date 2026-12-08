@@ -1,23 +1,6 @@
 {
-  "generated_at": "2026-12-08T22:58:01Z",
+  "generated_at": "2026-12-08T23:07:43Z",
   "items": [
-    {
-      "id": "pr:curated-podcast-generator#620",
-      "kind": "pr",
-      "repo": "curated-podcast-generator",
-      "title": "This week's standing-notes proposal (from correction and feedback mail)",
-      "detail": "The Sunday standing-notes job proposes lines for config/standing_notes.txt from mail no run has seen. Merging adopts them for every episode; closing declines them for good. It is a bot PR, so no pytest run starts on it by itself.",
-      "fix": "Your call on the wording. Approve to have the tests run and merge it on green, decline to close it, or edit the lines on the PR first.",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/620",
-      "since": "2026-12-06",
-      "draft": false,
-      "ci": "green",
-      "merge": "clean",
-      "acted": {
-        "decided_at": "2026-12-08T13:54:22.993Z",
-        "outcome": "Approved, but not merged: its own test runs wait for a maintainer to approve them (a bot PR), so GitHub shows it unstable, not clean. A dispatched pytest passed and it touches only config/standing_notes.txt. Click Approve and run on the PR, or merge it yourself."
-      }
-    },
     {
       "id": "pr:curated-podcast-generator#640",
       "kind": "pr",
@@ -126,6 +109,12 @@
     }
   ],
   "done": [
+    {
+      "title": "This week's standing-notes proposal (from correction and feedback mail)",
+      "outcome": "Merged by you on 2026-12-08: the proposed line is now in config/standing_notes.txt and reaches every episode's script and fact-check prompts from the next run.",
+      "at": "2026-12-08",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/620"
+    },
     {
       "title": "Evolution ledger integrity (another session's work, podcast half)",
       "outcome": "Closed by the session that wrote it; its work continues in #634 and super-rss-feed #430.",
