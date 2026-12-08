@@ -73,7 +73,7 @@ jobs:
       - name: Commit the ledger and health record
         if: ${{ !cancelled() && steps.evaluate.outputs.on_main == 'true' && steps.evaluate.outputs.completed == 'true' && steps.validate.outcome == 'success' }}
         run: |
-          git fetch --quiet origin main
+          for i in 1 2 3 4; do git fetch --quiet origin main && break; [ "$i" = 4 ] && exit 1; sleep $((i * 10)); done   # transient network
           test -z "$(git rev-list origin/main..HEAD)"   # only the ledger and health files leave here
           git add evolution/ledger.jsonl evolution/health.jsonl
           git diff --cached --quiet || git commit -m "Evolution ledger $(date -u +%F) [skip ci]"

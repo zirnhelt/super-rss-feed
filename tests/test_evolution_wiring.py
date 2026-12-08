@@ -90,3 +90,4 @@ def test_the_evaluation_is_committed_only_from_main():
     assert gate in steps["Validate before committing"]["if"]
     run = steps["Commit the ledger and health record"]["run"]   # only ledger files leave here
     assert run.index('test -z "$(git rev-list origin/main..HEAD)"') < run.index("git add")
+    assert "for i in 1 2 3 4; do git fetch --quiet origin main && break" in run   # CodeRabbit: a transient fetch
