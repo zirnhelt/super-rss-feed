@@ -918,6 +918,15 @@ def _config_value(spec: Dict) -> Tuple[bool, Any]:
     return True, node
 
 
+def _landed_changes() -> List[Dict]:
+    """change_history.json's changes that landed on main, `applied` derived from the
+    evolution ledger on read: a shadow change, or one reverted since the file was last
+    synced, never reads as landed (feed audit 29a, review-fix7 M1)."""
+    import calibration_agent   # lazy: the audit needs it only here
+    changes = [c for c in _load_json(CHANGE_HISTORY_FILE, {}).get('changes', []) if isinstance(c, dict)]
+    return [c for c in calibration_agent.derive_applied(changes) if calibration_agent.change_landed(c)]
+
+
 def calibration_followthrough(ratings: List[Dict]) -> List[Dict[str, Any]]:
     """Every applied calibration change: is it in config now, and what moved around it?
 
@@ -927,8 +936,7 @@ def calibration_followthrough(ratings: List[Dict]) -> List[Dict[str, Any]]:
     against config. Before/after is the reweighted wanted rate of the shipped feed
     over BEFORE_AFTER_DAYS either side: a correlation, not an effect size.
     """
-    changes = [c for c in _load_json(CHANGE_HISTORY_FILE, {}).get('changes', [])
-               if isinstance(c, dict) and not c.get('dry_run') and c.get('knob')]
+    changes = [c for c in _landed_changes() if c.get('knob')]
     try:
         knobs = config_loader.load_calibration_bounds().get('knobs', {})
     except Exception:
@@ -1444,7 +1452,7 @@ def closed_findings(findings: List[Dict[str, Any]], history: List[Dict[str, Any]
     open_now = {f['id'] for f in findings}
     titles = previous.get('finding_titles') or {}
     earlier = [r for r in history if r.get('week') != _iso_week(today)]
-    changes = _load_json(CHANGE_HISTORY_FILE, {}).get('changes', [])
+    changes = _landed_changes()
     closed = []
     for finding_id in previous.get('findings') or []:
         if finding_id in open_now:
@@ -1456,7 +1464,7 @@ def closed_findings(findings: List[Dict[str, Any]], history: List[Dict[str, Any]
             weeks += 1
         opened = earlier[-weeks]['through']
         landed = [f"{c['knob']} {c['old_value']} → {c['new_value']}" for c in changes
-                  if not c.get('dry_run') and opened <= str(c.get('run_date', '')) <= today.isoformat()]
+                  if opened <= str(c.get('run_date', '')) <= today.isoformat()]
         closed.append({'id': finding_id, 'title': titles.get(finding_id, finding_id),
                        'opened': earlier[-weeks]['week'], 'weeks': weeks,
                        'calibration_changes': landed})
