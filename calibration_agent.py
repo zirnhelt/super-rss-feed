@@ -716,6 +716,13 @@ def _is_forbidden(knob: str, forbidden: List[str]) -> bool:
     return False
 
 
+POLICY_START = '2026-12-04'   # evolution/tunables.yaml baseline: calibration only proposes from here
+
+
+def _proposal_branch(day: str, knob: str) -> str:
+    return f"auto-tune/{day}-{re.sub(r'[^A-Za-z0-9._-]+', '-', knob)}"
+
+
 def change_landed(change: Dict) -> bool:
     """On main: `applied` once the evolution ledger says so; pre-policy rows, unless a dry run."""
     return bool(change.get('applied', not change.get('dry_run')))
@@ -740,6 +747,13 @@ def derive_applied(changes: List[Dict]) -> List[Dict]:
     ledger = evolution_policy.read_ledger(evolution_policy.LEDGER_PATH)
     out = []
     for change in changes:
+        # A policy-era row written before change_history knew the ledger (review-gap2 I1):
+        # rebuild its branch, and it is not applied until the ledger shows it landed.
+        legacy = ('applied' not in change and not change.get('dry_run') and change.get('knob')
+                  and str(change.get('run_date', '')) >= POLICY_START)
+        if legacy:
+            change = dict(change, applied=False, outcome='pending',
+                          ledger_branch=_proposal_branch(str(change['run_date']), change['knob']))
         key = (change.get('ledger_branch'), change.get('knob'), change.get('new_value'))
         rows = [r for r in ledger if key[0] and (r.get('branch'), r.get('knob'), r.get('new')) == key]
         if not rows:
@@ -1068,14 +1082,13 @@ def write_evolution_proposal(applied: List[Dict], path: Path) -> Optional[str]:
         return None
     change = applied[0]
     day = datetime.now(timezone.utc).strftime('%Y-%m-%d')
-    slug = re.sub(r'[^A-Za-z0-9._-]+', '-', change['knob'])
     atomic_write_text(path, json.dumps({
         'knob': change['knob'], 'old': change.get('old_value'), 'new': change.get('new_value'),
         'hypothesis': change.get('rationale') or 'calibration agent proposal',
         'metric': 'episode grade and run health (7-day baseline)',
-        'branch': f'auto-tune/{day}-{slug}',
+        'branch': _proposal_branch(day, change['knob']),
     }, indent=2, ensure_ascii=False) + '\n')
-    return f'auto-tune/{day}-{slug}'
+    return _proposal_branch(day, change['knob'])
 
 
 # ---------------------------------------------------------------------------

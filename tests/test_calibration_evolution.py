@@ -209,14 +209,13 @@ def test_the_weekly_report_never_lists_a_shadow_change(memory_world, monkeypatch
         dict(P7_CHANGE, run_date=day, dry_run=False, applied=False, outcome="pending", ledger_branch=P7_BRANCH),
         dict(P7_CHANGE, knob="limits.haiku_scrub_floor", run_date=day, dry_run=False, applied=False,
              outcome="pending", ledger_branch="auto-tune/2026-12-12-limits.haiku_scrub_floor"),
-        dict(P7_CHANGE, knob="limits.max_per_story_cluster", run_date=day, dry_run=False),   # before the policy
+        dict(P7_CHANGE, knob="limits.max_per_story_cluster", run_date=day, dry_run=False),   # pre-fix shape, no row
     ])
     ev.append_entry(dict(P7_ROW, mode="shadow", status="measuring", outcome="would_merge", merged_at=P7_MERGED),
                     ev.LEDGER_PATH)
     ev.append_entry(dict(P7_ROW, id="x", knob="limits.haiku_scrub_floor", branch="auto-tune/2026-12-12-limits.haiku_scrub_floor",
                          mode="live", status="measuring", outcome=None, merged_at=P7_MERGED), ev.LEDGER_PATH)
-    assert [c["knob"] for c in report.get_calibration_changes(day)] == \
-        ["limits.haiku_scrub_floor", "limits.max_per_story_cluster"]
+    assert [c["knob"] for c in report.get_calibration_changes(day)] == ["limits.haiku_scrub_floor"]
 
 
 def test_the_weekly_report_fails_closed_without_the_ledger(memory_world, monkeypatch):
@@ -225,3 +224,31 @@ def test_the_weekly_report_fails_closed_without_the_ledger(memory_world, monkeyp
         dict(P7_CHANGE, run_date=day, dry_run=False, applied=False, outcome="pending", ledger_branch=P7_BRANCH)])
     monkeypatch.setattr(agent, "derive_applied", lambda changes: 1 / 0)
     assert report.get_calibration_changes(day) == []
+
+
+def test_a_policy_era_row_written_before_this_fix_is_not_landed(memory_world):
+    # Review-gap2 I1: main's pre-fix code wrote {run_date, knob, old, new, dry_run: false}
+    # with no applied/ledger_branch. Its branch is rebuilt; with no landed row it is not applied.
+    shadow = dict(P7_CHANGE, run_date="2026-12-12", dry_run=False)
+    live = dict(P7_CHANGE, knob="limits.haiku_scrub_floor", run_date="2026-12-12", dry_run=False)
+    orphan = dict(P7_CHANGE, knob="limits.max_per_story_cluster", run_date="2026-12-12", dry_run=False)
+    older = dict(P7_CHANGE, run_date="2026-09-20", dry_run=False)                 # before the policy
+    ev.append_entry(dict(P7_ROW, mode="shadow", status="measuring", outcome="would_merge", merged_at=P7_MERGED),
+                    ev.LEDGER_PATH)
+    ev.append_entry(dict(P7_ROW, id="x", knob="limits.haiku_scrub_floor",
+                         branch="auto-tune/2026-12-12-limits.haiku_scrub_floor",
+                         mode="live", status="measuring", outcome=None, merged_at=P7_MERGED), ev.LEDGER_PATH)
+    derived = agent.derive_applied([shadow, live, orphan, older])
+    assert [(c.get("outcome"), agent.change_landed(c)) for c in derived] == \
+        [("would_merge", False), ("merged", True), ("pending", False), (None, True)]
+
+
+def test_the_weekly_report_lists_a_tune_once(memory_world, monkeypatch):
+    # Review-gap2 M3: a CI-red proposal then a merged same-day re-run of the same value
+    # both read landed; the Meta Moment must hear it once.
+    day = "2026-12-12"
+    entry = dict(P7_CHANGE, run_date=day, dry_run=False, applied=False, outcome="pending", ledger_branch=P7_BRANCH)
+    report = _report_world(memory_world, monkeypatch, [entry, dict(entry)])
+    ev.append_entry(dict(P7_ROW, mode="live", status="closed", outcome="proposal"), ev.LEDGER_PATH)
+    ev.append_entry(dict(P7_ROW, mode="live", status="measuring", outcome=None, merged_at=P7_MERGED), ev.LEDGER_PATH)
+    assert len(report.get_calibration_changes(day)) == 1
