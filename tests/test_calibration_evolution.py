@@ -151,7 +151,8 @@ def test_a_proposed_change_is_not_recorded_as_applied(memory_world):
 ])
 def test_history_records_what_the_ledger_says_landed(memory_world, rows, outcome, applied):
     for row in rows:
-        ev.append_entry(dict(row, id="2026-12-08:limits.min_claude_score:1", branch=P7_BRANCH), ev.LEDGER_PATH)
+        ev.append_entry(dict(row, id="2026-12-08:limits.min_claude_score:1", branch=P7_BRANCH,
+                             knob=P7_CHANGE["knob"], new=P7_CHANGE["new_value"]), ev.LEDGER_PATH)
     agent.sync_change_history()
     [change] = _changes()
     assert (change["outcome"], change["applied"]) == (outcome, applied)
@@ -160,8 +161,8 @@ def test_history_records_what_the_ledger_says_landed(memory_world, rows, outcome
 
 
 def test_a_revert_reaches_the_history_on_the_next_read(memory_world):
-    row = {"id": "x:1", "branch": P7_BRANCH, "mode": "live", "status": "measuring", "outcome": None,
-           "merged_at": P7_MERGED}
+    row = {"id": "x:1", "branch": P7_BRANCH, "knob": P7_CHANGE["knob"], "new": P7_CHANGE["new_value"],
+           "mode": "live", "status": "measuring", "outcome": None, "merged_at": P7_MERGED}
     ev.append_entry(row, ev.LEDGER_PATH)
     agent.sync_change_history()
     assert _changes()[0]["applied"] is True
@@ -187,3 +188,32 @@ def test_flip_flop_guard_ignores_changes_that_never_landed():
 def test_a_change_that_failed_to_write_is_not_applied(memory_world):
     agent.write_changelog({"analysis": "a"}, [dict(P7_CHANGE, error="disk full")], [], [], {}, False)
     assert (_changes()[-1]["applied"], _changes()[-1]["outcome"]) == (False, "not written")
+
+
+def test_a_same_day_rerun_keeps_the_landed_change_applied(memory_world):
+    # Review-fix7 I2: both runs share the day's branch name; a re-run's `skipped` row
+    # must not mark the merged change (or its own change) by branch alone.
+    agent.write_changelog({"analysis": "b"}, [dict(P7_CHANGE, old_value=28, new_value=31)], [], [], {}, False,
+                          proposal_branch=P7_BRANCH)
+    base = {"branch": P7_BRANCH, "knob": "limits.min_claude_score", "mode": "live"}
+    ev.append_entry(dict(base, id="d:k:1", old=25, new=28, status="measuring", outcome=None,
+                         merged_at=P7_MERGED), ev.LEDGER_PATH)
+    ev.append_entry(dict(base, id="d:k:2", old=28, new=31, status="closed", outcome="skipped"), ev.LEDGER_PATH)
+    agent.sync_change_history()
+    assert [(c["new_value"], c["outcome"], c["applied"]) for c in _changes()] == \
+        [(28, "merged", True), (31, "skipped", False)]
+
+
+def test_the_weekly_report_lists_only_landed_changes(memory_world, monkeypatch):
+    # Review-fix7 I3: the report feeds the podcast's Sunday Meta Moment, on air.
+    import generate_weekly_report as report
+    monkeypatch.chdir(memory_world)
+    (memory_world / "calibration_memory").mkdir()
+    day = "2026-12-12"
+    (memory_world / "calibration_memory" / "change_history.json").write_text(json.dumps({"changes": [
+        dict(P7_CHANGE, run_date=day, dry_run=False, applied=False, outcome="would_merge"),
+        dict(P7_CHANGE, knob="limits.haiku_scrub_floor", run_date=day, dry_run=False, applied=True),
+        dict(P7_CHANGE, knob="limits.max_per_story_cluster", run_date=day, dry_run=False),   # before pair 7
+    ]}))
+    assert [c["knob"] for c in report.get_calibration_changes(day)] == \
+        ["limits.haiku_scrub_floor", "limits.max_per_story_cluster"]

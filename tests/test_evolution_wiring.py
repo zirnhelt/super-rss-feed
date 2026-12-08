@@ -116,8 +116,10 @@ def test_calibration_memory_follows_the_ledger_and_the_summary_shows():
     sync = next(i for i, r in enumerate(runs) if "calibration_agent.py --sync-history" in r)
     memory = next(i for i, r in enumerate(runs) if "git add calibration_memory/" in r)
     assert propose < sync < memory and steps[sync].get("if") == "always()"
-    assert any("evolution_policy.py summary" in r and "GITHUB_STEP_SUMMARY" in r and s.get("if") == "always()"
-               for s, r in zip(steps, runs))
+    summary = next(i for i, r in enumerate(runs) if "evolution_policy.py summary" in r)
+    assert "GITHUB_STEP_SUMMARY" in runs[summary] and steps[summary].get("if") == "always()"
+    # Review-fix7 M2: a failed summary never stops the memory commit.
+    assert steps[summary].get("continue-on-error") is True or summary > memory
     # A revert evaluate records reaches the history when the calibration agent next loads its
     # memory (load_memory_context syncs), before the guard, the prompt or the audit read it.
     # evolution.yml does not run the agent: that job would need the private data checkout.

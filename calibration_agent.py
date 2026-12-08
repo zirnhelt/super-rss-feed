@@ -731,23 +731,32 @@ def _ledger_outcome(row: Dict) -> Tuple[str, bool]:
     return outcome, merged and outcome != 'reverted'
 
 
+def derive_applied(changes: List[Dict]) -> List[Dict]:
+    """Each change with `outcome`/`applied` read from the evolution ledger as it is now
+    (read-only). A change is its ledger row with the same branch, knob and new value: a
+    same-day re-run shares the branch name (review-fix7 I2)."""
+    rows = evolution_policy.current_entries(evolution_policy.read_ledger(evolution_policy.LEDGER_PATH))
+    out = []
+    for change in changes:
+        row = next((r for r in reversed(rows) if change.get('ledger_branch')
+                    and (r.get('branch'), r.get('knob'), r.get('new'))
+                    == (change['ledger_branch'], change.get('knob'), change.get('new_value'))), None)
+        if row is None:
+            out.append(change)
+            continue
+        outcome, applied = _ledger_outcome(row)
+        out.append(dict(change, outcome=outcome, applied=applied))
+    return out
+
+
 def sync_change_history() -> Dict:
     """Bring each proposed change's outcome in change_history.json up to date with the
     evolution ledger (shadow, skipped, proposal, merged, kept, reverted); write if changed."""
     history = (json.loads(CHANGE_HISTORY_FILE.read_text(encoding='utf-8'))
                if CHANGE_HISTORY_FILE.exists() else {'changes': []})
-    rows = {r.get('branch'): r for r in evolution_policy.current_entries(evolution_policy.read_ledger(evolution_policy.LEDGER_PATH))
-            if r.get('branch')}
-    changed = False
-    for change in history.get('changes', []):
-        row = rows.get(change.get('ledger_branch'))
-        if row is None:
-            continue
-        outcome, applied = _ledger_outcome(row)
-        if (change.get('outcome'), change.get('applied')) != (outcome, applied):
-            change.update(outcome=outcome, applied=applied)
-            changed = True
-    if changed:
+    derived = derive_applied(history.get('changes', []))
+    if derived != history.get('changes', []):
+        history['changes'] = derived
         atomic_write_text(CHANGE_HISTORY_FILE, json.dumps(history, indent=2, ensure_ascii=False) + '\n')
     return history
 

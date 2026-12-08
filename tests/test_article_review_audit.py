@@ -437,3 +437,21 @@ def test_playbook_covers_every_finding_the_audit_can_raise():
     import re
     raised = re.findall(r"add\(f?'([a-z-]+)", inspect.getsource(audit.blind_spots))
     assert raised and set(raised) <= set(audit.FINDING_PLAYBOOK)
+
+
+def test_followthrough_derives_applied_from_the_ledger(tmp_path, monkeypatch):
+    # Review-fix7 M1: a change reverted since the last sync still reads applied in the file.
+    import json
+    import evolution_policy as ev
+    history = tmp_path / 'change_history.json'
+    history.write_text(json.dumps({'changes': [
+        {'run_date': '2026-12-12', 'knob': 'limits.floor', 'old_value': 23, 'new_value': 25,
+         'applied': True, 'outcome': 'merged', 'ledger_branch': 'auto-tune/b'}]}))
+    monkeypatch.setattr(audit, 'CHANGE_HISTORY_FILE', history)
+    monkeypatch.setattr(ev, 'LEDGER_PATH', tmp_path / 'ledger.jsonl')
+    ev.append_entry({'id': 'x', 'branch': 'auto-tune/b', 'knob': 'limits.floor', 'new': 25, 'mode': 'live',
+                     'status': 'closed', 'outcome': 'reverted', 'merged_at': '2026-12-12'}, ev.LEDGER_PATH)
+    monkeypatch.setattr(audit.config_loader, 'load_calibration_bounds', lambda: {'knobs': {
+        'limits.floor': {'file': 'config/limits.json', 'path': ['floor']}}})
+    monkeypatch.setitem(audit._KNOB_LOADERS, 'config/limits.json', lambda: {'floor': 23})
+    assert audit.calibration_followthrough([]) == []

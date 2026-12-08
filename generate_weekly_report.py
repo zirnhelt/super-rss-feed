@@ -284,7 +284,9 @@ def get_calibration_changes(today: str) -> list:
         history = json.loads(path.read_text("utf-8"))
         return [
             c for c in history.get("changes", [])
-            if c.get("run_date") == today and not c.get("dry_run")
+            # Landed only: a shadow, skipped or reverted change never reached main, and this
+            # list reaches the podcast's Sunday Meta Moment on air (review-fix7 I3).
+            if c.get("run_date") == today and c.get("applied", not c.get("dry_run"))
         ]
     except Exception as exc:
         print(f"  ⚠️  Could not read change_history.json: {exc}")
