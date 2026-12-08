@@ -31,32 +31,7 @@ _Older entries cut to one line. Every applied change, with its rationale, is in 
 - **2026-09-13** — applied `source_preferences.kagi_search_result_limit`: 10 → 12
 - **2026-09-20** — applied `source_preferences.kagi_search_result_limit`: 10 → 12
 - **2026-09-27** — no changes, 4 human recommendations
-
-## 2026-10-04
-
-Audit window: 15 runs (2026-09-21T04:00:37.666981+00:00 to 2026-10-04T04:01:10.284230+00:00).
-
-
-**Analysis**
-
-The 14-run window (Sep 21–Oct 4) splits cleanly at Oct 1: a monitoring.quality_gate.podcast_floor or related scoring-side change around that date lifted weekday theme means sharply (Monday raw 18.5–23.2 → 41.9–46.8; Tuesday 5.6–8.4 → 32.4–48.5; Wednesday 6.8–18.7 → 32.2–47.6; Thursday 10.1–18.0 → 38.2–47.6), closing the gap with weekend themes rather than causing a collapse. This is a positive development worth monitoring rather than acting on — it looks like the dimensional-scoring infrastructure from August continuing to mature, not something this agent changed. No knob move is warranted there; flagging as monitoring per the guidance not to touch recently-shifted levers without more data.
-
-Noise-to-signal remains elevated and volatile: window mean 2.31, matching last week's 2.28, with the worst runs (2.99–3.34) clustering right after the Sep 23 news max_slots cap to 10 and the accumulated min_claude_score=25 floor. The benchmark history shows noise-to-signal was far better in early September (1.48) before the quality-tightening sequence (min_claude_score 20→23→25, news slots 25→22→10) pushed it back up near 2.3. Per the playbook, rising noise-to-signal after upstream tightening should prompt looking at kagi_search_result_limit again — it was already raised from 10→12 twice (Sep 13 and Sep 20 entries in change history, though current config shows 10, suggesting those changes didn't stick or were reverted/clamped). Given the flip-flop guard and the fact the last two attempts at this exact change didn't durably move the needle, I will not re-propose it this run without clearer evidence it will behave differently, but I note it as worth revisiting if the config confirms the value is still 10.
-
-User feedback (ground truth, through Sep 27) continues to show an unresolved quality problem that is distinct from the theme-score recovery: weighted_positive_pct is 41.9%, and band_precision shows essentially no separation in the 20-59 composite range (my bad_pct hovers 54-76% across bands). The threshold_sweep shows min_claude_score=25 (current) cuts 35.0% of bad at 11.2% positive lost; the next step to 30 would cut 50.8% of bad but at 21.5% positive lost — a steep jump that disproportionately removes 'interesting' articles (28.6% lost) which the guidelines explicitly warn against. I will not raise min_claude_score further this run; the marginal cost is now too high relative to prior conservative gains. The news category remains the dominant problem: 79.4% bad in user feedback, yet it still pulls the largest feed share. The Sep 23 cap to max_slots.news=10 is working as intended (news feed counts are now 48-126/run, well down from August's 119-126 ceiling-fill), and the pipeline-side quality_gate_totals confirm the floor is doing real work (8934/9134 news articles dropped below floor). I recommend leaving that cap untouched for now to let it fully take effect.
-
-Worst-sources data continues to show clean blocking candidates with zero positive ratings: Rolling Stone (24/24 bad), Mother Jones (15/15 bad), The New Yorker (9/9 bad), Cottage Life (8/8 bad) — all flagged block_candidate=true and all 100% bad with reasonable sample sizes. These remain human recommendations since source blocking isn't auto-tunable. Theme routing correction rate sits at 19.5% (143 routing bugs, 201 theme-scoring misses), consistent with prior weeks — this is a scoring-prompt issue, not a selection-logic bug, and is outside auto-tunable scope.
-
-
-No changes applied this run.
-
-
-**Human recommendations**
-
-- Block or deprioritize sources with 100% bad rate and reasonable sample sizes: Rolling Stone (24/24 bad), Mother Jones (15/15 bad), The New Yorker (9/9 bad), Cottage Life (8/8 bad). All are flagged block_candidate=true in the audit with zero positive ratings across meaningful n. Source blocking is outside the auto-tunable whitelist.
-- News category relevance scoring is structurally broken for non-local news: 12356/12729 scored news articles fall in the 0-19 relevance band even after the quality gate. This looks like a scoring_prompt issue (relevance dimension not discriminating meaningfully for the news category) rather than something fixable via min_score_by_category or max_slots. Recommend a targeted review of the news-category relevance prompt/rubric.
-- Theme routing correction rate remains ~19-20% for the fourth consecutive audit window, split roughly 40% routing bugs / 60% theme-scoring misses (143/201 this window). Per-day good_pct is still weak across the board (Monday 'Arts, Culture & Digital Storytelling' theme_routing shows only 18.3% in the last full feedback snapshot). This is a scoring-prompt-level issue across multiple theme days, not something min_score/holdover tuning can fix — recommend a focused review of theme scoring prompts for Monday and Tuesday specifically, which have the lowest good_pct.
-- Consider re-examining whether kagi_search_result_limit should be raised again — it appears in change history as raised from 10→12 on both 2026-09-13 and 2026-09-20, but current config shows it back at 10. If that reversion was intentional, noise-to-signal's renewed climb (window mean 2.31, worse than the 1.48 seen in early September before the tightening sequence) suggests the reversion should be reconsidered with fresh data, though this agent is holding off this run per the flip-flop guard given two recent attempts at this exact lever.
+- **2026-10-04** — no changes, 4 human recommendations
 
 ## 2026-10-10
 
@@ -258,3 +233,28 @@ No changes applied this run.
 - Source-level review (operator decision, not auto-tunable): Live for the Outdoors (Country Walking) is 6/6 bad with zero positives and My East Kootenay Now is 5/5 bad, but both samples are small. Consider blocking Live for the Outdoors if the pattern holds next window; do not block sources with any positive rating (Edge/GamesRadar, NYT Top Stories, Ideal Home, Country Life, Boing Boing, Country Guide all carry some positives and are not block candidates).
 - Upstream volume: noise-to-signal is in range (window mean 2.45), but bank sizes have fallen steadily (~1,000 to ~600). If pool depletion becomes a feed-scarcity problem, the operator may want to review feeds.opml sourcing; no knob reaches this, so it is a sourcing question for the human.
 - Standing context for the operator: the feedback signal indicates the ~25 min_claude_score floor is at the flat part of its curve. Further quality gains will likely need prompt- or composite-level changes rather than threshold steps.
+
+## 2026-12-05
+
+Audit window: 14 runs (2026-11-22T06:00:52.515796+00:00 to 2026-12-05T06:00:58.399028+00:00).
+
+
+**Analysis**
+
+The 14-day window (Nov 22 – Dec 5) shows infrastructure that is stable. Weekday theme raw means remain in their healthy bands (Monday ~10–11, Tuesday ~6–7, Wednesday ~10, Thursday ~5–6, Friday ~24–25, Saturday ~27–28, Sunday ~34–36), so the July–August weekday-theme collapse stays resolved with no regression; those levers are untouched. Podcast feeds consistently fill 100–110 articles per theme, and bank sizes have settled in the 600–700 range rather than continuing their downward drift, which suggests pool consumption is now roughly balanced by replenishment. Noise-to-signal is in range (window mean 2.38, min 1.06, max 3.29) with the recent upward movement tracking fetched volume rather than any change in final feed size.
+
+User feedback is the binding signal and is essentially unchanged in character: 50.6% bad overall, stratified weighted_positive_pct 41.2%, reject false-negative rate 15.2%. Band precision separates well only at the top (80–100: 79.1% positive, 10.4% bad) and bottom (0–19: 85.0% bad). The 40–59 and 60–79 bands are close to coin-flip (44.8% and 48.5% positive), so composite scoring still lacks middle-range discrimination. The threshold sweep remains at diminishing returns: the current min_score of 25 cuts 22.6% of bad at 5.3% positive lost; moving to 30 would cut 34.7% of bad but cost 8.2% of positives, with 'interesting' articles losing 12.0%. Per standing lessons I hold the floor rather than stepping again.
+
+News is still the epicentre (73.6% bad, 22.9% positive) even with the Sep 23 max_slots.news=10 cap, which has now been in place about ten weeks. The residual problem is relevance/scoring-prompt quality, a forbidden auto-edit, so it is re-surfaced as a human recommendation. Theme routing shows a 25.2% correction rate, split 213 routing bugs versus 166 theme-scoring misses, a near-even split with no single auto-tunable lever. kagi_search_result_limit has already been raised twice without durably moving the config value, so I do not re-propose it. Worst sources: Live for the Outdoors (Country Walking) is the only clean block candidate (6/6 bad, 0 positive), but the sample is small, so it is surfaced for the operator rather than acted on. Edge (GamesRadar, 43 items, 1 positive), Ideal Home, NYT Top Stories, Country Life, Country Living UK, and Boing Boing carry high bad rates but have some positives, so they are observations only and not block candidates. No knob changes are proposed this run.
+
+
+No changes applied this run.
+
+
+**Human recommendations**
+
+- News scoring-prompt review (recurring, recommendation_pending): news is 73.6% bad / 22.9% positive in feedback even after the Sep 23 max_slots.news=10 cap has been in place about ten weeks. Threshold tuning has reached diminishing returns, and the residual problem is relevance/local scoring in the news prompt. Please review the news scoring prompt and category definition for over-generous relevance on general national/international items.
+- Theme routing / theme-scoring review: 25.2% of day-level ratings were corrected (213 routing bugs vs 166 theme-scoring misses). The routing-bug share suggests the routing step itself needs inspection, and the scoring-miss share suggests theme_description/scoring_prompt review for Monday, Tuesday, Wednesday and Thursday. Both are forbidden auto-edit.
+- Composite scoring discrimination in the middle bands: the 40–59 (44.8% positive) and 60–79 (48.5% positive) bands are close to coin-flip, so the composite weighting itself lacks middle-range discrimination. Threshold changes cannot fix this; a human review of the dimension weighting or the relevance prompt is needed.
+- Source review (human-only, not auto-tunable): Live for the Outdoors (Country Walking) is 6/6 bad with 0 positive and is the only clean block candidate, though the sample is small. Edge (GamesRadar, 43 items, 1 positive), Ideal Home (Country Homes & Interiors), NYT Top Stories, Country Life, Country Living UK, and Boing Boing show very high bad rates but carry some positives, so they are observations only and should not be blocked on this evidence. My East Kootenay Now (5/5 bad) has too small a sample to act on.
+- Upstream volume: noise-to-signal is in range but elevated (window mean 2.38). kagi_search_result_limit was raised 10→12 twice in change history without durably moving the config value. Verify whether that change is actually persisting in config before any further upstream adjustment is considered.
