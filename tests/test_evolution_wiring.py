@@ -72,3 +72,16 @@ def test_a_stuck_night_still_commits_its_evaluation():
     commit = steps["Commit the ledger and health record"]["if"]
     assert "!cancelled()" in commit and "steps.validate.outcome == 'success'" in commit
     assert steps["Summary"]["if"] == "always()"
+
+
+def test_the_evaluation_is_committed_only_from_main():
+    # CodeRabbit on #634: if `git checkout main` fails (left on a revert branch), the
+    # commit must not push that branch's revert commit to main past its pytest gate.
+    steps = {s.get("name", ""): s for s in _wf("evolution.yml")["jobs"]["evaluate"]["steps"]}
+    evaluate = steps["Evaluate measured changes"]
+    assert 'git checkout main && echo "on_main=true" >> "$GITHUB_OUTPUT"' in evaluate["run"]
+    gate = "steps." + evaluate["id"] + ".outputs.on_main == 'true'"
+    assert gate in steps["Commit the ledger and health record"]["if"]
+    assert gate in steps["Validate before committing"]["if"]
+    run = steps["Commit the ledger and health record"]["run"]   # only ledger files leave here
+    assert run.index('test -z "$(git rev-list origin/main..HEAD)"') < run.index("git add")

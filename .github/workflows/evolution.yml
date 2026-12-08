@@ -45,8 +45,10 @@ jobs:
           pip install -r requirements-lock.txt
 
       # Exit 1 means a change is stuck: back on main first, and the night's rows are
-      # still validated and committed below; the job stays red.
+      # still validated and committed below; the job stays red. Never off main: a
+      # revert branch's commit must not reach main past its CI gate.
       - name: Evaluate measured changes
+        id: evaluate
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -54,21 +56,23 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           rc=0
           python evolution_policy.py evaluate || rc=$?
-          git checkout main
+          git checkout main && echo "on_main=true" >> "$GITHUB_OUTPUT"
           exit "$rc"
 
       # Bot pushes trigger no workflows, so tests.yml never sees this commit.
       - name: Validate before committing
         id: validate
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.evaluate.outputs.on_main == 'true' }}
         run: |
           pip install -q pytest
           python config_loader.py
           env -u CURATOR_DATA_DIR python -m pytest tests/ -q
 
       - name: Commit the ledger and health record
-        if: ${{ !cancelled() && steps.validate.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.evaluate.outputs.on_main == 'true' && steps.validate.outcome == 'success' }}
         run: |
+          git fetch --quiet origin main
+          test -z "$(git rev-list origin/main..HEAD)"   # only the ledger and health files leave here
           git add evolution/ledger.jsonl evolution/health.jsonl
           git diff --cached --quiet || git commit -m "Evolution ledger $(date -u +%F) [skip ci]"
           bash .github/scripts/git_push_retry.sh main

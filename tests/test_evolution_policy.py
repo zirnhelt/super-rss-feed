@@ -1100,3 +1100,22 @@ def test_evaluate_warns_about_a_row_that_holds_silently(ledger_world, capsys, ro
     ev.append_entry(row, ev.LEDGER_PATH)
     assert ev.main(["evaluate"]) == 0
     assert "::warning::" in capsys.readouterr().out
+
+
+def test_an_empty_row_holds_the_lock_without_crashing(ledger_world):
+    # CodeRabbit on #634: `{}` is falsy, so it fell into the retry-blocked branch.
+    ev.append_entry({}, ev.LEDGER_PATH)
+    entry = ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
+    assert entry["outcome"] == "skipped" and "no id" in entry["reason"]
+
+
+def test_an_id_less_measuring_row_never_aborts_evaluate(ledger_world, monkeypatch):
+    # CodeRabbit on #634: `entry["id"]` raised KeyError and blocked every other verdict.
+    merged = "2026-12-01T12:00:00Z"
+    ev.append_entry({"status": "measuring", "merged_at": merged, "signal": "run_health"}, ev.LEDGER_PATH)
+    ev.append_entry({"id": "chg", "mode": "shadow", "knob": "runtime.k", "direction": 1, "signal": "run_health",
+                     "status": "measuring", "merged_at": merged}, ev.LEDGER_PATH)
+    monkeypatch.setattr(ev, "decide", lambda *a, **k: ("kept", "no regression"))
+    assert [(r["id"], r["outcome"]) for r in ev.evaluate(today=LEDGER_DAY)] == [("chg", "kept")]
+    assert ev.lock_holder(ev.read_ledger(ev.LEDGER_PATH), [], "run_health") is not None   # still holds
+
