@@ -922,8 +922,18 @@ def test_current_values_read_from_files(env, tmp_path, monkeypatch):
 
 
 # Bump together with curated-podcast-generator's copy; a mismatch means the copies diverged.
-SHARED_MODULE_VERSION = "1.0.0"
+SHARED_MODULE_VERSION = "1.0.1"
 
 
 def test_module_copy_version():
     assert ev.__version__ == SHARED_MODULE_VERSION
+
+
+def test_real_envelope_keeps_its_signal_sources():
+    """The evaluator's inputs must survive load_envelope (2026-12-05: they were dropped,
+    the podcast evaluator 404'd on the default workflow and this one read no grades)."""
+    real = ev.load_envelope(ev.ENVELOPE_PATH)
+    assert real["health_workflow"] == "generate-feed.yml"
+    assert (ev.ROOT / ".github" / "workflows" / real["health_workflow"]).exists()
+    assert real["cost_source"] == "calibration_stats"
+    assert real["grades_source"].startswith("https://") and real["grades_source"].endswith("grades.jsonl")
