@@ -1,0 +1,25 @@
+language: "en-US"
+reviews:
+  profile: "chill"
+  high_level_summary_in_walkthrough: true
+  auto_review:
+    enabled: true
+    drafts: false
+    auto_incremental_review: true
+  tools:
+    ruff:
+      enabled: true
+  path_instructions:
+    - path: "**/*.py"
+      instructions: |
+        - Flag any HTTP request (requests, httpx, urllib, aiohttp) that lacks an explicit timeout or retry/backoff handling for flaky upstream feeds.
+        - Check RSS/Atom parsing logic for missing optional fields (missing pubDate, author, description, or enclosure tags) and ensure graceful fallbacks instead of KeyError/AttributeError crashes.
+        - Verify all parsed timestamps are normalized to timezone-aware UTC datetimes before comparison or sorting.
+        - Check deduplication logic to ensure item IDs/GUIDs fallback cleanly to link or content hashes when <guid> is absent.
+        - Ensure HTML entities and CDATA blocks in feed titles or summaries are properly unescaped or sanitized before output.
+    - path: "**/*feed*.py"
+      instructions: |
+        - Verify generated XML/RSS output escapes special characters (&, <, >) properly and validates against RSS 2.0 / Atom namespace rules.
+    - path: ".github/workflows/*.yml"
+      instructions: |
+        - Ensure scheduled cron jobs handle partial feed failures gracefully without failing the entire workflow run when one upstream feed is down.
