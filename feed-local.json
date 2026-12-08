@@ -13,6 +13,28 @@
   "language": "en",
   "items": [
     {
+      "id": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-08.html",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fzirnhelt.github.io%2Fcurated-podcast-generator%2Fpodcasts%2Freviews%2Fepisode-review-2026-12-08.html&c=feed%3Alocal&d=2026-12-08&s=e661d1a5529ba560598a4ea6671becbd",
+      "title": "[Cariboo Signals Reviews] Episode Review — Cariboo Signals, December 8, 2026",
+      "content_html": "<p class=\"meta\">Focus: Agriculture &amp; Ranching (week 1 of 4). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/47953616403\">47953616403</a>.</p>\n<div class=\"verdict lvl-good\"><span class=\"icon\">✓</span><div><strong>Shipped clean</strong>Nothing broke and nothing fell back.</div></div>\n<h2>What to do</h2>\n<p>Nothing. The run needs no follow-up.</p>\n<h2>What happened</h2>\n<h3>Three runs completed on schedule, one fallback chain fired</h3>\n<p>The primary run was scheduled for 1:05 AM Pacific by the Cloudflare scheduler and finished at 1:26 AM Pacific with a successful conclusion. The fallback at 2:05 AM Pacific also ran on time and finished at 2:05 AM Pacific, also successful. The fallback at 3:05 AM Pacific is this review's own run and is still in progress.</p>\n<p>The backstop run from GitHub's 4:05 AM Pacific cron was created at 5:25 PM Pacific and finished at 5:29 PM Pacific, successful. It was not late by the recorded minutes_late of 0, but the timestamps show it was created during the afternoon rather than at the 4:05 AM slot. The schedule that produced it has no record in these facts, so the cause is not established here.</p>\n<p>Check the Cloudflare scheduler and the GitHub cron against each other before trusting the backstop as a true safety net. Two independent triggers that both log a minutes_late of 0 cannot be reconciled with a backstop created at 5:25 PM.</p>\n<h3>Fallbacks ran without a recorded failure to trigger them</h3>\n<p>Two fallbacks executed after the primary, and both completed successfully. The facts do not record why the primary or the first fallback did not produce the episode on its own, so there is no failure to name. What is on record is that the pipeline kept running through three scheduled slots rather than stopping after the first.</p>\n<p>Pull the logs for run 48016302132 to find the reason the primary's completion did not settle the night's output.</p>\n<p><strong>Script vs. storyboard: loosely kept.</strong> The deep dive largely held its central question, stances and landing, but several planned beats were dropped or reshaped, notably the pushback on the Wray collars and the Cariboo spotlight beat's framing. The roundup opened on the plan's frame and mostly kept its order.</p>\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Backstop (4:05 AM Pacific) — GitHub cron</td><td>5:25 PM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run</td><td>3:05 AM Pacific</td><td>+0 min</td><td>running this review</td></tr>\n</tbody>\n</table>",
+      "date_published": "2026-12-08T10:06:07+00:00",
+      "authors": [
+        {
+          "name": "Cariboo Signals Reviews",
+          "url": "https://zirnhelt.github.io/curated-podcast-generator"
+        }
+      ],
+      "_score": 0,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local_score": 0,
+      "_local": true,
+      "tags": [
+        "local-priority"
+      ],
+      "external_url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-08.html"
+    },
+    {
       "id": "https://100milefreepress.net/2026/12/07/2026-cram-the-cruiser-raises-3527-in-food-donations/",
       "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2F100milefreepress.net%2F2026%2F12%2F07%2F2026-cram-the-cruiser-raises-3527-in-food-donations%2F&c=feed%3Alocal&d=2026-12-08&s=0bb17f3d34f07e3287c8079a5729a3c3",
       "title": "[100 Mile Free Press] 2026 Cram the Cruiser raises $3,527 in food, donations",

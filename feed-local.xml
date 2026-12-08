@@ -6,13 +6,44 @@
 <atom:link href="https://zirnhelt.github.io/super-rss-feed/feed-local.xml" rel="self" type="application/rss+xml" />
 <description>AI-curated local news articles</description>
 <language>en</language>
-<lastBuildDate>Tue, 08 Dec 2026 06:12:19 +0000</lastBuildDate>
+<lastBuildDate>Tue, 08 Dec 2026 10:11:31 +0000</lastBuildDate>
 <generator>Super RSS Feed Curator</generator>
 <image>
 <url>https://zirnhelt.github.io/super-rss-feed/favicon.ico</url>
 <title>🏔️ Williams Lake Local</title>
 <link>https://zirnhelt.github.io/super-rss-feed</link>
 </image>
+<item>
+<title>[Cariboo Signals Reviews] Episode Review — Cariboo Signals, December 8, 2026</title>
+<link>https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fzirnhelt.github.io%2Fcurated-podcast-generator%2Fpodcasts%2Freviews%2Fepisode-review-2026-12-08.html&amp;c=feed%3Alocal&amp;d=2026-12-08&amp;s=e661d1a5529ba560598a4ea6671becbd</link>
+<guid isPermaLink="false">https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-08.html</guid>
+<pubDate>Tue, 08 Dec 2026 10:06:07 +0000</pubDate>
+<dc:creator>Cariboo Signals Reviews</dc:creator>
+<category>local-priority</category>
+<description>&lt;p class=&quot;meta&quot;&gt;Focus: Agriculture &amp;amp; Ranching (week 1 of 4). Run &lt;a href=&quot;https://github.com/zirnhelt/curated-podcast-generator/actions/runs/47953616403&quot;&gt;47953616403&lt;/a&gt;.&lt;/p&gt;
+&lt;div class=&quot;verdict lvl-good&quot;&gt;&lt;span class=&quot;icon&quot;&gt;✓&lt;/span&gt;&lt;div&gt;&lt;strong&gt;Shipped clean&lt;/strong&gt;Nothing broke and nothing fell back.&lt;/div&gt;&lt;/div&gt;
+&lt;h2&gt;What to do&lt;/h2&gt;
+&lt;p&gt;Nothing. The run needs no follow-up.&lt;/p&gt;
+&lt;h2&gt;What happened&lt;/h2&gt;
+&lt;h3&gt;Three runs completed on schedule, one fallback chain fired&lt;/h3&gt;
+&lt;p&gt;The primary run was scheduled for 1:05 AM Pacific by the Cloudflare scheduler and finished at 1:26 AM Pacific with a successful conclusion. The fallback at 2:05 AM Pacific also ran on time and finished at 2:05 AM Pacific, also successful. The fallback at 3:05 AM Pacific is this review&#x27;s own run and is still in progress.&lt;/p&gt;
+&lt;p&gt;The backstop run from GitHub&#x27;s 4:05 AM Pacific cron was created at 5:25 PM Pacific and finished at 5:29 PM Pacific, successful. It was not late by the recorded minutes_late of 0, but the timestamps show it was created during the afternoon rather than at the 4:05 AM slot. The schedule that produced it has no record in these facts, so the cause is not established here.&lt;/p&gt;
+&lt;p&gt;Check the Cloudflare scheduler and the GitHub cron against each other before trusting the backstop as a true safety net. Two independent triggers that both log a minutes_late of 0 cannot be reconciled with a backstop created at 5:25 PM.&lt;/p&gt;
+&lt;h3&gt;Fallbacks ran without a recorded failure to trigger them&lt;/h3&gt;
+&lt;p&gt;Two fallbacks executed after the primary, and both completed successfully. The facts do not record why the primary or the first fallback did not produce the episode on its own, so there is no failure to name. What is on record is that the pipeline kept running through three scheduled slots rather than stopping after the first.&lt;/p&gt;
+&lt;p&gt;Pull the logs for run 48016302132 to find the reason the primary&#x27;s completion did not settle the night&#x27;s output.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Script vs. storyboard: loosely kept.&lt;/strong&gt; The deep dive largely held its central question, stances and landing, but several planned beats were dropped or reshaped, notably the pushback on the Wray collars and the Cariboo spotlight beat&#x27;s framing. The roundup opened on the plan&#x27;s frame and mostly kept its order.&lt;/p&gt;
+&lt;h3&gt;The day&#x27;s triggers&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Trigger&lt;/th&gt;&lt;th&gt;Created&lt;/th&gt;&lt;th&gt;Drift&lt;/th&gt;&lt;th&gt;Outcome&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Backstop (4:05 AM Pacific) — GitHub cron&lt;/td&gt;&lt;td&gt;5:25 PM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Primary (1:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;1:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;2:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review&#x27;s own run&lt;/td&gt;&lt;td&gt;3:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;running this review&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;</description>
+</item>
 <item>
 <title>[100 Mile Free Press] 2026 Cram the Cruiser raises $3,527 in food, donations</title>
 <link>https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2F100milefreepress.net%2F2026%2F12%2F07%2F2026-cram-the-cruiser-raises-3527-in-food-donations%2F&amp;c=feed%3Alocal&amp;d=2026-12-08&amp;s=0bb17f3d34f07e3287c8079a5729a3c3</link>
