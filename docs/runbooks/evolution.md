@@ -16,7 +16,7 @@ Repo settings are yours, not a bot's or a session's.
 
 ## Shadow week → live
 
-1. Both repos start at `mode: shadow` in `evolution/tunables.yaml`.
+1. Both repos start at `mode: shadow` in `evolution/tunables.yaml`. To restart the shadow clock (after fix pairs 1-4 merged), run `python evolution_policy.py start-shadow` in **both** repos and commit `evolution/ledger.jsonl`: it appends one `shadow_start` row (once per day), and `summary` reports only from it on.
 2. After 7 days, read the Sunday ledger summary in the podcast's episode review, and the ledgers: every `would_merge`, `would_revert`, `proposal` and `skipped` row, and the grader's measured noise (`podcasts/grades.jsonl` pairs).
 3. To go live: set `mode: live` in **both** `evolution/tunables.yaml` files in a PR of your own. The validator refuses any auto-tune diff that touches `evolution/`, so this can only come from you. The next nightly review announces it.
 
@@ -29,12 +29,14 @@ Repo settings are yours, not a bot's or a session's.
 | `null` + `status: measuring` | Merged (live), inside its window (day 7, waiting up to day 14 for evidence) |
 | `would_merge` | Shadow: would have merged; measured as if it had |
 | `kept` | No regression, with 7 graded nights and 7 health rows, against a baseline of 5+ nights from the same grader model and rubric |
-| `reverted` / `would_revert` | Regressed, or inconclusive (`reason` starts `inconclusive:`); `reason` says why; `blocked_until` is +14 days |
+| `reverted` / `would_revert` | Regressed, inconclusive (`reason` starts `inconclusive:`), or no health (or grade) rows at all past day 10 (`no data:`); `blocked_until` is +14 days |
 | `inconclusive` | Rows from before v1.3.0 only. Too little evidence by day 14, a thin baseline, or an envelope confounder is now reverted |
 | `proposal` | Outside the envelope, CI red, or merge refused: yours to decide |
 | `skipped` | Lock held or retry-blocked; nothing was opened |
 
 **`status: stuck`** means a revert failed (conflict or red CI). The change may still be live, and it holds the lock for both repos until you revert it by hand and append a row with the same `id` and `"status": "closed"`. Until then `evaluate` exits 1, so `evolution.yml` is red every day.
+
+Run health (v1.4.0): `evaluate` backfills every night since the last `health.jsonl` row (up to 14), and judges the window up to yesterday. A night with zero runs, or with no row while a later night has one, is failed; a night a later rung repaired counts toward the failure rate, and repair time is compared against 2× max(baseline median, 30 min). A failed input (runs, reconcile, grades, confounders) is reported as `::error::` and exits 1 after every change is judged; a change is never kept on a night its confounders could not be read.
 
 The lock fails closed: any row without an `id`, or with a status other than `closed`, holds it (a peer row also holds grade changes unless its `signal` is `run_health`). Every proposal gets its own `id` (`date:knob:n`). The PR body of every live merge and revert carries its ledger entry, so when a run merges but its ledger commit never lands, the next run rebuilds the row from the merged PR (`reason` ends "rebuilt from PR #n").
 
@@ -43,4 +45,5 @@ The lock fails closed: any row without an `id`, or with a status other than `clo
 ```bash
 python evolution_policy.py summary --days 7     # read-only
 python evolution_policy.py evaluate             # writes evolution/ (CI runs this daily)
+python evolution_policy.py start-shadow         # producer only: restarts the shadow report window
 ```
