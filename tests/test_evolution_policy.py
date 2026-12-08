@@ -936,7 +936,7 @@ def test_module_copy_version():
 
 LEDGER_DAY = date(2026, 12, 8)
 LEDGER_ENV = {"repo": "o/r", "mode": "shadow", "peer_ledger_url": "", "measurement_days": 7,
-              "retry_block_days": 14}
+              "retry_block_days": 14, "health_workflow": "daily.yml"}
 LEDGER_VERDICT = {"auto_ok": True, "knob": "runtime.k", "old": 1, "new": 2, "signal": "run_health",
                   "reasons": []}
 
@@ -1334,3 +1334,11 @@ def test_spend_projection_is_none_with_a_thin_peer(monkeypatch, tmp_path):
 def test_huge_int_on_a_cost_knob_is_rejected_not_a_crash():
     v = _val(dict(VAL_DOC, cost=10 ** 400))
     assert not v["auto_ok"] and v["reasons"] == [f"not a finite number: {10 ** 400!r}"]
+def test_real_envelope_keeps_its_signal_sources():
+    """The evaluator's inputs must survive load_envelope (2026-12-05: they were dropped,
+    the podcast evaluator 404'd on the default workflow and this one read no grades)."""
+    real = ev.load_envelope(ev.ENVELOPE_PATH)
+    assert real["health_workflow"] == "generate-feed.yml"
+    assert (ev.ROOT / ".github" / "workflows" / real["health_workflow"]).exists()
+    assert real["cost_source"] == "calibration_stats"
+    assert real["grades_source"].startswith("https://") and real["grades_source"].endswith("grades.jsonl")

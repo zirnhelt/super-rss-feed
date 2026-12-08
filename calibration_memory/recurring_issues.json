@@ -5,9 +5,9 @@
       "id": "weekday-theme-score-collapse-2026-07-26",
       "theme": "monday,tuesday,wednesday,thursday",
       "first_observed": "2026-07-26",
-      "last_observed": "2026-11-28",
+      "last_observed": "2026-12-05",
       "status": "resolved",
-      "description": "Weekday theme collapse remains resolved through Nov 28. Raw means for Monday–Thursday are within their healthy band with no regression in this window.",
+      "description": "Weekday theme collapse remains resolved through Dec 5. Raw means for Monday–Thursday are within their healthy band with no regression in this window.",
       "evidence_runs": [
         "2026-07-13T07:28:29.183589+00:00",
         "2026-07-14T06:17:35.491468+00:00",
@@ -89,6 +89,10 @@
         {
           "run_date": "2026-11-28",
           "action": "none — continuing to monitor; no knob change warranted"
+        },
+        {
+          "run_date": "2026-12-05",
+          "action": "none — continuing to monitor; no knob change warranted"
         }
       ],
       "recommendation_pending": false
@@ -97,9 +101,9 @@
       "id": "news-category-quality-crisis",
       "theme": "news",
       "first_observed": "2026-10-04",
-      "last_observed": "2026-11-28",
+      "last_observed": "2026-12-05",
       "status": "monitoring",
-      "description": "News remains the worst category on user feedback (74.8% bad, 22.1% positive) despite the Sep 23 max_slots.news=10 cap. Residual bad rate points to relevance/local scoring-prompt problems; threshold tuning has reached diminishing returns (min_claude_score 25→30 would cut ~37% of bad but cost ~8.5% of positives and ~12% of interesting articles). Requires human scoring-prompt review.",
+      "description": "News remains the worst category on user feedback (73.6% bad, 22.9% positive) despite the Sep 23 max_slots.news=10 cap. Residual bad rate points to relevance/local scoring-prompt problems; threshold tuning has reached diminishing returns (min_score 25→30 would cut ~35% of bad but cost ~8% of positives and ~12% of interesting articles). Requires human scoring-prompt review.",
       "evidence_runs": [
         "2026-09-21T04:00:37.666981+00:00",
         "2026-09-22T04:00:45.058198+00:00",
@@ -152,6 +156,10 @@
         },
         {
           "run_date": "2026-11-28",
+          "action": "none this run — holding quality floors (further raise has steep positive-lost cost per threshold_sweep) and leaving the Sep 23 news cap in place; re-surfacing scoring-prompt review as a human recommendation"
+        },
+        {
+          "run_date": "2026-12-05",
           "action": "none this run — holding quality floors (further raise has steep positive-lost cost per threshold_sweep) and leaving the Sep 23 news cap in place; re-surfacing scoring-prompt review as a human recommendation"
         }
       ],
