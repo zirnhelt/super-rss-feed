@@ -946,7 +946,7 @@ def test_module_copy_version():
 
 LEDGER_DAY = date(2026, 12, 8)
 LEDGER_ENV = {"repo": "o/r", "peer_repo": "o/p", "mode": "shadow", "peer_ledger_url": "",
-              "measurement_days": 7, "retry_block_days": 14}
+              "measurement_days": 7, "retry_block_days": 14, "health_workflow": "daily.yml"}
 LEDGER_VERDICT = {"auto_ok": True, "knob": "runtime.k", "old": 1, "new": 2, "signal": "run_health",
                   "reasons": []}
 
@@ -2009,3 +2009,11 @@ def test_an_unreadable_peer_ledger_only_warns_when_nothing_is_measured(ledger_wo
     errors = []
     ev.evaluate(today=LEDGER_DAY, errors=errors)
     assert errors == [] and "::warning::" in capsys.readouterr().out
+def test_real_envelope_keeps_its_signal_sources():
+    """The evaluator's inputs must survive load_envelope (2026-12-05: they were dropped,
+    the podcast evaluator 404'd on the default workflow and this one read no grades)."""
+    real = ev.load_envelope(ev.ENVELOPE_PATH)
+    assert real["health_workflow"] == "generate-feed.yml"
+    assert (ev.ROOT / ".github" / "workflows" / real["health_workflow"]).exists()
+    assert real["cost_source"] == "calibration_stats"
+    assert real["grades_source"].startswith("https://") and real["grades_source"].endswith("grades.jsonl")
