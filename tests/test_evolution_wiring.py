@@ -105,3 +105,19 @@ def test_runbook_tells_the_producer_how_to_go_live():
     text = (ROOT / "docs" / "runbooks" / "evolution.md").read_text()
     for phrase in ("ruleset", "bypass", "mode: live", "pytest"):
         assert phrase in text, phrase
+
+
+def test_calibration_memory_follows_the_ledger_and_the_summary_shows():
+    # Fix pair 7 (audit 29a, E3): the change's outcome reaches change_history.json after
+    # propose; the week's summary lands in the job.
+    steps = _wf("weekly-maintenance.yml")["jobs"]["calibration"]["steps"]
+    runs = [s.get("run", "") for s in steps]
+    propose = next(i for i, r in enumerate(runs) if "evolution_policy.py propose" in r)
+    sync = next(i for i, r in enumerate(runs) if "calibration_agent.py --sync-history" in r)
+    memory = next(i for i, r in enumerate(runs) if "git add calibration_memory/" in r)
+    assert propose < sync < memory and steps[sync].get("if") == "always()"
+    assert any("evolution_policy.py summary" in r and "GITHUB_STEP_SUMMARY" in r and s.get("if") == "always()"
+               for s, r in zip(steps, runs))
+    # A revert evaluate records reaches the history when the calibration agent next loads its
+    # memory (load_memory_context syncs), before the guard, the prompt or the audit read it.
+    # evolution.yml does not run the agent: that job would need the private data checkout.

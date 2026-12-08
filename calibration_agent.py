@@ -333,7 +333,11 @@ def load_memory_context() -> Dict:
             return default
 
     recurring = _load_json(RECURRING_ISSUES_FILE, {'issues': []})
-    history = _load_json(CHANGE_HISTORY_FILE, {'changes': []})
+    try:
+        history = sync_change_history()
+    except Exception as e:   # the ledger is a refinement; an unreadable one must not stop the run
+        print(f"⚠️ change_history not synced with the evolution ledger: {e}")
+        history = _load_json(CHANGE_HISTORY_FILE, {'changes': []})
     benchmarks = _load_json(BENCHMARKS_FILE, {'weeks': []})
     notes = ''
     if NOTES_FILE.exists():
@@ -712,8 +716,45 @@ def _is_forbidden(knob: str, forbidden: List[str]) -> bool:
     return False
 
 
+def change_landed(change: Dict) -> bool:
+    """On main: `applied` once the evolution ledger says so; older rows, unless a dry run."""
+    return bool(change.get('applied', not change.get('dry_run')))
+
+
+def _ledger_outcome(row: Dict) -> Tuple[str, bool]:
+    """(outcome, applied) for change_history from the change's current ledger row. Applied
+    only once live merged and not reverted (feed audit 29a); a stuck revert is still on main."""
+    merged = row.get('mode') == 'live' and bool(row.get('merged_at'))
+    if row.get('status') == 'stuck':
+        return 'stuck', merged
+    outcome = row.get('outcome') or ('merged' if merged else row.get('status') or 'pending')
+    return outcome, merged and outcome != 'reverted'
+
+
+def sync_change_history() -> Dict:
+    """Bring each proposed change's outcome in change_history.json up to date with the
+    evolution ledger (shadow, skipped, proposal, merged, kept, reverted); write if changed."""
+    history = (json.loads(CHANGE_HISTORY_FILE.read_text(encoding='utf-8'))
+               if CHANGE_HISTORY_FILE.exists() else {'changes': []})
+    rows = {r.get('branch'): r for r in evolution_policy.current_entries(evolution_policy.read_ledger(evolution_policy.LEDGER_PATH))
+            if r.get('branch')}
+    changed = False
+    for change in history.get('changes', []):
+        row = rows.get(change.get('ledger_branch'))
+        if row is None:
+            continue
+        outcome, applied = _ledger_outcome(row)
+        if (change.get('outcome'), change.get('applied')) != (outcome, applied):
+            change.update(outcome=outcome, applied=applied)
+            changed = True
+    if changed:
+        atomic_write_text(CHANGE_HISTORY_FILE, json.dumps(history, indent=2, ensure_ascii=False) + '\n')
+    return history
+
+
 def _recent_changes_for_knob(change_history: Dict, knob: str, lookback_runs: int) -> List[Dict]:
-    changes = [c for c in change_history.get('changes', []) if c.get('knob') == knob]
+    """The flip-flop guard reads only changes that landed on main (feed audit 29a)."""
+    changes = [c for c in change_history.get('changes', []) if c.get('knob') == knob and change_landed(c)]
     changes.sort(key=lambda c: c.get('run_date', ''), reverse=True)
     return changes[:lookback_runs]
 
@@ -1014,12 +1055,13 @@ def apply_bounded_adjustments(accepted: List[Dict], dry_run: bool) -> List[Dict]
     return applied
 
 
-def write_evolution_proposal(applied: List[Dict], path: Path) -> None:
+def write_evolution_proposal(applied: List[Dict], path: Path) -> Optional[str]:
     """Hand the one applied change to the workflow, which commits it to a branch and
-    runs `evolution_policy.py propose`. An empty object means nothing to propose."""
+    runs `evolution_policy.py propose`. An empty object means nothing to propose.
+    Returns the branch, which change_history.json keys the change's outcome by."""
     if not applied:
         atomic_write_text(path, '{}\n')
-        return
+        return None
     change = applied[0]
     day = datetime.now(timezone.utc).strftime('%Y-%m-%d')
     slug = re.sub(r'[^A-Za-z0-9._-]+', '-', change['knob'])
@@ -1029,6 +1071,7 @@ def write_evolution_proposal(applied: List[Dict], path: Path) -> None:
         'metric': 'episode grade and run health (7-day baseline)',
         'branch': f'auto-tune/{day}-{slug}',
     }, indent=2, ensure_ascii=False) + '\n')
+    return f'auto-tune/{day}-{slug}'
 
 
 # ---------------------------------------------------------------------------
@@ -1043,6 +1086,7 @@ def write_changelog(
     audit_data: Dict,
     dry_run: bool,
     reason: Optional[str] = None,
+    proposal_branch: Optional[str] = None,
 ) -> None:
     now = datetime.now(timezone.utc)
     run_date = now.strftime('%Y-%m-%d')
@@ -1137,6 +1181,11 @@ def write_changelog(
             'delta': c['new_value'] - c['old_value'],
             'rationale': c.get('rationale', ''),
             'dry_run': dry_run,
+            # Under the evolution policy the change is only proposed here: it is applied
+            # once the ledger shows it merged live (sync_change_history, feed audit 29a).
+            **({'applied': False, 'outcome': 'not written'} if 'error' in c else
+               {'applied': False, 'outcome': 'pending', 'ledger_branch': proposal_branch}
+               if proposal_branch and not dry_run else {}),
         })
     MEMORY_DIR.mkdir(exist_ok=True)
     atomic_write_text(CHANGE_HISTORY_FILE, json.dumps(history, indent=2, ensure_ascii=False) + '\n')
@@ -1226,9 +1275,10 @@ def _run() -> None:
         result, bounds, current_config, memory, envelope=envelope)
     applied = apply_bounded_adjustments(accepted, dry_run)
     proposal_out = os.environ.get('EVOLUTION_PROPOSAL_OUT')
+    branch = None
     if envelope and proposal_out:
-        write_evolution_proposal([a for a in applied if 'error' not in a], Path(proposal_out))
-    write_changelog(result, applied, rejected, clamping_notes, audit_data, dry_run)
+        branch = write_evolution_proposal([a for a in applied if 'error' not in a], Path(proposal_out))
+    write_changelog(result, applied, rejected, clamping_notes, audit_data, dry_run, proposal_branch=branch)
 
     print(f"✅ Calibration run complete: {len(applied)} applied, {len(rejected)} rejected, {len(clamping_notes)} clamped"
           + (" (dry run, not written)" if dry_run else ""))
@@ -1237,7 +1287,20 @@ def _run() -> None:
         print(summary)
 
 
+def main_sync_history() -> int:
+    """`--sync-history`: record the evolution ledger's outcomes in change_history.json
+    after propose. load_memory_context syncs too, so a revert evaluate recorded since is
+    in the history before the guard, the prompt or the audit reads it. Never fails."""
+    try:
+        sync_change_history()
+    except Exception as e:
+        print(f"::warning::change_history not synced with the evolution ledger: {type(e).__name__}: {e}")
+    return 0
+
+
 def main():
+    if '--sync-history' in sys.argv[1:]:
+        sys.exit(main_sync_history())
     # The docstring contract: this job must never fail the workflow. Any
     # unexpected error is logged truthfully and the process exits 0.
     try:

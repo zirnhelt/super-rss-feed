@@ -17,7 +17,7 @@ Repo settings are yours, not a bot's or a session's.
 ## Shadow week → live
 
 1. Both repos start at `mode: shadow` in `evolution/tunables.yaml`. To restart the shadow clock (after fix pairs 1-4 merged), run `python evolution_policy.py start-shadow` in **both** repos and commit `evolution/ledger.jsonl`: it appends one `shadow_start` row (once per day), and `summary` reports only from it on.
-2. After 7 days, read the Sunday ledger summary in the podcast's episode review, and the ledgers: every `would_merge`, `would_revert`, `proposal` and `skipped` row, and the grader's measured noise (`podcasts/grades.jsonl` pairs).
+2. After 7 days, read the Sunday ledger summary in the podcast's episode review, and the ledgers: every `would_*` row, and the grader's measured noise (`podcasts/grades.jsonl` pairs). `summary` (in the job summary of both `evolution.yml` runs and the weekly calibration job) counts them by reason class and carries a false-revert backtest: a no-op change replayed on every night since the marker, and the share of closed windows that would have reverted (no-data windows left out; windows overlap). Read it at 15+ days: the first no-op window closes about 13 days after the marker.
 3. To go live: set `mode: live` in **both** `evolution/tunables.yaml` files in a PR of your own. The validator refuses any auto-tune diff that touches `evolution/`, so this can only come from you. The next nightly review announces it.
 4. On the first live run, check that the job could read the PR's check-runs (`checks: read`): a 403/404 in `wait_for_check` fails every merge red and leaves every revert `stuck`.
 
@@ -30,7 +30,8 @@ Repo settings are yours, not a bot's or a session's.
 | `null` + `status: merging` | Live: reserved and pushed to main; `merge-reserved` is running its CI. Holds the lock |
 | `null` + `status: measuring` | Merged (live), inside its window (day 7, waiting up to day 14 for evidence) |
 | `would_merge` | Shadow: would have merged; measured as if it had |
-| `kept` | No regression, with 7 graded nights and 7 health rows, against a baseline of 5+ nights from the same grader model and rubric |
+| `would_keep` / `would_propose` / `would_skip` | Shadow (v1.7.0): `kept` / `proposal` / `skipped` as live would have recorded them. A `mode: shadow` row never carries a live outcome |
+| `kept` | Live: no regression, with 7 graded nights and 7 health rows, against a baseline of 5+ nights from the same grader model and rubric |
 | `reverted` / `would_revert` | Regressed, inconclusive (`reason` starts `inconclusive:`), or no health (or grade) rows at all past day 10 (`no data:`); `blocked_until` is +14 days |
 | `inconclusive` | Rows from before v1.3.0 only. Too little evidence by day 14, a thin baseline, or an envelope confounder is now reverted |
 | `proposal` | Outside the envelope, CI red, merge refused, or the lock taken during CI (`lock taken during CI: …`): yours to decide |

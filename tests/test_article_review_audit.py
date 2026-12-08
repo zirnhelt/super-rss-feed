@@ -281,6 +281,9 @@ def test_followthrough_checks_the_latest_change_against_config(tmp_path, monkeyp
         {'run_date': '2026-09-06', 'knob': 'limits.floor', 'old_value': 23, 'new_value': 25},
         {'run_date': '2026-09-06', 'knob': 'feed_slots.news', 'old_value': 25, 'new_value': 22},
         {'run_date': '2026-09-27', 'knob': 'limits.dry', 'old_value': 1, 'new_value': 2, 'dry_run': True},
+        # Fix pair 7 (audit 29a): a change the evolution ledger never landed is not applied.
+        {'run_date': '2026-09-27', 'knob': 'limits.shadow', 'old_value': 1, 'new_value': 2, 'dry_run': False,
+         'applied': False, 'outcome': 'would_merge'},
     ]}))
     monkeypatch.setattr(audit, 'CHANGE_HISTORY_FILE', history)
     monkeypatch.setattr(audit.config_loader, 'load_calibration_bounds', lambda: {'knobs': {

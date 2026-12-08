@@ -918,6 +918,12 @@ def _config_value(spec: Dict) -> Tuple[bool, Any]:
     return True, node
 
 
+def _landed(change: Dict) -> bool:
+    """As calibration_agent.change_landed: `applied` once the evolution ledger says so
+    (shadow, skipped, proposal and reverted changes never landed), else not a dry run."""
+    return bool(change.get('applied', not change.get('dry_run')))
+
+
 def calibration_followthrough(ratings: List[Dict]) -> List[Dict[str, Any]]:
     """Every applied calibration change: is it in config now, and what moved around it?
 
@@ -928,7 +934,7 @@ def calibration_followthrough(ratings: List[Dict]) -> List[Dict[str, Any]]:
     over BEFORE_AFTER_DAYS either side: a correlation, not an effect size.
     """
     changes = [c for c in _load_json(CHANGE_HISTORY_FILE, {}).get('changes', [])
-               if isinstance(c, dict) and not c.get('dry_run') and c.get('knob')]
+               if isinstance(c, dict) and _landed(c) and c.get('knob')]
     try:
         knobs = config_loader.load_calibration_bounds().get('knobs', {})
     except Exception:
@@ -1456,7 +1462,7 @@ def closed_findings(findings: List[Dict[str, Any]], history: List[Dict[str, Any]
             weeks += 1
         opened = earlier[-weeks]['through']
         landed = [f"{c['knob']} {c['old_value']} → {c['new_value']}" for c in changes
-                  if not c.get('dry_run') and opened <= str(c.get('run_date', '')) <= today.isoformat()]
+                  if _landed(c) and opened <= str(c.get('run_date', '')) <= today.isoformat()]
         closed.append({'id': finding_id, 'title': titles.get(finding_id, finding_id),
                        'opened': earlier[-weeks]['week'], 'weeks': weeks,
                        'calibration_changes': landed})
