@@ -922,7 +922,7 @@ def test_current_values_read_from_files(env, tmp_path, monkeypatch):
 
 
 # Bump together with curated-podcast-generator's copy; a mismatch means the copies diverged.
-SHARED_MODULE_VERSION = "1.0.1"
+SHARED_MODULE_VERSION = "1.0.2"
 
 
 def test_module_copy_version():
@@ -937,3 +937,37 @@ def test_real_envelope_keeps_its_signal_sources():
     assert (ev.ROOT / ".github" / "workflows" / real["health_workflow"]).exists()
     assert real["cost_source"] == "calibration_stats"
     assert real["grades_source"].startswith("https://") and real["grades_source"].endswith("grades.jsonl")
+
+
+# ── Review fixes (CodeRabbit on #425 / #629) ─────────────────────────────────
+
+def test_no_grade_baseline_is_inconclusive_not_kept():
+    entry = {"id": "e", "merged_at": MERGED.isoformat() + "T12:00:00Z", "signal": "both"}
+    out = ev.decide(entry, _grades(AFTER, [3.8] * 7), BASE_HEALTH + _health(AFTER, [{}] * 7), 0.1,
+                    MERGED + timedelta(days=7), [])
+    assert out[0] == "inconclusive" and "baseline" in out[1]
+
+
+def test_health_only_change_needs_no_grade_baseline():
+    entry = {"id": "e", "merged_at": MERGED.isoformat() + "T12:00:00Z", "signal": "run_health"}
+    out = ev.decide(entry, [], BASE_HEALTH + _health(AFTER, [{}] * 7), 0.1, MERGED + timedelta(days=7), [])
+    assert out[0] == "kept"
+
+
+def test_load_grades_drops_rows_without_a_date_or_grade(tmp_path, capsys):
+    path = tmp_path / "grades.jsonl"
+    path.write_text('{"date": "2026-12-05", "overall": 4.0}\n{"date": "soon", "overall": 4.0}\n'
+                    '{"overall": 3.0}\n{"date": "2026-12-06", "overall": "high"}\n')
+    rows = ev.load_grades({"grades_source": str(path)})
+    assert [r["date"] for r in rows] == ["2026-12-05"]
+    assert "3 grade row(s) skipped" in capsys.readouterr().out
+
+
+def test_stale_nights_cannot_raise_a_knob(env):
+    # Reviews stopped: the 7 newest entries are a month old and two of them fired.
+    old = _nights(TIMEOUT, {}, TIMEOUT, start=date(2026, 11, 1))
+    assert ev.propose_from_signals(old, _signal_env(env), {"runtime.storyboard_batch_timeout_s": 300},
+                                   today=date(2026, 12, 4)) is None
+    fresh = _nights(TIMEOUT, {}, TIMEOUT, start=date(2026, 12, 4))
+    assert ev.propose_from_signals(fresh, _signal_env(env), {"runtime.storyboard_batch_timeout_s": 300},
+                                   today=date(2026, 12, 4)) is not None
