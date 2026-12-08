@@ -58,3 +58,36 @@ def test_runbook_tells_the_producer_how_to_go_live():
     text = (ROOT / "docs" / "runbooks" / "evolution.md").read_text()
     for phrase in ("ruleset", "bypass", "mode: live", "pytest"):
         assert phrase in text, phrase
+
+
+def test_a_stuck_night_still_commits_its_evaluation():
+    # Review I1 on gap PR 1: `evaluate` exits 1 while a row is stuck. The night's ledger
+    # and health rows must still reach main, but never past a red suite.
+    steps = {s.get("name", ""): s for s in _wf("evolution.yml")["jobs"]["evaluate"]["steps"]}
+    run = steps["Evaluate measured changes"]["run"]
+    assert "evaluate || rc=$?" in run and run.index("|| rc=$?") < run.index("git checkout main") < run.index("exit")
+    assert "summary" not in run
+    validate = steps["Validate before committing"]
+    assert "!cancelled()" in validate["if"] and validate["id"] == "validate"
+    commit = steps["Commit the ledger and health record"]["if"]
+    assert "!cancelled()" in commit and "steps.validate.outcome == 'success'" in commit
+    assert steps["Summary"]["if"] == "always()"
+
+
+def test_the_evaluation_is_committed_only_from_main():
+    # CodeRabbit on #634: if `git checkout main` fails (left on a revert branch), the
+    # commit must not push that branch's revert commit to main past its pytest gate.
+    steps = {s.get("name", ""): s for s in _wf("evolution.yml")["jobs"]["evaluate"]["steps"]}
+    evaluate = steps["Evaluate measured changes"]
+    run = evaluate["run"]
+    # CodeRabbit on #430: a failed checkout fails the step; it never exits with evaluate's 0.
+    assert 'git checkout main || { echo "::error::' in run and "exit 1; }" in run
+    assert run.index("git checkout main ||") < run.index('echo "on_main=true"') < run.index('exit "$rc"')
+    # A crash (exit 1) publishes nothing; a finished night (0) or a stuck one (3) does.
+    assert 'case "$rc" in 0|3) echo "completed=true"' in run
+    gate = "steps." + evaluate["id"] + ".outputs.on_main == 'true' && steps." + evaluate["id"] + ".outputs.completed == 'true'"
+    assert gate in steps["Commit the ledger and health record"]["if"]
+    assert gate in steps["Validate before committing"]["if"]
+    run = steps["Commit the ledger and health record"]["run"]   # only ledger files leave here
+    assert run.index('test -z "$(git rev-list origin/main..HEAD)"') < run.index("git add")
+    assert "for i in 1 2 3 4; do git fetch --quiet origin main && break" in run   # CodeRabbit: a transient fetch
