@@ -58,3 +58,17 @@ def test_runbook_tells_the_producer_how_to_go_live():
     text = (ROOT / "docs" / "runbooks" / "evolution.md").read_text()
     for phrase in ("ruleset", "bypass", "mode: live", "pytest"):
         assert phrase in text, phrase
+
+
+def test_a_stuck_night_still_commits_its_evaluation():
+    # Review I1 on gap PR 1: `evaluate` exits 1 while a row is stuck. The night's ledger
+    # and health rows must still reach main, but never past a red suite.
+    steps = {s.get("name", ""): s for s in _wf("evolution.yml")["jobs"]["evaluate"]["steps"]}
+    run = steps["Evaluate measured changes"]["run"]
+    assert "evaluate || rc=$?" in run and run.index("|| rc=$?") < run.index("git checkout main") < run.index("exit")
+    assert "summary" not in run
+    validate = steps["Validate before committing"]
+    assert "!cancelled()" in validate["if"] and validate["id"] == "validate"
+    commit = steps["Commit the ledger and health record"]["if"]
+    assert "!cancelled()" in commit and "steps.validate.outcome == 'success'" in commit
+    assert steps["Summary"]["if"] == "always()"
