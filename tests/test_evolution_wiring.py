@@ -46,6 +46,15 @@ def test_calibration_job_commits_the_ledger_right_after_propose():
     _ledger_commit_follows(steps, "evolution_policy.py propose")
 
 
+def test_calibration_job_pushes_the_reservation_before_the_merge():
+    # Fix pair 5 (audit 12): the `merging` row reaches main before the PR's CI wait.
+    steps = _wf("weekly-maintenance.yml")["jobs"]["calibration"]["steps"]
+    run = next(s["run"] for s in steps if "evolution_policy.py propose" in s.get("run", ""))
+    order = ["evolution_policy.py propose", "git add evolution/ledger.jsonl", "git_push_retry.sh main",
+             "evolution_policy.py merge-reserved"]
+    assert [run.index(x) for x in order] == sorted(run.index(x) for x in order)
+
+
 def test_calibration_job_shares_the_evolution_lock_group():
     job = _wf("weekly-maintenance.yml")["jobs"]["calibration"]
     assert job["concurrency"]["group"] == "evolution"

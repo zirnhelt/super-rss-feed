@@ -26,15 +26,18 @@ Repo settings are yours, not a bot's or a session's.
 
 | `outcome` | Meaning |
 |---|---|
+| `null` + `status: merging` | Live: reserved and pushed to main; `merge-reserved` is running its CI. Holds the lock |
 | `null` + `status: measuring` | Merged (live), inside its window (day 7, waiting up to day 14 for evidence) |
 | `would_merge` | Shadow: would have merged; measured as if it had |
 | `kept` | No regression, with 7 graded nights and 7 health rows, against a baseline of 5+ nights from the same grader model and rubric |
 | `reverted` / `would_revert` | Regressed, inconclusive (`reason` starts `inconclusive:`), or no health (or grade) rows at all past day 10 (`no data:`); `blocked_until` is +14 days |
 | `inconclusive` | Rows from before v1.3.0 only. Too little evidence by day 14, a thin baseline, or an envelope confounder is now reverted |
-| `proposal` | Outside the envelope, CI red, or merge refused: yours to decide |
+| `proposal` | Outside the envelope, CI red, merge refused, or the lock taken during CI (`lock taken during CI: …`): yours to decide |
 | `skipped` | Lock held or retry-blocked; nothing was opened |
 
 **`status: stuck`** means a revert failed (conflict or red CI). The change may still be live, and it holds the lock for both repos until you revert it by hand and append a row with the same `id` and `"status": "closed"`. Until then `evaluate` exits 1, so `evolution.yml` is red every day.
+
+**A `merging` row older than 2 hours** means the run died between reserving the change and settling it (v1.5.0). It holds the lock and `evaluate` exits 1. Once its PR is merged or closed, `evaluate` settles the row from the PR (`reason` says "settled from"). If no PR was ever opened, delete the `auto-tune/*` branch and append the same `id` with `"status": "closed"`. The peer's measurement windows are left out of every baseline; on a day the peer ledger can't be read, no change is judged (past day 14 it is inconclusive).
 
 Run health (v1.4.0): `evaluate` backfills every night since the last `health.jsonl` row (up to 14), and judges the window up to yesterday. A night with zero runs, or with no row while a later night has one, is failed; repaired nights (a failure before the night's first success) revert only when there are 2+ of them, at a higher share than the baseline's, with median repair over 2× max(baseline median, 30 min). A failed input (runs, reconcile, grades, confounders) is reported as `::error::` and exits 1 after every change is judged; on a day an input a change is measured on failed, only a regression may close it (never `kept`, never `no data:`).
 

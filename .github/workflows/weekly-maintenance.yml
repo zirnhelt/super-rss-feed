@@ -291,6 +291,13 @@ jobs:
             git checkout main
             python evolution_policy.py propose --branch "$branch" \
               --hypothesis "$(field hypothesis)" --metric "$(field metric)"
+            # Live: propose only reserved the change (a `merging` row, holding the lock).
+            # Push it before the PR's CI wait so the peer sees the lock (audit 12), then
+            # open, wait, re-read both ledgers and merge. Shadow: nothing reserved, a no-op.
+            git add evolution/ledger.jsonl
+            git diff --cached --quiet || git commit -m "Evolution ledger (reserve) $(date -u +%F) [skip ci]"
+            bash .github/scripts/git_push_retry.sh main
+            python evolution_policy.py merge-reserved
           else
             echo "No config change to propose."
             git checkout -- config/
