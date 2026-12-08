@@ -1119,3 +1119,14 @@ def test_an_id_less_measuring_row_never_aborts_evaluate(ledger_world, monkeypatc
     assert [(r["id"], r["outcome"]) for r in ev.evaluate(today=LEDGER_DAY)] == [("chg", "kept")]
     assert ev.lock_holder(ev.read_ledger(ev.LEDGER_PATH), [], "run_health") is not None   # still holds
 
+
+
+def test_an_id_less_row_never_shrinks_another_changes_baseline():
+    # CodeRabbit on #634: id-less rows no longer collapse, so an old one with a merge
+    # date must not cut days out of a real change's baseline window.
+    from datetime import date
+    rows = [{"knob": "runtime.k", "status": "closed", "merged_at": "2026-12-01T00:00:00Z"},
+            {"id": "a", "knob": "runtime.j", "status": "measuring", "merged_at": "2026-12-05T00:00:00Z"}]
+    assert ev._excluded_days(rows, "a", 7) == set()
+    rows.append({"id": "b", "knob": "runtime.m", "status": "closed", "merged_at": "2026-12-01T00:00:00Z"})
+    assert date(2026, 12, 1) in ev._excluded_days(rows, "a", 7)
