@@ -38,8 +38,8 @@ Repo settings are yours, not a bot's or a session's.
 
 **Two interrupted-job cases to check by hand** (rare; not automated yet):
 
-- *A revert merged but the ledger still says `measuring`.* The job died between the merge and the ledger commit. Main already holds the revert, but the next run still sees the change as measuring and may try to revert it again (that attempt has nothing to undo and should end `stuck`, holding the lock). Append a row with the same `id`, `"status": "closed"`, `"outcome": "reverted"` and the revert's SHA.
-- *An `auto-tune/*` branch with no ledger row.* A shadow proposal was interrupted after its push. Delete the branch; nothing reached main.
+- *A revert merged but the ledger still says `measuring`.* The job died between the merge and the ledger commit. Main already holds the revert, but the next run still sees the change as measuring and may try to revert it again. Copy the change's latest row whole (so `knob` and `direction` survive: the 14-day retry block matches on them), then append it with `"status": "closed"`, `"outcome": "reverted"`, `"revert_pr"` set to the revert PR's number, and `"blocked_until"` set to the revert date plus `retry_block_days`. A row without those fields releases the lock *and* the retry block.
+- *An `auto-tune/*` branch with no ledger row.* A proposal was interrupted after its push. Before deleting it, check that no open or merged PR has it as its head branch (in live mode the proposer may already have opened or merged one). No PR: delete the branch, nothing reached main. A merged PR with no row means a live change is untracked: append a `measuring` row for it by hand, or revert it.
 
 ## Commands
 
