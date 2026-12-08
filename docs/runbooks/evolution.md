@@ -30,11 +30,16 @@ Repo settings are yours, not a bot's or a session's.
 | `would_merge` | Shadow: would have merged; measured as if it had |
 | `kept` | No regression over the window |
 | `reverted` / `would_revert` | Regressed; `reason` says which signal; `blocked_until` is +14 days |
-| `inconclusive` | Too few graded episodes, or another change touched the envelope |
+| `inconclusive` | Too few graded episodes, no graded baseline week, or another change touched the envelope |
 | `proposal` | Outside the envelope, CI red, or merge refused: yours to decide |
 | `skipped` | Lock held or retry-blocked; nothing was opened |
 
 **`status: stuck`** means a revert failed (conflict or red CI). The change may still be live, and it holds the lock for both repos until you revert it by hand and append a row with the same `id` and `"status": "closed"`.
+
+**Two interrupted-job cases to check by hand** (rare; not automated yet):
+
+- *A revert merged but the ledger still says `measuring`.* The job died between the merge and the ledger commit. Main already holds the revert, but the next run still sees the change as measuring and may try to revert it again (that attempt has nothing to undo and should end `stuck`, holding the lock). Append a row with the same `id`, `"status": "closed"`, `"outcome": "reverted"` and the revert's SHA.
+- *An `auto-tune/*` branch with no ledger row.* A shadow proposal was interrupted after its push. Delete the branch; nothing reached main.
 
 ## Commands
 
