@@ -831,6 +831,12 @@ def validate_and_clamp_changes(
             if problems:
                 rejected.append({**change, 'reason': 'outside the evolution envelope: ' + '; '.join(problems)})
                 continue
+            # A crossed pair fails config_loader and the job before `propose` records it.
+            doc = {spec['file']: (None, current_config.get(_config_root(spec)))}
+            pairs = evolution_policy._pair_reasons(envelope, knob, new_value, doc)
+            if pairs:
+                rejected.append({**change, 'reason': '; '.join(pairs)})
+                continue
 
         accepted.append({
             'knob': knob,

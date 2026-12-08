@@ -18,11 +18,16 @@ CONFIG = {
     "feed_slots": config_loader.load_feed_slots_config(),
 }
 MEMORY = {"change_history": {"changes": []}}
-THREE = {"proposed_changes": [
-    {"knob": "limits.min_claude_score", "new_value": CONFIG["limits"]["min_claude_score"] + 1, "rationale": "a"},
-    {"knob": "limits.haiku_scrub_floor", "new_value": CONFIG["limits"]["haiku_scrub_floor"] + 1, "rationale": "b"},
-    {"knob": "limits.max_per_story_cluster", "new_value": CONFIG["limits"]["max_per_story_cluster"] + 1, "rationale": "c"},
-]}
+def _step(name: str, key: str) -> dict:
+    """One unit toward whichever side has room, so a legal tune of the live value
+    cannot break these tests (review-fix6 I2)."""
+    value, spec = CONFIG["limits"][key], BOUNDS["knobs"][name]
+    return {"knob": name, "new_value": value + 1 if value + 1 <= spec["max"] else value - 1, "rationale": key}
+
+
+THREE = {"proposed_changes": [_step("limits.min_claude_score", "min_claude_score"),
+                              _step("limits.haiku_scrub_floor", "haiku_scrub_floor"),
+                              _step("limits.max_per_story_cluster", "max_per_story_cluster")]}
 
 
 def test_one_change_cap_under_evolution():
@@ -74,3 +79,24 @@ def test_write_evolution_proposal(tmp_path):
     assert data["branch"].startswith("auto-tune/") and ":" not in data["branch"]
     agent.write_evolution_proposal([], out)
     assert json.loads(out.read_text()) == {}
+
+
+def _floors(podcast_floor: int, gate_floor: int, scrub: int, min_score: int) -> dict:
+    limits = json.loads(json.dumps(CONFIG["limits"]))
+    limits["quality_gate"].update(podcast_floor=podcast_floor, gate_floor=gate_floor)
+    limits.update(haiku_scrub_floor=scrub, min_claude_score=min_score)
+    return dict(CONFIG, limits=limits)
+
+
+def test_a_change_that_crosses_a_pair_is_rejected_not_written():
+    # config_loader fails a crossed pair, which would turn the weekly job red before
+    # `propose` records anything (review-fix6 M1): reject it here, with a reason.
+    config = _floors(23, 25, 19, 22)
+    for knob, new in (("limits.quality_gate.podcast_floor", 26), ("limits.min_claude_score", 19)):
+        change = {"proposed_changes": [{"knob": knob, "new_value": new, "rationale": "x"}]}
+        accepted, rejected, _ = agent.validate_and_clamp_changes(change, BOUNDS, config, MEMORY,
+                                                                 envelope=ev.load_envelope())
+        assert accepted == [] and rejected[0]["reason"].startswith("pair:"), rejected
+    ok = {"proposed_changes": [{"knob": "limits.quality_gate.podcast_floor", "new_value": 25, "rationale": "x"}]}
+    accepted, _, _ = agent.validate_and_clamp_changes(ok, BOUNDS, config, MEMORY, envelope=ev.load_envelope())
+    assert [a["new_value"] for a in accepted] == [25]
