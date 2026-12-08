@@ -1,110 +1,6 @@
 {
-  "generated_at": "2026-12-07T19:37:47Z",
+  "generated_at": "2026-12-08T22:58:01Z",
   "items": [
-    {
-      "id": "pr:curated-podcast-generator#622",
-      "kind": "pr",
-      "repo": "curated-podcast-generator",
-      "title": "The cold open repeated last week's greeting word for word (draft)",
-      "detail": "On 12-06 the teaser opened with Friday's greeting and its retry with Saturday's, so script/cold-open-greeting degraded (2 roadmap sightings). The prompt lists the past week's whole first and last sentences as ones not to reuse, and the model copies a listed sentence: \"Stay with us.\" closed all seven of the last seven cold opens. The list now names only each greeting's first two words and each closer's last three, so there is nothing to copy. The Python check is unchanged.",
-      "fix": "A draft because it changes what the cold-open prompt sees. Approve to mark it ready and merge on green, or decline to close it. A follow-up you could ask for: check a repeated closer in Python too, with the same one retry the greeting gets.",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/622",
-      "since": "2026-12-07",
-      "draft": true,
-      "ci": "green",
-      "merge": "clean"
-    },
-    {
-      "id": "note:2026-12-07:focus-minimum",
-      "kind": "proposal",
-      "repo": "curated-podcast-generator",
-      "title": "Centre the deep dive on the week's focus with fewer than four matching stories",
-      "detail": "Your 12-07 note agreed the minimum can come down. On 12-07 Books, Libraries & Podcasting matched 2 stories against a minimum of 4 (DEEP_DIVE_COUNT), so the focus was dropped and the plain theme ranking picked the deep dive. The same bar decides whether a short week borrows a sibling focus.",
-      "fix": "(a) A separate FOCUS_MIN_MATCHES of 3: three focus stories centre the deep dive and the theme ranking fills the fourth. (b) The same at 2. (c) Wait for the focus-fit design, which uses whichever bar is current. Approve with (a), (b) or (c), or decline.",
-      "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-07.html",
-      "source": "Your episode note (12-07) and review 2026-12-07",
-      "since": "2026-12-07",
-      "draft": false
-    },
-    {
-      "id": "note:2026-12-07:focus-fit-phase-1",
-      "kind": "proposal",
-      "repo": "curated-podcast-generator",
-      "title": "Focus fit, phase 1: log Cohere similarity for every story beside tonight's decision",
-      "detail": "The first phase of the focus-fit design (https://github.com/zirnhelt/curated-podcast-generator/pull/624): one small Embed call a night for the focus lenses (about $0.0001), cosine similarity for every on-charter story against every focus in the day's cycle, logged and saved in the citations. It changes no decision; it collects the week of scores the cutoff is fitted from.",
-      "fix": "Approve to build and merge on green, or decline. Answer the design's three open questions in your comment if you like: the no-repeat window (7 or 14 days), whether the veto covers a high-impact move, and whether the upstream half comes next or after phase 1's week of logs.",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/624",
-      "source": "Focus-fit design (12-07)",
-      "since": "2026-12-07",
-      "draft": false
-    },
-    {
-      "id": "note:2026-12-07:fact-question-example",
-      "kind": "proposal",
-      "repo": "curated-podcast-generator",
-      "title": "A Brave question was copied from the prompt's own example on three nights",
-      "detail": "You asked why \"Tesla Semi battery weight kg\" was looked up more than once. No script mentioned Tesla. The question detector's prompt gives \"Tesla Semi second battery weight kg\" as its example query, and Haiku returned it, or close to it, on 12-03, 12-05 and 12-07. Each time it spent a paid Brave lookup (Answers is held to 8 a run) and handed the polish an answer about trucks.",
-      "fix": "Remove the example from the prompt, and drop any detected question whose distinctive words do not appear in the script, checked in Python. No new spend; it saves up to one lookup a night. Approve to build and merge on green, or decline.",
-      "source": "Your episode note (12-07)",
-      "since": "2026-12-07",
-      "draft": false
-    },
-    {
-      "id": "note:2026-12-05:letter-writer",
-      "kind": "proposal",
-      "repo": "curated-podcast-generator",
-      "title": "A letter to the editor aired without its writer's name",
-      "detail": "Your 12-05 note: the hosts cited a Tribune letter about the BGC youth mountain-bike program as \"the writer\". The page names its writer in its own metadata, but the item reached the show with no author (the Tribune is scraped, and the scrape carries no byline), so the script had no name to say. The page gives the writer's name, not a role, so the hosts could name the writer only.",
-      "fix": "(a) When the show reads a story's page, take the page's own byline for a missing author, and tell the script to introduce a letter or opinion piece by its writer whenever the source names one. (b) Fix it upstream: the local scrape reads each article's byline. Approve with (a) or (b), or decline.",
-      "source": "Your episode note (12-05)",
-      "since": "2026-12-07",
-      "draft": false
-    },
-    {
-      "id": "note:2026-12-05:deep-dive-abstract",
-      "kind": "proposal",
-      "repo": "curated-podcast-generator",
-      "title": "Saturday's deep dive drifted into abstract design talk in its last third",
-      "detail": "Your 12-05 note said the ending lost you. The deep dive opened on concrete stories: the Williams Lake poverty-reduction forum and Quesnel's mill transition table. Its last ten or so turns argued about seats, a named party in the approval, and who checks a file in year five, none of which the sources raise, and it landed on a hypothetical.",
-      "fix": "A storyboard and polish rule: every beat names a fact from the material, and the landing comes back to something concrete from the stories (who, what, when). This changes prompt text that shapes editorial judgment, so it would come to you as a draft. Approve to draft it, or decline.",
-      "source": "Your episode note (12-05)",
-      "since": "2026-12-07",
-      "draft": false
-    },
-    {
-      "id": "note:2026-12-07:roundup-point-first",
-      "kind": "proposal",
-      "repo": "curated-podcast-generator",
-      "title": "A roundup story told its hook and skipped its point",
-      "detail": "Your 12-07 note on the Vox caregiving piece: the roundup spent its words on the comedy sketch that prompted the piece and never said why daughters end up as the default caregivers, which is what the headline asks. The reaction that followed rested on nothing the story says, against the existing reaction rule.",
-      "fix": "A roundup rule: when a headline asks a question, the story gives the piece's answer before its hook, and the storyboard's point for each story states that answer. Prompt text that shapes editorial judgment, so a draft for you. Approve to draft it, or decline.",
-      "source": "Your episode note (12-07)",
-      "since": "2026-12-07",
-      "draft": false
-    },
-    {
-      "id": "note:2026-12-07:review-quote-guard",
-      "kind": "proposal",
-      "repo": "curated-podcast-generator",
-      "title": "The weekly script review still quotes part of your notes in public",
-      "detail": "The public weekly review (reviews/review_2026-12-06.md) quotes a fragment of your 11-30 cold-open note. Its guard (scrub_notes) blanks a note only when the whole note is quoted, so a partial quote passes. About ten older fragments also remain in code comments, test docstrings and decision records that the 12-05 paraphrase pass missed.",
-      "fix": "Blank any run of five or more consecutive words from a note, case-insensitive; paraphrase that line in the published review; and sweep the leftover fragments into paraphrase with the date. No spend. Approve to build and merge on green, or decline.",
-      "source": "Found during the 12-07 run",
-      "since": "2026-12-07",
-      "draft": false
-    },
-    {
-      "id": "note:2026-12-06:kwalaams-pronunciation",
-      "kind": "proposal",
-      "repo": "curated-podcast-generator",
-      "title": "Kw'alaams aired with no respelling",
-      "detail": "Review 2026-12-06 degraded script/pronunciation: Kw'alaams is not in pronunciations.json. The rule is the BC government's pronunciation guide, never a guess.",
-      "fix": "Approve and the next run adds the guide's respelling if the guide lists it, or records that it doesn't so you can supply one. Decline to leave it flagged.",
-      "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-06.html",
-      "source": "Review 2026-12-06 (script/pronunciation)",
-      "since": "2026-12-07",
-      "draft": false
-    },
     {
       "id": "pr:curated-podcast-generator#620",
       "kind": "pr",
@@ -115,30 +11,180 @@
       "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/620",
       "since": "2026-12-06",
       "draft": false,
-      "ci": "none",
+      "ci": "green",
+      "merge": "clean",
+      "acted": {
+        "decided_at": "2026-12-08T13:54:22.993Z",
+        "outcome": "Approved, but not merged: its own test runs wait for a maintainer to approve them (a bot PR), so GitHub shows it unstable, not clean. A dispatched pytest passed and it touches only config/standing_notes.txt. Click Approve and run on the PR, or merge it yourself."
+      }
+    },
+    {
+      "id": "pr:curated-podcast-generator#640",
+      "kind": "pr",
+      "repo": "curated-podcast-generator",
+      "title": "Mi'kmaw aired with no respelling (draft)",
+      "detail": "Tonight's item. On 12-08 the pronunciation check flagged Mi'kmaw (the weekly triage's Fix next signal). It is not a B.C. nation, so the BC guide has no entry. The draft uses Nova Scotia's Treaty Education guide, the province's treaty program with the Mi'kmaq: Mi'kmaw (meeg-gah-maw) and Mi'kmaq (meeg-gah-mah), respelled Meegahmaw and Meegahmah.",
+      "fix": "Your call: approve to accept another province's published guide for a nation outside B.C. (merged on green), or decline and the name stays flagged.",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/640",
+      "since": "2026-12-08",
+      "draft": true,
+      "ci": "green",
       "merge": "clean"
     },
     {
-      "id": "pr:curated-podcast-generator#619",
+      "id": "pr:curated-podcast-generator#642",
       "kind": "pr",
       "repo": "curated-podcast-generator",
-      "title": "Evolution ledger integrity (another session's work, podcast half)",
-      "detail": "Opened 12-06 by the session doing the evolution-policy work, with super-rss-feed #420 as its other half: unique ledger ids, a lock that fails closed, rows never lost, and a red run on a stuck change. pytest is green on both.",
+      "title": "The deep dive stays concrete to its landing (draft)",
+      "detail": "From your 12-05 note, approved as a draft. The storyboard's landing comes back to something concrete from the stories, and both polish prompts gain one shared line: every turn in the last third of the deep dive names a person, place, figure or case from the material. About 60 more prompt tokens.",
+      "fix": "Approve to merge on green, or decline to close it.",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/642",
+      "since": "2026-12-08",
+      "draft": true,
+      "ci": "green",
+      "merge": "clean"
+    },
+    {
+      "id": "pr:curated-podcast-generator#643",
+      "kind": "pr",
+      "repo": "curated-podcast-generator",
+      "title": "A roundup story gives its point before its hook (draft)",
+      "detail": "From your 12-07 note, approved as a draft. When a headline asks a question, the storyboard's point is the piece's answer and both script prompts put that answer before the anecdote that prompted it. About 50 more tokens in the cached prompt.",
+      "fix": "Approve to merge on green, or decline to close it.",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/643",
+      "since": "2026-12-08",
+      "draft": true,
+      "ci": "green",
+      "merge": "clean"
+    },
+    {
+      "id": "note:2026-12-08:closing-credit-tic",
+      "kind": "proposal",
+      "repo": "curated-podcast-generator",
+      "title": "Roundup stories signed off with their outlet on 12-08",
+      "detail": "Your 12-08 note heard the sources cited less subtly. Five 12-08 roundup stories ended on a sign-off credit (the outlet \"has the story\", \"carried it\", \"the report is from\" the outlet), where earlier roundups named the outlet once inside the telling. No such sign-off aired from 12-01 to 12-07 and no prompt changed, so it is the model's habit, not a rule.",
+      "fix": "Add the sign-off forms to the tell scrub's soft patterns (counted and rewritten in polish; no new call) and one line to the script prompts: name the outlet once, inside the telling, never as a sign-off. It changes prompt text, so it would come to you as a draft. Approve to draft it, or decline.",
+      "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-08.html",
+      "source": "Your episode note (12-08)",
+      "since": "2026-12-08",
+      "draft": false
+    },
+    {
+      "id": "note:2026-12-08:merge-review-rerun",
+      "kind": "proposal",
+      "repo": "curated-podcast-generator",
+      "title": "The 12-08 review read the wrong run",
+      "detail": "The 12-08 review page reports on a four-minute check run from the evening before, not the run that made the episode, so it said nothing broke. That run degraded the cold-open greeting once (fixed by #622 the same day) and the pronunciation check (Mi'kmaw, draft #640). Merge #633 fixed how the review picks its run after the 12-08 review had already been written.",
+      "fix": "Re-run the 12-08 review with the fixed code: one Episode Review dispatch, about $0.01 of Haiku. It rewrites the 12-08 review page and may add the real night's findings to the roadmap. Approve to dispatch it, or decline to leave the page as it is.",
+      "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-08.html",
+      "source": "Merge #633",
+      "since": "2026-12-08",
+      "draft": false
+    },
+    {
+      "id": "note:2026-12-08:issue-quote-scrub",
+      "kind": "proposal",
+      "repo": "curated-podcast-generator",
+      "title": "Past weekly script-review issues still quote your notes",
+      "detail": "The weekly script review also posts as a GitHub issue (Script Review, #257 to #621). Their bodies were written with the old whole-note scrub, so they carry parts of your notes, as the published review files did before tonight's cleanup. Git history also keeps the old text; rewriting public history is not proposed.",
+      "fix": "Rewrite each past Script Review issue body with the new scrub (about 25 issues, no spend). Approve to rewrite them, or decline.",
+      "source": "Found during the review-quote-guard build (12-08)",
+      "since": "2026-12-08",
+      "draft": false
+    },
+    {
+      "id": "pr:curated-podcast-generator#634",
+      "kind": "pr",
+      "repo": "curated-podcast-generator",
+      "title": "Evolution ledger integrity, second try (another session's work)",
+      "detail": "Opened 12-08 by the session doing the evolution-policy work, replacing #619 and super-rss-feed #420 (both closed): unique change ids, a lock that fails closed, and a stuck run that goes red without losing rows. Its other half is super-rss-feed #430. pytest is green on both and both merge cleanly.",
       "fix": "Best left to the session that wrote it. Approve to have both halves merged on green, or decline to close both.",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/619",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/634",
       "links": [
         {
-          "label": "super-rss-feed #420",
-          "url": "https://github.com/zirnhelt/super-rss-feed/pull/420"
+          "label": "super-rss-feed #430",
+          "url": "https://github.com/zirnhelt/super-rss-feed/pull/430"
         }
       ],
-      "since": "2026-12-06",
+      "since": "2026-12-08",
+      "draft": false,
+      "ci": "green",
+      "merge": "clean"
+    },
+    {
+      "id": "pr:super-rss-feed#429",
+      "kind": "pr",
+      "repo": "super-rss-feed",
+      "title": "Evolution: shadow tunes stay off air and out of calibration memory (another session's work)",
+      "detail": "Opened 12-08 by the same evolution session: a shadow-mode tune never reaches the air or the calibration agent's memory. pytest is green and it merges cleanly.",
+      "fix": "Best left to the session that wrote it. Approve to merge on green, or decline to close it.",
+      "url": "https://github.com/zirnhelt/super-rss-feed/pull/429",
+      "since": "2026-12-08",
       "draft": false,
       "ci": "green",
       "merge": "clean"
     }
   ],
   "done": [
+    {
+      "title": "Evolution ledger integrity (another session's work, podcast half)",
+      "outcome": "Closed by the session that wrote it; its work continues in #634 and super-rss-feed #430.",
+      "at": "2026-12-08"
+    },
+    {
+      "title": "Kw'alaams aired with no respelling",
+      "outcome": "Built and merged: Lax Kw'alaams and Kw'alaams now have respellings from the 2018 BC guide.",
+      "at": "2026-12-08",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/639"
+    },
+    {
+      "title": "The weekly script review still quotes part of your notes in public",
+      "outcome": "Built: the weekly review now blanks any run of five words from a note, and the eight published weekly reports and about thirty leftover fragments in code and docs were cleaned. The past weekly-review issues still carry quotes: proposed below. Merged.",
+      "at": "2026-12-08",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/638"
+    },
+    {
+      "title": "A roundup story told its hook and skipped its point",
+      "outcome": "Drafted as promised: the storyboard's point and both script prompts put a question headline's answer before its hook. The draft PR is on this tab for your call.",
+      "at": "2026-12-08",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/643"
+    },
+    {
+      "title": "Saturday's deep dive drifted into abstract design talk in its last third",
+      "outcome": "Drafted as promised: a storyboard landing rule and one shared polish line keep the deep dive's last third on the stories. The draft PR is on this tab for your call.",
+      "at": "2026-12-08",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/642"
+    },
+    {
+      "title": "A letter to the editor aired without its writer's name",
+      "outcome": "Built (option a): a letter, opinion piece or column is tagged with its writer's byline in both script listings, read from the page's structured data when the meta tag says none, with no role the source doesn't give. Merged.",
+      "at": "2026-12-08",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/637"
+    },
+    {
+      "title": "A Brave question was copied from the prompt's own example on three nights",
+      "outcome": "Built and merged: the example query is gone from the question detector's prompt, and a question whose names and terms are not in the script is no longer looked up.",
+      "at": "2026-12-08",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/636"
+    },
+    {
+      "title": "Focus fit, phase 1: log Cohere similarity for every story beside tonight's decision",
+      "outcome": "Built and merged: one small Cohere call a night logs every on-charter story's similarity to every focus and each focus's nearest deep dive in the past 14 days, recorded in the citations. It decides nothing yet. Your answers are in the design: 14 days, the veto covers a high-impact move, the upstream half after a week of logs.",
+      "at": "2026-12-08",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/641"
+    },
+    {
+      "title": "Centre the deep dive on the week's focus with fewer than four matching stories",
+      "outcome": "Built and merged (option b): two focus stories at the charter floor centre the deep dive, and the theme ranking fills it to four. Borrowing a sibling focus is unchanged.",
+      "at": "2026-12-08",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/635"
+    },
+    {
+      "title": "The cold open repeated last week's greeting word for word (draft)",
+      "outcome": "Marked ready, main merged in, merged on green: the cold-open prompt now lists past openings and closings as words, not sentences.",
+      "at": "2026-12-08",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/622"
+    },
     {
       "title": "Evolution runbook: the branch ruleset isn't available on a personal account",
       "outcome": "The branch is gone: its session deleted it or the merged-branch cleanup did. Nothing left to decide.",
