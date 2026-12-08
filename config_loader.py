@@ -20,6 +20,11 @@ CONFIG_DIR = BASE_DIR / "config"
 # this repo, so local runs and the tests need no env. The private repo mirrors this
 # repo's relative paths.
 DATA_DIR_ENV = "CURATOR_DATA_DIR"
+# limits.json order the pipeline assumes: (low, high, strict). The podcast floor is the
+# gate's own lower floor; the Haiku scrub floor is an exemption below min_claude_score.
+# Mirrors evolution/tunables.yaml `pairs:` (tests/test_evolution_policy.py pins both).
+PAIRED_LIMITS = (("quality_gate.podcast_floor", "quality_gate.gate_floor", False),
+                 ("haiku_scrub_floor", "min_claude_score", True))
 _warned_examples: set = set()
 
 
@@ -202,6 +207,13 @@ def get_all_config() -> Dict:
         'source_preferences': load_source_preferences()
     }
 
+def _dotted(doc: Dict, key: str) -> object:
+    """doc['a']['b'] for 'a.b'; None when any part is missing."""
+    for part in key.split('.'):
+        doc = doc.get(part) if isinstance(doc, dict) else None
+    return doc
+
+
 def validate_config() -> Dict[str, List[str]]:
     """
     Validate all configuration files.
@@ -256,6 +268,10 @@ def validate_config() -> Dict[str, List[str]]:
                         )
             elif not isinstance(value, (int, float)) or value < 0:
                 errors.setdefault('limits.json', []).append(f"{key} must be a non-negative number")
+        for low, high, strict in PAIRED_LIMITS:
+            lo, hi = (_dotted(limits, k) for k in (low, high))
+            if isinstance(lo, (int, float)) and isinstance(hi, (int, float)) and (lo > hi or (strict and lo == hi)):
+                errors.setdefault('limits.json', []).append(f"{low} {lo} must be {'<' if strict else '<='} {high} {hi}")
                 
     except Exception as e:
         errors['limits.json'] = [f"Failed to load: {str(e)}"]

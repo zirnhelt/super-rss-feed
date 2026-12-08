@@ -75,6 +75,7 @@ permissions:
   pull-requests: write
   # The calibration job dispatches tests.yml on an auto-tune branch (evolution policy).
   actions: write
+  checks: read   # ...and wait_for_check reads the pytest check-run on its head
 
 jobs:
   discovery:
@@ -272,7 +273,7 @@ jobs:
       # branch and through evolution_policy.py, which validates it against
       # evolution/tunables.yaml and, in live mode only, opens a PR, dispatches
       # tests.yml on it, waits for pytest on that exact head and merges. In shadow
-      # mode it records "would_merge" in the ledger and deletes the branch.
+      # mode the branch stays local (never pushed) and it records "would_merge".
       # All of config/ is still staged (the agent can touch five files), on the branch.
       - name: Propose the change through the evolution policy
         env:
@@ -287,7 +288,9 @@ jobs:
             git checkout -b "$branch"
             git add config/
             git commit -m "auto-tune: $(field knob)"
-            git push -u origin "$branch"
+            # Shadow never pushes the branch: propose validates the local one (audit 28).
+            mode="$(python -c "import evolution_policy as e; print(e.load_envelope()['mode'])")"
+            if [ "$mode" = "live" ]; then git push -u origin "$branch"; fi
             git checkout main
             python evolution_policy.py propose --branch "$branch" \
               --hypothesis "$(field hypothesis)" --metric "$(field metric)"

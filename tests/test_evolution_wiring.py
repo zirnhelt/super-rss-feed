@@ -19,7 +19,9 @@ def test_evolution_workflow_runs_daily_and_on_demand():
     assert "workflow_dispatch" in on
     assert on["schedule"][0]["cron"] == "47 17 * * *"
     assert wf["concurrency"]["group"] == "evolution"
-    assert wf["permissions"] == {"contents": "write", "pull-requests": "write", "actions": "write"}
+    # checks: read: wait_for_check reads /commits/{sha}/check-runs (fix pair 6, audit 28).
+    assert wf["permissions"] == {"contents": "write", "pull-requests": "write", "actions": "write",
+                                 "checks": "read"}
 
 
 def _ledger_commit_follows(steps, command):
@@ -53,6 +55,23 @@ def test_calibration_job_pushes_the_reservation_before_the_merge():
     order = ["evolution_policy.py propose", "git add evolution/ledger.jsonl", "git_push_retry.sh main",
              "evolution_policy.py merge-reserved"]
     assert [run.index(x) for x in order] == sorted(run.index(x) for x in order)
+
+
+def test_calibration_workflow_can_read_check_runs():
+    wf = _wf("weekly-maintenance.yml")
+    assert wf["permissions"] == {"contents": "write", "pull-requests": "write", "actions": "write",
+                                 "checks": "read"}
+
+
+def test_shadow_never_pushes_the_auto_tune_branch():
+    # Fix pair 6 (audit 28): the branch push is gated on mode == live exactly; shadow
+    # validates the local branch (branch_diff remote=False).
+    steps = _wf("weekly-maintenance.yml")["jobs"]["calibration"]["steps"]
+    run = next(s["run"] for s in steps if "evolution_policy.py propose" in s.get("run", ""))
+    push = [line.strip() for line in run.splitlines() if 'push -u origin "$branch"' in line]
+    assert push == ['if [ "$mode" = "live" ]; then git push -u origin "$branch"; fi']
+    assert 'mode="$(python -c' in run and "load_envelope()['mode']" in run
+    assert run.index('mode="$(python -c') < run.index(push[0])
 
 
 def test_calibration_job_shares_the_evolution_lock_group():

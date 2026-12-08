@@ -11,6 +11,7 @@ repo: zirnhelt/super-rss-feed
 peer_repo: zirnhelt/curated-podcast-generator
 peer_ledger_url: https://raw.githubusercontent.com/zirnhelt/curated-podcast-generator/main/evolution/ledger.jsonl
 spend_cap_usd: 35          # hard stop 3: both Anthropic keys, per month
+unlogged_usd_month: 1.50   # refresh-hot and weekly-maintenance Claude spend: in no health log
 measurement_days: 7
 # Where the evaluator reads its two signals (spec §5).
 health_workflow: generate-feed.yml       # run health: the nightly
@@ -38,6 +39,12 @@ forbidden_paths:
   - "config/standing_notes.txt"
   - "feedback/**"
   - "proposals/**"
+
+# Knob order the code assumes, checked on every change (validate_change) and by
+# config_loader.py. The floors still move both ways inside it (producer, 2026-12-04).
+pairs:
+  - {low: limits.quality_gate.podcast_floor, high: limits.quality_gate.gate_floor}         # "its own (lower) floor"
+  - {low: limits.haiku_scrub_floor, high: limits.min_claude_score, strict: true}           # an exemption below the floor
 
 # Numeric knobs. Bounds and max_step are those of config/calibration_bounds.json;
 # baseline is the value on the day this file was written (2026-12-04). A knob may
@@ -384,6 +391,9 @@ knobs:
     drift_budget: 2
     signal: both
     cost_bearing: false
+  # Deep scoring is sized at deep_slice_multiplier (6) x max_slots, so a slot is cost-bearing.
+  # Per slot per month: calibration_stats deep_score, 2026-11-22..12-05, $0.2234 / 203 calls
+  # = $0.0011 a call of 15 articles; x 6 articles x 30 nights = $0.0132, rounded up to $0.02.
   feed_slots.max_slots.local:
     file: config/feed_slots.json
     path: ["local", "max_slots"]
@@ -394,7 +404,8 @@ knobs:
     baseline: 15
     drift_budget: 4
     signal: both
-    cost_bearing: false
+    cost_bearing: true
+    cost_per_unit_usd_month: 0.02
   feed_slots.max_slots.ai-tech:
     file: config/feed_slots.json
     path: ["ai-tech", "max_slots"]
@@ -405,7 +416,8 @@ knobs:
     baseline: 18
     drift_budget: 4
     signal: both
-    cost_bearing: false
+    cost_bearing: true
+    cost_per_unit_usd_month: 0.02
   feed_slots.max_slots.climate:
     file: config/feed_slots.json
     path: ["climate", "max_slots"]
@@ -416,7 +428,8 @@ knobs:
     baseline: 12
     drift_budget: 4
     signal: both
-    cost_bearing: false
+    cost_bearing: true
+    cost_per_unit_usd_month: 0.02
   feed_slots.max_slots.homelab:
     file: config/feed_slots.json
     path: ["homelab", "max_slots"]
@@ -427,7 +440,8 @@ knobs:
     baseline: 10
     drift_budget: 4
     signal: both
-    cost_bearing: false
+    cost_bearing: true
+    cost_per_unit_usd_month: 0.02
   feed_slots.max_slots.wellness:
     file: config/feed_slots.json
     path: ["wellness", "max_slots"]
@@ -438,7 +452,8 @@ knobs:
     baseline: 10
     drift_budget: 4
     signal: both
-    cost_bearing: false
+    cost_bearing: true
+    cost_per_unit_usd_month: 0.02
   feed_slots.max_slots.science:
     file: config/feed_slots.json
     path: ["science", "max_slots"]
@@ -449,7 +464,8 @@ knobs:
     baseline: 8
     drift_budget: 4
     signal: both
-    cost_bearing: false
+    cost_bearing: true
+    cost_per_unit_usd_month: 0.02
   feed_slots.max_slots.scifi:
     file: config/feed_slots.json
     path: ["scifi", "max_slots"]
@@ -460,7 +476,8 @@ knobs:
     baseline: 6
     drift_budget: 2
     signal: both
-    cost_bearing: false
+    cost_bearing: true
+    cost_per_unit_usd_month: 0.02
   feed_slots.max_slots.homestead:
     file: config/feed_slots.json
     path: ["homestead", "max_slots"]
@@ -471,7 +488,8 @@ knobs:
     baseline: 8
     drift_budget: 4
     signal: both
-    cost_bearing: false
+    cost_bearing: true
+    cost_per_unit_usd_month: 0.02
   feed_slots.max_slots.design:
     file: config/feed_slots.json
     path: ["design", "max_slots"]
@@ -482,7 +500,8 @@ knobs:
     baseline: 6
     drift_budget: 4
     signal: both
-    cost_bearing: false
+    cost_bearing: true
+    cost_per_unit_usd_month: 0.02
   feed_slots.max_slots.outdoors:
     file: config/feed_slots.json
     path: ["outdoors", "max_slots"]
@@ -493,7 +512,8 @@ knobs:
     baseline: 8
     drift_budget: 4
     signal: both
-    cost_bearing: false
+    cost_bearing: true
+    cost_per_unit_usd_month: 0.02
   feed_slots.max_slots.news:
     file: config/feed_slots.json
     path: ["news", "max_slots"]
@@ -504,7 +524,8 @@ knobs:
     baseline: 10
     drift_budget: 6
     signal: both
-    cost_bearing: false
+    cost_bearing: true
+    cost_per_unit_usd_month: 0.02
   source_enable:
     file: feeds.opml
     proposal_only: true     # a new or re-enabled source bypasses the attribution

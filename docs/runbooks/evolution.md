@@ -19,6 +19,7 @@ Repo settings are yours, not a bot's or a session's.
 1. Both repos start at `mode: shadow` in `evolution/tunables.yaml`. To restart the shadow clock (after fix pairs 1-4 merged), run `python evolution_policy.py start-shadow` in **both** repos and commit `evolution/ledger.jsonl`: it appends one `shadow_start` row (once per day), and `summary` reports only from it on.
 2. After 7 days, read the Sunday ledger summary in the podcast's episode review, and the ledgers: every `would_merge`, `would_revert`, `proposal` and `skipped` row, and the grader's measured noise (`podcasts/grades.jsonl` pairs).
 3. To go live: set `mode: live` in **both** `evolution/tunables.yaml` files in a PR of your own. The validator refuses any auto-tune diff that touches `evolution/`, so this can only come from you. The next nightly review announces it.
+4. On the first live run, check that the job could read the PR's check-runs (`checks: read`): a 403/404 in `wait_for_check` fails every merge red and leaves every revert `stuck`.
 
 ## Reading the ledger
 
