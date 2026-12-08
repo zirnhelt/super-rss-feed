@@ -333,7 +333,11 @@ def load_memory_context() -> Dict:
             return default
 
     recurring = _load_json(RECURRING_ISSUES_FILE, {'issues': []})
-    history = _load_json(CHANGE_HISTORY_FILE, {'changes': []})
+    try:
+        history = sync_change_history()
+    except Exception as e:   # the ledger is a refinement; an unreadable one must not stop the run
+        print(f"⚠️ change_history not synced with the evolution ledger: {e}")
+        history = _load_json(CHANGE_HISTORY_FILE, {'changes': []})
     benchmarks = _load_json(BENCHMARKS_FILE, {'weeks': []})
     notes = ''
     if NOTES_FILE.exists():
@@ -712,8 +716,69 @@ def _is_forbidden(knob: str, forbidden: List[str]) -> bool:
     return False
 
 
+POLICY_START = '2026-12-04'   # evolution/tunables.yaml baseline: calibration only proposes from here
+
+
+def _proposal_branch(day: str, knob: str) -> str:
+    return f"auto-tune/{day}-{re.sub(r'[^A-Za-z0-9._-]+', '-', knob)}"
+
+
+def change_landed(change: Dict) -> bool:
+    """On main: `applied` once the evolution ledger says so; pre-policy rows, unless a dry run."""
+    return bool(change.get('applied', not change.get('dry_run')))
+
+
+def _ledger_outcome(rows: List[Dict]) -> Tuple[str, bool]:
+    """(outcome, applied) from every ledger row of one change, oldest first. Applied only
+    once a live row merged and no row reverted it (feed audit 29a); a stuck revert is
+    still on main. Reads all rows, not current_entries: same-day ids collide."""
+    merged = [r for r in rows if r.get('mode') == 'live' and r.get('merged_at')]
+    row = (merged or rows)[-1]
+    applied = bool(merged) and not any(r.get('outcome') == 'reverted' for r in rows)
+    if row.get('status') == 'stuck':
+        return 'stuck', applied
+    return row.get('outcome') or ('merged' if merged else row.get('status') or 'pending'), applied
+
+
+def derive_applied(changes: List[Dict]) -> List[Dict]:
+    """Each change with `outcome`/`applied` read from the evolution ledger as it is now
+    (read-only). A change's rows share its branch, knob and new value: a same-day re-run
+    shares the branch name (review-fix7 I2). No row yet: the change is left as written."""
+    ledger = evolution_policy.read_ledger(evolution_policy.LEDGER_PATH)
+    out = []
+    for change in changes:
+        # A policy-era row written before change_history knew the ledger (review-gap2 I1):
+        # rebuild its branch, and it is not applied until the ledger shows it landed.
+        legacy = ('applied' not in change and not change.get('dry_run') and change.get('knob')
+                  and str(change.get('run_date', '')) >= POLICY_START)
+        if legacy:
+            change = dict(change, applied=False, outcome='pending',
+                          ledger_branch=_proposal_branch(str(change['run_date']), change['knob']))
+        key = (change.get('ledger_branch'), change.get('knob'), change.get('new_value'))
+        rows = [r for r in ledger if key[0] and (r.get('branch'), r.get('knob'), r.get('new')) == key]
+        if not rows:
+            out.append(change)
+            continue
+        outcome, applied = _ledger_outcome(rows)
+        out.append(dict(change, outcome=outcome, applied=applied))
+    return out
+
+
+def sync_change_history() -> Dict:
+    """Bring each proposed change's outcome in change_history.json up to date with the
+    evolution ledger; write only if something changed."""
+    history = (json.loads(CHANGE_HISTORY_FILE.read_text(encoding='utf-8'))
+               if CHANGE_HISTORY_FILE.exists() else {'changes': []})
+    derived = derive_applied(history.get('changes', []))
+    if derived != history.get('changes', []):
+        history['changes'] = derived
+        atomic_write_text(CHANGE_HISTORY_FILE, json.dumps(history, indent=2, ensure_ascii=False) + '\n')
+    return history
+
+
 def _recent_changes_for_knob(change_history: Dict, knob: str, lookback_runs: int) -> List[Dict]:
-    changes = [c for c in change_history.get('changes', []) if c.get('knob') == knob]
+    """The flip-flop guard reads only changes that landed on main (feed audit 29a)."""
+    changes = [c for c in change_history.get('changes', []) if c.get('knob') == knob and change_landed(c)]
     changes.sort(key=lambda c: c.get('run_date', ''), reverse=True)
     return changes[:lookback_runs]
 
@@ -1008,21 +1073,22 @@ def apply_bounded_adjustments(accepted: List[Dict], dry_run: bool) -> List[Dict]
     return applied
 
 
-def write_evolution_proposal(applied: List[Dict], path: Path) -> None:
+def write_evolution_proposal(applied: List[Dict], path: Path) -> Optional[str]:
     """Hand the one applied change to the workflow, which commits it to a branch and
-    runs `evolution_policy.py propose`. An empty object means nothing to propose."""
+    runs `evolution_policy.py propose`. An empty object means nothing to propose.
+    Returns the branch, by which change_history.json finds the change's ledger rows."""
     if not applied:
         atomic_write_text(path, '{}\n')
-        return
+        return None
     change = applied[0]
     day = datetime.now(timezone.utc).strftime('%Y-%m-%d')
-    slug = re.sub(r'[^A-Za-z0-9._-]+', '-', change['knob'])
     atomic_write_text(path, json.dumps({
         'knob': change['knob'], 'old': change.get('old_value'), 'new': change.get('new_value'),
         'hypothesis': change.get('rationale') or 'calibration agent proposal',
         'metric': 'episode grade and run health (7-day baseline)',
-        'branch': f'auto-tune/{day}-{slug}',
+        'branch': _proposal_branch(day, change['knob']),
     }, indent=2, ensure_ascii=False) + '\n')
+    return _proposal_branch(day, change['knob'])
 
 
 # ---------------------------------------------------------------------------
@@ -1037,6 +1103,8 @@ def write_changelog(
     audit_data: Dict,
     dry_run: bool,
     reason: Optional[str] = None,
+    proposal_branch: Optional[str] = None,
+    under_policy: bool = False,
 ) -> None:
     now = datetime.now(timezone.utc)
     run_date = now.strftime('%Y-%m-%d')
@@ -1131,6 +1199,11 @@ def write_changelog(
             'delta': c['new_value'] - c['old_value'],
             'rationale': c.get('rationale', ''),
             'dry_run': dry_run,
+            # Under the evolution policy the change is only proposed here: it is applied once
+            # the ledger shows it merged live (derive_applied, feed audit 29a).
+            **({'applied': False, 'outcome': 'not written'} if 'error' in c else
+               {'applied': False, 'outcome': 'pending', 'ledger_branch': proposal_branch}
+               if under_policy and not dry_run else {}),
         })
     MEMORY_DIR.mkdir(exist_ok=True)
     atomic_write_text(CHANGE_HISTORY_FILE, json.dumps(history, indent=2, ensure_ascii=False) + '\n')
@@ -1220,9 +1293,12 @@ def _run() -> None:
         result, bounds, current_config, memory, envelope=envelope)
     applied = apply_bounded_adjustments(accepted, dry_run)
     proposal_out = os.environ.get('EVOLUTION_PROPOSAL_OUT')
+    branch = None
     if envelope and proposal_out:
-        write_evolution_proposal([a for a in applied if 'error' not in a], Path(proposal_out))
-    write_changelog(result, applied, rejected, clamping_notes, audit_data, dry_run)
+        branch = write_evolution_proposal([a for a in applied if 'error' not in a], Path(proposal_out))
+    # With EVOLUTION_PROPOSAL_OUT set the workflow, not this run, decides what reaches main.
+    write_changelog(result, applied, rejected, clamping_notes, audit_data, dry_run,
+                    proposal_branch=branch, under_policy=bool(proposal_out))
 
     print(f"✅ Calibration run complete: {len(applied)} applied, {len(rejected)} rejected, {len(clamping_notes)} clamped"
           + (" (dry run, not written)" if dry_run else ""))
