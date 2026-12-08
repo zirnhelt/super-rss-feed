@@ -34,12 +34,16 @@ Repo settings are yours, not a bot's or a session's.
 | `proposal` | Outside the envelope, CI red, or merge refused: yours to decide |
 | `skipped` | Lock held or retry-blocked; nothing was opened |
 
-**`status: stuck`** means a revert failed (conflict or red CI). The change may still be live, and it holds the lock for both repos until you revert it by hand and append a row with the same `id` and `"status": "closed"`.
+**Closing a change by hand.** Every manual row starts as a copy of the change's latest row, whole, so `knob`, `direction` and `signal` survive (the lock and the 14-day retry block match on them). Change only the fields named below, set `decided_at` to now, and append it; the last row per `id` wins.
 
-**Two interrupted-job cases to check by hand** (rare; not automated yet):
+- **`status: stuck`** means a revert failed (conflict or red CI); the change may still be live and holds the lock for both repos. Revert it by hand, then append the copy with `"status": "closed"`, `"outcome": "reverted"`, `"revert_pr"` (your revert PR's number) and `"blocked_until"` (the revert date plus `retry_block_days`). If the stuck row's own revert PR did merge after all, use that PR's number and date instead.
+- **A revert merged but the ledger still says `measuring`** (the job died between the merge and the ledger commit). Main already holds the revert; append the same closing row as above, or the next run may try to revert it again.
+- **An `auto-tune/*` branch with no ledger row** (a proposal interrupted after its push; in live mode it may have opened or merged a PR first). Look for a PR with that head branch:
+  - none: delete the branch;
+  - open: close it and delete the branch;
+  - merged: a live change is running untracked. Revert it by hand rather than reconstructing a `measuring` row, then append a closing row as above built from the PR (no earlier row to copy: `id` is `<proposal date>:<knob>`, with `knob`, `direction`, `signal`, `old` and `new` from the envelope and the diff).
 
-- *A revert merged but the ledger still says `measuring`.* The job died between the merge and the ledger commit. Main already holds the revert, but the next run still sees the change as measuring and may try to revert it again. Copy the change's latest row whole (so `knob` and `direction` survive: the 14-day retry block matches on them), then append it with `"status": "closed"`, `"outcome": "reverted"`, `"revert_pr"` set to the revert PR's number, and `"blocked_until"` set to the revert date plus `retry_block_days`. A row without those fields releases the lock *and* the retry block.
-- *An `auto-tune/*` branch with no ledger row.* A proposal was interrupted after its push. Before deleting it, check that no open or merged PR has it as its head branch (in live mode the proposer may already have opened or merged one). No PR: delete the branch, nothing reached main. A merged PR with no row means a live change is untracked: append a `measuring` row for it by hand, or revert it.
+A closed row always releases the lock; one without `blocked_until` also drops the 14-day retry block.
 
 ## Commands
 
