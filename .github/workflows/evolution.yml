@@ -44,7 +44,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-lock.txt
 
-      # Exit 1 means a change is stuck: back on main first, and the night's rows are
+      # Exit 3 means a change is stuck: back on main first, and the night's rows are
       # still validated and committed below; the job stays red. Never off main: a
       # revert branch's commit must not reach main past its CI gate.
       - name: Evaluate measured changes
@@ -56,20 +56,22 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           rc=0
           python evolution_policy.py evaluate || rc=$?
-          git checkout main && echo "on_main=true" >> "$GITHUB_OUTPUT"
+          case "$rc" in 0|3) echo "completed=true" >> "$GITHUB_OUTPUT" ;; esac   # 3: stuck
+          git checkout main || { echo "::error::could not return to main: tonight's ledger rows were not published"; exit 1; }
+          echo "on_main=true" >> "$GITHUB_OUTPUT"
           exit "$rc"
 
       # Bot pushes trigger no workflows, so tests.yml never sees this commit.
       - name: Validate before committing
         id: validate
-        if: ${{ !cancelled() && steps.evaluate.outputs.on_main == 'true' }}
+        if: ${{ !cancelled() && steps.evaluate.outputs.on_main == 'true' && steps.evaluate.outputs.completed == 'true' }}
         run: |
           pip install -q pytest
           python config_loader.py
           env -u CURATOR_DATA_DIR python -m pytest tests/ -q
 
       - name: Commit the ledger and health record
-        if: ${{ !cancelled() && steps.evaluate.outputs.on_main == 'true' && steps.validate.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.evaluate.outputs.on_main == 'true' && steps.evaluate.outputs.completed == 'true' && steps.validate.outcome == 'success' }}
         run: |
           git fetch --quiet origin main
           test -z "$(git rev-list origin/main..HEAD)"   # only the ledger and health files leave here

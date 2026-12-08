@@ -79,8 +79,13 @@ def test_the_evaluation_is_committed_only_from_main():
     # commit must not push that branch's revert commit to main past its pytest gate.
     steps = {s.get("name", ""): s for s in _wf("evolution.yml")["jobs"]["evaluate"]["steps"]}
     evaluate = steps["Evaluate measured changes"]
-    assert 'git checkout main && echo "on_main=true" >> "$GITHUB_OUTPUT"' in evaluate["run"]
-    gate = "steps." + evaluate["id"] + ".outputs.on_main == 'true'"
+    run = evaluate["run"]
+    # CodeRabbit on #430: a failed checkout fails the step; it never exits with evaluate's 0.
+    assert 'git checkout main || { echo "::error::' in run and "exit 1; }" in run
+    assert run.index("git checkout main ||") < run.index('echo "on_main=true"') < run.index('exit "$rc"')
+    # A crash (exit 1) publishes nothing; a finished night (0) or a stuck one (3) does.
+    assert 'case "$rc" in 0|3) echo "completed=true"' in run
+    gate = "steps." + evaluate["id"] + ".outputs.on_main == 'true' && steps." + evaluate["id"] + ".outputs.completed == 'true'"
     assert gate in steps["Commit the ledger and health record"]["if"]
     assert gate in steps["Validate before committing"]["if"]
     run = steps["Commit the ledger and health record"]["run"]   # only ledger files leave here

@@ -1063,7 +1063,7 @@ def test_evaluate_exits_nonzero_while_a_revert_is_stuck(ledger_world, capsys):
     ev.append_entry({"id": "s", "knob": "runtime.k", "status": "stuck", "outcome": "proposal",
                      "reason": "revert failed (CI failure)", "decided_at": "2026-12-08T00:00:00Z"},
                     ev.LEDGER_PATH)
-    assert ev.main(["evaluate"]) != 0
+    assert ev.main(["evaluate"]) == ev.EXIT_STUCK == 3   # 1 is a crash: nothing published
     assert "::error::evolution change s is stuck" in capsys.readouterr().out
     # The producer clears it with a closed copy of the row (runbook): green again.
     ev.append_entry({"id": "s", "knob": "runtime.k", "status": "closed", "outcome": "reverted",
