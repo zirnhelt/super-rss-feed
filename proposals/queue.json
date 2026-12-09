@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T23:07:43Z",
+  "generated_at": "2026-12-09T02:27:29Z",
   "items": [
     {
       "id": "pr:curated-podcast-generator#640",
@@ -74,41 +74,21 @@
       "source": "Found during the review-quote-guard build (12-08)",
       "since": "2026-12-08",
       "draft": false
-    },
-    {
-      "id": "pr:curated-podcast-generator#634",
-      "kind": "pr",
-      "repo": "curated-podcast-generator",
-      "title": "Evolution ledger integrity, second try (another session's work)",
-      "detail": "Opened 12-08 by the session doing the evolution-policy work, replacing #619 and super-rss-feed #420 (both closed): unique change ids, a lock that fails closed, and a stuck run that goes red without losing rows. Its other half is super-rss-feed #430. pytest is green on both and both merge cleanly.",
-      "fix": "Best left to the session that wrote it. Approve to have both halves merged on green, or decline to close both.",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/634",
-      "links": [
-        {
-          "label": "super-rss-feed #430",
-          "url": "https://github.com/zirnhelt/super-rss-feed/pull/430"
-        }
-      ],
-      "since": "2026-12-08",
-      "draft": false,
-      "ci": "green",
-      "merge": "clean"
-    },
-    {
-      "id": "pr:super-rss-feed#429",
-      "kind": "pr",
-      "repo": "super-rss-feed",
-      "title": "Evolution: shadow tunes stay off air and out of calibration memory (another session's work)",
-      "detail": "Opened 12-08 by the same evolution session: a shadow-mode tune never reaches the air or the calibration agent's memory. pytest is green and it merges cleanly.",
-      "fix": "Best left to the session that wrote it. Approve to merge on green, or decline to close it.",
-      "url": "https://github.com/zirnhelt/super-rss-feed/pull/429",
-      "since": "2026-12-08",
-      "draft": false,
-      "ci": "green",
-      "merge": "clean"
     }
   ],
   "done": [
+    {
+      "title": "Evolution: shadow tunes stay off air and out of calibration memory (another session's work)",
+      "outcome": "Merged by you on 2026-12-08.",
+      "at": "2026-12-09",
+      "url": "https://github.com/zirnhelt/super-rss-feed/pull/429"
+    },
+    {
+      "title": "Evolution ledger integrity, second try (another session's work)",
+      "outcome": "Merged by you on 2026-12-08, with its other half, super-rss-feed #430.",
+      "at": "2026-12-09",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/634"
+    },
     {
       "title": "This week's standing-notes proposal (from correction and feedback mail)",
       "outcome": "Merged by you on 2026-12-08: the proposed line is now in config/standing_notes.txt and reaches every episode's script and fact-check prompts from the next run.",
@@ -247,48 +227,6 @@
       "outcome": "Merged as #611 on 12-02, at your word. W49's pinned question runs through the case prompt for the rest of this week; W50 starts on a running case.",
       "at": "2026-12-02",
       "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/611"
-    },
-    {
-      "title": "Four small categories can't reach 20 ratings a month with the review batch as it is",
-      "outcome": "Built (A): the review batch's in_feed stratum takes three, so two thin categories get a slot after the lead.",
-      "at": "2026-12-01",
-      "url": "https://github.com/zirnhelt/super-rss-feed/pull/414"
-    },
-    {
-      "title": "A MacBook trackpad that speaks aired as Monday's arts news",
-      "outcome": "Built: on a topical day a story needs raw fit of at least 25, the same bar held stories need, to count as a theme story. The local day keeps 12.",
-      "at": "2026-12-01",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/608"
-    },
-    {
-      "title": "Every cold open this week started with the same two-word greeting",
-      "outcome": "Built: when the greeting repeats one from the past week, the cold open gets one retry. A second repeat airs and is flagged on the review. The past week's cold opens are listed without duplicates.",
-      "at": "2026-12-01",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/609"
-    },
-    {
-      "title": "A flood-risk story about African cities joined Sunday's space deep dive on the word satellite",
-      "outcome": "Built: Sky & Cosmos matches satellite and space agency, but only when the story's own words confirm the subject.",
-      "at": "2026-12-01",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/606"
-    },
-    {
-      "title": "Sunday's climate focus matches fossils and dirt, not climate",
-      "outcome": "Built: Earth Systems & Climate Science now matches climate change, ocean heat, heat waves, sea level and sea ice, drought and peatland, plus fossil and soil when the story confirms them.",
-      "at": "2026-12-01",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/606"
-    },
-    {
-      "title": "A wide story moves the week's focus even when the week has its own stories (Friday and Sunday)",
-      "outcome": "A wide story now moves only a short week, and only to a focus it fits. A story that fits no focus leaves the day's focus alone.",
-      "at": "2026-12-01",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/607"
-    },
-    {
-      "title": "Wednesday's biggest story, told by two outlets, aired only in the roundup",
-      "outcome": "Logging only, as you chose (a): every run now prints the five closest pairs among the deep-dive candidates, scored with the similarity the clustering pass already computes. Nothing that airs changes and no new call is made. After a week of lines I'll propose a cutoff.",
-      "at": "2026-12-01",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/610"
     }
   ]
 }
