@@ -1,30 +1,6 @@
 {
-  "generated_at": "2026-12-09T02:37:16Z",
+  "generated_at": "2026-12-09T19:22:37Z",
   "items": [
-    {
-      "id": "note:2026-12-08:closing-credit-tic",
-      "kind": "proposal",
-      "repo": "curated-podcast-generator",
-      "title": "Roundup stories signed off with their outlet on 12-08",
-      "detail": "Your 12-08 note heard the sources cited less subtly. Five 12-08 roundup stories ended on a sign-off credit (the outlet \"has the story\", \"carried it\", \"the report is from\" the outlet), where earlier roundups named the outlet once inside the telling. No such sign-off aired from 12-01 to 12-07 and no prompt changed, so it is the model's habit, not a rule.",
-      "fix": "Add the sign-off forms to the tell scrub's soft patterns (counted and rewritten in polish; no new call) and one line to the script prompts: name the outlet once, inside the telling, never as a sign-off. It changes prompt text, so it would come to you as a draft. Approve to draft it, or decline.",
-      "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-08.html",
-      "source": "Your episode note (12-08)",
-      "since": "2026-12-08",
-      "draft": false
-    },
-    {
-      "id": "note:2026-12-08:merge-review-rerun",
-      "kind": "proposal",
-      "repo": "curated-podcast-generator",
-      "title": "The 12-08 review read the wrong run",
-      "detail": "The 12-08 review page reports on a four-minute check run from the evening before, not the run that made the episode, so it said nothing broke. That run degraded the cold-open greeting once (fixed by #622 the same day) and the pronunciation check (Mi'kmaw, draft #640). Merge #633 fixed how the review picks its run after the 12-08 review had already been written.",
-      "fix": "Re-run the 12-08 review with the fixed code: one Episode Review dispatch, about $0.01 of Haiku. It rewrites the 12-08 review page and may add the real night's findings to the roadmap. Approve to dispatch it, or decline to leave the page as it is.",
-      "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-08.html",
-      "source": "Merge #633",
-      "since": "2026-12-08",
-      "draft": false
-    },
     {
       "id": "note:2026-12-08:issue-quote-scrub",
       "kind": "proposal",
@@ -35,9 +11,46 @@
       "source": "Found during the review-quote-guard build (12-08)",
       "since": "2026-12-08",
       "draft": false
+    },
+    {
+      "id": "pr:curated-podcast-generator#645",
+      "kind": "pr",
+      "repo": "curated-podcast-generator",
+      "title": "The cold open repeated a recent greeting again (draft)",
+      "detail": "Tonight's item. The 12-06 fix listed past greetings' first two words, and on 12-09 the teaser opened on one listed opening and its retry on another, so the greeting check degraded again (3 roadmap sightings). The closings list worked: the seven-night closer did not air. The draft lists closings only; the opening check stays in Python, and its retry names only what the teaser said and asks for a greeting built on a detail from today's stories.",
+      "fix": "Approve to merge on green, or decline to close it.",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/645",
+      "since": "2026-12-09",
+      "draft": true,
+      "ci": "green",
+      "merge": "clean"
+    },
+    {
+      "id": "pr:curated-podcast-generator#646",
+      "kind": "pr",
+      "repo": "curated-podcast-generator",
+      "title": "Credit a story's outlet inside the telling, never as a sign-off (draft)",
+      "detail": "From your 12-08 note, approved as a draft. Both script prompts gain one roundup line; the fixed sign-off phrases join the burned list, which the sentence-level scrub rewrites on a hit; a bare outlet sign-off is counted for the review. One correction to the proposal: soft patterns are only counted, not rewritten, so the fixed phrases went to the burned list instead.",
+      "fix": "Approve to merge on green, or decline to close it.",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/646",
+      "since": "2026-12-09",
+      "draft": true,
+      "ci": "green",
+      "merge": "clean"
     }
   ],
   "done": [
+    {
+      "title": "The 12-08 review read the wrong run",
+      "outcome": "Declined and dropped: the 12-08 review page stays as it was. The review now picks the right run (#633); 12-09's review covered it.",
+      "at": "2026-12-09"
+    },
+    {
+      "title": "Roundup stories signed off with their outlet on 12-08",
+      "outcome": "Drafted as promised: both script prompts say to credit the outlet inside the telling, the fixed sign-off phrases are burned and scrubbed, and a bare outlet sign-off is counted. The draft PR is on this tab for your call.",
+      "at": "2026-12-09",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/646"
+    },
     {
       "title": "A roundup story gives its point before its hook (draft)",
       "outcome": "Approved in chat on 2026-12-09; main merged in and merged on green: a question headline's answer now comes before its hook.",
@@ -182,30 +195,6 @@
       "outcome": "Built (c) with your plain-language ask. On Repair day a theme story needs raw fit 55, and the script prompt tells technical stories in plain words (https://github.com/zirnhelt/curated-podcast-generator/pull/614). Discovery searches for small-engine, farm-equipment and household repair feeds (https://github.com/zirnhelt/super-rss-feed/pull/416). A correction: I said The Family Handyman wasn't subscribed. It is, but its feed is mostly lifestyle and none of it reaches the pool, so discovery is the useful half.",
       "at": "2026-12-03",
       "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/614"
-    },
-    {
-      "title": "Standing preferences: three new reject rules from your rating notes (bot PR)",
-      "outcome": "Merged at your approval: the two new lines filter podcast and channel promotion and an outlet's own fundraising, and each keeps real news about either.",
-      "at": "2026-12-02",
-      "url": "https://github.com/zirnhelt/super-rss-feed/pull/413"
-    },
-    {
-      "title": "The Tourism week on Tuesdays has never had tourism stories to work with",
-      "outcome": "Built (a) and merged. Tuesday's description, charter and keywords now take in tourism and the outdoor economy. It widens what Tuesday admits but adds no supply: feeds.opml has no tourism source, and the 1,544-story pool held one tourism mention.",
-      "at": "2026-12-02",
-      "url": "https://github.com/zirnhelt/super-rss-feed/pull/415"
-    },
-    {
-      "title": "The review said Tuesday's focus was Tourism; the deep dive ran on Agriculture & Ranching",
-      "outcome": "Built and merged: from tomorrow's review, the header names the focus the run used and what it moved from.",
-      "at": "2026-12-02",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/613"
-    },
-    {
-      "title": "The weekly anchor follows a real running case, from next Monday (W50)",
-      "outcome": "Merged as #611 on 12-02, at your word. W49's pinned question runs through the case prompt for the rest of this week; W50 starts on a running case.",
-      "at": "2026-12-02",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/611"
     }
   ]
 }
