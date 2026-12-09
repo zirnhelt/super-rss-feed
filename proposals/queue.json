@@ -1,45 +1,6 @@
 {
-  "generated_at": "2026-12-09T02:27:29Z",
+  "generated_at": "2026-12-09T02:37:16Z",
   "items": [
-    {
-      "id": "pr:curated-podcast-generator#640",
-      "kind": "pr",
-      "repo": "curated-podcast-generator",
-      "title": "Mi'kmaw aired with no respelling (draft)",
-      "detail": "Tonight's item. On 12-08 the pronunciation check flagged Mi'kmaw (the weekly triage's Fix next signal). It is not a B.C. nation, so the BC guide has no entry. The draft uses Nova Scotia's Treaty Education guide, the province's treaty program with the Mi'kmaq: Mi'kmaw (meeg-gah-maw) and Mi'kmaq (meeg-gah-mah), respelled Meegahmaw and Meegahmah.",
-      "fix": "Your call: approve to accept another province's published guide for a nation outside B.C. (merged on green), or decline and the name stays flagged.",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/640",
-      "since": "2026-12-08",
-      "draft": true,
-      "ci": "green",
-      "merge": "clean"
-    },
-    {
-      "id": "pr:curated-podcast-generator#642",
-      "kind": "pr",
-      "repo": "curated-podcast-generator",
-      "title": "The deep dive stays concrete to its landing (draft)",
-      "detail": "From your 12-05 note, approved as a draft. The storyboard's landing comes back to something concrete from the stories, and both polish prompts gain one shared line: every turn in the last third of the deep dive names a person, place, figure or case from the material. About 60 more prompt tokens.",
-      "fix": "Approve to merge on green, or decline to close it.",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/642",
-      "since": "2026-12-08",
-      "draft": true,
-      "ci": "green",
-      "merge": "clean"
-    },
-    {
-      "id": "pr:curated-podcast-generator#643",
-      "kind": "pr",
-      "repo": "curated-podcast-generator",
-      "title": "A roundup story gives its point before its hook (draft)",
-      "detail": "From your 12-07 note, approved as a draft. When a headline asks a question, the storyboard's point is the piece's answer and both script prompts put that answer before the anecdote that prompted it. About 50 more tokens in the cached prompt.",
-      "fix": "Approve to merge on green, or decline to close it.",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/643",
-      "since": "2026-12-08",
-      "draft": true,
-      "ci": "green",
-      "merge": "clean"
-    },
     {
       "id": "note:2026-12-08:closing-credit-tic",
       "kind": "proposal",
@@ -77,6 +38,24 @@
     }
   ],
   "done": [
+    {
+      "title": "A roundup story gives its point before its hook (draft)",
+      "outcome": "Approved in chat on 2026-12-09; main merged in and merged on green: a question headline's answer now comes before its hook.",
+      "at": "2026-12-09",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/643"
+    },
+    {
+      "title": "The deep dive stays concrete to its landing (draft)",
+      "outcome": "Merged by you on 2026-12-08: the deep dive's last third stays on the stories and lands on something from them.",
+      "at": "2026-12-09",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/642"
+    },
+    {
+      "title": "Mi'kmaw aired with no respelling (draft)",
+      "outcome": "Merged by you on 2026-12-08: Mi'kmaw and Mi'kmaq now have respellings from Nova Scotia's Treaty Education guide.",
+      "at": "2026-12-09",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/640"
+    },
     {
       "title": "Evolution: shadow tunes stay off air and out of calibration memory (another session's work)",
       "outcome": "Merged by you on 2026-12-08.",
