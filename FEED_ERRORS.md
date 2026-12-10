@@ -15,6 +15,19 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds
 
 
 
+
+#### 🔧 Manual Run (10:10 PM Pacific)
+- ⚠️ **GN Western Producer** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en&gl=CA&ceid=CA:`
+- ⚠️ **GN AgWeb** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl=en&gl=CA&ceid=CA:en`
+- ⚠️ **GN Parents** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.com&hl=en&gl=CA&ceid=CA:e`
+- ⚠️ **alpennia.com** failed — `415 Client Error: Unsupported Media Type for url: http://alpennia.com/blog/feed/`
+- ⚠️ **The Council of Canadians** failed — `415 Client Error: Unsupported Media Type for url: https://canadians.org/feed`
+
+
+---
+
+
+
 ## 2026-12-08 (Tuesday)
 
 #### 🔧 Manual Run (10:12 PM Pacific)
