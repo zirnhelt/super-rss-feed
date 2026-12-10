@@ -6,13 +6,73 @@
 <atom:link href="https://zirnhelt.github.io/super-rss-feed/feed-local.xml" rel="self" type="application/rss+xml" />
 <description>AI-curated local news articles</description>
 <language>en</language>
-<lastBuildDate>Thu, 10 Dec 2026 06:10:45 +0000</lastBuildDate>
+<lastBuildDate>Thu, 10 Dec 2026 10:17:44 +0000</lastBuildDate>
 <generator>Super RSS Feed Curator</generator>
 <image>
 <url>https://zirnhelt.github.io/super-rss-feed/favicon.ico</url>
 <title>🏔️ Williams Lake Local</title>
 <link>https://zirnhelt.github.io/super-rss-feed</link>
 </image>
+<item>
+<title>[Cariboo Signals Reviews] Episode Review — Indigenous Lands &amp; Innovation, December 10, 2026</title>
+<link>https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fzirnhelt.github.io%2Fcurated-podcast-generator%2Fpodcasts%2Freviews%2Fepisode-review-2026-12-10.html&amp;c=feed%3Alocal&amp;d=2026-12-10&amp;s=caefa76c17dcba50b241dfa9542af9e2</link>
+<guid isPermaLink="false">https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-10.html</guid>
+<pubDate>Thu, 10 Dec 2026 10:06:15 +0000</pubDate>
+<dc:creator>Cariboo Signals Reviews</dc:creator>
+<category>local-priority</category>
+<description>&lt;p class=&quot;meta&quot;&gt;Theme: Indigenous Lands &amp;amp; Innovation. Focus: Governance, Title &amp;amp; Treaty (week 1 of 4). Run &lt;a href=&quot;https://github.com/zirnhelt/curated-podcast-generator/actions/runs/48501342909&quot;&gt;48501342909&lt;/a&gt;.&lt;/p&gt;
+&lt;div class=&quot;verdict lvl-warn&quot;&gt;&lt;span class=&quot;icon&quot;&gt;▲&lt;/span&gt;&lt;div&gt;&lt;strong&gt;Shipped, needs a look&lt;/strong&gt;5 things to look at before tomorrow&#x27;s run.&lt;/div&gt;&lt;/div&gt;
+&lt;h2&gt;What to do&lt;/h2&gt;
+&lt;ol class=&quot;actions&quot;&gt;
+&lt;li&gt;&lt;strong&gt;Open the day&#x27;s citations JSON and check which deep-dive sources the script failed to use.&lt;/strong&gt;&lt;br/&gt;&lt;span class=&quot;evidence&quot;&gt;1/4 deep-dive citations matched the script&lt;/span&gt; &lt;span class=&quot;recur&quot;&gt;Recurring: on the roadmap, seen 10 nights.&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;script/roundup-echo&lt;/code&gt; fell back. Search the run log for &lt;code&gt;Degraded &#x27;script/roundup-echo&#x27;&lt;/code&gt; and decide whether the fallback is acceptable or the cause needs fixing.&lt;/strong&gt;&lt;br/&gt;&lt;span class=&quot;evidence&quot;&gt;degrade() row: 2 deep dive line(s) still retell the roundup after polish, e.g. &quot;The Vancouver Sun piece says constitutional experts read the notwithstanding clause as not reac&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;script/roundup-order&lt;/code&gt; fell back. Search the run log for &lt;code&gt;Degraded &#x27;script/roundup-order&#x27;&lt;/code&gt; and decide whether the fallback is acceptable or the cause needs fixing.&lt;/strong&gt;&lt;br/&gt;&lt;span class=&quot;evidence&quot;&gt;degrade() row: 2 story(ies) still aired after a later block after 2 repair passes&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;script/territory-check&lt;/code&gt; fell back. Search the run log for &lt;code&gt;Degraded &#x27;script/territory-check&#x27;&lt;/code&gt; and decide whether the fallback is acceptable or the cause needs fixing.&lt;/strong&gt;&lt;br/&gt;&lt;span class=&quot;evidence&quot;&gt;degrade() row: per-run lookup ceiling (8) reached — &#x27;WLFN&#x27; not checked&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The script did not keep to its storyboard. Compare the plan below with the script: a dropped beat or a reordered roundup is the script or polish overriding the plan.&lt;/strong&gt;&lt;br/&gt;&lt;span class=&quot;evidence&quot;&gt;the script left its storyboard: 11/16 roundup pairs aired in the plan&#x27;s order&lt;/span&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2&gt;What happened&lt;/h2&gt;
+&lt;h3&gt;Focus routing held all nine focus-matched stories and released none&lt;/h3&gt;
+&lt;p&gt;The focus cycle was set to week 1 of 4, &quot;Governance, Title &amp;amp; Treaty&quot;, but only one article matched that focus, below the two needed, so the pipeline fell back to base theme selection. Nine articles targeted other focuses and were held: five for Mining &amp;amp; Energy, two for Wildfire &amp;amp; Climate Resilience, two for Forestry &amp;amp; Timber, and one for Health, Wellness &amp;amp; Aging. Nothing was released through focus routing tonight. The held items are for other days, and the focus gate did not change what aired.&lt;/p&gt;
+&lt;p&gt;The fallback means the week&#x27;s focus theme did not get a dedicated night. The four deep dives were drawn from the base theme feed. The focus cycle needs more governance-tagged coverage in the feed, or its minimum-match threshold needs review, before week 1 gets its own episode.&lt;/p&gt;
+&lt;h3&gt;Roundup segment ran short of its target while the deep dive was drafted to length&lt;/h3&gt;
+&lt;p&gt;The first script draft came in at 2730 words against a target of 3400, so it was sent back for one expand pass. The shipped script was 3575 words, above target, with Casey carrying 54 percent of the deep-dive words and a voice ratio of 1.11. The roundup pool held 18 stories, 13 from the theme feed and 5 local, and 13 were dropped by the airtime budget, which means the pool is deliberately larger than one segment can air. Of the 18, 17 roundup citations matched their source, against 1 of 4 deep-dive citations.&lt;/p&gt;
+&lt;p&gt;The gap is in the deep dives. Only one of four deep-dive citations matched, and the script still contained two lines that retell roundup stories instead of adding to them. Check the citation matching for deep-dive segments and tighten the deep-dive prompt against restating roundup items.&lt;/p&gt;
+&lt;h3&gt;Script went out with two stories aired out of order and an unchecked territory name&lt;/h3&gt;
+&lt;p&gt;After two repair passes, two stories still aired after a later block, and the territory check stopped at its per-run lookup ceiling of 8 before reaching &quot;WLFN&quot;. The roundup opened on local news, five local stories were available and seven aired, and no split subjects were recorded. Listeners heard the stories in an order that did not follow the storyboard&#x27;s block sequence, and the WLFN reference went unverified.&lt;/p&gt;
+&lt;p&gt;Raise the per-run territory lookup ceiling, or have the checker prioritise names that appear in the script over those that are only in the feed, so verification reaches all territory references.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Script vs. storyboard: loosely kept.&lt;/strong&gt; The episode keeps the plan&#x27;s central question, stances and landing, but drops the Cariboo-specific bridge and the planned pushbacks on several beats, and adds material the plan set aside, including a COP31 and Sayisi Dene detour in the cold open and the Nicaragua story. The deep dive also reaches for a Dipping Road burn and a Friendship Society spotlight that the plan never listed.&lt;/p&gt;
+&lt;h3&gt;The day&#x27;s triggers&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Trigger&lt;/th&gt;&lt;th&gt;Created&lt;/th&gt;&lt;th&gt;Drift&lt;/th&gt;&lt;th&gt;Outcome&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Primary (1:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;1:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;2:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review&#x27;s own run&lt;/td&gt;&lt;td&gt;3:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;running this review&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3&gt;What shipped&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Measure&lt;/th&gt;&lt;th&gt;Value&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Articles loaded&lt;/td&gt;&lt;td&gt;59&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Kept after dedup&lt;/td&gt;&lt;td&gt;43&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Held / released&lt;/td&gt;&lt;td&gt;0 released, 9 held&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Roundup pool&lt;/td&gt;&lt;td&gt;18 stories — theme:13, local:5&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Deep dive&lt;/td&gt;&lt;td&gt;4 articles&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Script&lt;/td&gt;&lt;td&gt;0 pattern hit(s), voice ratio 1.11, 3575 words&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Deep dive split&lt;/td&gt;&lt;td&gt;Casey 54% of the words&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Audio&lt;/td&gt;&lt;td&gt;21.6 min&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Audio size&lt;/td&gt;&lt;td&gt;19.8 MB&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Citations matched&lt;/td&gt;&lt;td&gt;17/18 roundup, 1/4 deep dive&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Feed&lt;/td&gt;&lt;td&gt;316 episodes&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;YouTube&lt;/td&gt;&lt;td&gt;ok — processed, public&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Anthropic input tokens&lt;/td&gt;&lt;td&gt;93,232&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;API calls&lt;/td&gt;&lt;td&gt;145 total: openai-tts 106 · claude 17 · cohere 7 · kagi-extract 6 · brave-search 5 · brave-answers 4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Anthropic cost&lt;/td&gt;&lt;td&gt;$0.21 at list price (estimate)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Total cost&lt;/td&gt;&lt;td&gt;$0.75 at list price: OpenAI TTS $0.313 · Anthropic $0.214 · Brave Answers $0.164 · Brave Search $0.025 · Kagi Extract $0.024 · Cohere $0.005&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;</description>
+</item>
 <item>
 <title>[My Cariboo Now] CRD issues notice for the Lexington Water System</title>
 <link>https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.mycariboonow.com%2F317979%2Fnews%2Fwater-utilities%2Fcrd-issues-notice-for-the-lexington-water-system%2F&amp;c=feed%3Alocal&amp;d=2026-12-10&amp;s=485067a03bb2cd103b88163e5307f66e</link>
