@@ -8,6 +8,9 @@ Add your own notes in the **Notes & Review** section — it is never overwritten
 
 | Date | Slot | Issue | Detail |
 |------|------|-------|--------|
+| 2026-12-09 | 🌙 8:30 PM Pacific | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
+| 2026-12-09 | 🌙 8:30 PM Pacific | ⚠️ **Automated Home** failed | `415 Client Error: Unsupported Media Type for url: https://automatedhome.com/feed/` |
+| 2026-12-09 | 🌙 8:30 PM Pacific | ⚠️ **The Council of Canadians** failed | `415 Client Error: Unsupported Media Type for url: https://canadians.org/feed` |
 | 2026-12-08 | 🔧 Manual Run | ⚠️ **GN Dwell** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en-CA&gl=CA&ceid=CA:` |
 | 2026-12-08 | 🔧 Manual Run | ⚠️ **GN Consumer Reports** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:consumerreports.org&hl=en&gl=CA&c` |
 | 2026-12-08 | 🔧 Manual Run | ⚠️ **EEVblog** failed | `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/` |
@@ -48,14 +51,6 @@ Add your own notes in the **Notes & Review** section — it is never overwritten
 | 2026-12-03 | 🔧 Manual Run | ⚠️ **Neuroscience News** failed | `520 Server Error: <none> for url: https://neurosciencenews.com/feed/` |
 | 2026-12-03 | 🔧 Manual Run | ⚠️ **Logging and Sawmilling Journal** failed | `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))` |
 | 2026-12-03 | 🔧 Manual Run | ⚠️ **EEVblog** failed | `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/` |
-| 2026-12-02 | 🔧 Manual Run | ⚠️ **Civil Eats** failed | `520 Server Error: <none> for url: https://civileats.com/feed/` |
-| 2026-12-02 | 🔧 Manual Run | ⚠️ **GN AgWeb** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl=en-CA&gl=CA&ceid=CA:` |
-| 2026-12-02 | 🔧 Manual Run | ⚠️ **GN Dwell** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en&gl=CA&ceid=CA:en` |
-| 2026-12-02 | 🔧 Manual Run | ⚠️ **GN Parents** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.com&hl=en&gl=CA&ceid=CA:e` |
-| 2026-12-02 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy. If you think you were in` |
-| 2026-12-02 | 🔧 Manual Run | ⚠️ **Neuroscience News** failed | `520 Server Error: <none> for url: https://neurosciencenews.com/feed/` |
-| 2026-12-02 | 🔧 Manual Run | ⚠️ **Logging and Sawmilling Journal** failed | `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))` |
-| 2026-12-02 | 🔧 Manual Run | ⚠️ **EEVblog** failed | `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/` |
 
 _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 
@@ -63,17 +58,18 @@ _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 
 | Date | Slot | Quality | Mix (top 3) |
 |------|------|---------|-------------|
+| 2026-12-09 | 🌙 evening | 95 | ai-tech:18(20%), news:15(16%), climate:12(13%) |
 | 2026-12-08 | 🔧 manual | 92 | ai-tech:19(21%), news:14(16%), climate:12(13%) |
 | 2026-12-07 | 🔧 manual | 96 | ai-tech:18(19%), news:14(15%), climate:13(14%) |
 | 2026-12-06 | 🔧 manual | 81 | ai-tech:18(23%), news:15(19%), climate:12(15%) |
 | 2026-12-05 | 🔧 manual | 78 | ai-tech:18(24%), news:14(19%), climate:13(17%) |
 | 2026-12-04 | 🔧 manual | 91 | ai-tech:18(20%), news:14(16%), climate:12(14%) |
 | 2026-12-03 | 🔧 manual | 95 | ai-tech:18(20%), news:15(16%), climate:12(13%) |
-| 2026-12-02 | 🔧 manual | 95 | ai-tech:18(20%), news:15(16%), climate:12(13%) |
 
-_Last updated by log\_feed\_results.py · 2026-12-09 06:12 UTC_
+_Last updated by log\_feed\_results.py · 2026-12-10 00:48 UTC_
 
 <!-- AUTO:END -->
+
 
 
 
