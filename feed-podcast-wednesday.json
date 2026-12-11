@@ -23,9 +23,9 @@
     ],
     "theme_scoring_prompt": "Rate how well this article fits the theme 'Repair Culture & Practical Tech': fixing, maintaining and making things last, told so a handy rural household could follow it or use it. The right to repair, gear that outlasts its manufacturer, DIY fixes, and tools built for longevity.\n\nOUT OF SCOPE — score 0-9: geopolitical conflict; natural disasters without an engineering or preparedness angle; wildlife and conservation; working-lands policy; Indigenous governance; science discoveries with no DIY or hardware relevance; financial market news.\n\nCALIBRATION — ask whether a capable DIYer without an electronics lab could follow it, use it, or decide something from it. Apply this ladder to everything else.\n- 80-100: Repair a household meets — right-to-repair legislation wins and losses, teardowns scoring repairability, gear designed for user serviceability, products outliving manufacturer support and how owners keep them running, replacement parts (3D-printed included), battery and screen replacement guides, appliance, tool, vehicle and small-engine repair, rural and off-grid repair self-sufficiency.\n- 55-79: Hands-on projects and how-tos a capable DIYer can follow — workshop and woodworking techniques, home and building maintenance, practical electronics with a clear everyday use (home automation, mesh radio, solar and backup power), 3D printing, off-grid gear, tool and equipment reviews with real technical substance.\n- 30-54: Enthusiast hardware for specialists — chip and CPU internals, retro computing and emulators, firmware rooting and reverse engineering, component-level electronics; gadget and device reviews with some technical substance; consumer electronics touching software longevity or ecosystem lock-in.\n- 10-29: Surface-level product announcements, gadget speculation, leaked specs, trade and import rules on gadgets with no repair angle, general tech news with no hardware or repair angle.\n\nANCHORS: 'Framework Laptop 16 teardown: a 9/10 repairability score' → 98. 'Oregon's right-to-repair law takes effect' → 92. 'How to replace the recoil starter on a chainsaw' → 85. 'Building a solar-powered Raspberry Pi weather station' → 68. 'Inside the Intel 8087 chip: floating-point addition' → 35. 'Samsung teases thinner bezels on next Galaxy' → 15.\n\nScore 0-100 where 100 is a perfect thematic match and 0 is completely unrelated.",
     "day": "wednesday",
-    "generated_at": "2026-12-11T03:15:14.796317+00:00",
-    "article_count": 102,
-    "bonus_count": 81,
+    "generated_at": "2026-12-11T06:08:38.295070+00:00",
+    "article_count": 101,
+    "bonus_count": 82,
     "scoring_method": "claude_theme_evaluation_weekly_cache"
   },
   "items": [
@@ -47,45 +47,21 @@
       "_quality": 55,
       "_relevance": 75,
       "_local": 100,
-      "_theme_score": 84,
+      "_theme_score": 83,
       "_theme_score_raw": 12,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 85,
+      "_composite_podcast": 84,
       "_keyword_matches": 1,
       "_category": "local",
       "_source_category": "local",
       "_is_bonus": false,
-      "_niche": false
-    },
-    {
-      "id": "https://www.mycariboonow.com/318003/news/weather/it-was-much-warmer-than-normal-in-quesnel-and-williams-lake-on-wednesday/",
-      "url": "https://www.mycariboonow.com/318003/news/weather/it-was-much-warmer-than-normal-in-quesnel-and-williams-lake-on-wednesday/",
-      "title": "[My Cariboo Now] It was much warmer than normal in Quesnel and Williams Lake on Wednesday",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.mycariboonow.com%2F318003%2Fnews%2Fweather%2Fit-was-much-warmer-than-normal-in-quesnel-and-williams-lake-on-wednesday%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"464\" src=\"https://i0.wp.com/www.mycariboonow.com/wp-content/uploads/2026/11/WL-City-Hall-4.jpg?fit=696%2C464&amp;quality=89&amp;ssl=1\" width=\"696\"/>Mild but not record mild. That's how Environment Canada Meteorologist Mike Gismondai describes the temperature in the Quesnel and Williams Lake areas yesterday. (Thursday)</p>\n<p>The post <a href=\"https://www.mycariboonow.com/318003/news/weather/it-was-much-warmer-than-normal-in-quesnel-and-williams-lake-on-wednesday/\">It was much warmer than normal in Quesnel and Williams Lake on Wednesday</a> appeared first on <a href=\"https://www.mycariboonow.com\">My Cariboo Now</a>.</p>",
-      "summary": "Mild but not record mild. That's how Environment Canada Meteorologist Mike Gismondai describes the temperature in the Quesnel and Williams Lake areas yesterday. (Thursday) The post It was much warmer than normal in Quesnel and Williams Lake on Wednesday appeared first on My Cariboo Now .",
-      "_excerpt": "Mild but not record mild. That's how Environment Canada Meteorologist Mike Gismondai describes the temperature in the Quesnel and Williams Lake areas yesterday. (Thursday) The post It was much warmer than normal in Quesnel and Williams Lake on Wednesday appeared first on My Cariboo Now .",
-      "date_published": "2026-12-10T20:41:55+00:00",
-      "authors": [
-        {
-          "name": "My Cariboo Now",
-          "url": "https://www.mycariboonow.com"
-        }
-      ],
-      "ai_score": 54,
-      "_quality": 50,
-      "_relevance": 40,
-      "_local": 100,
-      "_theme_score": 95,
-      "_theme_score_raw": 2,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 84,
-      "_keyword_matches": 0,
-      "_category": "local",
-      "_source_category": "local",
-      "_is_bonus": true,
-      "_niche": false
+      "_niche": false,
+      "_cross_theme": {
+        "day": "friday",
+        "label": "Wild Spaces & Outdoor Life",
+        "shown_at": "2026-12-11T03:14:41.389258+00:00"
+      }
     },
     {
       "id": "https://blog.adafruit.com/2026/12/09/i-made-my-own-perfect-alarm-clock-by-hacking-an-echo-show-5/",
@@ -206,25 +182,25 @@
       "image": "https://hackaday.com/wp-content/uploads/2026/12/airco-controller-featured.jpg"
     },
     {
-      "id": "https://blog.adafruit.com/2026/12/08/making-sense-of-rp2350-dma-data-requests/",
-      "url": "https://blog.adafruit.com/2026/12/08/making-sense-of-rp2350-dma-data-requests/",
-      "title": "[Adafruit Blog] Making sense of RP2350 DMA data requests",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fblog.adafruit.com%2F2026%2F12%2F08%2Fmaking-sense-of-rp2350-dma-data-requests%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nThe write-up at linusakesson.net measures how the data request system in the RP2350’s DMA controller behaves. Peripherals give the DMA controller credits, one per authorized transfer. The datasheet contradicts itself in places, so the author measured the behavior instead. The test setup is a Pico 2 with one UART line to a computer. The chip […]",
-      "summary": "The write-up at linusakesson.net measures how the data request system in the RP2350’s DMA controller behaves. Peripherals give the DMA controller credits, one per authorized transfer. The datasheet contradicts itself in places, so the author measured the behavior instead. The test setup is a Pico 2",
-      "_excerpt": "The write-up at linusakesson.net measures how the data request system in the RP2350’s DMA controller behaves. Peripherals give the DMA controller credits, one per authorized transfer. The datasheet contradicts itself in places, so the author measured the behavior instead. The test setup is a Pico 2 with one UART line to a computer. The chip […]",
-      "date_published": "2026-12-08T19:53:51+00:00",
+      "id": "https://hackaday.com/2026/12/10/drink-carton-clock-shows-everyone-a-trashy-time/",
+      "url": "https://hackaday.com/2026/12/10/drink-carton-clock-shows-everyone-a-trashy-time/",
+      "title": "[Hackaday] Drink Carton Clock Shows Everyone a Trashy Time",
+      "content_html": "<img src=\"https://hackaday.com/wp-content/uploads/2026/12/Niklas_Roy_Diary_12850-banner-1.png\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F10%2Fdrink-carton-clock-shows-everyone-a-trashy-time%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<div><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"450\" src=\"https://hackaday.com/wp-content/uploads/2026/12/Niklas_Roy_Diary_12850-banner-1.png?w=800\" style=\"margin:0 auto;margin-bottom:15px;\" width=\"800\"/></div>[Niklas Roy] pulled off something pretty wild with his Carton Clock. Despite being made primarily from empty drink cartons, it’s a fully-functioning pendulum clock with working hour, minute, and second <a class=\"read-more\" href=\"https://hackaday.com/2026/12/10/drink-carton-clock-shows-everyone-a-trashy-time/\">…read more</a>",
+      "summary": "[Niklas Roy] pulled off something pretty wild with his Carton Clock. Despite being made primarily from empty drink cartons, it’s a fully-functioning pendulum clock with working hour, minute, and second …read more",
+      "_excerpt": "[Niklas Roy] pulled off something pretty wild with his Carton Clock. Despite being made primarily from empty drink cartons, it’s a fully-functioning pendulum clock with working hour, minute, and second …read more",
+      "date_published": "2026-12-11T06:00:33+00:00",
       "authors": [
         {
-          "name": "Adafruit Blog",
-          "url": "https://blog.adafruit.com"
+          "name": "Hackaday",
+          "url": "https://hackaday.com"
         }
       ],
-      "ai_score": 62,
+      "ai_score": 60,
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 93,
-      "_theme_score_raw": 30,
+      "_theme_score": 96,
+      "_theme_score_raw": 42,
       "_kite_sources": 0,
       "_kite_context": "",
       "_composite_podcast": 81,
@@ -232,7 +208,8 @@
       "_category": "news",
       "_source_category": "news",
       "_is_bonus": true,
-      "_niche": false
+      "_niche": false,
+      "image": "https://hackaday.com/wp-content/uploads/2026/12/Niklas_Roy_Diary_12850-banner-1.png"
     },
     {
       "id": "https://www.neowin.net/news/it-admin-alleges-new-office-copilot-feature-microsoft-added-could-be-potentially-disastrous/?utm_source=rss",
@@ -265,25 +242,25 @@
       "image": "https://cdn.neowin.com/news/images/uploaded/2026/11/1795813838_m365_copilot_office_neowin_red_full.webp"
     },
     {
-      "id": "https://hackaday.com/2026/12/10/going-inside-a-chinese-military-computer/",
-      "url": "https://hackaday.com/2026/12/10/going-inside-a-chinese-military-computer/",
-      "title": "[Hackaday] Going Inside a Chinese Military Computer",
-      "content_html": "<img src=\"https://hackaday.com/wp-content/uploads/2026/12/programming-a-rare-chinese-military-cpu-b-n7qbd0gqq-webm-shot0001_featured.png\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F10%2Fgoing-inside-a-chinese-military-computer%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<div><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"533\" src=\"https://hackaday.com/wp-content/uploads/2026/12/programming-a-rare-chinese-military-cpu-b-n7qbd0gqq-webm-shot0001_featured.png?w=800\" style=\"margin:0 auto;margin-bottom:15px;\" width=\"800\"/></div>Not content to simply run the Chinese PLA’s open-source Kylin on a Western CPU, [Inkbox] has sourced a surplus (military?) motherboard to match the Shenwei / Sunway CPU that he <a class=\"read-more\" href=\"https://hackaday.com/2026/12/10/going-inside-a-chinese-military-computer/\">…read more</a>",
-      "summary": "Not content to simply run the Chinese PLA’s open-source Kylin on a Western CPU, [Inkbox] has sourced a surplus (military?) motherboard to match the Shenwei / Sunway CPU that he …read more",
-      "_excerpt": "Not content to simply run the Chinese PLA’s open-source Kylin on a Western CPU, [Inkbox] has sourced a surplus (military?) motherboard to match the Shenwei / Sunway CPU that he …read more",
-      "date_published": "2026-12-10T19:30:51+00:00",
+      "id": "https://blog.adafruit.com/2026/12/08/making-sense-of-rp2350-dma-data-requests/",
+      "url": "https://blog.adafruit.com/2026/12/08/making-sense-of-rp2350-dma-data-requests/",
+      "title": "[Adafruit Blog] Making sense of RP2350 DMA data requests",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fblog.adafruit.com%2F2026%2F12%2F08%2Fmaking-sense-of-rp2350-dma-data-requests%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nThe write-up at linusakesson.net measures how the data request system in the RP2350’s DMA controller behaves. Peripherals give the DMA controller credits, one per authorized transfer. The datasheet contradicts itself in places, so the author measured the behavior instead. The test setup is a Pico 2 with one UART line to a computer. The chip […]",
+      "summary": "The write-up at linusakesson.net measures how the data request system in the RP2350’s DMA controller behaves. Peripherals give the DMA controller credits, one per authorized transfer. The datasheet contradicts itself in places, so the author measured the behavior instead. The test setup is a Pico 2",
+      "_excerpt": "The write-up at linusakesson.net measures how the data request system in the RP2350’s DMA controller behaves. Peripherals give the DMA controller credits, one per authorized transfer. The datasheet contradicts itself in places, so the author measured the behavior instead. The test setup is a Pico 2 with one UART line to a computer. The chip […]",
+      "date_published": "2026-12-08T19:53:51+00:00",
       "authors": [
         {
-          "name": "Hackaday",
-          "url": "https://hackaday.com"
+          "name": "Adafruit Blog",
+          "url": "https://blog.adafruit.com"
         }
       ],
-      "ai_score": 57,
+      "ai_score": 62,
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 95,
-      "_theme_score_raw": 38,
+      "_theme_score": 92,
+      "_theme_score_raw": 30,
       "_kite_sources": 0,
       "_kite_context": "",
       "_composite_podcast": 80,
@@ -291,8 +268,7 @@
       "_category": "news",
       "_source_category": "news",
       "_is_bonus": true,
-      "_niche": false,
-      "image": "https://hackaday.com/wp-content/uploads/2026/12/programming-a-rare-chinese-military-cpu-b-n7qbd0gqq-webm-shot0001_featured.png"
+      "_niche": false
     },
     {
       "id": "https://www.france24.com/en/middle-east/20261208-two-years-after-assad-fall-syrians-face-rebuilding-challenges",
@@ -312,7 +288,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 97,
+      "_theme_score": 96,
       "_theme_score_raw": 42,
       "_kite_sources": 47,
       "_kite_context": "Where: Damascus, Syria\nPerspective: President Ahmad al-Sharaa: He said the new state should be built around justice and equal citizenship, with wrongdoers held accountable under the law rather than through vengeance (alquds.com). (Al-Quds)\nPerspective: Mazloum Abdi, Kurdish leader and presidential adviser: Abdi said Kurdish participation in shaping Syria’s future was unprecedented and called for a state based on partnership, justice and equal rights (newarab.com, naharnet.com). (The New Arab)\nQuote: \"The state we all aspire to calls on us to transform the euphoria of victory into a robust institutional system, make our unity a bulwark that protects the country from every setback, and make knowledge, work and production the weapon for building what the\" (President Ahmad al-Sharaa, The Times of Israel)\nDid you know: A national flag sewn by Syrian women in northern displacement camps was carried by cyclists across several provinces to Damascus for the anniversary (al-monitor.com).",
@@ -323,36 +299,6 @@
       "_is_bonus": false,
       "_niche": false,
       "image": "https://kagiproxy.com/img/KtIf7nhIUiDnRqxJPSyidTlCIcqIbCt-CU6IZtceWEEJYyC_1d7KPxWvO0aAs6YwoPq7CAr_bUnLaT7vW9opWM8gLXNbrL3lYgnxEk1o39CC0u9X8Mg1LH_iHSlOpzY4KvBWCiSLv-oiydzNTs9LZ5QE78KwnfpTMSGDw_bpyr-EzHQ51imTQvKBW_--NISsxJXaeyT2wPpaji6mBDpgUy_DwKJxqLyiOYNunj0"
-    },
-    {
-      "id": "https://3dprintingindustry.com/news/interview-carbons-consumer-growth-strategy-build-demand-then-scale-production-257772/?utm_source=rss&utm_medium=rss&utm_campaign=interview-carbons-consumer-growth-strategy-build-demand-then-scale-production",
-      "url": "https://3dprintingindustry.com/news/interview-carbons-consumer-growth-strategy-build-demand-then-scale-production-257772/?utm_source=rss&utm_medium=rss&utm_campaign=interview-carbons-consumer-growth-strategy-build-demand-then-scale-production",
-      "title": "[3D Printing Industry] INTERVIEW: Carbon’s consumer growth strategy: build demand, then scale production",
-      "content_html": "<img src=\"https://3dprintingindustry.com/wp-content/uploads/2026/02/Jason-Rolland-has-been-promoted-to-the-position-of-Chief-Technology-Officer-at-Carbon-760x570-1-150x100.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2F3dprintingindustry.com%2Fnews%2Finterview-carbons-consumer-growth-strategy-build-demand-then-scale-production-257772%2F%3Futm_source%3Drss%26utm_medium%3Drss%26utm_campaign%3Dinterview-carbons-consumer-growth-strategy-build-demand-then-scale-production\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nAt Formnext 2026, Carbon’s CTO Jason Rolland discussed tenfold growth in helmet volumes, a million-saddle milestone and the shift towards developing products with brands. Carbon’s consumer products strategy increasingly starts with designing something a brand can sell. The company works with partners to develop products, establish demand and direct production to contract manufacturers using its…",
-      "summary": "At Formnext 2026, Carbon’s CTO Jason Rolland discussed tenfold growth in helmet volumes, a million-saddle milestone and the shift towards developing products with brands. Carbon’s consumer products strategy increasingly starts with designing something a brand can sell. The company works with",
-      "_excerpt": "At Formnext 2026, Carbon’s CTO Jason Rolland discussed tenfold growth in helmet volumes, a million-saddle milestone and the shift towards developing products with brands. Carbon’s consumer products strategy increasingly starts with designing something a brand can sell. The company works with partners to develop products, establish demand and direct production to contract manufacturers using its…",
-      "date_published": "2026-12-07T16:48:45+00:00",
-      "authors": [
-        {
-          "name": "3D Printing Industry",
-          "url": "https://3dprintingindustry.com"
-        }
-      ],
-      "ai_score": 60,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 87,
-      "_theme_score_raw": 22,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 78,
-      "_keyword_matches": 1,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": false,
-      "_niche": false,
-      "image": "https://3dprintingindustry.com/wp-content/uploads/2026/02/Jason-Rolland-has-been-promoted-to-the-position-of-Chief-Technology-Officer-at-Carbon-760x570-1-150x100.jpg"
     },
     {
       "id": "https://jointhefreeworld.org/blog/articles/gnu-linux/packaging-for-linux-distros/index.html",
@@ -372,7 +318,7 @@
       "_quality": 55,
       "_relevance": 50,
       "_local": 0,
-      "_theme_score": 87,
+      "_theme_score": 86,
       "_theme_score_raw": 22,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -382,6 +328,36 @@
       "_source_category": "ai-tech",
       "_is_bonus": false,
       "_niche": false
+    },
+    {
+      "id": "https://3dprintingindustry.com/news/interview-carbons-consumer-growth-strategy-build-demand-then-scale-production-257772/?utm_source=rss&utm_medium=rss&utm_campaign=interview-carbons-consumer-growth-strategy-build-demand-then-scale-production",
+      "url": "https://3dprintingindustry.com/news/interview-carbons-consumer-growth-strategy-build-demand-then-scale-production-257772/?utm_source=rss&utm_medium=rss&utm_campaign=interview-carbons-consumer-growth-strategy-build-demand-then-scale-production",
+      "title": "[3D Printing Industry] INTERVIEW: Carbon’s consumer growth strategy: build demand, then scale production",
+      "content_html": "<img src=\"https://3dprintingindustry.com/wp-content/uploads/2026/02/Jason-Rolland-has-been-promoted-to-the-position-of-Chief-Technology-Officer-at-Carbon-760x570-1-150x100.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2F3dprintingindustry.com%2Fnews%2Finterview-carbons-consumer-growth-strategy-build-demand-then-scale-production-257772%2F%3Futm_source%3Drss%26utm_medium%3Drss%26utm_campaign%3Dinterview-carbons-consumer-growth-strategy-build-demand-then-scale-production\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nAt Formnext 2026, Carbon’s CTO Jason Rolland discussed tenfold growth in helmet volumes, a million-saddle milestone and the shift towards developing products with brands. Carbon’s consumer products strategy increasingly starts with designing something a brand can sell. The company works with partners to develop products, establish demand and direct production to contract manufacturers using its…",
+      "summary": "At Formnext 2026, Carbon’s CTO Jason Rolland discussed tenfold growth in helmet volumes, a million-saddle milestone and the shift towards developing products with brands. Carbon’s consumer products strategy increasingly starts with designing something a brand can sell. The company works with",
+      "_excerpt": "At Formnext 2026, Carbon’s CTO Jason Rolland discussed tenfold growth in helmet volumes, a million-saddle milestone and the shift towards developing products with brands. Carbon’s consumer products strategy increasingly starts with designing something a brand can sell. The company works with partners to develop products, establish demand and direct production to contract manufacturers using its…",
+      "date_published": "2026-12-07T16:48:45+00:00",
+      "authors": [
+        {
+          "name": "3D Printing Industry",
+          "url": "https://3dprintingindustry.com"
+        }
+      ],
+      "ai_score": 60,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 86,
+      "_theme_score_raw": 22,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 77,
+      "_keyword_matches": 1,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": false,
+      "_niche": false,
+      "image": "https://3dprintingindustry.com/wp-content/uploads/2026/02/Jason-Rolland-has-been-promoted-to-the-position-of-Chief-Technology-Officer-at-Carbon-760x570-1-150x100.jpg"
     },
     {
       "id": "https://www.simon42.com/homekit-secure-video-home-assistant/",
@@ -401,16 +377,49 @@
       "_quality": 50,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 94,
+      "_theme_score": 93,
       "_theme_score_raw": 35,
       "_kite_sources": 4,
       "_kite_context": "",
-      "_composite_podcast": 78,
+      "_composite_podcast": 77,
       "_keyword_matches": 0,
       "_category": "homelab",
       "_source_category": "homelab",
       "_is_bonus": true,
       "_niche": false
+    },
+    {
+      "id": "https://wltribune.com/2026/12/10/cataline-elementary-christmas-fair-an-annual-favourite-for-williams-lake-couple/",
+      "url": "https://wltribune.com/2026/12/10/cataline-elementary-christmas-fair-an-annual-favourite-for-williams-lake-couple/",
+      "title": "[Williams Lake Tribune] Cataline Elementary Christmas Craft Fair a yearly staple for Williams Lake couple",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwltribune.com%2F2026%2F12%2F10%2Fcataline-elementary-christmas-fair-an-annual-favourite-for-williams-lake-couple%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nMike Forseille stands by his hand-carved wooden ornaments at the Cataline Elementary Christmas Craft Fair this year. He and his wife have been regular vendors since its beginning. Mike Forseille could once again be found at the Cataline Elementary Christmas Craft Fair this year with his wife, Leah. Making hand-carved wooden ornaments from local wood helps keep Mike Forseille occupied and support students at Cataline Elementary in Williams Lake. Forseille and his wife, Leah, have been a vendor at the annual Cataline Christmas Craft Fair since its inception, more than three decades ago. This",
+      "summary": "Mike Forseille stands by his hand-carved wooden ornaments at the Cataline Elementary Christmas Craft Fair this year. He and his wife have been regular vendors since its beginning. Mike Forseille could once again be found at the Cataline Elementary Christmas Craft Fair this year with his wife, Leah.",
+      "_excerpt": "Mike Forseille stands by his hand-carved wooden ornaments at the Cataline Elementary Christmas Craft Fair this year. He and his wife have been regular vendors since its beginning. Mike Forseille could once again be found at the Cataline Elementary Christmas Craft Fair this year with his wife, Leah. Making hand-carved wooden ornaments from local wood helps keep Mike Forseille occupied and support students at Cataline Elementary in Williams Lake. Forseille and his wife, Leah, have been a vendor at the annual Cataline Christmas Craft Fair since its inception, more than three decades ago. This year they had three tables for their wares – knitted hats and more were all made by Leah with the vast array of nostalgic and delightful wooden ornaments by Mike. He uses all different kinds of woods including juniper, cottonwood and perhaps the very best for carving, basswood. Some of the detailed ornaments can take a couple of days to complete with Forseille also adding paint to them. “I did a little bit when I was in school and then my sister-in-law gave me a carving knife and I just kept going on from there later on in life,” Forseille said, adding he has been retired for 10 years and also does woodworking on the side. For Mike and Leah it was an easy decision to participate in their first Christmas Craft Fair hosted by the Cataline Elementary PAC. Their own kids went to Cataline and they’ve always been crafty. “It’s something to do. Instead of being bored all the time you create stuff,” Mike said, noting the biggest challenge is coming up with new ideas for returning buyers each year. Proceeds from the annual market go toward supporting student field trips and fun days, such as free food and bouncy castles on the last day of school, activities the school itself might not have the necessary funds for. At the Christmas Craft Fair students also had the opportunity to test their own entrepreneurial skills by renting a table for $10 to sell products, the profits which they fully",
+      "date_published": "2026-12-11T06:03:16.696485+00:00",
+      "authors": [
+        {
+          "name": "Williams Lake Tribune",
+          "url": "https://wltribune.com"
+        }
+      ],
+      "ai_score": 84,
+      "_quality": 50,
+      "_relevance": 90,
+      "_local": 100,
+      "_theme_score": 84,
+      "_theme_score_raw": 14,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 77,
+      "_keyword_matches": 0,
+      "_category": "local",
+      "_source_category": "local",
+      "_is_bonus": true,
+      "_niche": false,
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "Williams Lake Tribune"
     },
     {
       "id": "https://wltribune.com/2026/12/10/family-and-environmentally-friendly-holiday-crafting-spotlighted-in-williams-lake/",
@@ -430,11 +439,11 @@
       "_quality": 50,
       "_relevance": 80,
       "_local": 100,
-      "_theme_score": 85,
+      "_theme_score": 84,
       "_theme_score_raw": 14,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 78,
+      "_composite_podcast": 77,
       "_keyword_matches": 0,
       "_category": "local",
       "_source_category": "local",
@@ -443,7 +452,12 @@
       "tags": [
         "subscriber-access"
       ],
-      "_subscriber_access": "Williams Lake Tribune"
+      "_subscriber_access": "Williams Lake Tribune",
+      "_cross_theme": {
+        "day": "friday",
+        "label": "Wild Spaces & Outdoor Life",
+        "shown_at": "2026-12-11T03:14:41.389258+00:00"
+      }
     },
     {
       "id": "https://nautil.us/why-robots-can-do-a-backflip-but-cant-change-a-diaper-1287499/",
@@ -463,17 +477,22 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 87,
+      "_theme_score": 86,
       "_theme_score_raw": 22,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 77,
+      "_composite_podcast": 76,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
       "_is_bonus": true,
       "_niche": false,
-      "image": "https://lede-admin.nautil.us/wp-content/uploads/sites/70/2026/12/shutterstock_1614869377.jpg?w=564"
+      "image": "https://lede-admin.nautil.us/wp-content/uploads/sites/70/2026/12/shutterstock_1614869377.jpg?w=564",
+      "_cross_theme": {
+        "day": "friday",
+        "label": "Wild Spaces & Outdoor Life",
+        "shown_at": "2026-12-11T03:14:41.389258+00:00"
+      }
     },
     {
       "id": "https://newatlas.com/energy/terrawave-laser-drilling-geothermal-rock-quaise/",
@@ -493,11 +512,11 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 87,
+      "_theme_score": 86,
       "_theme_score_raw": 22,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 77,
+      "_composite_podcast": 76,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -508,6 +527,35 @@
         "label": "Working Lands & Industry",
         "shown_at": "2026-12-08T06:11:25.289436+00:00"
       }
+    },
+    {
+      "id": "https://www.mycariboonow.com/318019/news/education/students-supporters-rally-across-b-c-to-defend-sogi-123/",
+      "url": "https://www.mycariboonow.com/318019/news/education/students-supporters-rally-across-b-c-to-defend-sogi-123/",
+      "title": "[My Cariboo Now] Students, supporters rally across B.C. to defend SOGI 123",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.mycariboonow.com%2F318019%2Fnews%2Feducation%2Fstudents-supporters-rally-across-b-c-to-defend-sogi-123%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"392\" src=\"https://i0.wp.com/www.mycariboonow.com/wp-content/uploads/2026/12/IMG_1935-scaled-1.jpeg?fit=696%2C392&amp;quality=89&amp;ssl=1\" width=\"696\"/>Rallies and student walkouts took place in communities across British Columbia Thursday afternoon against the removal of SOGI 123 resources from schools.</p>\n<p>The post <a href=\"https://www.mycariboonow.com/318019/news/education/students-supporters-rally-across-b-c-to-defend-sogi-123/\">Students, supporters rally across B.C. to defend SOGI 123</a> appeared first on <a href=\"https://www.mycariboonow.com\">My Cariboo Now</a>.</p>",
+      "summary": "Rallies and student walkouts took place in communities across British Columbia Thursday afternoon against the removal of SOGI 123 resources from schools. The post Students, supporters rally across B.C. to defend SOGI 123 appeared first on My Cariboo Now .",
+      "_excerpt": "Rallies and student walkouts took place in communities across British Columbia Thursday afternoon against the removal of SOGI 123 resources from schools. The post Students, supporters rally across B.C. to defend SOGI 123 appeared first on My Cariboo Now .",
+      "date_published": "2026-12-11T03:57:45+00:00",
+      "authors": [
+        {
+          "name": "My Cariboo Now",
+          "url": "https://www.mycariboonow.com"
+        }
+      ],
+      "ai_score": 56,
+      "_quality": 60,
+      "_relevance": 60,
+      "_local": 40,
+      "_theme_score": 91,
+      "_theme_score_raw": null,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 76,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false
     },
     {
       "id": "https://newatlas.com/aircraft/embraer-auto-takeoff-system-eats-commerical-certification/",
@@ -527,7 +575,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 87,
+      "_theme_score": 86,
       "_theme_score_raw": 22,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -556,7 +604,7 @@
       "_quality": 72,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 95,
+      "_theme_score": 94,
       "_theme_score_raw": 38,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -572,35 +620,6 @@
         "label": "Working Lands & Industry",
         "shown_at": "2026-12-08T06:11:25.289436+00:00"
       }
-    },
-    {
-      "id": "https://www.realagriculture.com/2026/12/sulphur-strategies-for-higher-yields-soil-school/",
-      "url": "https://www.realagriculture.com/2026/12/sulphur-strategies-for-higher-yields-soil-school/",
-      "title": "[RealAgriculture] Sulphur strategies for higher yields | Soil School",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.realagriculture.com%2F2026%2F12%2Fsulphur-strategies-for-higher-yields-soil-school%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nDeclining atmospheric sulphur deposition, higher-purity fertilizers, and increasing crop yields are changing how growers need to manage sulphur in corn, soybean, and other crop fertility programs. But could growers capture a better return on their sulphur investment by taking a rotational approach to managing the nutrient? On this episode of the Soil School, University of…Read More",
-      "summary": "Declining atmospheric sulphur deposition, higher-purity fertilizers, and increasing crop yields are changing how growers need to manage sulphur in corn, soybean, and other crop fertility programs. But could growers capture a better return on their sulphur investment by taking a rotational approach",
-      "_excerpt": "Declining atmospheric sulphur deposition, higher-purity fertilizers, and increasing crop yields are changing how growers need to manage sulphur in corn, soybean, and other crop fertility programs. But could growers capture a better return on their sulphur investment by taking a rotational approach to managing the nutrient? On this episode of the Soil School, University of…Read More",
-      "date_published": "2026-12-10T21:45:29+00:00",
-      "authors": [
-        {
-          "name": "RealAgriculture",
-          "url": "https://www.realagriculture.com"
-        }
-      ],
-      "ai_score": 60,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 81,
-      "_theme_score_raw": 9,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 73,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false
     },
     {
       "id": "https://www.independent.co.uk/voices/editorials/governments-cooperate-cyber-attacks-ai-b3093239.html",
@@ -620,11 +639,11 @@
       "_quality": 60,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 85,
+      "_theme_score": 84,
       "_theme_score_raw": 14,
       "_kite_sources": 4,
       "_kite_context": "Perspective: OpenAI President Greg Brockman sees cybersecurity as a potentially larger commercial opportunity than AI coding. Chief Financial Officer Sarah Friar said current estimates of the global market may be too low (biziday.ro). (Biziday)",
-      "_composite_podcast": 72,
+      "_composite_podcast": 71,
       "_keyword_matches": 1,
       "_category": "news",
       "_source_category": "news",
@@ -632,129 +651,33 @@
       "_niche": false
     },
     {
-      "id": "https://www.straitstimes.com/world/united-states/ai-attacks-hit-at-least-17-us-states-unemployment-systems-source",
-      "url": "https://www.straitstimes.com/world/united-states/ai-attacks-hit-at-least-17-us-states-unemployment-systems-source",
-      "title": "[straitstimes.com] AI attacks disrupt unemployment systems in 17 states, forcing portal shutdowns",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.straitstimes.com%2Fworld%2Funited-states%2Fai-attacks-hit-at-least-17-us-states-unemployment-systems-source\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nAI-assisted attacks targeted unemployment-insurance systems in at least 17 U.S. states beginning Dec. 4, and at least seven states took their portals offline, an official in one of the affected states told The Associated Press on Dec. 9. That evening, AP found sites unavailable in nine states, though it was unclear whether every outage was linked to the attacks.\n\nStates reported spikes in claims filed in the names of deceased people and unusual changes to claimants’ email addresses and banking details; the activity varied by state. Some states instructed claimants to use telephone services while portals were down.\n\nStates briefed the U.S. Labor Department on Dec. 9. The department did not immediately respond to AP’s questions. In Texas, the Texas Workforce Commission said it was performing emergency maintenance but gave no timetable for restoring service; its website directed claimants to the Tele-Serv telephone system.",
-      "summary": "AI-assisted attacks targeted unemployment-insurance systems in at least 17 U.S. states beginning Dec. 4, and at least seven states took their portals offline, an official in one of the affected states told The Associated Press on Dec. 9. That evening, AP found sites unavailable in nine states,",
-      "_excerpt": "AI-assisted attacks targeted unemployment-insurance systems in at least 17 U.S. states beginning Dec. 4, and at least seven states took their portals offline, an official in one of the affected states told The Associated Press on Dec. 9 (straitstimes.com, yahoo.com, cbs58.com). That evening, AP found sites unavailable in nine states, though it was unclear whether every outage was linked to the attacks (cnn.com, newsday.com). States reported spikes in claims filed in the names of deceased people and unusual changes to claimants’ email addresses and banking details; the activity varied by state (cbs58.com, business-standard.com). Some states instructed claimants to use telephone services while portals were down (cnn.com). States briefed the U.S. Labor Department on Dec. 9. The department did not immediately respond to AP’s questions (straitstimes.com, cbs58.com). In Texas, the Texas Workforce Commission said it was performing emergency maintenance but gave no timetable for restoring service; its website directed claimants to the Tele-Serv telephone system (khou.com). States affected: The nine states with portals offline at one point were Kansas, Maryland, Missouri, New Jersey, Pennsylvania, South Carolina, South Dakota, Texas and Wisconsin; not all outages were confirmed as attack-related (cnn.com, straitstimes.com). Texas reports: Some Texans told KHOU they had trouble accessing benefits, while others reported unauthorized account changes; the station said it had not independently confirmed those claims (khou.com). Earlier incidents: Reports emerged over several days in November of cyberattacks involving Canada’s government, the U.K. pensions department and an unclassified CIA system (cbs58.com, straitstimes.com).",
-      "date_published": "2026-12-10T02:05:00+00:00",
+      "id": "https://www.sciencealert.com/scientists-accidentally-created-unpoppable-bubbles-that-even-survive-being-pierced-by-a-needle",
+      "url": "https://www.sciencealert.com/scientists-accidentally-created-unpoppable-bubbles-that-even-survive-being-pierced-by-a-needle",
+      "title": "[ScienceAlert] Scientists Accidentally Created 'Unpoppable' Bubbles That Even Survive Being Pierced by a Needle",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.sciencealert.com%2Fscientists-accidentally-created-unpoppable-bubbles-that-even-survive-being-pierced-by-a-needle\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"Close-up of a vibration-stabilized 'unpoppable' bubble remaining intact as a metal needle pierces its surface during a physics experiment.\" class=\"attachment-large size-large wp-post-image\" height=\"675\" src=\"https://www.sciencealert.com/images/2026/12/PunctureProofBubble-1200x675.png\" style=\"float:left;margin:0 15px 15px 0;\" width=\"1200\"/>They technically have no time limit for their survival. </p><p><a href=\"https://www.sciencealert.com/newsletter?utm_source=rss_feed&amp;utm_medium=feed&amp;utm_campaign=rss_feed_promo\" rel=\"noopener noreferrer\" target=\"_blank\">ScienceAlert stories are written, fact-checked, and edited by humans, never generated by AI. Don't miss a story, subscribe here.</a></p>",
+      "summary": "They technically have no time limit for their survival. ScienceAlert stories are written, fact-checked, and edited by humans, never generated by AI. Don't miss a story, subscribe here.",
+      "_excerpt": "They technically have no time limit for their survival. ScienceAlert stories are written, fact-checked, and edited by humans, never generated by AI. Don't miss a story, subscribe here.",
+      "date_published": "2026-12-11T04:00:00+00:00",
       "authors": [
         {
-          "name": "straitstimes.com",
-          "url": "https://www.straitstimes.com"
+          "name": "ScienceAlert",
+          "url": "https://www.sciencealert.com"
         }
       ],
-      "ai_score": 40,
-      "_quality": 65,
-      "_relevance": 45,
-      "_local": 0,
-      "_theme_score": 78,
-      "_theme_score_raw": 8,
-      "_kite_sources": 25,
-      "_kite_context": "Perspective: Haywood Talcove, CEO of LexisNexis Risk Solutions Government, urged government agencies to block AI agents temporarily and warned that state revenue departments could become targets, potentially exposing public funds to theft (cbs58.com). (Associated Press)\nPerspective: Britt Cudaback, a spokesperson for Wisconsin Gov. Tony Evers, said Wisconsin took its unemployment portal offline as a protective measure while addressing reported attempts to infiltrate state programs. She said claims processing continued (cbs58.com). (Associated Press)\nQuote: \"Now we have a situation for the first time that’s generally public where infrastructure is being attacked, and it is going to cost taxpayers and those in need a lot of money\" (Haywood Talcove, CEO of LexisNexis Risk Solutions Government, Associated Press)\nTimeline: November 2026: Reports surfaced of attacks involving Canada’s government, the U.K. pensions department and an unclassified CIA system (cbs58.com).\nTimeline: 4 December 2026: Attacks on state unemployment systems began, an official in one of the affected states said (straitstimes.com).\nTimeline: 9 December 2026: States briefed the Labor Department as AP found at least nine portals offline (straitstimes.com, yahoo.com).",
-      "_composite_podcast": 70,
-      "_keyword_matches": 0,
-      "_category": "ai-tech",
-      "_source_category": "ai-tech",
-      "_is_bonus": true,
-      "_niche": false
-    },
-    {
-      "id": "https://cleantechnica.com/2026/12/10/electric-barges-battery-logistics-rotterdam-china/",
-      "url": "https://cleantechnica.com/2026/12/10/electric-barges-battery-logistics-rotterdam-china/",
-      "title": "[CleanTechnica] Electric Barges Need More Than Chargers. Rotterdam and China Are Building the Battery Business.",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fcleantechnica.com%2F2026%2F12%2F10%2Felectric-barges-battery-logistics-rotterdam-china%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>A company can build a business around electric barges without owning a single vessel. It can own the batteries, decide when and where to charge them, move them between terminals and sell propulsion energy to the companies moving cargo. That business is taking shape in Rotterdam and China. At the   ... [continued]</p>\n<p>The post <a href=\"https://cleantechnica.com/2026/12/10/electric-barges-battery-logistics-rotterdam-china/\">Electric Barges Need More Than Chargers. Rotterdam and China Are Building the Battery Business.</a> appeared first on <a href=\"https://cleantechnica.com\">CleanTechnica</a>.</p>",
-      "summary": "A company can build a business around electric barges without owning a single vessel. It can own the batteries, decide when and where to charge them, move them between terminals and sell propulsion energy to the companies moving cargo. That business is taking shape in Rotterdam and China. At the",
-      "_excerpt": "A company can build a business around electric barges without owning a single vessel. It can own the batteries, decide when and where to charge them, move them between terminals and sell propulsion energy to the companies moving cargo. That business is taking shape in Rotterdam and China. At the ... [continued] The post Electric Barges Need More Than Chargers. Rotterdam and China Are Building the Battery Business. appeared first on CleanTechnica .",
-      "date_published": "2026-12-10T15:39:56+00:00",
-      "authors": [
-        {
-          "name": "CleanTechnica",
-          "url": "https://cleantechnica.com"
-        }
-      ],
-      "ai_score": 60,
+      "ai_score": 45,
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 72,
-      "_theme_score_raw": 6,
+      "_theme_score": 83,
+      "_theme_score_raw": 12,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 68,
-      "_keyword_matches": 1,
+      "_composite_podcast": 70,
+      "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
-      "_is_bonus": false,
+      "_is_bonus": true,
       "_niche": false
-    },
-    {
-      "id": "https://www.mycariboonow.com/317967/news/rcmp/crime/north-district-rcmp-warns-of-ongoing-high-value-fraud-schemes-hitting-northern-indigenous-communities/",
-      "url": "https://www.mycariboonow.com/317967/news/rcmp/crime/north-district-rcmp-warns-of-ongoing-high-value-fraud-schemes-hitting-northern-indigenous-communities/",
-      "title": "[My Cariboo Now] North District RCMP warns of ongoing high-value fraud schemes hitting northern Indigenous communities",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.mycariboonow.com%2F317967%2Fnews%2Frcmp%2Fcrime%2Fnorth-district-rcmp-warns-of-ongoing-high-value-fraud-schemes-hitting-northern-indigenous-communities%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"272\" src=\"https://i0.wp.com/www.mycariboonow.com/wp-content/uploads/2026/12/yellow-exclamation-point-450x255-1.jpg?fit=480%2C272&amp;quality=89&amp;ssl=1\" width=\"480\"/>According to the RCMP, more than $3.5 million has been fraudulently diverted from Indigenous communities in northern B.C. over the past 24 months through complex scams designed to impersonate trusted individuals and organizations. </p>\n<p>The post <a href=\"https://www.mycariboonow.com/317967/news/rcmp/crime/north-district-rcmp-warns-of-ongoing-high-value-fraud-schemes-hitting-northern-indigenous-communities/\">North District RCMP warns of ongoing high-value fraud schemes hitting northern Indigenous communities</a> appeared first on <a href=\"https://www.mycariboonow.com\">My Cariboo Now</a>.</p>",
-      "summary": "According to the RCMP, more than $3.5 million has been fraudulently diverted from Indigenous communities in northern B.C. over the past 24 months through complex scams designed to impersonate trusted individuals and organizations. The post North District RCMP warns of ongoing high-value fraud",
-      "_excerpt": "According to the RCMP, more than $3.5 million has been fraudulently diverted from Indigenous communities in northern B.C. over the past 24 months through complex scams designed to impersonate trusted individuals and organizations. The post North District RCMP warns of ongoing high-value fraud schemes hitting northern Indigenous communities appeared first on My Cariboo Now .",
-      "date_published": "2026-12-09T18:48:59+00:00",
-      "authors": [
-        {
-          "name": "My Cariboo Now",
-          "url": "https://www.mycariboonow.com"
-        }
-      ],
-      "ai_score": 72,
-      "_quality": 65,
-      "_relevance": 70,
-      "_local": 85,
-      "_theme_score": 72,
-      "_theme_score_raw": 6,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 68,
-      "_keyword_matches": 0,
-      "_category": "local",
-      "_source_category": "local",
-      "_is_bonus": true,
-      "_niche": false,
-      "_cross_theme": {
-        "day": "thursday",
-        "label": "Indigenous Lands & Innovation",
-        "shown_at": "2026-12-10T00:47:38.740785+00:00"
-      }
-    },
-    {
-      "id": "https://wltribune.com/2026/12/10/after-sogi-directive-b-c-education-minister-orders-broader-sex-ed-review/",
-      "url": "https://wltribune.com/2026/12/10/after-sogi-directive-b-c-education-minister-orders-broader-sex-ed-review/",
-      "title": "[Williams Lake Tribune] After SOGI directive, B.C. education minister orders broader sex-ed review",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwltribune.com%2F2026%2F12%2F10%2Fafter-sogi-directive-b-c-education-minister-orders-broader-sex-ed-review%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nThe education minister released a broad order related to sexual education on Dec. 10, 2026. Education Minister Lynne Block is ordering school boards to review all sexual health education materials, including library books, and to give parents two weeks’ notice before teaching sexual education. The move comes in response to Premier Lorne Doerkson’s directive to remove Sexual Orientation and Gender Identity 123 anti-bullying resources from classrooms. “As a follow-up to the announcement that the province has removed SOGI 123 materials from all government websites,” Block said in a Thursday",
-      "summary": "The education minister released a broad order related to sexual education on Dec. 10, 2026. Education Minister Lynne Block is ordering school boards to review all sexual health education materials, including library books, and to give parents two weeks’ notice before teaching sexual education. The",
-      "_excerpt": "The education minister released a broad order related to sexual education on Dec. 10, 2026. Education Minister Lynne Block is ordering school boards to review all sexual health education materials, including library books, and to give parents two weeks’ notice before teaching sexual education. The move comes in response to Premier Lorne Doerkson’s directive to remove Sexual Orientation and Gender Identity 123 anti-bullying resources from classrooms. “As a follow-up to the announcement that the province has removed SOGI 123 materials from all government websites,” Block said in a Thursday (Dec. 10) letter to school boards explaining the order, “I am asking each board of education to review the learning resources used across their districts, including those in classrooms and school libraries, as they relate to sexual health and sexual education.” Block is also instructing the ministry to review the physical and health education curriculum for kindergarten through Grade 10 to assess whether content is “age-appropriate.” That review is to begin in January, with changes implemented for the following school year. And parents who don’t want to participate in sex-ed will now receive two weeks’ notice to arrange alternative instruction. Per ministry policy, those parents cannot “opt-out” of their children learning about sexual health altogether, and the delivery must be agreed upon by the students, their parents or guardians, and the school. SOGI 123 is a set of anti-bullying resources introduced in B.C. schools in 2016 to combat gender-related bullying, but does not include sexual health education. Many critics of SOGI have mistakenly referred to it as a curriculum, arguing that it indoctrinates children and encourages gender transitions. As one of his first acts as premier, Doerkson removed SOGI resources from government websites and said they will soon be removed from classrooms as well. He called the program a “lightning rod for division.” But Block’s order to review",
-      "date_published": "2026-12-10T23:16:36+00:00",
-      "authors": [
-        {
-          "name": "Williams Lake Tribune",
-          "url": "https://wltribune.com"
-        }
-      ],
-      "ai_score": 76,
-      "_quality": 80,
-      "_relevance": 75,
-      "_local": 75,
-      "_theme_score": 72,
-      "_theme_score_raw": 1,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 68,
-      "_keyword_matches": 0,
-      "_category": "local",
-      "_source_category": "local",
-      "_is_bonus": true,
-      "_niche": false,
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "Williams Lake Tribune"
     },
     {
       "id": "https://www.nytimes.com/2026/12/09/us/kodak-return-microfilm-document-storage.html",
@@ -792,68 +715,38 @@
       "_subscriber_access": "New York Times"
     },
     {
-      "id": "https://www.northernminer.com/news/france-plans-eight-more-nuclear-reactors/1003898848/",
-      "url": "https://www.northernminer.com/news/france-plans-eight-more-nuclear-reactors/1003898848/",
-      "title": "[The Northern Miner] France plans eight more nuclear reactors",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.northernminer.com%2Fnews%2Ffrance-plans-eight-more-nuclear-reactors%2F1003898848%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>France is advancing plans for eight additional nuclear reactors, bringing its proposed building program to 14 units and potentially lifting long-term uranium demand. State-owned power...</p>\n<p>The post <a href=\"https://www.northernminer.com/news/france-plans-eight-more-nuclear-reactors/1003898848/\">France plans eight more nuclear reactors</a> appeared first on <a href=\"https://www.northernminer.com\">The Northern Miner</a>.</p>",
-      "summary": "France is advancing plans for eight additional nuclear reactors, bringing its proposed building program to 14 units and potentially lifting long-term uranium demand. State-owned power... The post France plans eight more nuclear reactors appeared first on The Northern Miner .",
-      "_excerpt": "France is advancing plans for eight additional nuclear reactors, bringing its proposed building program to 14 units and potentially lifting long-term uranium demand. State-owned power... The post France plans eight more nuclear reactors appeared first on The Northern Miner .",
-      "date_published": "2026-12-09T15:21:48+00:00",
+      "id": "https://www.mycariboonow.com/317967/news/rcmp/crime/north-district-rcmp-warns-of-ongoing-high-value-fraud-schemes-hitting-northern-indigenous-communities/",
+      "url": "https://www.mycariboonow.com/317967/news/rcmp/crime/north-district-rcmp-warns-of-ongoing-high-value-fraud-schemes-hitting-northern-indigenous-communities/",
+      "title": "[My Cariboo Now] North District RCMP warns of ongoing high-value fraud schemes hitting northern Indigenous communities",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.mycariboonow.com%2F317967%2Fnews%2Frcmp%2Fcrime%2Fnorth-district-rcmp-warns-of-ongoing-high-value-fraud-schemes-hitting-northern-indigenous-communities%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"272\" src=\"https://i0.wp.com/www.mycariboonow.com/wp-content/uploads/2026/12/yellow-exclamation-point-450x255-1.jpg?fit=480%2C272&amp;quality=89&amp;ssl=1\" width=\"480\"/>According to the RCMP, more than $3.5 million has been fraudulently diverted from Indigenous communities in northern B.C. over the past 24 months through complex scams designed to impersonate trusted individuals and organizations. </p>\n<p>The post <a href=\"https://www.mycariboonow.com/317967/news/rcmp/crime/north-district-rcmp-warns-of-ongoing-high-value-fraud-schemes-hitting-northern-indigenous-communities/\">North District RCMP warns of ongoing high-value fraud schemes hitting northern Indigenous communities</a> appeared first on <a href=\"https://www.mycariboonow.com\">My Cariboo Now</a>.</p>",
+      "summary": "According to the RCMP, more than $3.5 million has been fraudulently diverted from Indigenous communities in northern B.C. over the past 24 months through complex scams designed to impersonate trusted individuals and organizations. The post North District RCMP warns of ongoing high-value fraud",
+      "_excerpt": "According to the RCMP, more than $3.5 million has been fraudulently diverted from Indigenous communities in northern B.C. over the past 24 months through complex scams designed to impersonate trusted individuals and organizations. The post North District RCMP warns of ongoing high-value fraud schemes hitting northern Indigenous communities appeared first on My Cariboo Now .",
+      "date_published": "2026-12-09T18:48:59+00:00",
       "authors": [
         {
-          "name": "The Northern Miner",
-          "url": "https://www.northernminer.com"
+          "name": "My Cariboo Now",
+          "url": "https://www.mycariboonow.com"
         }
       ],
-      "ai_score": 65,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 72,
+      "ai_score": 72,
+      "_quality": 65,
+      "_relevance": 70,
+      "_local": 85,
+      "_theme_score": 70,
       "_theme_score_raw": 6,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 67,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false
-    },
-    {
-      "id": "https://www.nytimes.com/2026/12/10/business/airbus-320-new-zealand-engines.html",
-      "url": "https://www.nytimes.com/2026/12/10/business/airbus-320-new-zealand-engines.html",
-      "title": "[NYT Business] Airbus Jet Switches Could Trigger Engine Shutdowns, Investigators Say",
-      "content_html": "<img src=\"https://static01.nyt.com/images/2026/12/10/multimedia/biz-airbus-engines-fqtc/biz-airbus-engines-fqtc-mediumSquareAt3X.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.nytimes.com%2F2026%2F12%2F10%2Fbusiness%2Fairbus-320-new-zealand-engines.html\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nNew Zealand aviation safety authorities cited a 2024 flight in which a fire switch probably released by itself, causing an engine shutdown. Airbus said a modification of the switches is underway.",
-      "summary": "New Zealand aviation safety authorities cited a 2024 flight in which a fire switch probably released by itself, causing an engine shutdown. Airbus said a modification of the switches is underway.",
-      "_excerpt": "New Zealand aviation safety authorities cited a 2024 flight in which a fire switch probably released by itself, causing an engine shutdown. Airbus said a modification of the switches is underway.",
-      "date_published": "2026-12-10T13:16:53+00:00",
-      "authors": [
-        {
-          "name": "NYT Business",
-          "url": "https://www.nytimes.com/section/business"
-        }
-      ],
-      "ai_score": 60,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 95,
-      "_theme_score_raw": 38,
       "_kite_sources": 0,
       "_kite_context": "",
       "_composite_podcast": 66,
       "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
+      "_category": "local",
+      "_source_category": "local",
       "_is_bonus": true,
       "_niche": false,
-      "_thin_body": true,
-      "image": "https://static01.nyt.com/images/2026/12/10/multimedia/biz-airbus-engines-fqtc/biz-airbus-engines-fqtc-mediumSquareAt3X.jpg",
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "New York Times"
+      "_cross_theme": {
+        "day": "friday",
+        "label": "Wild Spaces & Outdoor Life",
+        "shown_at": "2026-12-11T03:14:41.389258+00:00"
+      }
     },
     {
       "id": "https://www.ifixit.com/News/121204/philips-wants-this-ultrasound-manual-off-ifixit-were-keeping-it-up",
@@ -914,38 +807,111 @@
       "_is_bonus": false,
       "_niche": false,
       "_thin_body": true,
-      "image": "https://cdn.mos.cms.futurecdn.net/Z4E8rb9FBGQtewSqLKzRQS-1920-80.jpg"
+      "image": "https://cdn.mos.cms.futurecdn.net/Z4E8rb9FBGQtewSqLKzRQS-1920-80.jpg",
+      "_cross_theme": {
+        "day": "friday",
+        "label": "Wild Spaces & Outdoor Life",
+        "shown_at": "2026-12-11T03:14:41.389258+00:00"
+      }
     },
     {
-      "id": "https://www.techradar.com/tech/kodak-says-its-bringing-back-microfilm-100-year-old-tech-returns-to-protect-archives-from-cyber-attacks-and-should-last-500-years",
-      "url": "https://www.techradar.com/tech/kodak-says-its-bringing-back-microfilm-100-year-old-tech-returns-to-protect-archives-from-cyber-attacks-and-should-last-500-years",
-      "title": "[TechRadar] Kodak revives analogue microfilm to protect archives from cyber attacks",
-      "content_html": "<img src=\"https://cdn.mos.cms.futurecdn.net/sDfGSDu82MevxACdnoPruW-1920-80.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.techradar.com%2Ftech%2Fkodak-says-its-bringing-back-microfilm-100-year-old-tech-returns-to-protect-archives-from-cyber-attacks-and-should-last-500-years\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nKodak has announced that it's getting back into microfilm production to help companies and governments with \"cyber attack-proof archiving\".",
-      "summary": "Kodak has announced that it's getting back into microfilm production to help companies and governments with \"cyber attack-proof archiving\".",
-      "_excerpt": "Kodak has announced that it's getting back into microfilm production to help companies and governments with \"cyber attack-proof archiving\".",
-      "date_published": "2026-12-10T12:55:23+00:00",
+      "id": "https://www.nytimes.com/2026/12/10/business/airbus-320-new-zealand-engines.html",
+      "url": "https://www.nytimes.com/2026/12/10/business/airbus-320-new-zealand-engines.html",
+      "title": "[NYT Business] Airbus Jet Switches Could Trigger Engine Shutdowns, Investigators Say",
+      "content_html": "<img src=\"https://static01.nyt.com/images/2026/12/10/multimedia/biz-airbus-engines-fqtc/biz-airbus-engines-fqtc-mediumSquareAt3X.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.nytimes.com%2F2026%2F12%2F10%2Fbusiness%2Fairbus-320-new-zealand-engines.html\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nNew Zealand aviation safety authorities cited a 2024 flight in which a fire switch probably released by itself, causing an engine shutdown. Airbus said a modification of the switches is underway.",
+      "summary": "New Zealand aviation safety authorities cited a 2024 flight in which a fire switch probably released by itself, causing an engine shutdown. Airbus said a modification of the switches is underway.",
+      "_excerpt": "New Zealand aviation safety authorities cited a 2024 flight in which a fire switch probably released by itself, causing an engine shutdown. Airbus said a modification of the switches is underway.",
+      "date_published": "2026-12-10T13:16:53+00:00",
       "authors": [
         {
-          "name": "TechRadar",
-          "url": "https://www.techradar.com"
+          "name": "NYT Business",
+          "url": "https://www.nytimes.com/section/business"
         }
       ],
-      "ai_score": 44,
-      "_quality": 55,
-      "_relevance": 55,
+      "ai_score": 60,
+      "_quality": 0,
+      "_relevance": 0,
       "_local": 0,
-      "_theme_score": 86,
-      "_theme_score_raw": 18,
+      "_theme_score": 94,
+      "_theme_score_raw": 38,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 65,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://static01.nyt.com/images/2026/12/10/multimedia/biz-airbus-engines-fqtc/biz-airbus-engines-fqtc-mediumSquareAt3X.jpg",
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "New York Times"
+    },
+    {
+      "id": "https://www.northernminer.com/news/france-plans-eight-more-nuclear-reactors/1003898848/",
+      "url": "https://www.northernminer.com/news/france-plans-eight-more-nuclear-reactors/1003898848/",
+      "title": "[The Northern Miner] France plans eight more nuclear reactors",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.northernminer.com%2Fnews%2Ffrance-plans-eight-more-nuclear-reactors%2F1003898848%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>France is advancing plans for eight additional nuclear reactors, bringing its proposed building program to 14 units and potentially lifting long-term uranium demand. State-owned power...</p>\n<p>The post <a href=\"https://www.northernminer.com/news/france-plans-eight-more-nuclear-reactors/1003898848/\">France plans eight more nuclear reactors</a> appeared first on <a href=\"https://www.northernminer.com\">The Northern Miner</a>.</p>",
+      "summary": "France is advancing plans for eight additional nuclear reactors, bringing its proposed building program to 14 units and potentially lifting long-term uranium demand. State-owned power... The post France plans eight more nuclear reactors appeared first on The Northern Miner .",
+      "_excerpt": "France is advancing plans for eight additional nuclear reactors, bringing its proposed building program to 14 units and potentially lifting long-term uranium demand. State-owned power... The post France plans eight more nuclear reactors appeared first on The Northern Miner .",
+      "date_published": "2026-12-09T15:21:48+00:00",
+      "authors": [
+        {
+          "name": "The Northern Miner",
+          "url": "https://www.northernminer.com"
+        }
+      ],
+      "ai_score": 65,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 70,
+      "_theme_score_raw": 6,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 65,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false
+    },
+    {
+      "id": "https://www.homebuilding.co.uk/heating/what-is-a-heat-battery",
+      "url": "https://www.homebuilding.co.uk/heating/what-is-a-heat-battery",
+      "title": "[Homebuilding & Renovating] Could a heat battery provide a better way to heat your hot water? Our energy expert weighs up the pros and cons",
+      "content_html": "<img src=\"https://cdn.mos.cms.futurecdn.net/pLb5AgRKpMfaF2hHQZqG5c-1920-80.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.homebuilding.co.uk%2Fheating%2Fwhat-is-a-heat-battery\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nNot to be confused with solar batteries, heat batteries store heat for generating hot water. Energy expert David Hilton explains the technology, how it works and whether it could suit your home",
+      "summary": "Not to be confused with solar batteries, heat batteries store heat for generating hot water. Energy expert David Hilton explains the technology, how it works and whether it could suit your home",
+      "_excerpt": "Not to be confused with solar batteries, heat batteries store heat for generating hot water. Energy expert David Hilton explains the technology, how it works and whether it could suit your home",
+      "date_published": "2026-12-10T07:00:00+00:00",
+      "authors": [
+        {
+          "name": "Homebuilding & Renovating",
+          "url": "https://www.homebuilding.co.uk"
+        }
+      ],
+      "ai_score": 50,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 96,
+      "_theme_score_raw": 42,
       "_kite_sources": 0,
       "_kite_context": "",
       "_composite_podcast": 64,
       "_keyword_matches": 0,
-      "_category": "ai-tech",
-      "_source_category": "ai-tech",
+      "_category": "news",
+      "_source_category": "news",
       "_is_bonus": true,
       "_niche": false,
       "_thin_body": true,
-      "image": "https://cdn.mos.cms.futurecdn.net/sDfGSDu82MevxACdnoPruW-1920-80.jpg"
+      "image": "https://cdn.mos.cms.futurecdn.net/pLb5AgRKpMfaF2hHQZqG5c-1920-80.jpg",
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "Apple News+"
     },
     {
       "id": "https://www.hackster.io/news/taking-passwords-out-of-the-cloud-8f106eda2970",
@@ -965,7 +931,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 93,
+      "_theme_score": 92,
       "_theme_score_raw": 28,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -977,36 +943,6 @@
       "_niche": false,
       "_thin_body": true,
       "image": "https://hackster.imgix.net/uploads/attachments/2036090/_48Zpo1AKHs.blob?auto=compress%2Cformat&w=400&h=300&fit=min"
-    },
-    {
-      "id": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-says-three-tankers-hit-mines-hormuz-fire",
-      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-says-three-tankers-hit-mines-hormuz-fire",
-      "title": "[middleeasteye.net] Iran says three tankers hit mines in or east of Strait of Hormuz",
-      "content_html": "<img src=\"https://kagiproxy.com/img/207R_9vI-ROosmtjPrrEQZDW1pE_cCxB3zY3ISc6CgNC0mfYOgx5-iu7hmNCxjM8e_6Ew6gAVnKNopRSq4cEDyaiNl6g9DHWzc_kpBakx3x6qogb1vu8G9UevSsRMK6x8SiSkC3Bp38hNwfgfbjkiFVDEHtMchqq8DfY3PteOK3YwBB6GWKxPqkb4IhAqP1x8ka7kmcV2xujfv-5LChloWv4lixYO6yzrGOdyFejhs4b698Syfx3hu_Xjr_9VBaGaTMJLngyhgaFwxU7yyOBwdWZd-FJN54YaVOnzL8iUXKaw5i9xzS2-P3JCrrdc_MD62DbnR8At4AwrPbbHZa6J8xZMpcxaJzUGNwGlUPf\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.middleeasteye.net%2Flive-blog%2Flive-blog-update%2Firan-says-three-tankers-hit-mines-hormuz-fire\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nIran’s Revolutionary Guard and navy said Saturday that three oil tankers caught fire after hitting naval mines in or east of the Strait of Hormuz. The Guard said two vessels, including a supertanker, caught fire in the southern strait, while Iran’s regular navy separately reported a third tanker disabled in a prohibited area to the east. The claims have not been independently verified. Iran did not identify the ships or their flags, and the reports gave no casualty details.\n\nTehran says the vessels were using unauthorized routes with their tracking systems switched off and warns shipping companies to coordinate passage with Iranian authorities. The United States says it has cleared the main shipping lanes of mines while imposing a naval blockade on Iranian ports and supporting tankers transiting the waterway.\n\nFires and explosions at sea have been reported repeatedly in recent weeks. The UK Maritime Trade Operations monitoring agency had not reported the alleged mine blasts, though it recorded five incidents in the strait that week. Qatar and Pakistan are mediating diplomatic efforts between Washington and Tehran.",
-      "summary": "Iran’s Revolutionary Guard and navy said Saturday that three oil tankers caught fire after hitting naval mines in or east of the Strait of Hormuz. The Guard said two vessels, including a supertanker, caught fire in the southern strait, while Iran’s regular navy separately reported a third tanker",
-      "_excerpt": "Iran’s Revolutionary Guard and navy said Saturday that three oil tankers caught fire after hitting naval mines in or east of the Strait of Hormuz. The Guard said two vessels, including a supertanker, caught fire in the southern strait, while Iran’s regular navy separately reported a third tanker disabled in a prohibited area to the east (middleeasteye.net, adaderana.lk, irna.ir). The claims have not been independently verified. Iran did not identify the ships or their flags, and the reports gave no casualty details (rudaw.net, fakti.bg). Tehran says the vessels were using unauthorized routes with their tracking systems switched off and warns shipping companies to coordinate passage with Iranian authorities. The United States says it has cleared the main shipping lanes of mines while imposing a naval blockade on Iranian ports and supporting tankers transiting the waterway (gulfnews.com, aaj.tv, rudaw.net). Fires and explosions at sea have been reported repeatedly in recent weeks. The UK Maritime Trade Operations monitoring agency had not reported the alleged mine blasts, though it recorded five incidents in the strait that week (rudaw.net). Qatar and Pakistan are mediating diplomatic efforts between Washington and Tehran (rudaw.net). Traffic decline: The National, citing the UK Maritime Trade Operations agency, reported shipping traffic through Hormuz remained 65% below pre-war levels (thenationalnews.com). Blockade measures: U.S. Central Command said it had redirected nearly 150 commercial vessels and disabled five merchant ships that refused blockade orders; Washington said the restrictions had blocked more than $30 billion in Iranian crude exports (rudaw.net). Route dispute: Iran wants ships to use a route along its coast, while the United States presses for a southern passage along Oman’s coast (ad.nl). Prior report: The connection, if any, between the Nov. 12 unidentified-projectile incident and Iran’s mine claims has not been established (fakti.bg).",
-      "date_published": "2026-11-14T07:07:28+00:00",
-      "authors": [
-        {
-          "name": "middleeasteye.net",
-          "url": "https://www.middleeasteye.net"
-        }
-      ],
-      "ai_score": 28,
-      "_quality": 55,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 72,
-      "_theme_score_raw": 6,
-      "_kite_sources": 28,
-      "_kite_context": "Where: Strait of Hormuz\nQuote: \"There is no doubt that any oil tanker violating the rules by transiting the prohibited zone east of the Strait of Hormuz will burst into flames upon striking naval mines\" (Iranian Army Navy statement, IRNA)\nTimeline: 28 February 2026: U.S. and Israeli strikes on Iran began the war (nrk.no)\nTimeline: 12 November 2026: The UK Maritime Trade Operations agency classified an unidentified projectile strike on a tanker as an attack (fakti.bg)\nTimeline: 13 November 2026: Iran’s Revolutionary Guard released footage of an alleged mine strike on a gas carrier (gulfnews.com)\nTimeline: 14 November 2026: Iranian naval statements reported a total of three tanker fires (adaderana.lk)",
-      "_composite_podcast": 63,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://kagiproxy.com/img/207R_9vI-ROosmtjPrrEQZDW1pE_cCxB3zY3ISc6CgNC0mfYOgx5-iu7hmNCxjM8e_6Ew6gAVnKNopRSq4cEDyaiNl6g9DHWzc_kpBakx3x6qogb1vu8G9UevSsRMK6x8SiSkC3Bp38hNwfgfbjkiFVDEHtMchqq8DfY3PteOK3YwBB6GWKxPqkb4IhAqP1x8ka7kmcV2xujfv-5LChloWv4lixYO6yzrGOdyFejhs4b698Syfx3hu_Xjr_9VBaGaTMJLngyhgaFwxU7yyOBwdWZd-FJN54YaVOnzL8iUXKaw5i9xzS2-P3JCrrdc_MD62DbnR8At4AwrPbbHZa6J8xZMpcxaJzUGNwGlUPf"
     },
     {
       "id": "https://www.tomshardware.com/tech-industry/artificial-intelligence/car-owner-uses-claude-to-diagnose-car-problem-from-2-minute-audio-recording-ai-identifies-odd-throbbing-sound-qualified-mechanic-confirms-claudes-spectrogram-analysis-diagnosis",
@@ -1026,7 +962,7 @@
       "_quality": 62,
       "_relevance": 72,
       "_local": 0,
-      "_theme_score": 97,
+      "_theme_score": 96,
       "_theme_score_raw": 42,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -1038,6 +974,36 @@
       "_niche": false,
       "_thin_body": true,
       "image": "https://cdn.mos.cms.futurecdn.net/A82PGoHMrF6q929mZe4eg6-1920-80.png"
+    },
+    {
+      "id": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-says-three-tankers-hit-mines-hormuz-fire",
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-says-three-tankers-hit-mines-hormuz-fire",
+      "title": "[middleeasteye.net] Iran says three tankers hit mines in or east of Strait of Hormuz",
+      "content_html": "<img src=\"https://kagiproxy.com/img/207R_9vI-ROosmtjPrrEQZDW1pE_cCxB3zY3ISc6CgNC0mfYOgx5-iu7hmNCxjM8e_6Ew6gAVnKNopRSq4cEDyaiNl6g9DHWzc_kpBakx3x6qogb1vu8G9UevSsRMK6x8SiSkC3Bp38hNwfgfbjkiFVDEHtMchqq8DfY3PteOK3YwBB6GWKxPqkb4IhAqP1x8ka7kmcV2xujfv-5LChloWv4lixYO6yzrGOdyFejhs4b698Syfx3hu_Xjr_9VBaGaTMJLngyhgaFwxU7yyOBwdWZd-FJN54YaVOnzL8iUXKaw5i9xzS2-P3JCrrdc_MD62DbnR8At4AwrPbbHZa6J8xZMpcxaJzUGNwGlUPf\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.middleeasteye.net%2Flive-blog%2Flive-blog-update%2Firan-says-three-tankers-hit-mines-hormuz-fire\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nIran’s Revolutionary Guard and navy said Saturday that three oil tankers caught fire after hitting naval mines in or east of the Strait of Hormuz. The Guard said two vessels, including a supertanker, caught fire in the southern strait, while Iran’s regular navy separately reported a third tanker disabled in a prohibited area to the east. The claims have not been independently verified. Iran did not identify the ships or their flags, and the reports gave no casualty details.\n\nTehran says the vessels were using unauthorized routes with their tracking systems switched off and warns shipping companies to coordinate passage with Iranian authorities. The United States says it has cleared the main shipping lanes of mines while imposing a naval blockade on Iranian ports and supporting tankers transiting the waterway.\n\nFires and explosions at sea have been reported repeatedly in recent weeks. The UK Maritime Trade Operations monitoring agency had not reported the alleged mine blasts, though it recorded five incidents in the strait that week. Qatar and Pakistan are mediating diplomatic efforts between Washington and Tehran.",
+      "summary": "Iran’s Revolutionary Guard and navy said Saturday that three oil tankers caught fire after hitting naval mines in or east of the Strait of Hormuz. The Guard said two vessels, including a supertanker, caught fire in the southern strait, while Iran’s regular navy separately reported a third tanker",
+      "_excerpt": "Iran’s Revolutionary Guard and navy said Saturday that three oil tankers caught fire after hitting naval mines in or east of the Strait of Hormuz. The Guard said two vessels, including a supertanker, caught fire in the southern strait, while Iran’s regular navy separately reported a third tanker disabled in a prohibited area to the east (middleeasteye.net, adaderana.lk, irna.ir). The claims have not been independently verified. Iran did not identify the ships or their flags, and the reports gave no casualty details (rudaw.net, fakti.bg). Tehran says the vessels were using unauthorized routes with their tracking systems switched off and warns shipping companies to coordinate passage with Iranian authorities. The United States says it has cleared the main shipping lanes of mines while imposing a naval blockade on Iranian ports and supporting tankers transiting the waterway (gulfnews.com, aaj.tv, rudaw.net). Fires and explosions at sea have been reported repeatedly in recent weeks. The UK Maritime Trade Operations monitoring agency had not reported the alleged mine blasts, though it recorded five incidents in the strait that week (rudaw.net). Qatar and Pakistan are mediating diplomatic efforts between Washington and Tehran (rudaw.net). Traffic decline: The National, citing the UK Maritime Trade Operations agency, reported shipping traffic through Hormuz remained 65% below pre-war levels (thenationalnews.com). Blockade measures: U.S. Central Command said it had redirected nearly 150 commercial vessels and disabled five merchant ships that refused blockade orders; Washington said the restrictions had blocked more than $30 billion in Iranian crude exports (rudaw.net). Route dispute: Iran wants ships to use a route along its coast, while the United States presses for a southern passage along Oman’s coast (ad.nl). Prior report: The connection, if any, between the Nov. 12 unidentified-projectile incident and Iran’s mine claims has not been established (fakti.bg).",
+      "date_published": "2026-11-14T07:07:28+00:00",
+      "authors": [
+        {
+          "name": "middleeasteye.net",
+          "url": "https://www.middleeasteye.net"
+        }
+      ],
+      "ai_score": 28,
+      "_quality": 55,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 70,
+      "_theme_score_raw": 6,
+      "_kite_sources": 28,
+      "_kite_context": "Where: Strait of Hormuz\nQuote: \"There is no doubt that any oil tanker violating the rules by transiting the prohibited zone east of the Strait of Hormuz will burst into flames upon striking naval mines\" (Iranian Army Navy statement, IRNA)\nTimeline: 28 February 2026: U.S. and Israeli strikes on Iran began the war (nrk.no)\nTimeline: 12 November 2026: The UK Maritime Trade Operations agency classified an unidentified projectile strike on a tanker as an attack (fakti.bg)\nTimeline: 13 November 2026: Iran’s Revolutionary Guard released footage of an alleged mine strike on a gas carrier (gulfnews.com)\nTimeline: 14 November 2026: Iranian naval statements reported a total of three tanker fires (adaderana.lk)",
+      "_composite_podcast": 61,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://kagiproxy.com/img/207R_9vI-ROosmtjPrrEQZDW1pE_cCxB3zY3ISc6CgNC0mfYOgx5-iu7hmNCxjM8e_6Ew6gAVnKNopRSq4cEDyaiNl6g9DHWzc_kpBakx3x6qogb1vu8G9UevSsRMK6x8SiSkC3Bp38hNwfgfbjkiFVDEHtMchqq8DfY3PteOK3YwBB6GWKxPqkb4IhAqP1x8ka7kmcV2xujfv-5LChloWv4lixYO6yzrGOdyFejhs4b698Syfx3hu_Xjr_9VBaGaTMJLngyhgaFwxU7yyOBwdWZd-FJN54YaVOnzL8iUXKaw5i9xzS2-P3JCrrdc_MD62DbnR8At4AwrPbbHZa6J8xZMpcxaJzUGNwGlUPf"
     },
     {
       "id": "https://www.mycariboonow.com/317824/news/business/economy/quesnel-hosts-first-community-transition-meeting-since-qrp-curtailment/",
@@ -1057,20 +1023,56 @@
       "_quality": 65,
       "_relevance": 75,
       "_local": 100,
-      "_theme_score": 55,
+      "_theme_score": 53,
       "_theme_score_raw": 4,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 62,
+      "_composite_podcast": 61,
       "_keyword_matches": 0,
       "_category": "local",
       "_source_category": "local",
       "_is_bonus": true,
       "_niche": false,
       "_cross_theme": {
-        "day": "thursday",
-        "label": "Indigenous Lands & Innovation",
-        "shown_at": "2026-12-10T00:47:38.740785+00:00"
+        "day": "friday",
+        "label": "Wild Spaces & Outdoor Life",
+        "shown_at": "2026-12-11T03:14:41.389258+00:00"
+      }
+    },
+    {
+      "id": "https://www.techradar.com/pro/could-wood-replace-metal-in-future-spacecraft-swiss-firm-is-sending-four-wooden-samples-to-the-iss-to-find-out",
+      "url": "https://www.techradar.com/pro/could-wood-replace-metal-in-future-spacecraft-swiss-firm-is-sending-four-wooden-samples-to-the-iss-to-find-out",
+      "title": "[TechRadar] Could wood replace metal in future spacecraft? Swiss firm is sending four wooden samples to the ISS to find out",
+      "content_html": "<img src=\"https://cdn.mos.cms.futurecdn.net/88RKkWhNKYNtB8uLhXN5mU-1920-80.png\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.techradar.com%2Fpro%2Fcould-wood-replace-metal-in-future-spacecraft-swiss-firm-is-sending-four-wooden-samples-to-the-iss-to-find-out\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nSwiss researchers are testing four densified wood samples outside the ISS to determine whether timber could replace aluminum in future spacecraft.",
+      "summary": "Swiss researchers are testing four densified wood samples outside the ISS to determine whether timber could replace aluminum in future spacecraft.",
+      "_excerpt": "Swiss researchers are testing four densified wood samples outside the ISS to determine whether timber could replace aluminum in future spacecraft.",
+      "date_published": "2026-12-07T00:05:00+00:00",
+      "authors": [
+        {
+          "name": "TechRadar",
+          "url": "https://www.techradar.com"
+        }
+      ],
+      "ai_score": 50,
+      "_quality": 70,
+      "_relevance": 60,
+      "_local": 0,
+      "_theme_score": 86,
+      "_theme_score_raw": 22,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 60,
+      "_keyword_matches": 0,
+      "_category": "science",
+      "_source_category": "science",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://cdn.mos.cms.futurecdn.net/88RKkWhNKYNtB8uLhXN5mU-1920-80.png",
+      "_cross_theme": {
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-07T06:07:35.975078+00:00"
       }
     },
     {
@@ -1091,17 +1093,52 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 94,
+      "_theme_score": 93,
       "_theme_score_raw": 35,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 61,
+      "_composite_podcast": 60,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
       "_is_bonus": true,
       "_niche": false,
       "_thin_body": true
+    },
+    {
+      "id": "https://www.nytimes.com/2026/12/10/technology/nvidia-ceo-jensen-huang-hearing.html",
+      "url": "https://www.nytimes.com/2026/12/10/technology/nvidia-ceo-jensen-huang-hearing.html",
+      "title": "[NYT Top Stories] Jensen Huang Pledges to Remake Nvidia’s Chip Business to Prevent Smuggling",
+      "content_html": "<img src=\"https://static01.nyt.com/images/2026/12/10/multimedia/10biz-huang-hearing-bhkp/10biz-huang-hearing-bhkp-mediumSquareAt3X.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.nytimes.com%2F2026%2F12%2F10%2Ftechnology%2Fnvidia-ceo-jensen-huang-hearing.html\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nThe embattled Nvidia chief executive outlined new security measures in a statement released before he faced a House panel. He is expected to discuss classified matters behind closed doors.",
+      "summary": "The embattled Nvidia chief executive outlined new security measures in a statement released before he faced a House panel. He is expected to discuss classified matters behind closed doors.",
+      "_excerpt": "The embattled Nvidia chief executive outlined new security measures in a statement released before he faced a House panel. He is expected to discuss classified matters behind closed doors.",
+      "date_published": "2026-12-10T23:03:46+00:00",
+      "authors": [
+        {
+          "name": "NYT Top Stories",
+          "url": "https://nytimes.com"
+        }
+      ],
+      "ai_score": 60,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 86,
+      "_theme_score_raw": 22,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 60,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://static01.nyt.com/images/2026/12/10/multimedia/10biz-huang-hearing-bhkp/10biz-huang-hearing-bhkp-mediumSquareAt3X.jpg",
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "New York Times"
     },
     {
       "id": "https://www.tomshardware.com/tech-industry/data-centers/docusign-forced-to-move-300-tb-of-data-to-the-cloud-due-to-hardware-shortages-contracting-data-moved-to-azure-as-server-demand-squeezes-enterprise",
@@ -1121,11 +1158,11 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 87,
+      "_theme_score": 86,
       "_theme_score_raw": 22,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 61,
+      "_composite_podcast": 60,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -1133,77 +1170,6 @@
       "_niche": false,
       "_thin_body": true,
       "image": "https://cdn.mos.cms.futurecdn.net/TabeQFKAbPRWYUeFy9vyhD-1920-80.jpg"
-    },
-    {
-      "id": "https://www.wired.com/story/an-ex-anthropic-researcher-wants-to-fix-ais-broken-safety-testing/",
-      "url": "https://www.wired.com/story/an-ex-anthropic-researcher-wants-to-fix-ais-broken-safety-testing/",
-      "title": "[WIRED] An Ex-Anthropic Researcher Wants to Fix AI’s Broken Safety Testing",
-      "content_html": "<img src=\"https://media.wired.com/photos/6b1742fd2656b6b1127a702a/master/pass/Ex-Anthropic-Safety-Researcher-AI-Startup-Business.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.wired.com%2Fstory%2Fan-ex-anthropic-researcher-wants-to-fix-ais-broken-safety-testing%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nDenis Shilov thinks frontier labs are engaging in “safety theater” rather than proper security testing. So he built an alternative.",
-      "summary": "Denis Shilov thinks frontier labs are engaging in “safety theater” rather than proper security testing. So he built an alternative.",
-      "_excerpt": "Denis Shilov thinks frontier labs are engaging in “safety theater” rather than proper security testing. So he built an alternative.",
-      "date_published": "2026-12-08T08:53:06+00:00",
-      "authors": [
-        {
-          "name": "WIRED",
-          "url": "https://www.wired.com"
-        }
-      ],
-      "ai_score": 65,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 86,
-      "_theme_score_raw": 18,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 61,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://media.wired.com/photos/6b1742fd2656b6b1127a702a/master/pass/Ex-Anthropic-Safety-Researcher-AI-Startup-Business.jpg",
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "Apple News+"
-    },
-    {
-      "id": "https://www.techradar.com/pro/could-wood-replace-metal-in-future-spacecraft-swiss-firm-is-sending-four-wooden-samples-to-the-iss-to-find-out",
-      "url": "https://www.techradar.com/pro/could-wood-replace-metal-in-future-spacecraft-swiss-firm-is-sending-four-wooden-samples-to-the-iss-to-find-out",
-      "title": "[TechRadar] Could wood replace metal in future spacecraft? Swiss firm is sending four wooden samples to the ISS to find out",
-      "content_html": "<img src=\"https://cdn.mos.cms.futurecdn.net/88RKkWhNKYNtB8uLhXN5mU-1920-80.png\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.techradar.com%2Fpro%2Fcould-wood-replace-metal-in-future-spacecraft-swiss-firm-is-sending-four-wooden-samples-to-the-iss-to-find-out\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nSwiss researchers are testing four densified wood samples outside the ISS to determine whether timber could replace aluminum in future spacecraft.",
-      "summary": "Swiss researchers are testing four densified wood samples outside the ISS to determine whether timber could replace aluminum in future spacecraft.",
-      "_excerpt": "Swiss researchers are testing four densified wood samples outside the ISS to determine whether timber could replace aluminum in future spacecraft.",
-      "date_published": "2026-12-07T00:05:00+00:00",
-      "authors": [
-        {
-          "name": "TechRadar",
-          "url": "https://www.techradar.com"
-        }
-      ],
-      "ai_score": 50,
-      "_quality": 70,
-      "_relevance": 60,
-      "_local": 0,
-      "_theme_score": 87,
-      "_theme_score_raw": 22,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 60,
-      "_keyword_matches": 0,
-      "_category": "science",
-      "_source_category": "science",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://cdn.mos.cms.futurecdn.net/88RKkWhNKYNtB8uLhXN5mU-1920-80.png",
-      "_cross_theme": {
-        "day": "monday",
-        "label": "Arts, Culture & Digital Storytelling",
-        "shown_at": "2026-12-07T06:07:35.975078+00:00"
-      }
     },
     {
       "id": "https://macleans.ca/society/technology/the-ai-crash-is-inevitable-thats-a-good-thing/",
@@ -1223,7 +1189,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 85,
+      "_theme_score": 84,
       "_theme_score_raw": 14,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -1235,6 +1201,41 @@
       "_niche": false,
       "_thin_body": true,
       "image": "https://macleans.mblycdn.com/uploads/mac/2026/12/Mac_iStock-8.jpg",
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "Apple News+"
+    },
+    {
+      "id": "https://www.wired.com/story/an-ex-anthropic-researcher-wants-to-fix-ais-broken-safety-testing/",
+      "url": "https://www.wired.com/story/an-ex-anthropic-researcher-wants-to-fix-ais-broken-safety-testing/",
+      "title": "[WIRED] An Ex-Anthropic Researcher Wants to Fix AI’s Broken Safety Testing",
+      "content_html": "<img src=\"https://media.wired.com/photos/6b1742fd2656b6b1127a702a/master/pass/Ex-Anthropic-Safety-Researcher-AI-Startup-Business.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.wired.com%2Fstory%2Fan-ex-anthropic-researcher-wants-to-fix-ais-broken-safety-testing%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nDenis Shilov thinks frontier labs are engaging in “safety theater” rather than proper security testing. So he built an alternative.",
+      "summary": "Denis Shilov thinks frontier labs are engaging in “safety theater” rather than proper security testing. So he built an alternative.",
+      "_excerpt": "Denis Shilov thinks frontier labs are engaging in “safety theater” rather than proper security testing. So he built an alternative.",
+      "date_published": "2026-12-08T08:53:06+00:00",
+      "authors": [
+        {
+          "name": "WIRED",
+          "url": "https://www.wired.com"
+        }
+      ],
+      "ai_score": 65,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 85,
+      "_theme_score_raw": 18,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 60,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://media.wired.com/photos/6b1742fd2656b6b1127a702a/master/pass/Ex-Anthropic-Safety-Researcher-AI-Startup-Business.jpg",
       "tags": [
         "subscriber-access"
       ],
@@ -1258,142 +1259,23 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 85,
+      "_theme_score": 84,
       "_theme_score_raw": 14,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 60,
+      "_composite_podcast": 59,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
       "_is_bonus": true,
       "_niche": false,
       "_thin_body": true,
-      "image": "https://cdn.mos.cms.futurecdn.net/gwVV6Z8GhPpK3jA669Q6wd-1920-80.jpg"
-    },
-    {
-      "id": "https://www.nytimes.com/2026/12/10/technology/nvidia-ceo-jensen-huang-hearing.html",
-      "url": "https://www.nytimes.com/2026/12/10/technology/nvidia-ceo-jensen-huang-hearing.html",
-      "title": "[NYT Top Stories] Jensen Huang Pledges to Remake Nvidia’s Chip Business to Prevent Smuggling",
-      "content_html": "<img src=\"https://static01.nyt.com/images/2026/12/10/multimedia/10biz-huang-hearing-bhkp/10biz-huang-hearing-bhkp-mediumSquareAt3X.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.nytimes.com%2F2026%2F12%2F10%2Ftechnology%2Fnvidia-ceo-jensen-huang-hearing.html\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nThe embattled Nvidia chief executive outlined new security measures in a statement released before he faced a House panel. He is expected to discuss classified matters behind closed doors.",
-      "summary": "The embattled Nvidia chief executive outlined new security measures in a statement released before he faced a House panel. He is expected to discuss classified matters behind closed doors.",
-      "_excerpt": "The embattled Nvidia chief executive outlined new security measures in a statement released before he faced a House panel. He is expected to discuss classified matters behind closed doors.",
-      "date_published": "2026-12-10T23:03:46+00:00",
-      "authors": [
-        {
-          "name": "NYT Top Stories",
-          "url": "https://nytimes.com"
-        }
-      ],
-      "ai_score": 60,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 87,
-      "_theme_score_raw": 22,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 60,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://static01.nyt.com/images/2026/12/10/multimedia/10biz-huang-hearing-bhkp/10biz-huang-hearing-bhkp-mediumSquareAt3X.jpg",
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "New York Times"
-    },
-    {
-      "id": "https://www.westernagreporter.com/articles/tight-supply-reshapes-beef-industry-outlook/",
-      "url": "https://www.westernagreporter.com/articles/tight-supply-reshapes-beef-industry-outlook/",
-      "title": "[westernagreporter.com] U.S. cattle shortage delays herd recovery and pushes weights higher",
-      "content_html": "<img src=\"https://kagiproxy.com/img/YMBf7lS3EX3UaybXO1N7poUSdtS5NQR2jbpV7Kud4kPf9c1z0bACozSZmPFbWCG1b9xI67leFXgyOg5zsd3KxLOG_mncnSl3gc_K325BWaoLG6zvhi7cdL9DIrvevDjLSw85kj8pPaDl9JRCRZnoZVLFXlaBHuijDgaVPCMnBzDmpNXzfFSUeF39cU_ao76rtv4hKbf9xs0xfD5Le-3cdg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.westernagreporter.com%2Farticles%2Ftight-supply-reshapes-beef-industry-outlook%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nThe U.S. cattle herd remains at its lowest level since 1951, and producers have not retained enough heifers to begin a substantial rebuild, keeping beef supplies tight and cattle prices high. Oklahoma State University agricultural economist Derrell Peel cited drought and market uncertainty as factors slowing expansion; CoBank says strong calf prices are also discouraging heifer retention. Recovery would take years after producers begin keeping more replacement females.\n\nThe shortage is also pushing producers to get more beef from each animal: average steer carcass weight reached 1,000 pounds in November, while the number of cattle arriving at slaughterhouses dead or unable to stand rose in 2024 and 2025. USDA condemnation records do not establish that heavier weights caused the increase, and an Iowa State University expert cited other possible factors, including weather, nutrition and genetics. Imports and heavier carcasses are helping meet demand, but neither increases the breeding herd.",
-      "summary": "The U.S. cattle herd remains at its lowest level since 1951, and producers have not retained enough heifers to begin a substantial rebuild, keeping beef supplies tight and cattle prices high. Oklahoma State University agricultural economist Derrell Peel cited drought and market uncertainty as",
-      "_excerpt": "The U.S. cattle herd remains at its lowest level since 1951, and producers have not retained enough heifers to begin a substantial rebuild, keeping beef supplies tight and cattle prices high (westernagreporter.com, rfdtv.com). Oklahoma State University agricultural economist Derrell Peel cited drought and market uncertainty as factors slowing expansion; CoBank says strong calf prices are also discouraging heifer retention (westernagreporter.com, rfdtv.com). Recovery would take years after producers begin keeping more replacement females (westernagreporter.com). The shortage is also pushing producers to get more beef from each animal: average steer carcass weight reached 1,000 pounds in November, while the number of cattle arriving at slaughterhouses dead or unable to stand rose in 2024 and 2025 (investigatemidwest.org). USDA condemnation records do not establish that heavier weights caused the increase, and an Iowa State University expert cited other possible factors, including weather, nutrition and genetics (investigatemidwest.org). Imports and heavier carcasses are helping meet demand, but neither increases the breeding herd (rfdtv.com). Herd rebuilding: Replacement heifer inventories rose just 0.9% by Jan. 1, 2026, and female slaughter remains above the roughly 47% threshold historically associated with expansion (westernagreporter.com). Import reliance: USDA expects U.S. beef imports to reach 6.4 billion pounds in 2026, about 20% of supply, with lean-beef imports supporting ground-beef production (rfdtv.com, westernagreporter.com). Fewer transactions: Fed-cattle slaughter fell about 7.8% through the first three quarters of 2026, while deliveries from South Dakota and three neighboring states to large packers dropped 9.5% year over year (thefencepost.com). Weight incentives: Most meatpacking plants have raised their carcass-weight discount threshold from 1,000 to 1,100 pounds, though older plants may need costly adjustments to handle oversized carcasses",
-      "date_published": "2026-12-10T05:45:13+00:00",
-      "authors": [
-        {
-          "name": "westernagreporter.com",
-          "url": "https://www.westernagreporter.com"
-        }
-      ],
-      "ai_score": 64,
-      "_quality": 68,
-      "_relevance": 78,
-      "_local": 20,
-      "_theme_score": 72,
-      "_theme_score_raw": 6,
-      "_kite_sources": 5,
-      "_kite_context": "Perspective: Derrell Peel, an Oklahoma State University agricultural economist, said retaining replacement heifers would further tighten feeder-cattle supplies in the short term, potentially prolonging elevated prices as producers balance current returns against (Western Ag Reporter)\nPerspective: CoBank says strong calf prices, high input costs and poor pasture conditions make selling heifers for immediate cash more attractive than retaining them, delaying additions to the breeding herd. (RFD-TV)\nTimeline: November 2025: Animal scientists and industry leaders discussed limits to cattle growth in Texas (investigatemidwest.org)\nTimeline: January 2026: Replacement heifer inventories stood just 0.9% above the prior year (westernagreporter.com)\nTimeline: December 2026: Peel said cattle-market fundamentals remained tight after midyear volatility (westernagreporter.com)\nBackground: U.S. cattle numbers and ranch counts have declined since peaking in the 1970s, while carcass weights have risen; the weight trend accelerated in 2024 as more packers sought heavier cattle (investigatemidwest.org). The 2025 calf crop marked the eighth",
-      "_composite_podcast": 59,
-      "_keyword_matches": 0,
-      "_category": "homestead",
-      "_source_category": "homestead",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://kagiproxy.com/img/YMBf7lS3EX3UaybXO1N7poUSdtS5NQR2jbpV7Kud4kPf9c1z0bACozSZmPFbWCG1b9xI67leFXgyOg5zsd3KxLOG_mncnSl3gc_K325BWaoLG6zvhi7cdL9DIrvevDjLSw85kj8pPaDl9JRCRZnoZVLFXlaBHuijDgaVPCMnBzDmpNXzfFSUeF39cU_ao76rtv4hKbf9xs0xfD5Le-3cdg"
-    },
-    {
-      "id": "https://www.cbc.ca/news/canada/british-columbia/atmospheric-river-bc-environment-canada-9.7454517",
-      "url": "https://www.cbc.ca/news/canada/british-columbia/atmospheric-river-bc-environment-canada-9.7454517",
-      "title": "[cbc.ca] Atmospheric river prompts B.C. flood watch, avalanche danger and wind alerts",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.cbc.ca%2Fnews%2Fcanada%2Fbritish-columbia%2Fatmospheric-river-bc-environment-canada-9.7454517\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nA second atmospheric river this week brought heavy rain to British Columbia’s coast on Wednesday, prompting the B.C. River Forecast Centre to upgrade advisories to a flood watch for parts of Vancouver Island, the Sunshine Coast, the North Shore–Sea-to-Sky region, the northern Fraser Valley and the Lillooet River area. Rivers are expected to rise significantly Wednesday and Thursday, with the centre forecasting high flows and localized flooding.\n\nThe centre said November storms had saturated soils, while rain falling on snow could increase runoff and cause rivers to rise faster. Avalanche Canada warned people to stay out of alpine terrain in areas with high avalanche danger, including mountains near Squamish, Whistler, Pemberton, Kitimat and Terrace; danger on the south coast was rated considerable and expected to increase Thursday.",
-      "summary": "A second atmospheric river this week brought heavy rain to British Columbia’s coast on Wednesday, prompting the B.C. River Forecast Centre to upgrade advisories to a flood watch for parts of Vancouver Island, the Sunshine Coast, the North Shore–Sea-to-Sky region, the northern Fraser Valley and the",
-      "_excerpt": "A second atmospheric river this week brought heavy rain to British Columbia’s coast on Wednesday, prompting the B.C. River Forecast Centre to upgrade advisories to a flood watch for parts of Vancouver Island, the Sunshine Coast, the North Shore–Sea-to-Sky region, the northern Fraser Valley and the Lillooet River area. Rivers are expected to rise significantly Wednesday and Thursday, with the centre forecasting high flows and localized flooding (cbc.ca, cheknews.ca, globalnews.ca). The centre said November storms had saturated soils, while rain falling on snow could increase runoff and cause rivers to rise faster. Avalanche Canada warned people to stay out of alpine terrain in areas with high avalanche danger, including mountains near Squamish, Whistler, Pemberton, Kitimat and Terrace; danger on the south coast was rated considerable and expected to increase Thursday (cbc.ca, globalnews.ca). Rainfall totals: Forecasters expected 100 to 160 millimetres or more on parts of Vancouver Island, up to 90 millimetres north of the Fraser River in Metro Vancouver and up to 70 millimetres around Kitimat (cheknews.ca, cbc.ca). Interior winds: Environment Canada forecast southerly gusts of 70 to 80 km/h in the Fraser Canyon and central Interior, warning of possible localized power outages and advising drivers of high-profile vehicles to use caution (cfjctoday.com, 100milefreepress.net). Flood precautions: Officials advised residents to keep away from fast-flowing rivers and unstable banks and not to drive across flooded roads, bridges or river crossings (cheknews.ca, cbc.ca).",
-      "date_published": "2026-12-09T19:20:42+00:00",
-      "authors": [
-        {
-          "name": "cbc.ca",
-          "url": "https://www.cbc.ca"
-        }
-      ],
-      "ai_score": 50,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 64,
-      "_theme_score_raw": 5,
-      "_kite_sources": 7,
-      "_kite_context": "Timeline: 9 December 2026: Environment Canada issued rainfall warnings for much of Vancouver Island (cheknews.ca)\nTimeline: 9 December 2026: The River Forecast Centre issued a high-streamflow advisory at 12:30 p.m. (cheknews.ca)\nTimeline: 9 December 2026: The centre upgraded several areas to a flood watch at 5:15 p.m. (cheknews.ca)",
-      "_composite_podcast": 59,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false
-    },
-    {
-      "id": "https://techcrunch.com/2026/12/10/fbi-data-breach-exposed-personal-information-of-100000-people-lawmaker-says/",
-      "url": "https://techcrunch.com/2026/12/10/fbi-data-breach-exposed-personal-information-of-100000-people-lawmaker-says/",
-      "title": "[TechCrunch] FBI data breach exposed personal information of 100,000 people, lawmaker says",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Ftechcrunch.com%2F2026%2F12%2F10%2Ffbi-data-breach-exposed-personal-information-of-100000-people-lawmaker-says%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nRep. Jamie Raskin accused the FBI director of attempting to cover up a second data breach at the FBI this year.",
-      "summary": "Rep. Jamie Raskin accused the FBI director of attempting to cover up a second data breach at the FBI this year.",
-      "_excerpt": "Rep. Jamie Raskin accused the FBI director of attempting to cover up a second data breach at the FBI this year.",
-      "date_published": "2026-12-10T21:09:39+00:00",
-      "authors": [
-        {
-          "name": "TechCrunch",
-          "url": "https://techcrunch.com"
-        }
-      ],
-      "ai_score": 56,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 84,
-      "_theme_score_raw": 12,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 59,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true
+      "image": "https://cdn.mos.cms.futurecdn.net/gwVV6Z8GhPpK3jA669Q6wd-1920-80.jpg",
+      "_cross_theme": {
+        "day": "friday",
+        "label": "Wild Spaces & Outdoor Life",
+        "shown_at": "2026-12-11T03:14:41.389258+00:00"
+      }
     },
     {
       "id": "https://www.hackster.io/news/giving-claude-a-robotic-arm-f7e240fa9de3",
@@ -1413,11 +1295,11 @@
       "_quality": 50,
       "_relevance": 55,
       "_local": 0,
-      "_theme_score": 87,
+      "_theme_score": 86,
       "_theme_score_raw": 22,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 59,
+      "_composite_podcast": 58,
       "_keyword_matches": 0,
       "_category": "ai-tech",
       "_source_category": "ai-tech",
@@ -1425,6 +1307,102 @@
       "_niche": false,
       "_thin_body": true,
       "image": "https://hackster.imgix.net/uploads/attachments/2035687/_evMXeacrAw.blob?auto=compress%2Cformat&w=400&h=300&fit=min"
+    },
+    {
+      "id": "https://www.westernagreporter.com/articles/tight-supply-reshapes-beef-industry-outlook/",
+      "url": "https://www.westernagreporter.com/articles/tight-supply-reshapes-beef-industry-outlook/",
+      "title": "[westernagreporter.com] U.S. cattle shortage delays herd recovery and pushes weights higher",
+      "content_html": "<img src=\"https://kagiproxy.com/img/YMBf7lS3EX3UaybXO1N7poUSdtS5NQR2jbpV7Kud4kPf9c1z0bACozSZmPFbWCG1b9xI67leFXgyOg5zsd3KxLOG_mncnSl3gc_K325BWaoLG6zvhi7cdL9DIrvevDjLSw85kj8pPaDl9JRCRZnoZVLFXlaBHuijDgaVPCMnBzDmpNXzfFSUeF39cU_ao76rtv4hKbf9xs0xfD5Le-3cdg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.westernagreporter.com%2Farticles%2Ftight-supply-reshapes-beef-industry-outlook%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nThe U.S. cattle herd remains at its lowest level since 1951, and producers have not retained enough heifers to begin a substantial rebuild, keeping beef supplies tight and cattle prices high. Oklahoma State University agricultural economist Derrell Peel cited drought and market uncertainty as factors slowing expansion; CoBank says strong calf prices are also discouraging heifer retention. Recovery would take years after producers begin keeping more replacement females.\n\nThe shortage is also pushing producers to get more beef from each animal: average steer carcass weight reached 1,000 pounds in November, while the number of cattle arriving at slaughterhouses dead or unable to stand rose in 2024 and 2025. USDA condemnation records do not establish that heavier weights caused the increase, and an Iowa State University expert cited other possible factors, including weather, nutrition and genetics. Imports and heavier carcasses are helping meet demand, but neither increases the breeding herd.",
+      "summary": "The U.S. cattle herd remains at its lowest level since 1951, and producers have not retained enough heifers to begin a substantial rebuild, keeping beef supplies tight and cattle prices high. Oklahoma State University agricultural economist Derrell Peel cited drought and market uncertainty as",
+      "_excerpt": "The U.S. cattle herd remains at its lowest level since 1951, and producers have not retained enough heifers to begin a substantial rebuild, keeping beef supplies tight and cattle prices high (westernagreporter.com, rfdtv.com). Oklahoma State University agricultural economist Derrell Peel cited drought and market uncertainty as factors slowing expansion; CoBank says strong calf prices are also discouraging heifer retention (westernagreporter.com, rfdtv.com). Recovery would take years after producers begin keeping more replacement females (westernagreporter.com). The shortage is also pushing producers to get more beef from each animal: average steer carcass weight reached 1,000 pounds in November, while the number of cattle arriving at slaughterhouses dead or unable to stand rose in 2024 and 2025 (investigatemidwest.org). USDA condemnation records do not establish that heavier weights caused the increase, and an Iowa State University expert cited other possible factors, including weather, nutrition and genetics (investigatemidwest.org). Imports and heavier carcasses are helping meet demand, but neither increases the breeding herd (rfdtv.com). Herd rebuilding: Replacement heifer inventories rose just 0.9% by Jan. 1, 2026, and female slaughter remains above the roughly 47% threshold historically associated with expansion (westernagreporter.com). Import reliance: USDA expects U.S. beef imports to reach 6.4 billion pounds in 2026, about 20% of supply, with lean-beef imports supporting ground-beef production (rfdtv.com, westernagreporter.com). Fewer transactions: Fed-cattle slaughter fell about 7.8% through the first three quarters of 2026, while deliveries from South Dakota and three neighboring states to large packers dropped 9.5% year over year (thefencepost.com). Weight incentives: Most meatpacking plants have raised their carcass-weight discount threshold from 1,000 to 1,100 pounds, though older plants may need costly adjustments to handle oversized carcasses",
+      "date_published": "2026-12-10T05:45:13+00:00",
+      "authors": [
+        {
+          "name": "westernagreporter.com",
+          "url": "https://www.westernagreporter.com"
+        }
+      ],
+      "ai_score": 64,
+      "_quality": 68,
+      "_relevance": 78,
+      "_local": 20,
+      "_theme_score": 70,
+      "_theme_score_raw": 6,
+      "_kite_sources": 5,
+      "_kite_context": "Perspective: Derrell Peel, an Oklahoma State University agricultural economist, said retaining replacement heifers would further tighten feeder-cattle supplies in the short term, potentially prolonging elevated prices as producers balance current returns against (Western Ag Reporter)\nPerspective: CoBank says strong calf prices, high input costs and poor pasture conditions make selling heifers for immediate cash more attractive than retaining them, delaying additions to the breeding herd. (RFD-TV)\nTimeline: November 2025: Animal scientists and industry leaders discussed limits to cattle growth in Texas (investigatemidwest.org)\nTimeline: January 2026: Replacement heifer inventories stood just 0.9% above the prior year (westernagreporter.com)\nTimeline: December 2026: Peel said cattle-market fundamentals remained tight after midyear volatility (westernagreporter.com)\nBackground: U.S. cattle numbers and ranch counts have declined since peaking in the 1970s, while carcass weights have risen; the weight trend accelerated in 2024 as more packers sought heavier cattle (investigatemidwest.org). The 2025 calf crop marked the eighth",
+      "_composite_podcast": 58,
+      "_keyword_matches": 0,
+      "_category": "homestead",
+      "_source_category": "homestead",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://kagiproxy.com/img/YMBf7lS3EX3UaybXO1N7poUSdtS5NQR2jbpV7Kud4kPf9c1z0bACozSZmPFbWCG1b9xI67leFXgyOg5zsd3KxLOG_mncnSl3gc_K325BWaoLG6zvhi7cdL9DIrvevDjLSw85kj8pPaDl9JRCRZnoZVLFXlaBHuijDgaVPCMnBzDmpNXzfFSUeF39cU_ao76rtv4hKbf9xs0xfD5Le-3cdg",
+      "_cross_theme": {
+        "day": "friday",
+        "label": "Wild Spaces & Outdoor Life",
+        "shown_at": "2026-12-11T03:14:41.389258+00:00"
+      }
+    },
+    {
+      "id": "https://www.techradar.com/ai-platforms-assistants/you-fear-what-you-dont-know-claude-just-figured-out-a-fault-in-a-car-using-nothing-but-a-two-minute-audio-recording-and-a-mechanic-confirmed-its-exact-diagnosis",
+      "url": "https://www.techradar.com/ai-platforms-assistants/you-fear-what-you-dont-know-claude-just-figured-out-a-fault-in-a-car-using-nothing-but-a-two-minute-audio-recording-and-a-mechanic-confirmed-its-exact-diagnosis",
+      "title": "[TechRadar] Claude just figured out a fault in a car using nothing but a two-minute audio recording",
+      "content_html": "<img src=\"https://cdn.mos.cms.futurecdn.net/Bp9EBYsaP7g53JhA6Cfe5e-1920-80.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.techradar.com%2Fai-platforms-assistants%2Fyou-fear-what-you-dont-know-claude-just-figured-out-a-fault-in-a-car-using-nothing-but-a-two-minute-audio-recording-and-a-mechanic-confirmed-its-exact-diagnosis\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nClaude just used a two minute audio recording of a fault to correctly diagnose the exact problem.",
+      "summary": "Claude just used a two minute audio recording of a fault to correctly diagnose the exact problem.",
+      "_excerpt": "Claude just used a two minute audio recording of a fault to correctly diagnose the exact problem.",
+      "date_published": "2026-12-03T17:15:45+00:00",
+      "authors": [
+        {
+          "name": "TechRadar",
+          "url": "https://www.techradar.com"
+        }
+      ],
+      "ai_score": 55,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 85,
+      "_theme_score_raw": 18,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 58,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://cdn.mos.cms.futurecdn.net/Bp9EBYsaP7g53JhA6Cfe5e-1920-80.jpg"
+    },
+    {
+      "id": "https://www.niemanlab.org/2026/12/mistrust-of-national-outlets-will-grow/",
+      "url": "https://www.niemanlab.org/2026/12/mistrust-of-national-outlets-will-grow/",
+      "title": "[Nieman Lab] Mistrust of national outlets will grow",
+      "content_html": "<img src=\"https://www.niemanlab.org/images/190708_Celeste_Headlee_headshot_086_rev_screen-1024x683-1.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.niemanlab.org%2F2026%2F12%2Fmistrust-of-national-outlets-will-grow%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nDuring the evening of November 13th, a systems outage led the FAA to ground all flights nationwide, affecting thousands of travelers and causing chaos at airports all around the nation for hours. The next morning, I was chatting with several of my journalistic colleagues and asked what they thought caused the outage. Their response was...",
+      "summary": "During the evening of November 13th, a systems outage led the FAA to ground all flights nationwide, affecting thousands of travelers and causing chaos at airports all around the nation for hours. The next morning, I was chatting with several of my journalistic colleagues and asked what they thought",
+      "_excerpt": "During the evening of November 13th, a systems outage led the FAA to ground all flights nationwide, affecting thousands of travelers and causing chaos at airports all around the nation for hours. The next morning, I was chatting with several of my journalistic colleagues and asked what they thought caused the outage. Their response was...",
+      "date_published": "2026-12-02T20:17:19+00:00",
+      "authors": [
+        {
+          "name": "Nieman Lab",
+          "url": "https://www.niemanlab.org"
+        }
+      ],
+      "ai_score": 50,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 63,
+      "_theme_score_raw": 5,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 58,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://www.niemanlab.org/images/190708_Celeste_Headlee_headshot_086_rev_screen-1024x683-1.jpg"
     },
     {
       "id": "https://publicdomainreview.org/blog/2026/12/q&a-with-creative-commons-at-25",
@@ -1444,11 +1422,11 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 82,
+      "_theme_score": 80,
       "_theme_score_raw": 10,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 59,
+      "_composite_podcast": 58,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -1474,47 +1452,17 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 82,
+      "_theme_score": 80,
       "_theme_score_raw": 10,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 59,
+      "_composite_podcast": 58,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
       "_is_bonus": true,
       "_niche": false,
       "_thin_body": true
-    },
-    {
-      "id": "https://www.niemanlab.org/2026/12/mistrust-of-national-outlets-will-grow/",
-      "url": "https://www.niemanlab.org/2026/12/mistrust-of-national-outlets-will-grow/",
-      "title": "[Nieman Lab] Mistrust of national outlets will grow",
-      "content_html": "<img src=\"https://www.niemanlab.org/images/190708_Celeste_Headlee_headshot_086_rev_screen-1024x683-1.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.niemanlab.org%2F2026%2F12%2Fmistrust-of-national-outlets-will-grow%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nDuring the evening of November 13th, a systems outage led the FAA to ground all flights nationwide, affecting thousands of travelers and causing chaos at airports all around the nation for hours. The next morning, I was chatting with several of my journalistic colleagues and asked what they thought caused the outage. Their response was...",
-      "summary": "During the evening of November 13th, a systems outage led the FAA to ground all flights nationwide, affecting thousands of travelers and causing chaos at airports all around the nation for hours. The next morning, I was chatting with several of my journalistic colleagues and asked what they thought",
-      "_excerpt": "During the evening of November 13th, a systems outage led the FAA to ground all flights nationwide, affecting thousands of travelers and causing chaos at airports all around the nation for hours. The next morning, I was chatting with several of my journalistic colleagues and asked what they thought caused the outage. Their response was...",
-      "date_published": "2026-12-02T20:17:19+00:00",
-      "authors": [
-        {
-          "name": "Nieman Lab",
-          "url": "https://www.niemanlab.org"
-        }
-      ],
-      "ai_score": 50,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 64,
-      "_theme_score_raw": 5,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 59,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://www.niemanlab.org/images/190708_Celeste_Headlee_headshot_086_rev_screen-1024x683-1.jpg"
     },
     {
       "id": "https://naslovi.net/2026-11-27/moravainfo/rokove-za-isplatu-subvencija-poljoprivrednicima-treba-utvrditi-zakonom-a-ne-menjati-sa-svakom-vladom/42661242",
@@ -1534,11 +1482,11 @@
       "_quality": 55,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 72,
+      "_theme_score": 70,
       "_theme_score_raw": 6,
       "_kite_sources": 7,
       "_kite_context": "Where: Brussels, Belgium\nPerspective: Copa and Cogeca, EU farm organizations: Their “CAP Grows Our Defence” campaign describes agriculture as a historic pillar of Europe’s common defense. Separately, SPPK chair Jozef Šumichrast argued that Europe cannot speak of security, strategic independence (SME)\nPerspective: Food Policy Coalition and environmental groups: The coalition says governments should direct some funds freed by limits on payments to large farms toward sustainable practices, and argues that requiring national co-financing for green aid could favor (SME)\nPerspective: Forum of Professional Farmers and Processors of Romania: The group wants investment in irrigation, water storage and efficient water management recognized as critical resilience infrastructure (agroinfo.ro). (Agroinfo)\nTimeline: 10 October 2026: EU Council ministers’ negotiating position omitted a fixed green-spending share (sme.sk)\nTimeline: 26 November 2026: Farmers marched in Brussels as EU budget talks ended without agreement (sme.sk)\nTimeline: 17 December 2026: EU leaders are scheduled to resume negotiations on the 2028-2034 budget (sme.sk)\nBackground: Under the current EU farm policy, each member state must allocate at least 35% of its agricultural subsidy package to green measures. The European Commission’s proposed successor policy removes that requirement, while the European Parliament’s position would",
-      "_composite_podcast": 58,
+      "_composite_podcast": 57,
       "_keyword_matches": 0,
       "_category": "homestead",
       "_source_category": "homestead",
@@ -1568,11 +1516,11 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 64,
+      "_theme_score": 63,
       "_theme_score_raw": 5,
       "_kite_sources": 4,
       "_kite_context": "Perspective: American Soybean Association: The group urged the administration to maintain support for U.S. biofuel production, saying domestic biofuel markets and diversified exports can help protect growers from shifts in demand. (Morning Ag Clips)\nPerspective: Marc Busch, Georgetown University trade expert: Busch argued that the administration’s erratic tariff policies have undermined trading partners’ trust and that rebuilding it could take a generation. (Meatingplace)\nQuote: \"Soybean farmers are barely more than breaking even this year after prior losses due to retaliatory tariffs.\" (Scott Metzger, Ohio soybean farmer and American Soybean Association president, Morning Ag Clips)\nTimeline: 20 November 2026: House and Senate agriculture committee leaders met before the Thanksgiving recess (nationalhogfarmer.com)\nTimeline: 23 November 2026: U.S. and Chinese officials began their first agriculture working-group meeting in Beijing (nationalhogfarmer.com)\nTimeline: 25 November 2026: The administration proposed Section 301 tariffs on China, the EU and 12 economies (nationalhogfarmer.com)",
-      "_composite_podcast": 58,
+      "_composite_podcast": 57,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -1602,11 +1550,11 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 64,
+      "_theme_score": 63,
       "_theme_score_raw": 5,
       "_kite_sources": 32,
       "_kite_context": "Where: Khasab, Oman\nPerspective: United Kingdom Maritime Trade Operations: UKMTO advised vessels in the area to transit cautiously and report suspicious activity while authorities investigate (thepeninsulaqatar.com). (The Peninsula)\nQuote: \"The ongoing talks in the region must be given a chance, and the blockade must be lifted rationally\" (Foreign Minister Abbas Araghchi, Business Recorder)\nTimeline: August 2026: Washington announced a campaign to curb Iran’s trade flows (brecorder.com)\nTimeline: October 2026: Traffic through the strait exceeded prewar levels on six days (rudaw.net)\nTimeline: 20 November 2026: A tanker near Khasab caught fire after an attack (brecorder.com)\nTimeline: 21 November 2026: Two tanker incidents and Qatari-Iranian talks were reported (brecorder.com, thepeninsulaqatar.com)",
-      "_composite_podcast": 58,
+      "_composite_podcast": 57,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -1632,11 +1580,11 @@
       "_quality": 58,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 64,
+      "_theme_score": 63,
       "_theme_score_raw": 5,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 58,
+      "_composite_podcast": 57,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -1662,11 +1610,11 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 87,
+      "_theme_score": 86,
       "_theme_score_raw": 22,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 58,
+      "_composite_podcast": 57,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -1693,11 +1641,11 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 82,
+      "_theme_score": 80,
       "_theme_score_raw": 10,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 58,
+      "_composite_podcast": 57,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -1708,7 +1656,12 @@
       "tags": [
         "subscriber-access"
       ],
-      "_subscriber_access": "Apple News+"
+      "_subscriber_access": "Apple News+",
+      "_cross_theme": {
+        "day": "friday",
+        "label": "Wild Spaces & Outdoor Life",
+        "shown_at": "2026-12-11T03:14:41.389258+00:00"
+      }
     },
     {
       "id": "https://www.nytimes.com/2026/12/08/health/tb-ai-diagnostics-nigeria.html",
@@ -1728,11 +1681,11 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 82,
+      "_theme_score": 80,
       "_theme_score_raw": 10,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 58,
+      "_composite_podcast": 57,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -1762,11 +1715,11 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 82,
+      "_theme_score": 80,
       "_theme_score_raw": 10,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 58,
+      "_composite_podcast": 57,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -1802,16 +1755,21 @@
       "_quality": 76,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 55,
+      "_theme_score": 53,
       "_theme_score_raw": 4,
       "_kite_sources": 7,
       "_kite_context": "Perspective: Manoochehr Shirzaei, the Virginia Tech study’s senior author, said human-driven subsidence is often highly localized, so local land- and water-management policies can reduce some of the risk (tagesspiegel.de). (Tagesspiegel)\nPerspective: Oluwaseyi Dasho, the study’s lead author, said African coastal cities need more environmental measurements. Many are growing rapidly, he said, while data needed to understand changing flood exposure remain limited (phys.org). (Phys.org)\nQuote: \"Whatever we cannot mitigate, we try to adapt to it.\" (Manoochehr Shirzaei, Virginia Tech geosciences professor and study senior author, Punch)",
-      "_composite_podcast": 57,
+      "_composite_podcast": 56,
       "_keyword_matches": 1,
       "_category": "climate",
       "_source_category": "climate",
       "_is_bonus": false,
-      "_niche": false
+      "_niche": false,
+      "_cross_theme": {
+        "day": "friday",
+        "label": "Wild Spaces & Outdoor Life",
+        "shown_at": "2026-12-11T03:14:41.389258+00:00"
+      }
     },
     {
       "id": "https://www.atlasobscura.com/places/indianola",
@@ -1831,11 +1789,11 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 64,
+      "_theme_score": 63,
       "_theme_score_raw": 5,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 57,
+      "_composite_podcast": 56,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -1860,11 +1818,11 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 64,
+      "_theme_score": 63,
       "_theme_score_raw": 5,
       "_kite_sources": 65,
       "_kite_context": "Where: Benghazi, Libya\nPerspective: Libya’s House of Representatives: The legislature said bilateral relations and agreements could not justify attacks on Libya’s security infrastructure and asserted the country’s right to pursue legal and diplomatic remedies.\nQuote: \"The Libyan government will not permit its ports, territory, or territorial waters to be turned into an arena for settling scores or importing international conflicts.\" (Eastern Libyan government, The National)\nTimeline: 22 November 2026: An explosion aboard a Russian ship was reported at Benghazi naval base before dawn (trtworld.com, al-monitor.com)\nTimeline: 22 November 2026: A Malta-flagged commercial vessel was hit offshore later, and its crew was rescued (al-monitor.com, newarab.com)\nTimeline: 23 November 2026: The U.N. mission called for an independent inquiry and urged restraint (aa.com.tr, aawsat.com)\nBackground: Libya has remained divided between rival administrations in Tripoli and the east since the 2011 uprising that toppled longtime leader Muammar Gaddafi (military.com, aa.com.tr). In March, a Russian liquefied natural gas carrier sank off the Libyan coast after",
-      "_composite_podcast": 57,
+      "_composite_podcast": 56,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -1890,7 +1848,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 81,
+      "_theme_score": 80,
       "_theme_score_raw": 9,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -1901,70 +1859,6 @@
       "_is_bonus": true,
       "_niche": false,
       "_thin_body": true
-    },
-    {
-      "id": "https://www.northernminer.com/news/states-raise-the-price-of-mining-access/1003898754/",
-      "url": "https://www.northernminer.com/news/states-raise-the-price-of-mining-access/1003898754/",
-      "title": "[The Northern Miner] Africa forecast: States raise the price of mining access",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.northernminer.com%2Fnews%2Fstates-raise-the-price-of-mining-access%2F1003898754%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>African governments are heading into 2027 demanding larger mine stakes, more local processing and firmer control over mineral exports. Yet their ability to turn that...</p>\n<p>The post <a href=\"https://www.northernminer.com/news/states-raise-the-price-of-mining-access/1003898754/\">Africa forecast: States raise the price of mining access </a> appeared first on <a href=\"https://www.northernminer.com\">The Northern Miner</a>.</p>",
-      "summary": "African governments are heading into 2027 demanding larger mine stakes, more local processing and firmer control over mineral exports. Yet their ability to turn that... The post Africa forecast: States raise the price of mining access appeared first on The Northern Miner .",
-      "_excerpt": "African governments are heading into 2027 demanding larger mine stakes, more local processing and firmer control over mineral exports. Yet their ability to turn that... The post Africa forecast: States raise the price of mining access appeared first on The Northern Miner .",
-      "date_published": "2026-12-08T15:10:36+00:00",
-      "authors": [
-        {
-          "name": "The Northern Miner",
-          "url": "https://www.northernminer.com"
-        }
-      ],
-      "ai_score": 65,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 55,
-      "_theme_score_raw": 4,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 56,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_cross_theme": {
-        "day": "thursday",
-        "label": "Indigenous Lands & Innovation",
-        "shown_at": "2026-12-10T00:47:38.740785+00:00"
-      }
-    },
-    {
-      "id": "https://fossilhuntress.blogspot.com/2026/11/helicoprion-the-shark-that-looked-like-a-buzz-saw.html",
-      "url": "https://fossilhuntress.blogspot.com/2026/11/helicoprion-the-shark-that-looked-like-a-buzz-saw.html",
-      "title": "[FOSSIL HUNTRESS] THE SHARK THAT LOOKED LIKE A BUZZ SAW",
-      "content_html": "<img src=\"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhphHQsPdy-44FSVH1Wu9KJygCFM7Ts0M1f4EZ5oWF8lZ61bSwK4313QuGFtk4fceumqp8q4A2xb1BcAjh1iC3KN2qi73O8MaxDpJP_lWOcgS3RWTvkC_W1pdPnIWjBLvnGYYTlkvFA6MkF4j6ZRpzekdSOGyzsvC_f9NrPjOsL3rgIoCoDu7l5XjS3qqA/s72-w206-h309-c/Helicoprion%E2%80%99s%20hidden%20spiral%20jaw.png\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Ffossilhuntress.blogspot.com%2F2026%2F11%2Fhelicoprion-the-shark-that-looked-like-a-buzz-saw.html\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nHelicoprion SharkAs entertaining as the thought of a prehistoric fish with a spinning circular saw in its mouth might be, that is not how Helicoprion is thought to have fed.The spiral was not a freely rotating wheel.Instead, the movement of its lower jaw brought the exposed teeth against its prey.The good folk studying its feeding mechanics have suggested that the shape and arrangement of its",
-      "summary": "Helicoprion SharkAs entertaining as the thought of a prehistoric fish with a spinning circular saw in its mouth might be, that is not how Helicoprion is thought to have fed.The spiral was not a freely rotating wheel.Instead, the movement of its lower jaw brought the exposed teeth against its",
-      "_excerpt": "Helicoprion SharkAs entertaining as the thought of a prehistoric fish with a spinning circular saw in its mouth might be, that is not how Helicoprion is thought to have fed.The spiral was not a freely rotating wheel.Instead, the movement of its lower jaw brought the exposed teeth against its prey.The good folk studying its feeding mechanics have suggested that the shape and arrangement of its",
-      "date_published": "2026-12-09T13:00:00+00:00",
-      "authors": [
-        {
-          "name": "FOSSIL HUNTRESS",
-          "url": "https://fossilhuntress.blogspot.com/2011/11/mountains-water-sky-cariboo-country.html"
-        }
-      ],
-      "ai_score": 62,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 55,
-      "_theme_score_raw": 4,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 56,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhphHQsPdy-44FSVH1Wu9KJygCFM7Ts0M1f4EZ5oWF8lZ61bSwK4313QuGFtk4fceumqp8q4A2xb1BcAjh1iC3KN2qi73O8MaxDpJP_lWOcgS3RWTvkC_W1pdPnIWjBLvnGYYTlkvFA6MkF4j6ZRpzekdSOGyzsvC_f9NrPjOsL3rgIoCoDu7l5XjS3qqA/s72-w206-h309-c/Helicoprion%E2%80%99s%20hidden%20spiral%20jaw.png"
     },
     {
       "id": "https://www.nytimes.com/2026/12/10/business/honda-new-ceo.html",
@@ -1984,7 +1878,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 78,
+      "_theme_score": 77,
       "_theme_score_raw": 8,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -2000,40 +1894,6 @@
         "subscriber-access"
       ],
       "_subscriber_access": "New York Times"
-    },
-    {
-      "id": "https://www.northernminer.com/news/south-america-puts-mining-promises-to-the-test/1003898750/",
-      "url": "https://www.northernminer.com/news/south-america-puts-mining-promises-to-the-test/1003898750/",
-      "title": "[The Northern Miner] Forecast: S. America puts mining promises to the test",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.northernminer.com%2Fnews%2Fsouth-america-puts-mining-promises-to-the-test%2F1003898750%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>South American governments are offering miners faster permits and investment incentives for 2027, but strained regulators, processing bottlenecks and insecurity threaten to delay the promised...</p>\n<p>The post <a href=\"https://www.northernminer.com/news/south-america-puts-mining-promises-to-the-test/1003898750/\">Forecast: S. America puts mining promises to the test </a> appeared first on <a href=\"https://www.northernminer.com\">The Northern Miner</a>.</p>",
-      "summary": "South American governments are offering miners faster permits and investment incentives for 2027, but strained regulators, processing bottlenecks and insecurity threaten to delay the promised... The post Forecast: S. America puts mining promises to the test appeared first on The Northern Miner .",
-      "_excerpt": "South American governments are offering miners faster permits and investment incentives for 2027, but strained regulators, processing bottlenecks and insecurity threaten to delay the promised... The post Forecast: S. America puts mining promises to the test appeared first on The Northern Miner .",
-      "date_published": "2026-12-08T13:00:44+00:00",
-      "authors": [
-        {
-          "name": "The Northern Miner",
-          "url": "https://www.northernminer.com"
-        }
-      ],
-      "ai_score": 63,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 55,
-      "_theme_score_raw": 4,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 55,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_cross_theme": {
-        "day": "thursday",
-        "label": "Indigenous Lands & Innovation",
-        "shown_at": "2026-12-10T00:47:38.740785+00:00"
-      }
     },
     {
       "id": "https://www.theatlantic.com/international/2026/12/ukraine-military-ai-technology/689695/?utm_source=feed",
@@ -2053,7 +1913,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 78,
+      "_theme_score": 77,
       "_theme_score_raw": 8,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -2087,7 +1947,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 78,
+      "_theme_score": 77,
       "_theme_score_raw": 8,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -2105,89 +1965,128 @@
       "_subscriber_access": "Apple News+"
     },
     {
-      "id": "https://quesnelobserver.com/2026/12/07/quesnel-council-backs-50k-economic-development-funding-amid-pulp-mill-curtailment/",
-      "url": "https://quesnelobserver.com/2026/12/07/quesnel-council-backs-50k-economic-development-funding-amid-pulp-mill-curtailment/",
-      "title": "[Quesnel Cariboo Observer] Quesnel council backs $50K economic development funding amid pulp mill curtailment",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fquesnelobserver.com%2F2026%2F12%2F07%2Fquesnel-council-backs-50k-economic-development-funding-amid-pulp-mill-curtailment%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n",
-      "summary": "",
-      "_excerpt": "",
-      "date_published": "2026-12-08T06:03:59.846699+00:00",
+      "id": "https://fossilhuntress.blogspot.com/2026/11/helicoprion-the-shark-that-looked-like-a-buzz-saw.html",
+      "url": "https://fossilhuntress.blogspot.com/2026/11/helicoprion-the-shark-that-looked-like-a-buzz-saw.html",
+      "title": "[FOSSIL HUNTRESS] THE SHARK THAT LOOKED LIKE A BUZZ SAW",
+      "content_html": "<img src=\"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhphHQsPdy-44FSVH1Wu9KJygCFM7Ts0M1f4EZ5oWF8lZ61bSwK4313QuGFtk4fceumqp8q4A2xb1BcAjh1iC3KN2qi73O8MaxDpJP_lWOcgS3RWTvkC_W1pdPnIWjBLvnGYYTlkvFA6MkF4j6ZRpzekdSOGyzsvC_f9NrPjOsL3rgIoCoDu7l5XjS3qqA/s72-w206-h309-c/Helicoprion%E2%80%99s%20hidden%20spiral%20jaw.png\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Ffossilhuntress.blogspot.com%2F2026%2F11%2Fhelicoprion-the-shark-that-looked-like-a-buzz-saw.html\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nHelicoprion SharkAs entertaining as the thought of a prehistoric fish with a spinning circular saw in its mouth might be, that is not how Helicoprion is thought to have fed.The spiral was not a freely rotating wheel.Instead, the movement of its lower jaw brought the exposed teeth against its prey.The good folk studying its feeding mechanics have suggested that the shape and arrangement of its",
+      "summary": "Helicoprion SharkAs entertaining as the thought of a prehistoric fish with a spinning circular saw in its mouth might be, that is not how Helicoprion is thought to have fed.The spiral was not a freely rotating wheel.Instead, the movement of its lower jaw brought the exposed teeth against its",
+      "_excerpt": "Helicoprion SharkAs entertaining as the thought of a prehistoric fish with a spinning circular saw in its mouth might be, that is not how Helicoprion is thought to have fed.The spiral was not a freely rotating wheel.Instead, the movement of its lower jaw brought the exposed teeth against its prey.The good folk studying its feeding mechanics have suggested that the shape and arrangement of its",
+      "date_published": "2026-12-09T13:00:00+00:00",
       "authors": [
         {
-          "name": "Quesnel Cariboo Observer",
-          "url": "https://quesnelobserver.com"
+          "name": "FOSSIL HUNTRESS",
+          "url": "https://fossilhuntress.blogspot.com/2011/11/mountains-water-sky-cariboo-country.html"
         }
       ],
-      "ai_score": 85,
-      "_quality": 70,
-      "_relevance": 85,
-      "_local": 100,
-      "_theme_score": 64,
-      "_theme_score_raw": 5,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 54,
-      "_keyword_matches": 0,
-      "_category": "local",
-      "_source_category": "local",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "_cross_theme": {
-        "day": "thursday",
-        "label": "Indigenous Lands & Innovation",
-        "shown_at": "2026-12-10T00:47:38.740785+00:00"
-      }
-    },
-    {
-      "id": "https://www.independent.co.uk/news/world/australasia/pacific-islands-drought-el-nino-fiji-papua-new-guinea-b3095090.html",
-      "url": "https://www.independent.co.uk/news/world/australasia/pacific-islands-drought-el-nino-fiji-papua-new-guinea-b3095090.html",
-      "title": "[independent.co.uk] El Niño drought threatens crops and water supplies across Pacific islands",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.independent.co.uk%2Fnews%2Fworld%2Faustralasia%2Fpacific-islands-drought-el-nino-fiji-papua-new-guinea-b3095090.html\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nAn intensifying drought driven by El Niño is drying up water sources and damaging crops across Pacific island nations. Fiji, Tonga and Papua New Guinea have declared emergencies, while the Marshall Islands declared a state of disaster. Drought is affecting all provinces of Solomon Islands, and Honiara is facing its most severe water crisis in decades.\n\nGovernments are shipping water and rationing supplies as households face crop failures, rising food costs and school disruptions. A survey of 733 communities in Fiji found that 97% faced some degree of water shortage or were nearing critical levels, with 92 communities reporting no water supply. The World Meteorological Organization forecasts unusually dry conditions in parts of the Pacific through May 2027, and Fiji’s meteorological service expects El Niño to peak in early 2027.",
-      "summary": "An intensifying drought driven by El Niño is drying up water sources and damaging crops across Pacific island nations. Fiji, Tonga and Papua New Guinea have declared emergencies, while the Marshall Islands declared a state of disaster. Drought is affecting all provinces of Solomon Islands, and",
-      "_excerpt": "An intensifying drought driven by El Niño is drying up water sources and damaging crops across Pacific island nations. Fiji, Tonga and Papua New Guinea have declared emergencies, while the Marshall Islands declared a state of disaster. Drought is affecting all provinces of Solomon Islands, and Honiara is facing its most severe water crisis in decades (theguardian.com, reuters.com, independent.co.uk). Governments are shipping water and rationing supplies as households face crop failures, rising food costs and school disruptions (theguardian.com, reuters.com). A survey of 733 communities in Fiji found that 97% faced some degree of water shortage or were nearing critical levels, with 92 communities reporting no water supply (theguardian.com). The World Meteorological Organization forecasts unusually dry conditions in parts of the Pacific through May 2027, and Fiji’s meteorological service expects El Niño to peak in early 2027 (theguardian.com). Food insecurity: The U.N. World Food Programme warns El Niño could expose at least 49 million more people to acute food insecurity by the end of 2027; it has identified 16 high-risk regions, up from 13 (lsm.lv). Rising prices: In parts of Papua New Guinea, the price of rice has risen to 20 kina per kilogram from 3 or 4 kina, while World Vision reported empty shop shelves in Kiunga (reuters.com, independent.co.uk). Farm adaptation: India’s Watershed Organisation Trust and Maharashtra’s agriculture department launched NATUREPro, a framework that uses village-level risk profiles and AI-supported software to tailor farm adaptation plans (indiatimes.com). Mekong pressure: Vietnam’s Vĩnh Long province reported rainfall 20–25% below its long-term average in early 2026, while 1‰ salinity reached canals 55–60 kilometres inland (nnmt.net.vn).",
-      "date_published": "2026-12-02T04:37:15+00:00",
-      "authors": [
-        {
-          "name": "independent.co.uk",
-          "url": "https://www.independent.co.uk"
-        }
-      ],
-      "ai_score": 52,
+      "ai_score": 62,
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 55,
+      "_theme_score": 53,
       "_theme_score_raw": 4,
-      "_kite_sources": 8,
-      "_kite_context": "Perspective: Save the Children: Pacific regional director Kim Koch warned the region was entering a cyclone season expected to be strong and more intense (reuters.com, independent.co.uk). (Reuters)\nPerspective: UNICEF: Regional emergency adviser Matteo Frontini warned that water shortages can cascade into nutrition, health and child-protection crises (reuters.com, independent.co.uk). (Reuters)\nPerspective: Fijian farmer Lavenia Kaumaitotoya: After fire destroyed her 7.2-hectare farm, Kaumaitotoya said her family hoped to replant in January but faced water restrictions and no insurance (theguardian.com). (The Guardian)\nQuote: \"Because of El Niño, we have had to invest more in irrigation systems … in fertilisers.\" (Lavenia Kaumaitotoya, Fijian farmer, The Guardian)\nTimeline: October 2026: Papua New Guinea declared a national humanitarian emergency (reuters.com, independent.co.uk)\nTimeline: 18 November 2026: Fiji declared a national emergency over the drought (reuters.com, independent.co.uk)\nTimeline: 19 November 2026: Tonga declared a nationwide state of emergency (independent.co.uk)\nTimeline: May 2027: Unusually dry conditions are forecast to persist in parts of the Pacific through this month (theguardian.com)",
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 55,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhphHQsPdy-44FSVH1Wu9KJygCFM7Ts0M1f4EZ5oWF8lZ61bSwK4313QuGFtk4fceumqp8q4A2xb1BcAjh1iC3KN2qi73O8MaxDpJP_lWOcgS3RWTvkC_W1pdPnIWjBLvnGYYTlkvFA6MkF4j6ZRpzekdSOGyzsvC_f9NrPjOsL3rgIoCoDu7l5XjS3qqA/s72-w206-h309-c/Helicoprion%E2%80%99s%20hidden%20spiral%20jaw.png",
+      "_cross_theme": {
+        "day": "friday",
+        "label": "Wild Spaces & Outdoor Life",
+        "shown_at": "2026-12-11T03:14:41.389258+00:00"
+      }
+    },
+    {
+      "id": "https://www.northernminer.com/news/states-raise-the-price-of-mining-access/1003898754/",
+      "url": "https://www.northernminer.com/news/states-raise-the-price-of-mining-access/1003898754/",
+      "title": "[The Northern Miner] Africa forecast: States raise the price of mining access",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.northernminer.com%2Fnews%2Fstates-raise-the-price-of-mining-access%2F1003898754%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>African governments are heading into 2027 demanding larger mine stakes, more local processing and firmer control over mineral exports. Yet their ability to turn that...</p>\n<p>The post <a href=\"https://www.northernminer.com/news/states-raise-the-price-of-mining-access/1003898754/\">Africa forecast: States raise the price of mining access </a> appeared first on <a href=\"https://www.northernminer.com\">The Northern Miner</a>.</p>",
+      "summary": "African governments are heading into 2027 demanding larger mine stakes, more local processing and firmer control over mineral exports. Yet their ability to turn that... The post Africa forecast: States raise the price of mining access appeared first on The Northern Miner .",
+      "_excerpt": "African governments are heading into 2027 demanding larger mine stakes, more local processing and firmer control over mineral exports. Yet their ability to turn that... The post Africa forecast: States raise the price of mining access appeared first on The Northern Miner .",
+      "date_published": "2026-12-08T15:10:36+00:00",
+      "authors": [
+        {
+          "name": "The Northern Miner",
+          "url": "https://www.northernminer.com"
+        }
+      ],
+      "ai_score": 65,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 53,
+      "_theme_score_raw": 4,
+      "_kite_sources": 0,
+      "_kite_context": "",
       "_composite_podcast": 54,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
       "_is_bonus": true,
-      "_niche": false
+      "_niche": false,
+      "_cross_theme": {
+        "day": "friday",
+        "label": "Wild Spaces & Outdoor Life",
+        "shown_at": "2026-12-11T03:14:41.389258+00:00"
+      }
     },
     {
-      "id": "https://www.aljazeera.com/news/2026/11/23/south-koreas-stock-market-tumbles-as-ai-bubble-fears-mount?traffic_source=rss",
-      "url": "https://www.aljazeera.com/news/2026/11/23/south-koreas-stock-market-tumbles-as-ai-bubble-fears-mount?traffic_source=rss",
-      "title": "[Al Jazeera English] Asian stock markets tumble as AI bubble fears mount",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.aljazeera.com%2Fnews%2F2026%2F11%2F23%2Fsouth-koreas-stock-market-tumbles-as-ai-bubble-fears-mount%3Ftraffic_source%3Drss\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nStocks fall in South Korea, mainland China and Hong Kong as tech sell-off deepens.",
-      "summary": "Stocks fall in South Korea, mainland China and Hong Kong as tech sell-off deepens.",
-      "_excerpt": "Stocks fall in South Korea, mainland China and Hong Kong as tech sell-off deepens.",
-      "date_published": "2026-11-23T00:18:03+00:00",
+      "id": "https://www.northernminer.com/news/south-america-puts-mining-promises-to-the-test/1003898750/",
+      "url": "https://www.northernminer.com/news/south-america-puts-mining-promises-to-the-test/1003898750/",
+      "title": "[The Northern Miner] Forecast: S. America puts mining promises to the test",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.northernminer.com%2Fnews%2Fsouth-america-puts-mining-promises-to-the-test%2F1003898750%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>South American governments are offering miners faster permits and investment incentives for 2027, but strained regulators, processing bottlenecks and insecurity threaten to delay the promised...</p>\n<p>The post <a href=\"https://www.northernminer.com/news/south-america-puts-mining-promises-to-the-test/1003898750/\">Forecast: S. America puts mining promises to the test </a> appeared first on <a href=\"https://www.northernminer.com\">The Northern Miner</a>.</p>",
+      "summary": "South American governments are offering miners faster permits and investment incentives for 2027, but strained regulators, processing bottlenecks and insecurity threaten to delay the promised... The post Forecast: S. America puts mining promises to the test appeared first on The Northern Miner .",
+      "_excerpt": "South American governments are offering miners faster permits and investment incentives for 2027, but strained regulators, processing bottlenecks and insecurity threaten to delay the promised... The post Forecast: S. America puts mining promises to the test appeared first on The Northern Miner .",
+      "date_published": "2026-12-08T13:00:44+00:00",
       "authors": [
         {
-          "name": "Al Jazeera English",
-          "url": "https://www.aljazeera.com"
+          "name": "The Northern Miner",
+          "url": "https://www.northernminer.com"
         }
       ],
-      "ai_score": 29,
-      "_quality": 40,
+      "ai_score": 63,
+      "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 82,
-      "_theme_score_raw": 10,
+      "_theme_score": 53,
+      "_theme_score_raw": 4,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 54,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "_cross_theme": {
+        "day": "friday",
+        "label": "Wild Spaces & Outdoor Life",
+        "shown_at": "2026-12-11T03:14:41.389258+00:00"
+      }
+    },
+    {
+      "id": "https://globalnews.ca/news/12177895/bc-premier-supports-wildfire-response-review-pear-lake-wildfire/",
+      "url": "https://globalnews.ca/news/12177895/bc-premier-supports-wildfire-response-review-pear-lake-wildfire/",
+      "title": "[globalnews.ca] B.C. premier supports wildfire response review of blaze that destroyed homes, businesses",
+      "content_html": "<img src=\"https://globalnews.ca/wp-content/uploads/2026/07/43dcb26ced42e1ffc9210805f3b359b88e1d322c096cf0a24bb6b48fbbaa0b72_aca240.jpg?quality=65&amp;strip=all\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fglobalnews.ca%2Fnews%2F12177895%2Fbc-premier-supports-wildfire-response-review-pear-lake-wildfire%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nAt the end of July, more than 1,700 properties were on evacuation order and the fire had grown. More than 100 structures, including homes and businesses, were destroyed.",
+      "summary": "At the end of July, more than 1,700 properties were on evacuation order and the fire had grown. More than 100 structures, including homes and businesses, were destroyed.",
+      "_excerpt": "At the end of July, more than 1,700 properties were on evacuation order and the fire had grown. More than 100 structures, including homes and businesses, were destroyed.",
+      "date_published": "2026-12-03T22:20:27+00:00",
+      "authors": [
+        {
+          "name": "globalnews.ca",
+          "url": "https://globalnews.ca/tag/bc-wildfire/"
+        }
+      ],
+      "ai_score": 50,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 77,
+      "_theme_score_raw": 8,
       "_kite_sources": 0,
       "_kite_context": "",
       "_composite_podcast": 53,
@@ -2196,7 +2095,47 @@
       "_source_category": "news",
       "_is_bonus": true,
       "_niche": false,
-      "_thin_body": true
+      "_thin_body": true,
+      "image": "https://globalnews.ca/wp-content/uploads/2026/07/43dcb26ced42e1ffc9210805f3b359b88e1d322c096cf0a24bb6b48fbbaa0b72_aca240.jpg?quality=65&strip=all",
+      "_cross_theme": {
+        "day": "friday",
+        "label": "Wild Spaces & Outdoor Life",
+        "shown_at": "2026-12-04T06:13:10.397312+00:00"
+      }
+    },
+    {
+      "id": "https://www.popularmechanics.com/military/navy-ships/a74640992/this-indoor-ocean-tests-seagoing-ships/",
+      "url": "https://www.popularmechanics.com/military/navy-ships/a74640992/this-indoor-ocean-tests-seagoing-ships/",
+      "title": "[Popular Mechanics] Before a Warship Hits the Waves, It Must Survive the Navy’s Ultimate Test: a Brutal 12 Million-Gallon Indoor Ocean",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.popularmechanics.com%2Fmilitary%2Fnavy-ships%2Fa74640992%2Fthis-indoor-ocean-tests-seagoing-ships%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p class=\"rte-simple-html-paragraph\">It must prove it can thrive despite the roughest conditions.</p>",
+      "summary": "It must prove it can thrive despite the roughest conditions.",
+      "_excerpt": "It must prove it can thrive despite the roughest conditions.",
+      "date_published": "2026-12-08T21:37:08+00:00",
+      "authors": [
+        {
+          "name": "Popular Mechanics",
+          "url": "https://www.popularmechanics.com"
+        }
+      ],
+      "ai_score": 45,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 80,
+      "_theme_score_raw": 9,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 53,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "Apple News+"
     },
     {
       "id": "https://eaglefeathernews.com/2026/12/08/canadas-first-female-indigenous-astrophysicist-uncovers-ancient-indigenous-astronomy/",
@@ -2216,11 +2155,11 @@
       "_quality": 75,
       "_relevance": 78,
       "_local": 10,
-      "_theme_score": 72,
+      "_theme_score": 70,
       "_theme_score_raw": 6,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 52,
+      "_composite_podcast": 50,
       "_keyword_matches": 0,
       "_category": "science",
       "_source_category": "science",
@@ -2252,11 +2191,11 @@
       "_quality": 67,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 55,
+      "_theme_score": 53,
       "_theme_score_raw": 4,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 51,
+      "_composite_podcast": 49,
       "_keyword_matches": 0,
       "_category": "wellness",
       "_source_category": "wellness",
@@ -2290,11 +2229,11 @@
       "_quality": 85,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 72,
+      "_theme_score": 70,
       "_theme_score_raw": 6,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 51,
+      "_composite_podcast": 49,
       "_keyword_matches": 0,
       "_category": "science",
       "_source_category": "science",
@@ -2329,11 +2268,11 @@
       "_quality": 77,
       "_relevance": 70,
       "_local": 35,
-      "_theme_score": 72,
+      "_theme_score": 70,
       "_theme_score_raw": 6,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 51,
+      "_composite_podcast": 49,
       "_keyword_matches": 0,
       "_category": "climate",
       "_source_category": "climate",
@@ -2342,9 +2281,9 @@
       "_thin_body": true,
       "image": "https://thetyee.ca/News/2026/12/06/SquamishClevelandAve.jpg",
       "_cross_theme": {
-        "day": "thursday",
-        "label": "Indigenous Lands & Innovation",
-        "shown_at": "2026-12-10T00:47:38.740785+00:00"
+        "day": "friday",
+        "label": "Wild Spaces & Outdoor Life",
+        "shown_at": "2026-12-11T03:14:41.389258+00:00"
       }
     },
     {
@@ -2365,11 +2304,11 @@
       "_quality": 65,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 72,
+      "_theme_score": 70,
       "_theme_score_raw": 6,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 46,
+      "_composite_podcast": 44,
       "_keyword_matches": 0,
       "_category": "wellness",
       "_source_category": "wellness",
@@ -2395,11 +2334,11 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 55,
+      "_theme_score": 53,
       "_theme_score_raw": 4,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 41,
+      "_composite_podcast": 40,
       "_keyword_matches": 1,
       "_category": "news",
       "_source_category": "news",
@@ -2430,11 +2369,11 @@
       "_quality": 64,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 64,
+      "_theme_score": 63,
       "_theme_score_raw": 5,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 40,
+      "_composite_podcast": 39,
       "_keyword_matches": 0,
       "_category": "climate",
       "_source_category": "climate",
@@ -2461,17 +2400,22 @@
       "_quality": 55,
       "_relevance": 75,
       "_local": 60,
-      "_theme_score": 30,
+      "_theme_score": 28,
       "_theme_score_raw": 3,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 38,
+      "_composite_podcast": 37,
       "_keyword_matches": 0,
       "_category": "climate",
       "_source_category": "climate",
       "_is_bonus": true,
       "_niche": false,
-      "image": "https://www.castanet.net/content/2026/12/cda5bdcdff4a395fade4a97e0b5aedcc44886add3761424edcf5e7cb5f2a4552.jpg"
+      "image": "https://www.castanet.net/content/2026/12/cda5bdcdff4a395fade4a97e0b5aedcc44886add3761424edcf5e7cb5f2a4552.jpg",
+      "_cross_theme": {
+        "day": "friday",
+        "label": "Wild Spaces & Outdoor Life",
+        "shown_at": "2026-12-11T03:14:41.389258+00:00"
+      }
     },
     {
       "id": "https://wltribune.com/2026/12/04/new-b-c-government-plans-major-drug-treatment-reform-with-a-recovering-addict-in-key-role/",
@@ -2491,11 +2435,11 @@
       "_quality": 85,
       "_relevance": 60,
       "_local": 70,
-      "_theme_score": 30,
+      "_theme_score": 28,
       "_theme_score_raw": 3,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 38,
+      "_composite_podcast": 36,
       "_keyword_matches": 0,
       "_category": "wellness",
       "_source_category": "wellness",
@@ -2507,9 +2451,9 @@
       ],
       "_subscriber_access": "Williams Lake Tribune",
       "_cross_theme": {
-        "day": "thursday",
-        "label": "Indigenous Lands & Innovation",
-        "shown_at": "2026-12-10T00:47:38.740785+00:00"
+        "day": "friday",
+        "label": "Wild Spaces & Outdoor Life",
+        "shown_at": "2026-12-11T03:14:41.389258+00:00"
       }
     }
   ]
