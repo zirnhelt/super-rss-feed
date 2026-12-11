@@ -1,68 +1,85 @@
 {
-  "generated_at": "2026-12-10T19:59:22Z",
+  "generated_at": "2026-12-11T19:36:09Z",
   "items": [
     {
-      "id": "pr:curated-podcast-generator#647",
+      "id": "pr:curated-podcast-generator#652",
       "kind": "pr",
       "repo": "curated-podcast-generator",
-      "title": "The territory check could not see Vernon, Houston, Hope and five other B.C. towns (draft)",
-      "detail": "Tonight's item, from the 12-10 review's territory-check fallback. The check hit its 8-lookup ceiling on Williams Lake First Nation's initials after spending lookups on the RCMP and on outlet and person names. Root-causing it found the real defect: the place lookup asked the geocoder worldwide, and for a B.C. town that shares its name with bigger places elsewhere none of the ten answers was in B.C. Of 45 B.C. towns tried, 8 never resolved (Vernon, Nelson, Houston, Hope, Princeton, Clinton, Creston, Sidney), so a nation named for the wrong one of them could never be caught. The draft asks for Canada only, never treats initials as a place, and no longer caches a failed lookup as no place. Nothing wrong aired on 12-10. The decision: the check may now remove a nation named beside one of those towns when the map says it is not theirs. It still never adds one.",
-      "fix": "Approve to merge on green, or decline and I keep only the initials and failed-lookup parts.",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/647",
-      "since": "2026-12-10",
+      "title": "One subject's roundup stories air together, and kept folds are counted (draft)",
+      "detail": "Built from your approval of the 12-10 roundup note, with the folded counts you asked for. A correction to my proposal: the subject check I said would group the Bill C-39 stories does not feed the plan, so grouping them needed a step that reorders the plan itself. As written it moves any story that shares a subject with an earlier one up beside it (a shared headline word pair or a bill number), never into the local block and never the kicker. That is broader than same-bill stories, so it is a draft. The fallback order is unchanged. The review now shows how many folded reports aired with their story (12-10: 1 of 3). Green and merges cleanly.",
+      "fix": "Approve to merge as is, comment to limit the regrouping to bill numbers, or decline to keep only the subject check and the fold count.",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/652",
+      "since": "2026-12-11",
       "draft": true,
       "ci": "green",
       "merge": "clean"
     },
     {
-      "id": "note:2026-12-09:casey-upkeep-question",
+      "id": "note:2026-12-11:riley-card-burned-adverb",
       "kind": "proposal",
       "repo": "curated-podcast-generator",
-      "title": "Casey keeps asking the same upkeep question in the same words",
-      "detail": "From your 12-09 note. The question about who keeps a project running years from now, in one fixed wording, aired in 12 of the last 40 scripts (11-06 to 12-07). The 12-09 script itself did not have it; the habit is the point. Cause: Casey's host card in config/hosts.json carries that exact wording twice, in his bio and as one of his recurring questions, and the script writer copies its instructions' words. This is Casey's persona, so it is your call (evolution policy hard stop 2).",
-      "fix": "Reword the two lines on Casey's card to keep the upkeep concern, asked about the story's own specifics, and add the fixed wording to the burned list so a scripted repeat is rewritten. No spend.",
-      "since": "2026-12-10"
+      "title": "Riley's host card uses a word the show has banned",
+      "detail": "Found by the new host-card check built for Casey's upkeep question. Riley's bio and debate style each use an adverb that is on the burned list, and the bio is in the script writer's cached instructions every night, which is how Casey's phrase spread. The check lists these four lines (two in the daily card, two in the parked bespoke card) as pending your call, because a host's persona is yours to change.",
+      "fix": "Drop the adverb from the four lines (the sentences keep their meaning) and remove the pending list from the test. No spend.",
+      "since": "2026-12-11"
     },
     {
-      "id": "note:2026-12-10:roundup-clusters",
+      "id": "note:2026-12-11:coderabbit-config-fixes",
       "kind": "proposal",
       "repo": "curated-podcast-generator",
-      "title": "Related roundup stories were not grouped on 12-10",
-      "detail": "From your 12-10 note (point 1). The storyboard split the two Bill C-39 stories (plan positions 1 and 9) and the three RCMP stories (2, 3 and 10). Python's same-subject check could not see either pair: it reads a bill number like C-39 as two short fragments and drops them. The script then left the plan: two reports the plan had folded into earlier stories aired as separate stories later, and the plan's last four stories moved up (11 of 16 pairs in plan order). The order check flagged three stories, and two repair passes ran without fully fixing them. Moving stories changes what airs, so it is your call.",
-      "fix": "Let the same-subject check keep a bill or case number (C-39) as one word, so same-bill stories are grouped in the plan and in the fallback order. Optionally, count folded reports that aired apart in the review's flow line. No spend.",
-      "since": "2026-12-10"
-    },
-    {
-      "id": "note:2026-12-10:speech-abbreviations",
-      "kind": "proposal",
-      "repo": "curated-podcast-generator",
-      "title": "A police rank and an outlet's web address were read out wrong on 12-10",
-      "detail": "From your 12-10 note (point 2). The script wrote the RCMP rank as its abbreviation (Cpl.), and the voice read the letters. The Williams Lake Tribune story came through the feed under its web address, the script credited it that way, and the voice read the address badly. config/pronunciations.json has neither: it covers nation and place names only.",
-      "fix": "Add respellings to config/pronunciations.json: Cpl. as Corporal, Cst. as Constable, Sgt. as Sergeant, and the Tribune's web address read the way your note gives it. No spend.",
-      "since": "2026-12-10"
-    },
-    {
-      "id": "branch:curated-podcast-generator:claude/coderabbit-pipeline-value-93tnwi",
-      "kind": "branch",
-      "repo": "curated-podcast-generator",
-      "title": "A CodeRabbit review config pushed today with no pull request",
-      "detail": "Another session pushed one commit to .coderabbit.yaml on 12-10: reviews follow this repo's own rules (atomic writes, degrade(), safe fetches, private reader data, API-cost accounting), add guardrails for the evolution policy files and workflows, skip nightly bot output and generated files, and drop the per-PR summary. No PR was opened. It changes nothing on air and no spend.",
-      "fix": "Approve to open a PR and merge it on green, or decline to delete the branch.",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/tree/claude/coderabbit-pipeline-value-93tnwi",
-      "since": "2026-12-10"
-    },
-    {
-      "id": "branch:super-rss-feed:claude/coderabbit-pipeline-value-93tnwi",
-      "kind": "branch",
-      "repo": "super-rss-feed",
-      "title": "A CodeRabbit review config pushed today with no pull request",
-      "detail": "Another session pushed one commit to .coderabbit.yaml on 12-10: reviews follow this repo's own rules (atomic writes, degrade(), safe fetches, private reader data, API-cost accounting), add guardrails for the evolution policy files and workflows, skip nightly bot output and generated files, and drop the per-PR summary. No PR was opened. It changes nothing on air and no spend.",
-      "fix": "Approve to open a PR and merge it on green, or decline to delete the branch.",
-      "url": "https://github.com/zirnhelt/super-rss-feed/tree/claude/coderabbit-pipeline-value-93tnwi",
-      "since": "2026-12-10"
+      "title": "Two one-line corrections to the CodeRabbit configs you approved",
+      "detail": "Both configs merged as approved today (#649 here, super-rss-feed #432). CodeRabbit flagged one small error in each, and I left both as they were for the merge. The podcast config hides the decision records from review, though the rules point reviewers at them. The feed config tells reviewers to require a commit action that the feed repo does not have (it commits with git and its push-retry script), so reviewers will flag a correct pattern. Neither changes what airs or costs anything.",
+      "fix": "Remove the decision-records exclusion from the podcast config, and in the feed config say commits use git commit and the push-retry script. One line each.",
+      "links": [
+        {
+          "label": "Podcast #649",
+          "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/649"
+        },
+        {
+          "label": "Feed #432",
+          "url": "https://github.com/zirnhelt/super-rss-feed/pull/432"
+        }
+      ],
+      "since": "2026-12-11"
     }
   ],
   "done": [
+    {
+      "title": "The territory check could not see Vernon, Houston, Hope and five other B.C. towns",
+      "outcome": "Approved by you; marked ready and merged on green. The check now asks the geocoder for Canada only.",
+      "at": "2026-12-11",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/647"
+    },
+    {
+      "title": "Casey keeps asking the same upkeep question in the same words",
+      "outcome": "Built and merged: Casey's card keeps the upkeep concern without the fixed wording, the wording is on the burned list, and a test keeps every host card free of burned phrases.",
+      "at": "2026-12-11",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/651"
+    },
+    {
+      "title": "A police rank and an outlet's web address were read out wrong on 12-10",
+      "outcome": "Built and merged: Cpl., Cst. and Sgt. are spoken in full, the Tribune's address is read your way, and a rank no longer ends a speech chunk.",
+      "at": "2026-12-11",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/650"
+    },
+    {
+      "title": "Related roundup stories were not grouped on 12-10",
+      "outcome": "Built with your folded counts, as a draft because the regrouping is broader than I described: see the #652 card.",
+      "at": "2026-12-11",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/652"
+    },
+    {
+      "title": "A CodeRabbit review config pushed with no pull request (podcast)",
+      "outcome": "The overnight cleanup had deleted the branch; restored at the same commit, opened as #649 and merged on green.",
+      "at": "2026-12-11",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/649"
+    },
+    {
+      "title": "A CodeRabbit review config pushed with no pull request (feed)",
+      "outcome": "The overnight cleanup had deleted the branch; restored at the same commit, opened as #432 and merged on green.",
+      "at": "2026-12-11",
+      "url": "https://github.com/zirnhelt/super-rss-feed/pull/432"
+    },
     {
       "title": "Past weekly script-review issues still quote your notes",
       "outcome": "Declined and dropped: the past Script Review issues stay as they are.",
@@ -212,17 +229,6 @@
       "outcome": "Design written for (a) and (c): one focus-fit score per story from the upstream rescore and from Cohere similarity, a no-repeat veto for a borrowed focus, and three phases (shadow, upstream, switch). Three open questions for you at its end; phase 1 is proposed below.",
       "at": "2026-12-07",
       "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/624"
-    },
-    {
-      "title": "The show's own Wednesday settings still describe Gear, Gadgets & Practical Tech",
-      "outcome": "Built and merged: Wednesday's own theme entry carries the feed's name, repair keywords instead of the gadget list, repair outlets as source boosts, and a lens for a handy rural household.",
-      "at": "2026-12-04",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/616"
-    },
-    {
-      "title": "Thursday's Guardians focus had the stories, but its keywords matched one",
-      "outcome": "Declined and dropped. Your comment asked for a broader plan instead of keyword tuning; that is on the queue as focus-matching-plan.",
-      "at": "2026-12-04"
     }
   ]
 }
