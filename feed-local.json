@@ -13,6 +13,28 @@
   "language": "en",
   "items": [
     {
+      "id": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-11.html",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fzirnhelt.github.io%2Fcurated-podcast-generator%2Fpodcasts%2Freviews%2Fepisode-review-2026-12-11.html&c=feed%3Alocal&d=2026-12-11&s=9010b59d44f5e417a4acc6ae51c4bdcd",
+      "title": "[Cariboo Signals Reviews] Episode Review — Wild Spaces & Outdoor Life, December 11, 2026",
+      "content_html": "<p class=\"meta\">Theme: Wild Spaces &amp; Outdoor Life. Focus: Wildfire &amp; Climate Resilience (week 1 of 4).</p>\n<div class=\"verdict lvl-bad\"><span class=\"icon\">✕</span><div><strong>No episode</strong>No run produced an episode today.</div></div>\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong>Open the failed run's log. A later rung shipping does not make it a non-event: it spent a retry window.</strong><br/><span class=\"evidence\">failed: Primary (1:05 AM Pacific) — Cloudflare scheduler, Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</span></li>\n</ol>\n<h2>What happened</h2>\n<h3>Both scheduled runs failed, and the third is this review's own run</h3>\n<p>The primary run created at 1:05 AM Pacific finished at 1:19 AM Pacific with a conclusion of failure. Fallback 1, created at 2:05 AM Pacific, finished at 2:07 AM Pacific, also failed. Fallback 2, created at 3:05 AM Pacific, is the run producing this review and has no conclusion yet. The fallback schedule fired on time both times, so the scheduler is not the cause. The failures are inside the pipeline itself.</p>\n<p>The facts record no reason for either failure and no step-level error, so the cause cannot be named from this review. The only step flagged as slow is the repository checkout, which succeeded in 65.0 seconds. That is a timing observation, not an explanation of why the runs failed. Open the failed run logs at run ID 48741732197 and run ID 48750802047 to find the failing step.</p>\n<p>Anthropic input tokens are recorded as 0, and the API calls by service field is empty. Spend is 0.00 USD. Nothing reached the model services, so the failure happened before any paid call was made. Check the earliest failed step in run 48741732197 to see whether it is a configuration or credential problem.</p>\n<h3>Focus cycle is on week 1 of 4, Wildfire &amp; Climate Resilience</h3>\n<p>The configured theme is Wild Spaces &amp; Outdoor Life. The current focus is Wildfire &amp; Climate Resilience, in week 1 of a 4-week cycle. Under the configuration as given, this focus is meant to shape the episodes this week. Because both scheduled runs failed, no episode carrying this focus was produced tonight, so the focus has not reached listeners yet.</p>\n<p>Confirm the focus rotation logic in the scheduler configuration before the next run, so that week 1 of the cycle is not consumed by a run that never published.</p>\n<p><strong>Script vs. storyboard: loosely kept.</strong> The episode keeps the plan's central question, stances, and landing, but it drops the planned Pear Lake evacuation pushback and the Cariboo beat is rendered as a local-exposure argument rather than a stated likely effect. Several plan items (Carney target, COP31, Argenta, Squamish) aired in the roundup as planned, while extra material like the 100 Mile House peer group spotlight and Reuters probab</p>\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>failure</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>failure</td></tr>\n<tr><td>Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run</td><td>3:05 AM Pacific</td><td>+0 min</td><td>running this review</td></tr>\n</tbody>\n</table>\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Anthropic input tokens</td><td>0</td></tr>\n<tr><td>API calls</td><td>}</td></tr>\n<tr><td>Anthropic cost</td><td>$0.00 at list price (estimate)</td></tr>\n</tbody>\n</table>",
+      "date_published": "2026-12-11T10:08:15+00:00",
+      "authors": [
+        {
+          "name": "Cariboo Signals Reviews",
+          "url": "https://zirnhelt.github.io/curated-podcast-generator"
+        }
+      ],
+      "_score": 0,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local_score": 0,
+      "_local": true,
+      "tags": [
+        "local-priority"
+      ],
+      "external_url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-11.html"
+    },
+    {
       "id": "https://wltribune.com/2026/12/10/cataline-elementary-christmas-fair-an-annual-favourite-for-williams-lake-couple/",
       "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwltribune.com%2F2026%2F12%2F10%2Fcataline-elementary-christmas-fair-an-annual-favourite-for-williams-lake-couple%2F&c=feed%3Alocal&d=2026-12-11&s=9df37841f0864cecf4df4861fb0264b9",
       "title": "🔓 [Williams Lake Tribune] Cataline Elementary Christmas Craft Fair a yearly staple for Williams Lake couple",
