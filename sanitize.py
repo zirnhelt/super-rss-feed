@@ -356,6 +356,8 @@ def sanitize_feed_item(item: Dict) -> Optional[Dict]:
         item['content_html'] = sanitize_html(item['content_html'], base_url=source)
     for key in _ITEM_OPTIONAL_URLS:
         if key in item:
+            if item[key] is None:  # an explicit "no image": nothing to make safe
+                continue
             safe = safe_url(item[key]) if is_public_http_url(item[key]) else ''
             if safe:
                 item[key] = safe

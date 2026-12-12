@@ -254,7 +254,7 @@ def test_published_json_and_rss_carry_no_active_content(tmp_path, monkeypatch):
         assert marker not in rss.lower()
 
 
-def test_retained_items_do_not_stack_a_new_image_every_run(tmp_path, monkeypatch):
+def test_retained_items_never_gain_an_inline_image_across_runs(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     m.generate_json_feed([_article('https://news.test/a', description='<p>Body</p>')],
                          'local', 'feed-local.json')
@@ -263,7 +263,7 @@ def test_retained_items_do_not_stack_a_new_image_every_run(tmp_path, monkeypatch
         retained = _article(item['url'], description=m._strip_generated_prefix(item['content_html']))
         m.generate_json_feed([retained], 'local', 'feed-local.json')
     item = json.loads((tmp_path / 'feed-local.json').read_text(encoding='utf-8'))['items'][0]
-    assert item['content_html'].count('<img') == 1
+    assert '<img' not in item['content_html']
     assert item['content_html'].endswith('<p>Body</p>')
 
 
