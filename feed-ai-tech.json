@@ -13,6 +13,70 @@
   "language": "en",
   "items": [
     {
+      "id": "https://jakubnowosad.com/posts/2026-12-13-msca-bp4/",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fjakubnowosad.com%2Fposts%2F2026-12-13-msca-bp4%2F&c=feed%3Aai-tech&d=2026-12-12&s=e01326d010e12b2390e0bc97dc3ca168",
+      "title": "[Jakub Nowosad] Wrapping up the PRISM project: what I learned about evaluating spatial machine learning",
+      "content_html": "<img src=\"https://jakubnowosad.com/posts/2026-12-13-msca-bp4/fig1.png\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p>This post wraps up my MSCA fellowship at the University of Münster (which ended on 13 August 2026) and gives updates on related work. It is the fourth<sup>1</sup> and final(-ish) <a href=\"https://doi.org/10.3030/101147446\">PRISM</a><sup>2</sup> update, covering the time from mid-February to mid-December 2026.</p>\n<section class=\"level2\">\n<h2 class=\"anchored\">Spatial machine learning</h2>\n<p>The topic of challenges in spatial machine learning was at the core of the PRISM project. In June 2026, we published a paper in <em>Erdkunde</em> that examines various issues in validation, uncertainty, and reproducibility in spatial machine learning.</p>\n<div class=\"quarto-figure quarto-figure-center\">\n<figure class=\"figure\">\n<p><img alt=\"A diagram showing the main themes of the Erdkunde paper.\" class=\"img-fluid figure-img\" src=\"https://jakubnowosad.com/posts/2026-12-13-msca-bp4/fig1.png\"/></p>\n<figcaption>The main themes of the Erdkunde paper</figcaption>\n</figure>\n</div>\n<p><a href=\"https://doi.org/10.3112/erdkunde.2026.04.01\">The paper</a> is open access, and the <a href=\"https://jakubnowosad.com/posts/2026-09-08-erdkunde/\">blog post</a> summarizing it is also available.</p>\n<p>The paper was a group effort building on the discussions from <a href=\"https://advsml.github.io/\">the Advances in Spatial Machine Learning workshop</a> that Hanna Meyer and I organized in Münster in March 2025<sup>3</sup>. This April, we had the second edition of the workshop, this time in Tartu, Estonia, organized by Evelyn Uuemaa and Marta Jemeljanova at the University of Tartu.</p>\n<div class=\"quarto-figure quarto-figure-center\">\n<figure class=\"figure\">\n<p><img alt=\"Workshop participants.\" class=\"img-fluid figure-img\" src=\"https://jakubnowosad.com/posts/2026-12-13-msca-bp4/advsml-tartu.png\" style=\"width:50.0%;\"/></p>\n<figcaption>Participants of the Advances in Spatial Machine Learning workshop in Tartu.</figcaption>\n</figure>\n</div>\n<p>The second edition of the workshop kept the same setting and format as the first one, with just a dozen or so participants, sessions with presentations sparking discussions, and various opportunities for informal conversations. I think it worked very well, and I came back from Estonia with a lot of new things I’d learned and ideas to explore in the future.</p>\n<p>In May, I had the opportunity to present some of the PRISM work at the EGU General Assembly 2026 in Vienna, Austria. I gave a PICO talk on Moran’s I and semivariogram-based diagnostics for spatial structure in model residuals and contributed to a few other sessions. You can find the slides of my talk <a href=\"https://jakubnowosad.com/egu2026/\">here</a>. In general, I really liked the PICO format, which starts with a two-minute presentation, followed by a discussion with interested audience members at the TV screen, where I could control the slides. On the one hand, it was challenging to adapt my talk on the spot, but I enjoyed showing different slides to different groups based on their backgrounds and interests. It also created more in-depth discussions and interactions.</p>\n<div class=\"quarto-figure quarto-figure-center\">\n<figure class=\"figure\">\n<p><img alt=\"AG group members at EGU 2026.\" class=\"img-fluid figure-img\" src=\"https://jakubnowosad.com/posts/2026-12-13-msca-bp4/egu-vienna.jpg\"/></p>\n<figcaption>Research group members at the EGU General Assembly 2026 in Vienna.</figcaption>\n</figure>\n</div>\n<p>Another main outcome of the PRISM project was proposing an alternative way of thinking about spatial machine learning evaluation, which we called prediction-domain adaptive evaluation. The idea is to evaluate a model based on the places where it will be used (<em>prediction domain</em>), rather than only on the places where it was trained. For example, we can design validation folds so that distances from held-out sites to their nearest training sites resemble the distances from prediction locations to their nearest sampled sites. We explained this idea in the <a href=\"https://doi.org/10.1002/ecog.08938\">“Moving beyond spatial and random cross-validation in environmental modelling: a call for prediction-domain adaptive evaluation”</a> paper published in <em>Ecography</em> in December 2026. The paper also has an <a href=\"https://loek-rs.github.io/prediction-domain-adaptive-validation/output/appendix.html\">extended reproducible appendix</a>, and the <a href=\"https://github.com/LOEK-RS/prediction-domain-adaptive-validation\">GitHub repository</a> contains the code and data. The paper and the appendix complement each other – the paper presents and explains the idea, while the appendix grounds it in a use case and shows how to implement it in practice. If you want to learn more about prediction-domain adaptive evaluation, you can also read the <a href=\"https://jakubnowosad.com/posts/2026-12-06-predictiondomain-bp1/\">blog post</a> summarizing the idea.</p>\n<div class=\"quarto-figure quarto-figure-center\">\n<figure class=\"figure\">\n<p><img alt=\"Two panels show scattered sampling locations on the left and the whole of Germany highlighted as the prediction domain on the right.\" class=\"img-fluid figure-img\" src=\"https://jakubnowosad.com/posts/2026-12-13-msca-bp4/predictiondomain.png\"/></p>\n<figcaption>An example of sampling locations and the related prediction domain</figcaption>\n</figure>\n</div>\n<p>In June, I had the opportunity to present prediction-domain adaptive evaluation and related ideas at the Machine Learning for Earth Observation (ML4EO) conference at the University of Exeter. My talk from the conference is available on <a href=\"https://youtu.be/swWqxLznbP4\">YouTube</a>, and the slides are at <a class=\"uri\" href=\"https://jakubnowosad.com/ml4eo2026/\">https://jakubnowosad.com/ml4eo2026/</a>.</p>\n<div class=\"quarto-figure quarto-figure-center\">\n<figure class=\"figure\">\n<p><img alt=\"The brick exterior of the Peter Chalk Centre at the University of Exeter.\" class=\"img-fluid figure-img\" src=\"https://jakubnowosad.com/posts/2026-12-13-msca-bp4/ml4eo-exeter.jpg\"/></p>\n<figcaption>ML4EO 2026 at the University of Exeter.</figcaption>\n</figure>\n</div>\n</section>\n<section class=\"level2\">\n<h2 class=\"anchored\">Geocomputation</h2>\n<p>Alongside my spatial machine learning work, I continued to work on various geocomputation topics. In July, I was in Warsaw, Poland, for the useR! 2026 conference, where I gave a keynote talk reflecting on geocomputation in R. There I tried to find something interesting for the very diverse audience of R users. I explained what geography is, how we can use R to analyze spatial data, how the R spatial ecosystem has evolved over the years, and what the current challenges in geocomputation are from technical, theoretical, and social perspectives. My slides from the talk are available at <a class=\"uri\" href=\"https://jakubnowosad.com/user2026/\">https://jakubnowosad.com/user2026/</a>.</p>\n<div class=\"quarto-figure quarto-figure-center\">\n<figure class=\"figure\">\n<p><img alt=\"I speak beside a projected slide titled A World Still to Be Mapped.\" class=\"img-fluid figure-img\" src=\"https://jakubnowosad.com/posts/2026-12-13-msca-bp4/user-warsaw.jpg\"/></p>\n<figcaption>My useR! 2026 talk in Warsaw.</figcaption>\n</figure>\n</div>\n<p>Moreover, together with Jannes Muenchow, I ran a workshop on geocomputation in R at that conference – you can find the materials from the workshop at <a class=\"uri\" href=\"https://github.com/geocompx/user26\">https://github.com/geocompx/user26</a>.</p>\n<p>The PRISM project officially ended mid-August, when I was in Turkey for the OpenGeoHub Earth Observation Summer School at Istanbul Technical University. There I gave a lecture on prediction-domain adaptive evaluation, a tutorial on reproducible spatial workflows, and a workshop on making maps with the <strong>tmap</strong> package. All of my materials from the summer school are available at <a class=\"uri\" href=\"http://jakubnowosad.com/ogh2026/\">http://jakubnowosad.com/ogh2026/</a>.</p>\n<div class=\"quarto-figure quarto-figure-center\">\n<figure class=\"figure\">\n<p><img alt=\"An Earth Observation Summer School banner stands outside the university building.\" class=\"img-fluid figure-img\" src=\"https://jakubnowosad.com/posts/2026-12-13-msca-bp4/opengeohub-istanbul.jpg\"/></p>\n<figcaption>The OpenGeoHub Earth Observation Summer School at Istanbul Technical University.</figcaption>\n</figure>\n</div>\n<p>The summer school was packed with various lectures and tutorials on geospatial data analysis, remote sensing, and spatial machine learning. The <a href=\"https://github.com/Nowosad/OGH_summer_school_2026\">repository</a> brings together materials shared by presenters throughout the week, covering topics such as ensemble land-cover classification, time-series analysis, and uncertainty quantification, and more. For me, the most important part of the summer school was the opportunity to meet many bright young researchers, have discussions with them about various topics, including the challenges of finding their place in the research world, and listen to their perspectives, ideas, and hopes.</p>\n</section>\n<section class=\"level2\">\n<h2 class=\"anchored\">Methods and software</h2>\n<p>For the PRISM project, I developed a few small(-ish) R packages, including <strong>simsam</strong> and <strong>sacmetrics</strong>. The <a href=\"http://jakubnowosad.com/simsam/\"><strong>simsam</strong></a> package is for simulating and sampling spatial data, with the primary aim of providing a framework for testing and validating spatial machine learning models. In recent months, the package got improved syntax and support for covariate-weighted preferential sampling.<sup>4</sup> The <a href=\"http://jakubnowosad.com/sacmetrics/\"><strong>sacmetrics</strong></a> package is for calculating spatial autocorrelation metrics – based on a semivariogram model, it can summarize the proportion of spatially structured variation, calculate the area under a variogram curve, and compare fitted variograms. This can be useful for evaluating spatial machine learning models, as it allows you to quantify the spatial structure in model residuals and, for example, compare it with the spatial structure in the training data.</p>\n<p>The <a href=\"https://hannameyer.github.io/CAST/\"><strong>CAST</strong></a> package is a set of tools for spatial or spatial-temporal modelling tasks, including model evaluation, feature selection, and model understanding. In March, we had a developer days event in Münster, where we worked on improving the package. It allowed us to add new features, fix bugs, improve the syntax, and speed up some calculations – see the <a href=\"https://hannameyer.github.io/CAST/news/index.html\">changelog</a> for details.</p>\n<div class=\"quarto-figure quarto-figure-center\">\n<figure class=\"figure\">\n<p><img alt=\"The CAST workflow.\" class=\"img-fluid figure-img\" src=\"https://jakubnowosad.com/posts/2026-12-13-msca-bp4/CAST_workflow.png\"/></p>\n<figcaption>A diagram showing the CAST workflow.</figcaption>\n</figure>\n</div>\n<p>In April, I took over the maintenance of the <a href=\"https://docs.ropensci.org/NLMR/\"><strong>NLMR</strong></a> package, which is for generating neutral landscape models. I’d used the package many times in the past and considered it a valuable tool for landscape ecology and geocomputation. The package was archived on CRAN in 2022, and with time, it was harder to install and use. In recent months, I’ve been updating the package. First, I cleaned up the code and fixed some issues, and then I moved the core of the package to use the <strong>terra</strong> package internally. I also added a new function for cataloging the available neutral landscape generators. If you have any suggestions or ideas for the package, please let me know – I plan to keep improving it and aim for a CRAN release in 2027.</p>\n<p>I also made some updates and improvements to the <strong>spatialising</strong> and <strong>vectormetrics</strong> packages. The <a href=\"https://CRAN.R-project.org/package=spatialising\"><strong>spatialising</strong></a> package allows you to perform spatially explicit simulations of binary rasters using the Ising model. The model has two main parameters, B and J. B sets the baseline preference between the two classes, and larger values of J make neighboring cells more likely to share the same class. Recently, I added a feature that lets you use a raster to add a cell-specific adjustment to B. This could allow to simulate land-cover change based on a local preference for a given land-cover class. You can read more about this feature in the <a href=\"https://jakubnowosad.com/spatialising/articles/external-field.html\">new vignette</a>.</p>\n<p>The <a href=\"https://github.com/r-spatialecology/vectormetrics\"><strong>vectormetrics</strong></a> package is for calculating landscape and shape metrics for vector layers. In recent months, the package got a new function, <code>calculate_vm()</code>, which allows you to calculate multiple metrics on vector polygons at once, and a few bugs were fixed.<sup>5</sup> The package is still under active development, so expect more updates in the future, but also <a href=\"https://github.com/r-spatialecology/vectormetrics/issues\">feel free to contribute your own suggestions</a>.</p>\n<p>Possibly the most important of my geocomputation work in recent months was the release of version 2 of <a href=\"https://cran.r-project.org/package=supercells\">the <strong>supercells</strong> package</a>, which allows to segment raster data into homogeneous regions. It now has new syntax, functions to tune its parameters, methods to evaluate the segmentation, and more. It also has a set of new vignettes, from basic usage through suggestions for arguments to advanced topics – if you want to learn more, I recommend starting with the <a href=\"https://jakubnowosad.com/supercells/articles/v2-intro.html\">“Introduction to supercells”</a> vignette.</p>\n<div class=\"quarto-figure quarto-figure-center\">\n<figure class=\"figure\">\n<p><img alt=\"White outlines divide a multicolored land-cover raster into irregular regions.\" class=\"img-fluid figure-img\" src=\"https://jakubnowosad.com/posts/2026-12-13-msca-bp4/sc.png\"/></p>\n<figcaption>An example of supercells output on fractional land cover.</figcaption>\n</figure>\n</div>\n</section>\n<section class=\"level2\">\n<h2 class=\"anchored\">Other research outcomes</h2>\n<p>I also co-authored two papers that applied spatial modeling to environmental questions. In <a href=\"https://nowosad.github.io/static/files/preprint/2026_peatlands_ecohydro.pdf\">“Modeling water table trends in high-latitude peatlands: Divergent hydrological responses and fire risk implications”</a>, we modeled water-table trends using peat records and environmental predictors, including remotely sensed data. To see where the training data supported predictions, we mapped the model’s area of applicability, which covered about 41% of the study area and showed regions with drying trends and others with wetting trends. Wildfires affected a slightly larger share of the areas with drying trends than of those with wetting trends. In <a href=\"https://doi.org/10.1016/j.geoderma.2026.117904\">“How the landscape influences soil respiration: Explaining spatio-temporal patterns with interpretable machine learning”</a>, we used interpretable machine learning to map soil respiration across a mixed landscape in Germany, finding large spatial variability and patterns that varied with land use, vegetation cover, and topography. I also co-authored <a href=\"https://doi.org/10.1016/B978-0-44-333376-7.00030-6\">a book chapter</a> on terrain analysis with open-source tools, with worked examples in R, Python, and Julia. You can find the code for the chapter in <a href=\"https://github.com/geomorphometry/geomorphometrybook/tree/main/CH19\">the geomorphometrybook GitHub repository</a>.</p>\n</section>\n<section class=\"level2\">\n<h2 class=\"anchored\">Conclusions</h2>\n<p>The PRISM project has been a great opportunity to explore the challenges of spatial machine learning and try to add pieces to the puzzle of how to evaluate spatial models and their predictions. It also allowed me to meet new people, learn new things, and gain different perspectives. I am grateful to the Remote Sensing and Spatial Modelling Research Group at the University of Münster and to the other people I met during the fellowship for their knowledge, support, and inspiration.</p>\n<p>This is (probably) the last direct PRISM update, but definitely not the last of the project’s outcomes. In the coming months, I still plan to work on various topics related to spatial machine learning, and I will share the results in future blog posts. See you then!</p>\n</section>\n<div class=\"default\"><section class=\"footnotes footnotes-end-of-document\"><h2 class=\"anchored quarto-appendix-heading\">Footnotes</h2>\n<ol>\n<li><p>See the previous posts in this series: <a href=\"https://jakubnowosad.com/posts/2024-07-22-msca-bp1/\">first</a>, <a href=\"https://jakubnowosad.com/posts/2025-04-13-msca-bp2/\">second</a>, and <a href=\"https://jakubnowosad.com/posts/2026-02-13-msca-bp3/\">third</a>↩︎</p></li>\n<li><p>The PRISM project received funding from the European Union’s Horizon Europe research and innovation programme under the Marie Skłodowska-Curie grant agreement No. 101147446.↩︎</p></li>\n<li><p>Many thanks to the workshop participants!↩︎</p></li>\n<li><p>Thanks, Darius.↩︎</p></li>\n<li><p>Thanks, Witek.↩︎</p></li>\n</ol>\n</section><section class=\"quarto-appendix-contents\"><h2 class=\"anchored quarto-appendix-heading\">Citation</h2><div><div class=\"quarto-appendix-secondary-label\">BibTeX citation:</div><div class=\"code-copy-outer-scaffold\"><pre class=\"sourceCode quarto-appendix-bibtex code-with-copy\"><code class=\"sourceCode bibtex\">@online{nowosad2026,\n  author = {Nowosad, Jakub},\n  title = {Wrapping up the {PRISM} Project: What {I} Learned about\n    Evaluating Spatial Machine Learning},\n  date = {2026-12-13},\n  url = {https://jakubnowosad.com/posts/2026-12-13-msca-bp4/},\n  langid = {en}\n}\n</code></pre></div><div class=\"quarto-appendix-secondary-label\">For attribution, please cite this work as:</div><div class=\"csl-entry quarto-appendix-citeas\">\nNowosad, Jakub. 2026. <span>“Wrapping up the PRISM Project: What I\nLearned about Evaluating Spatial Machine Learning.”</span> December 13.\n<a href=\"https://jakubnowosad.com/posts/2026-12-13-msca-bp4/\">https://jakubnowosad.com/posts/2026-12-13-msca-bp4/</a>.\n</div></div></section></div>",
+      "date_published": "2026-12-13T00:00:00+00:00",
+      "authors": [
+        {
+          "name": "Jakub Nowosad",
+          "url": "https://jakubnowosad.com"
+        }
+      ],
+      "image": "https://jakubnowosad.com/posts/2026-12-13-msca-bp4/fig1.png",
+      "_score": 44,
+      "_quality": 68,
+      "_relevance": 50,
+      "_local_score": 0,
+      "_content_type": "analysis",
+      "external_url": "https://jakubnowosad.com/posts/2026-12-13-msca-bp4/"
+    },
+    {
+      "id": "https://www.tomsguide.com/ai/google-gemini/googles-new-gemini-models-can-transcribe-8-hours-of-audio-i-put-them-to-the-test",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.tomsguide.com%2Fai%2Fgoogle-gemini%2Fgoogles-new-gemini-models-can-transcribe-8-hours-of-audio-i-put-them-to-the-test&c=feed%3Aai-tech&d=2026-12-12&s=346d9a94f2c545389690c2379638fb8e",
+      "title": "[Toms Guide] Google's new Gemini models can transcribe 8 hours of audio — I put them to the test",
+      "content_html": "<img src=\"https://cdn.mos.cms.futurecdn.net/gdMGMnkYBauwB6iWXTSBCi-1920-80.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nGoogle's new AI transcription models promise to tackle lengthy recordings, noisy conversations and multiple speakers, so I put them to the test.",
+      "date_published": "2026-12-12T05:45:00+00:00",
+      "authors": [
+        {
+          "name": "Toms Guide",
+          "url": "https://www.tomsguide.com"
+        }
+      ],
+      "image": "https://cdn.mos.cms.futurecdn.net/gdMGMnkYBauwB6iWXTSBCi-1920-80.jpg",
+      "_score": 45,
+      "_quality": 60,
+      "_relevance": 55,
+      "_local_score": 0,
+      "_content_type": "analysis",
+      "external_url": "https://www.tomsguide.com/ai/google-gemini/googles-new-gemini-models-can-transcribe-8-hours-of-audio-i-put-them-to-the-test"
+    },
+    {
+      "id": "https://www.nytimes.com/2026/12/11/business/economy/maryland-unemployment-insurance-cyberattack.html",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.nytimes.com%2F2026%2F12%2F11%2Fbusiness%2Feconomy%2Fmaryland-unemployment-insurance-cyberattack.html&c=feed%3Aai-tech&d=2026-12-12&s=f30cef50e671146d54da4375f507c787",
+      "title": "🔓 [NYT Business] Maryland Declares Emergency Amid Cyberattack on Unemployment Systems",
+      "content_html": "<img src=\"https://static01.nyt.com/images/2026/12/11/multimedia/11dc-unemployment-cvpj/11dc-unemployment-cvpj-mediumSquareAt3X.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🏔️ <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.nytimes.com%2F2026%2F12%2F11%2Fbusiness%2Feconomy%2Fmaryland-unemployment-insurance-cyberattack.html\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nThe number of states affected grew to at least 25 and some attributed the attacks to artificial intelligence.",
+      "date_published": "2026-12-11T22:01:55+00:00",
+      "authors": [
+        {
+          "name": "NYT Business",
+          "url": "https://www.nytimes.com/section/business"
+        }
+      ],
+      "image": "https://static01.nyt.com/images/2026/12/11/multimedia/11dc-unemployment-cvpj/11dc-unemployment-cvpj-mediumSquareAt3X.jpg",
+      "_score": 36,
+      "_quality": 60,
+      "_relevance": 40,
+      "_local_score": 0,
+      "_content_type": "breaking",
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "New York Times",
+      "external_url": "https://www.nytimes.com/2026/12/11/business/economy/maryland-unemployment-insurance-cyberattack.html"
+    },
+    {
       "id": "https://www.popularmechanics.com/technology/a74667637/data-centers-running-on-human-neurons-could-save-enormous-energy/",
       "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.popularmechanics.com%2Ftechnology%2Fa74667637%2Fdata-centers-running-on-human-neurons-could-save-enormous-energy%2F&c=feed%3Aai-tech&d=2026-12-12&s=2642eda28d452f5b0da5e556c2d60edb",
       "title": "🔓 [Popular Mechanics] Millions of Human Neurons Are Powering an Experimental Data Center. Could It Finally End AI’s Insatiable Hunger for Energy?",
@@ -83,6 +147,26 @@
       ],
       "_subscriber_access": "Apple News+",
       "external_url": "https://www.fastcompany.com/91657189/the-entry-level-job-market-is-abysmal-this-is-making-it-even-worse"
+    },
+    {
+      "id": "https://medium.com/pinterest-engineering/building-an-internal-data-science-agent-at-pinterest-fa90771b8dd4?source=rss----4c5a5f6279b6---4",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fmedium.com%2Fpinterest-engineering%2Fbuilding-an-internal-data-science-agent-at-pinterest-fa90771b8dd4%3Fsource%3Drss----4c5a5f6279b6---4&c=feed%3Aai-tech&d=2026-12-12&s=cb7d81a7b5c712abc5a3d9e2856ac4ca",
+      "title": "[Pinterest Engineering Blog - Medium] Building an internal data science agent at Pinterest",
+      "content_html": "<img src=\"https://www.google.com/s2/favicons?domain=&amp;sz=128\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p>Rahul Chaudhary, Sr. Data Scientist</p><p>Pinterest is a data-driven company. Teams across the business rely on data to make decisions every day, but getting a trustworthy answer has often meant having a data science partner or deep knowledge of SQL and our data warehouse.</p><p>To close that gap, the Core Data Science team built <strong>Dash</strong>, an internal data science agent that helps Pinterest employees work through an analysis the way a data scientist would: gathering context, stating assumptions, breaking data pulls into clear SQL steps, interpreting results, and communicating findings. What started as a personal project has grown into a tool used by more than 350 employees across multiple teams,[1] and it is now being productionized as Pinterest’s official data science agent.</p><p>In this post, we’ll walk through the six layers that make Dash work:</p><ul><li><strong>Execution:</strong> how Dash runs SQL and Python like a data scientist</li><li><strong>Context:</strong> how it draws on internal knowledge, and how teammates can add their own through Dash features called Skills and Projects</li><li><strong>Personalization:</strong> how it learns each user’s domain and preferences</li><li><strong>Modalities:</strong> how it works in Slack, scheduled jobs, and other tools, not just a web app</li><li><strong>Finished artifacts:</strong> how conversations turn into shareable, self-updating documents</li><li><strong>Trust and evals:</strong> how we make its work inspectable and measure quality over time</li></ul><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*edKzRJze7QepjOt4kmjJOQ.png\"/></figure><h3>Layer A — Execution: running the analysis like a data scientist</h3><p>The foundation is a plain tool-execution loop. The model receives a system prompt, emits tool calls, we execute them, and results feed back in. Keeping this layer simple has been one of the best decisions in the project, because every capability is just a tool and every tool can be tested on its own.</p><p>The execution surface mirrors what a data scientist actually touches in a working session:</p><ul><li><strong>Warehouse SQL.</strong> The agent has direct access to the Presto warehouse, with Trino and Spark SQL as escalation paths for queries that time out or need a different engine. It is required to follow the same hygiene a senior data scientist would: partition filters on every query, schema lookups before writing SQL against unfamiliar tables, intermediate staging tables instead of monolithic common table expression (CTE) chains, and a defined escalation ladder when queries time out rather than blind retries.</li><li><strong>A persistent Python session.</strong> Query results land as named DataFrames in a Jupyter-style environment that persists across turns. pandas, numpy, matplotlib, and stats libraries are preloaded, so “now break that out by user state and test significance” is one turn, not a restart.</li><li><strong>Visualization.</strong> Charts render inline as static matplotlib output or self-contained HTML/SVG, with an enforced house style: one chart per visual unit, insight-first titles, no chart junk.</li></ul><p>The agent runs one analytical step at a time. It executes, inspects the result, explains it, and only then proceeds. Decomposed SQL with visible intermediate results beats one giant query, both for correctness and for user trust.</p><p>Guardrails live at this layer too. Every query must filter its date partition. Results returned to Python are capped. Expensive scans require telling the user before running. A failed query triggers a mandatory strategy change (schema lookup, narrower window, engine switch) instead of a retry of the same statement. We learned these rules by watching early sessions burn 90 minutes on queries a human would have restructured after the first timeout.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*0n_epJNCsg-yj08NvZKgyw.png\"/></figure><h3>Layer B — Context: finding what the org already knows</h3><p>Pinterest has thousands of tables, and the knowledge needed to use them correctly is spread across the data catalog, dashboards, wikis, documentation, and the experience of individual teams. Bringing it together is the hard part. Dash treats context gathering as a mandatory first phase of any question, before the first expensive query rather than after the third wrong answer.</p><h3>Reading the org’s existing knowledge</h3><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*CmX0ZDXwrFYHxbTZfNTH2g.png\"/></figure><h3>Letting users contribute context</h3><p>Reading existing systems only gets you so far, since a lot of domain knowledge is not written down anywhere. Dash has three built-in features that let teammates put that knowledge into the agent directly:</p><ul><li><strong>Skills</strong> are shareable knowledge packages: a table catalog for a product area, a metric methodology, a query pattern library, an investigation playbook. Anyone can author one, and every Dash user can enable it. In practice, skills became the way senior Data Scientist knowledge scales. One person writes down the experiment-analysis methodology once, and every conversation in the org can apply it.</li><li><strong>Projects</strong> are persistent workspaces that pre-configure tools, skills, instructions, reference files, and scheduled jobs for a domain. A conversation inside a project inherits all of it, so a teammate’s third question about board metrics starts from the same footing as their thirtieth.</li><li><strong>Repos </strong>connect the agent to knowledge that already lives in GitHub. A team registers a repo folder (metric definitions, SQL examples, playbooks) as a read-on-demand context source, and the agent reads it at question time instead of holding a copy that goes stale. The registration stores a pointer, not the content: the file tree and entrypoint doc are injected into the session, and everything else is fetched read-only when needed. Teams keep maintaining docs where they already do, in version control with code review, and every conversation sees the current version.</li></ul><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*PmIL1sT4ywcPgU7QQGUr-w.png\"/></figure><h3>Layer C — Personalization: learning the user’s domain</h3><p>Two data scientists asking “how did WAU move?” usually mean different things: different surfaces, different segments, different denominators. Dash closes that gap by building context about each user before they ask.</p><ul><li><strong>Accumulated learnings.</strong> When the agent discovers something durable mid-conversation (a schema gotcha, a metric definition, a preference like “always cut by US and Canada”), it saves a one-line learning. Learnings are scoped globally, per project, or per user, and get injected into future sessions, so mistakes are made once instead of weekly.</li><li><strong>Query-history context cards.</strong> A scheduled job reads each user’s recent warehouse query history and distills it into a profile: the tables they touch, the metrics they compute, the segments and experiments they track. When their question is ambiguous, the agent resolves it against what they actually work on. All query profiling requires explicit user opt-in and operates within strict permission boundaries and data privacy requirements.</li></ul><p>The result is that a returning user’s first message can be terse (“same cut as last week, but for our international markets”) and still produce the right analysis, because the agent carries their history, their team’s definitions, and their preferences into every session.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*XrCYK_hU-BP-6sA1kMZsjQ.png\"/></figure><h3>Layer D — Modalities: meeting users where they work</h3><p>The web app is where Dash started, but most data science questions do not originate in a chat UI. They come up in Slack threads, recurring reviews, and other tools. Dash now runs in five modalities on one shared backbone, with the same agent, tools, and context in each:</p><p><strong>Web app → Slack → MCP → Scheduled jobs → Deep research</strong></p><ul><li><strong>Slack.</strong> Dash participates in the threads where metric questions actually get asked. A discussion about a metric drop can turn into an investigation without anyone leaving the thread, and the resulting conversation is preserved and linkable.</li><li><strong>MCP.</strong> Dash is exposed as an MCP server, so other agents and internal tools can call it as an analysis backend.</li><li><strong>Scheduled jobs.</strong> Recurring analyses run on their own: a prompt, script, or SQL job executes on a cron, and an agent interprets the results and produces a report. Weekly metric reviews that used to consume hours of DS time now arrive as finished documents with anomalies already triaged.</li><li><strong>Deep research.</strong> For open-ended investigations (“why did this metric drift over the quarter?”), a long-running workflow plans, executes dozens of queries, and synthesizes a structured readout without supervision.</li></ul><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*A0UfXAcckMs6NsevvTC_rw.png\"/></figure><h3>Layer E — Finished artifacts: every conversation ends in a document</h3><p>A chat transcript is not something you can hand to a stakeholder. The unit of data science work that matters is the finished artifact: the readout a stakeholder reads, the dashboard a team monitors, the doc that gets linked in the decision thread. Dash treats every conversation as a path toward one.</p><ul><li><strong>Documents and spreadsheets</strong> are first-class artifacts. The agent writes structured docs (exec summary, methodology, findings, recommendations) and real workbooks, editable across turns and exportable to standard formats.</li><li><strong>Reports and hosted pages</strong> package analyses as polished HTML that can be emailed, shared, or served as standing internal pages. This post is one of them.</li><li><strong>Doc-attached jobs</strong> close the loop. An agent job can be attached to a Google Doc that extracts a polished document from the completed work and keeps it updated automatically. The analysis reruns on schedule, and the doc your stakeholders bookmarked stays current without anyone re-exporting anything.</li></ul><p>When the artifact updates itself, the conversation stops being disposable. Work done in Dash accumulates into living documents instead of decaying in chat history.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*ueFW96o1LjOnXRLFEelNMA.png\"/></figure><h3>Layer F — Trust and evals: making agent work inspectable</h3><p>No data scientist should present an agent’s number without being able to defend it, so we treated inspectability as a hard requirement from the start.</p><ul><li><strong>Visible SQL.</strong> Every query the agent runs is shown in full in the conversation. Any DS can read the SQL, spot a wrong filter, and correct it, and the correction becomes a saved learning.</li><li><strong>Tool traces.</strong> The full sequence of tool calls (catalog lookups, schema checks, queries, code) is preserved per conversation, so “how did you get this number?” always has a concrete answer.</li><li><strong>Stated assumptions.</strong> For any non-trivial metric question, the agent states its assumptions (unit, denominator, window, region, filters) before the first expensive query, and asks when reasonable interpretations diverge materially.</li><li><strong>Reproducible artifacts.</strong> Analyses stage through named intermediate tables and persisted files, so results can be re-derived rather than taken on faith.</li><li><strong>Evaluation systems.</strong> Every request is logged with its full tool sequence, latency, and errors. Feedback signals, failure-pattern review, and an eval framework against known-answer questions monitor quality over time, and those reviews feed directly back into system rules. The mandatory schema-lookup-before-retry rule came from observing that blind retries followed schema errors 94% of the time.¹</li><li>In benchmark evaluations, the agent achieved an 88% first-pass accuracy on end-to-end data tasks, with customized context pushing accuracy to 100% on specific task suites and significantly reducing human revision cycles.</li></ul><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*mjZSUfG2pW-ve_8QJRYfAg.png\"/></figure><h3>What we learned</h3><p>Six lessons stand out from taking Dash from a personal project to more than 350 users.</p><ol><li><strong>The workflow is the product.</strong> The model matters less than the scaffolding around it. Context-first discovery, stated assumptions, decomposed execution, and finished artifacts are what make output trustworthy enough to use.</li><li><strong>Context compounds.</strong> Skills, projects, and learnings mean the system gets better with use. The 200th user inherits everything the first 199 taught it.</li><li><strong>Trust comes from transparency.</strong> Adoption followed inspectability. Users started relying on Dash when they could read every query it ran and correct it when it was wrong.</li><li><strong>Enforce rules in code, not in the prompt.</strong> Prompt instructions get ignored under pressure. The rules that actually hold are enforced in the system: blocked code patterns, an outbound network allowlist, result-size caps, query timeouts. The prompt explains the rules; the code enforces them.</li><li><strong>A shared backbone makes new surfaces cheap.</strong> The Slack integration is a small overlay of deltas (shorter answers, read-only tools) on the same agent, tools, and context as the web app. The same held for MCP and scheduled jobs. Building one agent that runs in five places cost far less than building five agents.</li><li><strong>Personalization is mostly good pipelines.</strong> User context cards come from a nightly job that summarizes each person’s query history and writes it to a table. It is incremental, idempotent, and unglamorous, and it is most of what makes the agent feel like it knows you.</li></ol><h3>Acknowledgements</h3><p>This project benefited from the valuable contributions of many individuals. We thank David Hey, Chenning Liu, and the Core Data Science team for early testing and feedback; Jason Coffman and Aman Gairola for their help bringing this to production; and Hannah Pham for her review, feedback, and leadership guidance.</p><p>¹Pinterest Internal Data, Global, 2026. Based on internal review of logged agent sessions.</p><img alt=\"\" height=\"1\" src=\"https://medium.com/_/stat?event=post.clientViewed&amp;referrerSource=full_rss&amp;postId=fa90771b8dd4\" width=\"1\"/><hr/><p><a href=\"https://medium.com/pinterest-engineering/building-an-internal-data-science-agent-at-pinterest-fa90771b8dd4\">Building an internal data science agent at Pinterest</a> was originally published in <a href=\"https://medium.com/pinterest-engineering\">Pinterest Engineering Blog</a> on Medium, where people are continuing the conversation by highlighting and responding to this story.</p>",
+      "date_published": "2026-12-11T20:01:01+00:00",
+      "authors": [
+        {
+          "name": "Pinterest Engineering Blog - Medium",
+          "url": ""
+        }
+      ],
+      "image": "https://www.google.com/s2/favicons?domain=&sz=128",
+      "_score": 42,
+      "_quality": 65,
+      "_relevance": 48,
+      "_local_score": 0,
+      "_content_type": "feature",
+      "external_url": "https://medium.com/pinterest-engineering/building-an-internal-data-science-agent-at-pinterest-fa90771b8dd4?source=rss----4c5a5f6279b6---4"
     },
     {
       "id": "https://www.macworld.com/article/3311750/arm-project-shows-how-the-hackintosh-could-make-a-comeback.html",
@@ -178,6 +262,46 @@
       ],
       "_subscriber_access": "Apple News+",
       "external_url": "https://www.fastcompany.com/91656859/enticing-targets-state-agencies-vulnerable-ai-powered-cyberattacks-lack-funding-web-security"
+    },
+    {
+      "id": "https://www.tomsguide.com/home/smart-home/apple-homeview-gets-a-major-update-chatgpt-claude-gemini-and-more-are-coming-to-the-smart-home-hub",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.tomsguide.com%2Fhome%2Fsmart-home%2Fapple-homeview-gets-a-major-update-chatgpt-claude-gemini-and-more-are-coming-to-the-smart-home-hub&c=feed%3Aai-tech&d=2026-12-12&s=96249634f543af3583b5f2481d4b4da3",
+      "title": "[Toms Guide] Apple HomeView gets a major update — ChatGPT, Claude, Gemini and more are coming to the smart home hub",
+      "content_html": "<img src=\"https://cdn.mos.cms.futurecdn.net/ERDf4KdJbxmx5Cx9pvv8dH-1920-80.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nApple has released the HomeView 27.3 software upgrade that allows third-party AI assistants to run on the smart home hub.",
+      "date_published": "2026-12-11T12:17:14+00:00",
+      "authors": [
+        {
+          "name": "Toms Guide",
+          "url": "https://www.tomsguide.com"
+        }
+      ],
+      "image": "https://cdn.mos.cms.futurecdn.net/ERDf4KdJbxmx5Cx9pvv8dH-1920-80.jpg",
+      "_score": 41,
+      "_quality": 55,
+      "_relevance": 50,
+      "_local_score": 0,
+      "_content_type": "breaking",
+      "external_url": "https://www.tomsguide.com/home/smart-home/apple-homeview-gets-a-major-update-chatgpt-claude-gemini-and-more-are-coming-to-the-smart-home-hub"
+    },
+    {
+      "id": "https://www.techradar.com/vpn/vpn-privacy-security/london-protesters-call-to-put-ai-privacy-in-the-peoples-hands",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.techradar.com%2Fvpn%2Fvpn-privacy-security%2Flondon-protesters-call-to-put-ai-privacy-in-the-peoples-hands&c=feed%3Aai-tech&d=2026-12-12&s=98c8c84e1a0d4fd405a678b5feb17e5a",
+      "title": "[TechRadar] Raging against the machines: London protesters call to put AI privacy in the people's hands — not Meta, Google, or OpenAI's",
+      "content_html": "<img src=\"https://cdn.mos.cms.futurecdn.net/7qkizuuvffhJvwvCKDiohi-1920-80.png\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nAs hundreds marched from Portland Place to Whitehall, we joined the crowd to ask whether democratic assemblies can draw hard red lines around agentic surveillance and unconsented data scraping.",
+      "date_published": "2026-12-11T12:14:11+00:00",
+      "authors": [
+        {
+          "name": "TechRadar",
+          "url": "https://www.techradar.com"
+        }
+      ],
+      "image": "https://cdn.mos.cms.futurecdn.net/7qkizuuvffhJvwvCKDiohi-1920-80.png",
+      "_score": 42,
+      "_quality": 60,
+      "_relevance": 50,
+      "_local_score": 0,
+      "_content_type": "feature",
+      "external_url": "https://www.techradar.com/vpn/vpn-privacy-security/london-protesters-call-to-put-ai-privacy-in-the-peoples-hands"
     },
     {
       "id": "https://www.fastcompany.com/91656361/ai-ceos-spent-2026-selling-us-a-future-theyre-telling-us-to-fear",
@@ -288,6 +412,26 @@
       "external_url": "https://www.scientificamerican.com/podcast/episode/zachary-masons-fabrications-uses-short-stories-to-explore-the-inner-lives-of-advanced-artificial-intelligence/"
     },
     {
+      "id": "https://www.tomshardware.com/tech-industry/cyber-security/linkedin-tracking-pixel-caught-leaking-private-backblaze-b2-file-names-and-ids-repeat-of-2021-facebook-mishap-lands-amid-tos-backlash-over-ad-sales-and-ai",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.tomshardware.com%2Ftech-industry%2Fcyber-security%2Flinkedin-tracking-pixel-caught-leaking-private-backblaze-b2-file-names-and-ids-repeat-of-2021-facebook-mishap-lands-amid-tos-backlash-over-ad-sales-and-ai&c=feed%3Aai-tech&d=2026-12-12&s=59e87f7f537372fcb98a6021657a628d",
+      "title": "[Tom's Hardware] LinkedIn tracking pixel caught leaking private Backblaze B2 file names and IDs",
+      "content_html": "<img src=\"https://cdn.mos.cms.futurecdn.net/eDzWcdKCbvvTcq2h3hgRN5-1920-80.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nBackblaze gets caught with a tracking pixel leaking metadata in its user-private pages... again — an exercise in poor timing after an updated terms-of-service page raises questions about data harvesting",
+      "date_published": "2026-12-11T10:05:00+00:00",
+      "authors": [
+        {
+          "name": "Tom's Hardware",
+          "url": "https://www.tomshardware.com"
+        }
+      ],
+      "image": "https://cdn.mos.cms.futurecdn.net/eDzWcdKCbvvTcq2h3hgRN5-1920-80.jpg",
+      "_score": 35,
+      "_quality": 55,
+      "_relevance": 40,
+      "_local_score": 0,
+      "_content_type": "breaking",
+      "external_url": "https://www.tomshardware.com/tech-industry/cyber-security/linkedin-tracking-pixel-caught-leaking-private-backblaze-b2-file-names-and-ids-repeat-of-2021-facebook-mishap-lands-amid-tos-backlash-over-ad-sales-and-ai"
+    },
+    {
       "id": "https://www.aljazeera.com/economy/2026/12/11/anthropic-says-catastrophic-ai-risks-have-grown-since-last-assessment",
       "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.aljazeera.com%2Feconomy%2F2026%2F12%2F11%2Fanthropic-says-catastrophic-ai-risks-have-grown-since-last-assessment&c=feed%3Aai-tech&d=2026-12-12&s=45e640d2275c63ff5c9c4d2756c8380f",
       "title": "[aljazeera.com] Anthropic raises AI self-training risk rating to “uncertain,” delays next model",
@@ -306,6 +450,71 @@
       "_local_score": 0,
       "_content_type": "breaking",
       "external_url": "https://www.aljazeera.com/economy/2026/12/11/anthropic-says-catastrophic-ai-risks-have-grown-since-last-assessment"
+    },
+    {
+      "id": "https://www.bloomberg.com/news/videos/2026-12-11/ai-selloff-sends-asian-stocks-tumbling-video",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.bloomberg.com%2Fnews%2Fvideos%2F2026-12-11%2Fai-selloff-sends-asian-stocks-tumbling-video&c=feed%3Aai-tech&d=2026-12-12&s=cb1ffe777e862ee3554539ff741440a2",
+      "title": "[bloomberg.com] AI infrastructure financing fears drive global technology selloff",
+      "content_html": "<img src=\"https://kagiproxy.com/img/NCmjyDrR-79u9--XVWkhVz6TqcPQ5dACL59QZWtIrA0tYKqXUUqZhwbx6gQWBQsfVPsF9T_nX0AzOAqB2JwDUkXgJAF3dEp4f5Zg6mfKVPI43QjEEaVUYANq0FXYEfR-2A9SvYtabQVkRDMyCUbv6h6CINxgiVNilhv1Vtq24h_KZFjrtWsgIptU3k_AasXdlre85_RWXb1BgO_KVXhhhvG-eT3TqgW6z7-OWfO8TXleEKBZSunX2M8ZFgbeaGSCvjr3xr9DjNgoadBD-A\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nInvestors sold AI-linked technology shares in the United States and Asia after Nvidia-backed Nscale paused construction at a West Virginia data center while seeking financing, renewing concerns about developers’ ability to fund planned AI computing capacity. The project is intended to support Anthropic, an AI developer.\n\nShares fell across the infrastructure supply chain: Nvidia dropped 5.5% in Thursday trading, Caterpillar fell 7.8%, and cloud-computing providers CoreWeave and Nebius declined 6.4% and 9.9%, respectively. Asian chip shares fell on Friday, with Taiwan Semiconductor Manufacturing Co. down more than 5% and South Korea’s SK Hynix down more than 7% in early trading.\n\nNvidia warned in a regulatory filing that some data-center partners faced difficulty securing financing, land and power. The Federal Reserve’s rate increase and forecast of further hikes added to borrowing-cost concerns. Nscale expects financing to close in the first quarter of 2027, according to Yahoo Finance.",
+      "date_published": "2026-12-11T05:52:27+00:00",
+      "authors": [
+        {
+          "name": "bloomberg.com",
+          "url": "https://www.bloomberg.com"
+        }
+      ],
+      "image": "https://kagiproxy.com/img/NCmjyDrR-79u9--XVWkhVz6TqcPQ5dACL59QZWtIrA0tYKqXUUqZhwbx6gQWBQsfVPsF9T_nX0AzOAqB2JwDUkXgJAF3dEp4f5Zg6mfKVPI43QjEEaVUYANq0FXYEfR-2A9SvYtabQVkRDMyCUbv6h6CINxgiVNilhv1Vtq24h_KZFjrtWsgIptU3k_AasXdlre85_RWXb1BgO_KVXhhhvG-eT3TqgW6z7-OWfO8TXleEKBZSunX2M8ZFgbeaGSCvjr3xr9DjNgoadBD-A",
+      "_score": 36,
+      "_quality": 62,
+      "_relevance": 40,
+      "_local_score": 0,
+      "_content_type": "analysis",
+      "_us_policy": true,
+      "_us_policy_scope": "out-of-jurisdiction",
+      "tags": [
+        "us-policy"
+      ],
+      "external_url": "https://www.bloomberg.com/news/videos/2026-12-11/ai-selloff-sends-asian-stocks-tumbling-video"
+    },
+    {
+      "id": "https://www.cbc.ca/news/canada/toronto/toronto-city-council-data-centre-freeze-9.7456684",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.cbc.ca%2Fnews%2Fcanada%2Ftoronto%2Ftoronto-city-council-data-centre-freeze-9.7456684&c=feed%3Aai-tech&d=2026-12-12&s=838be376e4ad028a07bd46f83c501750",
+      "title": "[cbc.ca] Toronto freezes permits for hyperscale data centres for one year",
+      "content_html": "<img src=\"https://kagiproxy.com/img/g9awCrXH9WAah4Hxo0f97Cy8V8CMc1HvwxjZ2PFJQ2l-jGJQn7QISZ6J56jOjhUxY0smMfd9xGukLYVRp90OTGo_mMwq3C44yDHR9GN-3ikQBdF0ZYkY4tnd8J9nZGUM5HwqB50Lk__Qs6xxcTobyjxry4jk4gkBv71CNQlVHoti2Z7lvHX572dbV7PTpH2sm2CRdVpnYt4vKEPocjlcDZUxWKZmFuHuAdc_geAr0aTUa3vRy5rC1XeqYTdquy7vwfAeDcb6BTBnz3x1kg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🏔️ <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.cbc.ca%2Fnews%2Fcanada%2Ftoronto%2Ftoronto-city-council-data-centre-freeze-9.7456684\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nToronto city council voted Dec. 10 to suspend permits for new or expanded hyperscale data centres of at least 5,000 square metres for one year, with an option to extend the freeze for another year. The bylaw targets specified employment areas and exempts facilities serving hospitals, universities and public utilities.\n\nCouncillors backed the pause to give the city time to assess data centres’ demands on water and electricity systems, as well as their effects on noise and air quality. Other Ontario municipalities have also paused data-centre development, while Ontario Premier Doug Ford has promoted data centres and the province is preparing rules for their electricity costs. City staff expect to deliver final recommendations to council by the end of 2027.",
+      "date_published": "2026-12-11T00:11:11+00:00",
+      "authors": [
+        {
+          "name": "cbc.ca",
+          "url": "https://www.cbc.ca"
+        }
+      ],
+      "image": "https://kagiproxy.com/img/g9awCrXH9WAah4Hxo0f97Cy8V8CMc1HvwxjZ2PFJQ2l-jGJQn7QISZ6J56jOjhUxY0smMfd9xGukLYVRp90OTGo_mMwq3C44yDHR9GN-3ikQBdF0ZYkY4tnd8J9nZGUM5HwqB50Lk__Qs6xxcTobyjxry4jk4gkBv71CNQlVHoti2Z7lvHX572dbV7PTpH2sm2CRdVpnYt4vKEPocjlcDZUxWKZmFuHuAdc_geAr0aTUa3vRy5rC1XeqYTdquy7vwfAeDcb6BTBnz3x1kg",
+      "_score": 42,
+      "_quality": 64,
+      "_relevance": 45,
+      "_local_score": 10,
+      "_content_type": "breaking",
+      "external_url": "https://www.cbc.ca/news/canada/toronto/toronto-city-council-data-centre-freeze-9.7456684"
+    },
+    {
+      "id": "https://cleantechnica.com/2026/12/10/over-220-million-miles-later-new-swiss-re-study-shows-waymos-safety-advantage-sharpened-at-commercial-scale/",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fcleantechnica.com%2F2026%2F12%2F10%2Fover-220-million-miles-later-new-swiss-re-study-shows-waymos-safety-advantage-sharpened-at-commercial-scale%2F&c=feed%3Aai-tech&d=2026-12-12&s=6a81949db6dcfef5f57bd0ad8ff73f49",
+      "title": "[CleanTechnica] Over 220 Million Miles Later: New Swiss Re Study Shows Waymo’s Safety Advantage Sharpened at Commercial Scale",
+      "content_html": "<img src=\"https://cleantechnica.com/wp-content/uploads/2026/12/Waymo-Swiss-RE-Safety-Data.jpeg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p>Today, Swiss Re is publishing its third, largest, and most comprehensive independent safety study of the Waymo Driver, analyzing audited third-party auto liability claims across 220.7 million fully autonomous miles driven between January 1, 2019 and March 31, 2026 in Atlanta, Austin, Los Angeles, Phoenix, and the San Francisco Bay   ... [continued]</p>\n<p>The post <a href=\"https://cleantechnica.com/2026/12/10/over-220-million-miles-later-new-swiss-re-study-shows-waymos-safety-advantage-sharpened-at-commercial-scale/\">Over 220 Million Miles Later: New Swiss Re Study Shows Waymo’s Safety Advantage Sharpened at Commercial Scale</a> appeared first on <a href=\"https://cleantechnica.com\">CleanTechnica</a>.</p>",
+      "date_published": "2026-12-10T23:16:06+00:00",
+      "authors": [
+        {
+          "name": "CleanTechnica",
+          "url": "https://cleantechnica.com"
+        }
+      ],
+      "image": "https://cleantechnica.com/wp-content/uploads/2026/12/Waymo-Swiss-RE-Safety-Data.jpeg",
+      "_score": 40,
+      "_quality": 80,
+      "_relevance": 40,
+      "_local_score": 0,
+      "_content_type": "analysis",
+      "external_url": "https://cleantechnica.com/2026/12/10/over-220-million-miles-later-new-swiss-re-study-shows-waymos-safety-advantage-sharpened-at-commercial-scale/"
     },
     {
       "id": "https://www.zdnet.com/innovation/google-workspace-gemini-mini-agents-security/",
@@ -346,6 +555,26 @@
       "_local_score": 0,
       "_content_type": "breaking",
       "external_url": "https://www.castanet.net/news/Canada/640765/Carney-says-AI-poses-existential-risk-that-must-be-managed"
+    },
+    {
+      "id": "https://sourcenm.com/2026/12/10/repub/us-at-risk-of-crippling-ai-attacks-congressional-panel-told/",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fsourcenm.com%2F2026%2F12%2F10%2Frepub%2Fus-at-risk-of-crippling-ai-attacks-congressional-panel-told%2F&c=feed%3Aai-tech&d=2026-12-12&s=2a8610e1e24775c7ed74a05cff354603",
+      "title": "[sourcenm.com] Microsoft and JPMorgan warn Congress AI attacks threaten infrastructure",
+      "content_html": "<img src=\"https://kagiproxy.com/img/NTkg1rWgQEjYvVy55a7gqy-EwtroNRjzRHD48wVgyI8mQ5QLD8w3Is4W7paWeP5trDczQZ_a3vyuLXEz_cdG6qz8Z4s1vSZwPQuSoQVOPPxQh30YEJSh2TYN19GUk-8WjM-v0h8VoIOGLWlk_g\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nJPMorgan Chase CEO Jamie Dimon and Microsoft President Brad Smith warned lawmakers in a closed-door briefing that AI-enabled cyberattacks could disrupt banks and technology companies. A House subcommittee heard Thursday that U.S. critical infrastructure is poorly prepared for such attacks.\n\nMicrosoft is urging Congress to pass bipartisan AI safety legislation in the first half of 2027, including government evaluations of advanced models, authority to delay or halt unsafe releases, and identity checks for customers using high-risk AI through cloud providers. At Thursday’s hearing, experts said AI was making cyberattacks easier to scale. Attacks had affected unemployment systems in at least 17 states, taking at least seven offline.\n\nSen. Elissa Slotkin said she would seek a Democratic caucus vote on a bipartisan AI committee, while Sen. Bernie Moreno opposed a broad moratorium on data-center development. Congress is due to change party control in January, and the proposals remain under debate.",
+      "date_published": "2026-12-10T22:14:16+00:00",
+      "authors": [
+        {
+          "name": "sourcenm.com",
+          "url": "https://sourcenm.com"
+        }
+      ],
+      "image": "https://kagiproxy.com/img/NTkg1rWgQEjYvVy55a7gqy-EwtroNRjzRHD48wVgyI8mQ5QLD8w3Is4W7paWeP5trDczQZ_a3vyuLXEz_cdG6qz8Z4s1vSZwPQuSoQVOPPxQh30YEJSh2TYN19GUk-8WjM-v0h8VoIOGLWlk_g",
+      "_score": 43,
+      "_quality": 65,
+      "_relevance": 50,
+      "_local_score": 0,
+      "_content_type": "breaking",
+      "external_url": "https://sourcenm.com/2026/12/10/repub/us-at-risk-of-crippling-ai-attacks-congressional-panel-told/"
     },
     {
       "id": "https://www.howtogeek.com/microsoft-rushes-out-an-emergency-iis-patch-for-a-zero-day-under-active-attack/",
@@ -426,6 +655,26 @@
       "_local_score": 0,
       "_content_type": "analysis",
       "external_url": "https://www.cbsnews.com/news/entry-level-job-losses-ai-economy-implan/"
+    },
+    {
+      "id": "https://virginiamercury.com/2026/12/10/spanberger-seeks-power-to-restrict-dangerous-ai-models-in-emergencies/",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fvirginiamercury.com%2F2026%2F12%2F10%2Fspanberger-seeks-power-to-restrict-dangerous-ai-models-in-emergencies%2F&c=feed%3Aai-tech&d=2026-12-12&s=56f69765146bd87b725cc295606e8d3a",
+      "title": "[virginiamercury.com] Virginia governor proposes AI emergency controls, wage and pricing bans",
+      "content_html": "<img src=\"https://kagiproxy.com/img/-6Jz2Bd_Rt9uWajIGH8RkXUbMrZlbe0-3YurgsTELlwooFpfou6SpKm3WINrrzYhQHC4PmkeHz7qNzekFoIVi72G9h3dQD-_36ptTQEKiYttxBDDB_jAgqGkpEIoybIzv6K-YQGm9Sg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nVirginia Gov. Abigail Spanberger on Dec. 10 proposed a package of artificial intelligence bills that would let the governor restrict computing power for dangerous models during a declared emergency, bar some data-driven wage and price decisions, and impose new liability for AI-generated child sexual abuse material. The proposals are part of the state’s “Moving Virginia Forward” agenda and are slated for the General Assembly session beginning Jan. 13, 2027. They are not yet law.\n\nThe measures would require safety controls, testing and serious-incident reporting for powerful models; create criminal penalties for removing safeguards from open-weight systems to further crimes; prohibit algorithmic targeting of people vulnerable to problem gambling; and allow people depicted in materially deceptive deepfakes to seek damages in court. The administration also proposes grants for small developers working on applications such as legal-help tools for low-income tenants.\n\nThe administration describes the proposed emergency authority as a first-in-the-nation measure. Companies that defy an order would face fines of up to $1 million per day. Federal lawmakers have not enacted comprehensive AI rules, and President Donald Trump has argued that differing state laws could disadvantage U.S. companies.",
+      "date_published": "2026-12-10T19:24:59+00:00",
+      "authors": [
+        {
+          "name": "virginiamercury.com",
+          "url": "https://virginiamercury.com"
+        }
+      ],
+      "image": "https://kagiproxy.com/img/-6Jz2Bd_Rt9uWajIGH8RkXUbMrZlbe0-3YurgsTELlwooFpfou6SpKm3WINrrzYhQHC4PmkeHz7qNzekFoIVi72G9h3dQD-_36ptTQEKiYttxBDDB_jAgqGkpEIoybIzv6K-YQGm9Sg",
+      "_score": 36,
+      "_quality": 60,
+      "_relevance": 40,
+      "_local_score": 0,
+      "_content_type": "news",
+      "external_url": "https://virginiamercury.com/2026/12/10/spanberger-seeks-power-to-restrict-dangerous-ai-models-in-emergencies/"
     },
     {
       "id": "https://www.niemanlab.org/2026/12/newsrooms-stop-accepting-generative-ai-as-the-solution-to-the-industrys-problems/",
@@ -514,6 +763,51 @@
       "_local_score": 0,
       "_content_type": "opinion",
       "external_url": "https://www.404media.co/perfect-intelligent-media/"
+    },
+    {
+      "id": "https://www.reddit.com/r/Economics/comments/1yhoiaw/",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.reddit.com%2Fr%2FEconomics%2Fcomments%2F1yhoiaw%2F&c=feed%3Aai-tech&d=2026-12-12&s=9c20033d14c8bd07180027dcd71063f1",
+      "title": "[reddit.com] Central banks step up checks as AI threatens financial cybersecurity",
+      "content_html": "<img src=\"https://kagiproxy.com/img/_pRrinF0iFeqj39EyJvppaOMtU9YCsK5AdQmRAjKxD5oshlhzVoXRZXp7kP49ot-PVf8MecCo58JqEtzfewEqNZWhtCf5LISeCWOzXoqYOagM-jHB3ELgvx0XoaqMSvwFLAPJnyM_jqbZvu88w-5blqynCwQUGwpjHsyMfBQ\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nThe European Central Bank has begun assessing banks’ preparations for cyber risks linked to advanced artificial intelligence and quantum computing, as officials warn that AI could expose weaknesses in encryption used to protect bank accounts, payments and other financial data. The ECB is also reviewing banks’ cybersecurity plans, while Federal Reserve Chair Kevin Warsh said U.S. regulators are working across government to address vulnerabilities in financial infrastructure.\n\nAI could help attackers find and exploit weaknesses faster, giving institutions less time to respond, while the transition to stronger, post-quantum encryption can take years. Boston Consulting Group estimates banks worldwide may need to spend about $25 billion in the near term on defenses, according to Corriere della Sera. The ECB plans another banking-sector seminar early in 2027 and expects to publish its findings in the first quarter.",
+      "date_published": "2026-12-10T17:34:52+00:00",
+      "authors": [
+        {
+          "name": "reddit.com",
+          "url": "https://www.reddit.com"
+        }
+      ],
+      "image": "https://kagiproxy.com/img/_pRrinF0iFeqj39EyJvppaOMtU9YCsK5AdQmRAjKxD5oshlhzVoXRZXp7kP49ot-PVf8MecCo58JqEtzfewEqNZWhtCf5LISeCWOzXoqYOagM-jHB3ELgvx0XoaqMSvwFLAPJnyM_jqbZvu88w-5blqynCwQUGwpjHsyMfBQ",
+      "_score": 37,
+      "_quality": 50,
+      "_relevance": 45,
+      "_local_score": 0,
+      "_content_type": "breaking",
+      "_us_policy": true,
+      "_us_policy_scope": "out-of-jurisdiction",
+      "tags": [
+        "us-policy"
+      ],
+      "external_url": "https://www.reddit.com/r/Economics/comments/1yhoiaw/"
+    },
+    {
+      "id": "https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.bleepingcomputer.com%2Fnews%2Fsecurity%2Ffortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks%2F&c=feed%3Aai-tech&d=2026-12-12&s=97be4c84acf5482f6bc850fb5668e226",
+      "title": "[bleepingcomputer.com] Fortinet patches exploited management flaw; federal agencies face Dec. 13 deadline",
+      "content_html": "<img src=\"https://www.bleepstatic.com/content/hl-images/2026/06/19/Fortinet.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nFortinet disclosed that attackers are exploiting a critical authentication-bypass flaw in its FortiManager and FortiAnalyzer management products that allows unauthenticated attackers to execute code or commands remotely using crafted web requests. The vulnerability, CVE-2026-147577, has a severity score of 9.6 and affects versions 7.6.8 and 8.0.1–8.0.2, including cloud variants; fixes are available in versions 7.6.9 and 8.0.3 or later.\n\nThe U.S. Cybersecurity and Infrastructure Security Agency (CISA) added the flaw to its Known Exploited Vulnerabilities catalog on Dec. 10 and set a Dec. 13 deadline for federal agencies to apply patches. Fortinet advises customers who cannot update immediately to restrict management access to trusted administrator IP addresses or disable HTTP/HTTPS administration; it says no virtual patch is available.",
+      "date_published": "2026-12-10T17:14:11+00:00",
+      "authors": [
+        {
+          "name": "bleepingcomputer.com",
+          "url": "https://www.bleepingcomputer.com"
+        }
+      ],
+      "image": "https://www.bleepstatic.com/content/hl-images/2026/06/19/Fortinet.jpg",
+      "_score": 43,
+      "_quality": 65,
+      "_relevance": 50,
+      "_local_score": 0,
+      "_content_type": "breaking",
+      "external_url": "https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/"
     },
     {
       "id": "https://www.fastcompany.com/91655922/chinas-cheap-ai-models-are-threatening-silicon-valleys-business-model",
@@ -663,6 +957,50 @@
       "external_url": "https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites/"
     },
     {
+      "id": "https://www.tctmagazine.com/customed-3d-surgical-visualisation-software-receives-fda-510-k-clearance/",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.tctmagazine.com%2Fcustomed-3d-surgical-visualisation-software-receives-fda-510-k-clearance%2F&c=feed%3Aai-tech&d=2026-12-12&s=2d959799d7b4907cdbf2b98069078d84",
+      "title": "[tctmagazine.com] FDA clears CustoMED surgical software as Korean implant maker prepares production",
+      "content_html": "<img src=\"https://kagiproxy.com/img/uCb8NaWi0-NmhkKXuwdGkvI-S8-Rhvn0cITExjVNwMlIdU4r6djvF6amFxD4W0XCuzdWU7mXi2sAwhmd7PEJxUQTL_LYyLaxsncBiJeBDy_oROyqLQlQzW5ywuqcX-RGoBdhUUF3hGc9_2__cKM1P8rKGQ2qX_sd8BrPi-IBcj-5D4rgnJ4olyDxhj1UnNzpIpA89Q\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nCustoMED, a medical software company, received U.S. Food and Drug Administration 510(k) clearance for its AI-driven platform that converts CT scans into patient-specific surgical plans and printable guides. The clearance allows the company to commercialize the software in the United States. Separately, South Korean implant maker CG MedTech won approval in November to manufacture its 3D-printed cervical spinal implant at its new plant and expects in-house production to reduce costs by 40% to 60%.\n\nCG MedTech plans to begin mass production and domestic sales in the first quarter of 2027. Clinical departments at a hospital in Zhengzhou already use desktop printers to make anatomical models and patient-specific surgical guides on site, including guides for draining intracranial hematomas.",
+      "date_published": "2026-12-10T14:36:51+00:00",
+      "authors": [
+        {
+          "name": "tctmagazine.com",
+          "url": "https://www.tctmagazine.com"
+        }
+      ],
+      "image": "https://kagiproxy.com/img/uCb8NaWi0-NmhkKXuwdGkvI-S8-Rhvn0cITExjVNwMlIdU4r6djvF6amFxD4W0XCuzdWU7mXi2sAwhmd7PEJxUQTL_LYyLaxsncBiJeBDy_oROyqLQlQzW5ywuqcX-RGoBdhUUF3hGc9_2__cKM1P8rKGQ2qX_sd8BrPi-IBcj-5D4rgnJ4olyDxhj1UnNzpIpA89Q",
+      "_score": 34,
+      "_quality": 50,
+      "_relevance": 40,
+      "_local_score": 0,
+      "_content_type": "breaking",
+      "external_url": "https://www.tctmagazine.com/customed-3d-surgical-visualisation-software-receives-fda-510-k-clearance/"
+    },
+    {
+      "id": "https://www.wired.com/story/flora-ai-ivy-agent/",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.wired.com%2Fstory%2Fflora-ai-ivy-agent%2F&c=feed%3Aai-tech&d=2026-12-12&s=6425e645135dd2039809315a7ab6e124",
+      "title": "🔓 [WIRED] AI Startups Are Racing to Build a ‘Harness’ for Your Creative Apps",
+      "content_html": "<img src=\"https://media.wired.com/photos/6b1a612927400ffbfdb2a675/master/pass/Home%20Screen%20-%20SOURCE%20Reece%20Rogers.png\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nFlora’s new AI agent, Ivy, ditches the chatbot prompt box for a digital whiteboard that can connect to Photoshop and Figma.",
+      "date_published": "2026-12-10T14:00:00+00:00",
+      "authors": [
+        {
+          "name": "WIRED",
+          "url": "https://www.wired.com"
+        }
+      ],
+      "image": "https://media.wired.com/photos/6b1a612927400ffbfdb2a675/master/pass/Home%20Screen%20-%20SOURCE%20Reece%20Rogers.png",
+      "_score": 35,
+      "_quality": 55,
+      "_relevance": 40,
+      "_local_score": 0,
+      "_content_type": "feature",
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "Apple News+",
+      "external_url": "https://www.wired.com/story/flora-ai-ivy-agent/"
+    },
+    {
       "id": "https://www.wired.com/review/warby-parker-and-gentle-monster-intelligent-eyewear-samsung-google/",
       "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.wired.com%2Freview%2Fwarby-parker-and-gentle-monster-intelligent-eyewear-samsung-google%2F&c=feed%3Aai-tech&d=2026-12-12&s=4891b92546c1dc6d69f1e541e426055a",
       "title": "🔓 [WIRED] Warby Parker and Gentle Monster Intelligent Eyewear Review: Google Lens on Your Face",
@@ -687,6 +1025,26 @@
       "external_url": "https://www.wired.com/review/warby-parker-and-gentle-monster-intelligent-eyewear-samsung-google/"
     },
     {
+      "id": "https://www.tomshardware.com/tech-industry/policy/nvidia-smuggling-whistleblower-claims-they-were-fired-by-supermicro-a-month-after-raising-export-control-concerns-former-sales-director-was-fired-because-of-subpar-performance-company-claims",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.tomshardware.com%2Ftech-industry%2Fpolicy%2Fnvidia-smuggling-whistleblower-claims-they-were-fired-by-supermicro-a-month-after-raising-export-control-concerns-former-sales-director-was-fired-because-of-subpar-performance-company-claims&c=feed%3Aai-tech&d=2026-12-12&s=a87108ef572f08142231b07120b89c61",
+      "title": "[Tom's Hardware] Nvidia smuggling whistleblower claims they were fired by Supermicro a month after raising export control concerns",
+      "content_html": "<img src=\"https://cdn.mos.cms.futurecdn.net/t8B2SvB56prYQussPsCRAj-1920-80.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nJoshua Brown claims to have emailed company executives of potential export control violations after it celebrated a deal with the University of Science and Technology of China.",
+      "date_published": "2026-12-10T13:22:54+00:00",
+      "authors": [
+        {
+          "name": "Tom's Hardware",
+          "url": "https://www.tomshardware.com"
+        }
+      ],
+      "image": "https://cdn.mos.cms.futurecdn.net/t8B2SvB56prYQussPsCRAj-1920-80.jpg",
+      "_score": 41,
+      "_quality": 70,
+      "_relevance": 45,
+      "_local_score": 0,
+      "_content_type": "breaking",
+      "external_url": "https://www.tomshardware.com/tech-industry/policy/nvidia-smuggling-whistleblower-claims-they-were-fired-by-supermicro-a-month-after-raising-export-control-concerns-former-sales-director-was-fired-because-of-subpar-performance-company-claims"
+    },
+    {
       "id": "https://www.techradar.com/tech/kodak-says-its-bringing-back-microfilm-100-year-old-tech-returns-to-protect-archives-from-cyber-attacks-and-should-last-500-years",
       "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.techradar.com%2Ftech%2Fkodak-says-its-bringing-back-microfilm-100-year-old-tech-returns-to-protect-archives-from-cyber-attacks-and-should-last-500-years&c=feed%3Aai-tech&d=2026-12-12&s=8141cc8b726b02cce98fc3b363359bb6",
       "title": "[TechRadar] Kodak revives analogue microfilm to protect archives from cyber attacks",
@@ -705,6 +1063,26 @@
       "_local_score": 0,
       "_content_type": "analysis",
       "external_url": "https://www.techradar.com/tech/kodak-says-its-bringing-back-microfilm-100-year-old-tech-returns-to-protect-archives-from-cyber-attacks-and-should-last-500-years"
+    },
+    {
+      "id": "https://www.tomshardware.com/tech-industry/data-centers/spacex-wins-vote-for-controversial-usd50-billion-6-gigawatt-colossus-3-ai-data-center-in-arizona-despite-huge-public-opposition-residents-boo-approval-after-nearly-10-hour-hearing-which-saw-concerns-raised-over-water-power-and-wildlife",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.tomshardware.com%2Ftech-industry%2Fdata-centers%2Fspacex-wins-vote-for-controversial-usd50-billion-6-gigawatt-colossus-3-ai-data-center-in-arizona-despite-huge-public-opposition-residents-boo-approval-after-nearly-10-hour-hearing-which-saw-concerns-raised-over-water-power-and-wildlife&c=feed%3Aai-tech&d=2026-12-12&s=889c95dc925c7946274609feb726e247",
+      "title": "[Tom's Hardware] SpaceX wins 7-2 zoning vote for $50 billion, 6-gigawatt Colossus 3 AI data center in Arizona despite huge public opposition",
+      "content_html": "<img src=\"https://cdn.mos.cms.futurecdn.net/8oo7HTw3zibq33beaqJ8qG-1920-80.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nA zoning commission in Arizona has given SpaceX approval to use land to build a new six-gigawatt AI data center, despite huge public opposition to the move in a near-10 hour public meeting.",
+      "date_published": "2026-12-10T12:35:47+00:00",
+      "authors": [
+        {
+          "name": "Tom's Hardware",
+          "url": "https://www.tomshardware.com"
+        }
+      ],
+      "image": "https://cdn.mos.cms.futurecdn.net/8oo7HTw3zibq33beaqJ8qG-1920-80.jpg",
+      "_score": 36,
+      "_quality": 60,
+      "_relevance": 40,
+      "_local_score": 0,
+      "_content_type": "breaking",
+      "external_url": "https://www.tomshardware.com/tech-industry/data-centers/spacex-wins-vote-for-controversial-usd50-billion-6-gigawatt-colossus-3-ai-data-center-in-arizona-despite-huge-public-opposition-residents-boo-approval-after-nearly-10-hour-hearing-which-saw-concerns-raised-over-water-power-and-wildlife"
     },
     {
       "id": "https://www.mining.com/putin-eyes-second-life-for-russian-coal-mines-as-data-centres/",
@@ -874,7 +1252,7 @@
       "id": "https://www.piquenewsmagazine.com/national-news/barbie-with-a-body-count-is-ai-accountable-for-validating-tumbler-ridge-killer-13110022",
       "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.piquenewsmagazine.com%2Fnational-news%2Fbarbie-with-a-body-count-is-ai-accountable-for-validating-tumbler-ridge-killer-13110022&c=feed%3Aai-tech&d=2026-12-12&s=d28f8fd08aea21595d17562382ce84a9",
       "title": "[Pique Newsmagazine] 'Barbie with a body count': Is AI accountable for 'validating' Tumbler Ridge killer?",
-      "content_html": "<img src=\"https://www.vmcdn.ca/f/files/shared/feeds/cp/2026/12/075a558fe6155b07906e5be4c6019d9c27a85cc7b51f09a6377281f1b47e874b.jpg;w=960\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\nConversations between the Tumbler Ridge, B.C., mass shooter and ChatGPT that suggest the chatbot may have helped plan the attack are prompting questions about the criminal culpability of artificial intelligence tools.",
+      "content_html": "<img src=\"https://www.vmcdn.ca/f/files/shared/feeds/cp/2026/12/075a558fe6155b07906e5be4c6019d9c27a85cc7b51f09a6377281f1b47e874b.jpg;w=960\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🏔️ <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.piquenewsmagazine.com%2Fnational-news%2Fbarbie-with-a-body-count-is-ai-accountable-for-validating-tumbler-ridge-killer-13110022\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nConversations between the Tumbler Ridge, B.C., mass shooter and ChatGPT that suggest the chatbot may have helped plan the attack are prompting questions about the criminal culpability of artificial intelligence tools.",
       "date_published": "2026-12-10T01:21:32+00:00",
       "authors": [
         {
