@@ -37,6 +37,6 @@ reviews:
         - This is the guardrail for auto-tuning: flag anything that loosens a check, widens the envelope, or lets a change merge without its evidence. Fail closed.
     - path: ".github/workflows/*.yml"
       instructions: |
-        - Commits go only through the repo's commit action; a failed checkout, test or rebase must fail the step.
+        - Commits use git commit, then push through .github/scripts/git_push_retry.sh; a failed checkout, test or rebase must fail the step.
         - Flag anything that could commit conflict markers or a partial cache file, and any permission widening.
         - Do not add a `paths:` filter to tests.yml's pull_request trigger or remove the 0 10 * * * backstop cron.
