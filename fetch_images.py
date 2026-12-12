@@ -149,22 +149,19 @@ def fetch_page_title(url, timeout=3):
         return None
 
 
-def get_source_logo(source_url):
-    """Get favicon/logo for a source domain"""
-    try:
-        from urllib.parse import urlparse
-        parsed = urlparse(source_url)
-        domain = parsed.netloc or parsed.path
-        
-        # Try Google's favicon service (reliable fallback)
-        return f"https://www.google.com/s2/favicons?domain={domain}&sz=128"
-    except:
-        return None
+def is_favicon_fallback(image_url):
+    """True for the Google favicon-service URL the pipeline once used as a stand-in image.
+
+    A favicon is not a hero image: it renders as a blurred 16-128 px square, and
+    with an empty domain the service returned a generic globe. Cached entries and
+    retained feed items from before the fallback was removed still carry it.
+    """
+    return isinstance(image_url, str) and 'google.com/s2/favicons' in image_url
 
 
 def get_article_image(article_url, source_url, cache=None):
     """
-    Get image for article - tries OpenGraph, falls back to source logo
+    Get the article's OpenGraph image; None when the page has none (no favicon stand-in)
 
     Returns: (image_url, cache_updated, apple_ids) where apple_ids is
     ``{'article', 'channel'}`` harvested from the same page fetch, both None on
@@ -178,7 +175,8 @@ def get_article_image(article_url, source_url, cache=None):
     # Check cache first
     url_hash = hashlib.md5(article_url.encode()).hexdigest()
     if url_hash in cache:
-        return cache[url_hash].get('image_url'), False, no_apple
+        cached = cache[url_hash].get('image_url')
+        return (None if is_favicon_fallback(cached) else cached), False, no_apple
 
     # Try OpenGraph scraping
     meta = fetch_page_metadata(article_url)
@@ -193,16 +191,6 @@ def get_article_image(article_url, source_url, cache=None):
             'timestamp': datetime.now(timezone.utc).timestamp()
         }
         return og_image, True, apple_ids
-
-    # Fall back to source logo
-    logo = get_source_logo(source_url)
-    if logo:
-        cache[url_hash] = {
-            'image_url': logo,
-            'source': 'favicon',
-            'timestamp': datetime.now(timezone.utc).timestamp()
-        }
-        return logo, True, apple_ids
 
     # No image found
     cache[url_hash] = {
@@ -254,8 +242,8 @@ def batch_fetch_images(articles, max_fetch=20, apple_news_cache=None):
         if hasattr(article, 'image') and article.image:
             continue
 
-        # For first max_fetch articles, try OpenGraph
-        # For rest, just use favicon fallback
+        # Only the first max_fetch articles pay for a page fetch; the rest, and any
+        # page without an OpenGraph image, carry none (JSON `image: null`, no <media:content>).
         if images_fetched < max_fetch:
             image_url, updated, apple_ids = get_article_image(
                 article.link, article.source_url, cache
@@ -267,16 +255,10 @@ def batch_fetch_images(articles, max_fetch=20, apple_news_cache=None):
                 images_fetched += 1
             if apple_news_cache is not None:
                 record_apple_news_ids(apple_news_cache, article, apple_ids)
-        else:
-            # Just use favicon for remaining articles
-            logo = get_source_logo(article.source_url)
-            article.image = logo if logo else None
-        
-        # Final safety net - ensure every article has an image
-        if not hasattr(article, 'image') or not article.image:
-            logo = get_source_logo(article.source_url)
-            article.image = logo if logo else None
-    
+
+        if not getattr(article, 'image', None):
+            article.image = None
+
     if cache_updated:
         save_image_cache(cache)
     

@@ -28,7 +28,7 @@ from difflib import SequenceMatcher
 from functools import lru_cache
 from urllib.parse import urlparse, parse_qs, urlencode, urlunparse, quote, urljoin
 import anthropic
-from fetch_images import batch_fetch_images
+from fetch_images import batch_fetch_images, is_favicon_fallback
 import cohere_integration
 import api_usage
 import config_loader
@@ -1526,7 +1526,7 @@ def _article_from_feed_item(item: Dict, keep_hot_mark: bool = False):
         'relevance': item.get('_relevance', 0),
         'local': item.get('_local_score', 0),
         'content_type': item.get('_content_type'),
-        'image': item.get('image'),
+        'image': None if is_favicon_fallback(item.get('image')) else item.get('image'),
         'also_in_news': bool(item.get('_also_in_news')),
         'kite_label': item.get('_kite_label', ''),
     })()
@@ -4727,15 +4727,22 @@ _LEAD_IMAGE_STYLE = "width:100%;max-height:300px;object-fit:cover;"
 
 
 def _lead_image_html(image_url: Optional[str]) -> str:
-    """The <img> the pipeline puts above an item's text; '' for an unsafe URL."""
+    """The <img> the pipeline USED to put above an item's text; '' for an unsafe URL.
+
+    No writer calls this any more: the hero image lives in the item's ``image``
+    field (and ``<media:content>``), and a second copy inside content_html showed
+    twice in readers that render both. It stays so tests can build the legacy
+    shape that ``_strip_generated_prefix`` must still remove from retained items.
+    """
     url = safe_url(image_url)
     if not url:
         return ''
     return f'<img src="{html_escape(url)}" style="{_LEAD_IMAGE_STYLE}" />\n'
 
 
-# What _lead_image_html and _make_score_badge put in front of the article text,
-# in either the raw or the sanitized serialization.
+# What _lead_image_html (legacy) and _make_score_badge put in front of the article
+# text, in either the raw or the sanitized serialization. Items published before
+# the lead image was dropped still carry it, so retained items keep being stripped.
 _GENERATED_PREFIX_RE = re.compile(
     r'\A(?:\s*<img [^>]*style="' + re.escape(_LEAD_IMAGE_STYLE) + r'"[^>]*>'
     r'|\s*<p style="' + re.escape(_BADGE_STYLE) + r'">.*?</p>)+\s*',
@@ -4751,6 +4758,80 @@ def _strip_generated_prefix(content_html: str) -> str:
     every nightly run stacked another copy (five of one photo on a live item).
     """
     return _GENERATED_PREFIX_RE.sub('', content_html or '', count=1)
+
+
+def _item_image(article) -> Optional[str]:
+    """The article's hero image, or None. A site-favicon stand-in is not a hero image."""
+    image = getattr(article, 'image', None)
+    return None if not image or is_favicon_fallback(image) else image
+
+
+def _clamp_to_now(moment: datetime, now: Optional[datetime] = None) -> datetime:
+    """Cap a publish time at the build time: a blog's timezone offset must not pin a post in the future."""
+    now = now or datetime.now(timezone.utc)
+    ceiling = now if moment.tzinfo else now.replace(tzinfo=None)
+    return min(moment, ceiling)
+
+
+def _published_iso(moment: datetime) -> str:
+    """``date_published`` for an item: the article's time, never later than now."""
+    return _clamp_to_now(moment).isoformat()
+
+
+# Boilerplate that scrapers and feeds append to article text ---------------
+# WordPress feeds close every item with "The post <a>Title</a> appeared first on
+# <a>Site</a>." (plain or wrapped in a <p>); it is the last thing in the text, and
+# the tempered gap stops the match starting at an earlier "The post" in the body.
+_WP_FOOTER_RE = re.compile(
+    r'(?:<p[^>]*>\s*)?The post\b(?:(?!The post\b).){0,500}?\bappeared first on\b.{0,300}?\s*\Z',
+    re.DOTALL | re.IGNORECASE,
+)
+_HTML_TOKEN_RE = re.compile(r'(<[^>]*>)')
+_SENTENCE_SPLIT_RE = re.compile(r'(?<=[.!?])(\s+)')
+# Shorter than this a repeat is plausibly deliberate ("No. No."), so it stays.
+_MIN_REPEAT_CHARS = 20
+
+
+def _dedupe_repeated_sentences(text: str) -> str:
+    """Drop a sentence that repeats the one before it (a photo caption a scraper emitted twice)."""
+    parts = _SENTENCE_SPLIT_RE.split(text)
+    out: List[str] = []
+    last = ''
+    for i in range(0, len(parts), 2):
+        sentence = parts[i]
+        key = ' '.join(sentence.split()).lower()
+        if key and key == last and len(key) >= _MIN_REPEAT_CHARS:
+            continue
+        if i and out:
+            out.append(parts[i - 1])
+        out.append(sentence)
+        if key:
+            last = key
+    return ''.join(out)
+
+
+def _clean_scraped_text(text: str) -> str:
+    """Strip the WordPress footer and consecutive duplicate sentences from text or HTML.
+
+    Sentences are compared inside text nodes only, and a text node that repeats
+    the previous one (``<p>Cap.</p><p>Cap.</p>``) is emptied, so tags never move.
+    """
+    if not text:
+        return text
+    text = _WP_FOOTER_RE.sub('', text).rstrip()
+    tokens = _HTML_TOKEN_RE.split(text)
+    previous_node = ''
+    for i, token in enumerate(tokens):
+        if i % 2 or not token.strip():  # a tag, or whitespace between tags
+            continue
+        cleaned = _dedupe_repeated_sentences(token)
+        key = ' '.join(cleaned.split()).lower()
+        if key and key == previous_node and len(key) >= _MIN_REPEAT_CHARS:
+            cleaned = ''
+        elif key:
+            previous_node = key
+        tokens[i] = cleaned
+    return ''.join(tokens)
 
 
 def write_feed(feed: Dict, output_path: str) -> None:
@@ -4787,11 +4868,11 @@ def _xml_text(value: str) -> str:
 
 
 def _rfc822(iso_timestamp: str) -> str:
-    """Convert an ISO-8601 timestamp to the RFC 822 form RSS 2.0 requires."""
+    """Convert an ISO-8601 timestamp to the RFC 822 form RSS 2.0 requires, never later than now."""
     dt = datetime.fromisoformat(iso_timestamp.replace('Z', '+00:00'))
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone.utc)
-    return format_datetime(dt)
+    return format_datetime(_clamp_to_now(dt))
 
 
 def generate_rss_feed(feed: Dict, output_path: str) -> None:
@@ -4807,7 +4888,8 @@ def generate_rss_feed(feed: Dict, output_path: str) -> None:
       Keeping it here means a reader's read/unread state survives an Apple News
       link upgrade instead of resurfacing the article as new.
     * ``<description>`` carries the same ``content_html`` as the JSON feed —
-      image and day-routing badge included — escaped rather than wrapped in
+      the day-routing badge included, the hero image not (that is
+      ``<media:content>``, omitted when the item has no image) — escaped rather than wrapped in
       CDATA, which would break on a ``]]>`` inside scraped article text.
     * ``<dc:creator>`` holds the source name; RSS's own ``<author>`` is
       specified as an email address and readers render a bare name there badly.
@@ -4905,7 +4987,7 @@ def generate_json_feed(articles: List[Article], category: str, output_path: str,
     }
 
     for article in articles[:LIMITS['max_feed_size']]:
-        clean_desc = _strip_markdown_links(article.description or "")
+        clean_desc = _clean_scraped_text(_strip_markdown_links(article.description or ""))
         has_source_in_title = (article.title.startswith(f"[{article.source}]")
                                or article.source in article.title)
 
@@ -4942,24 +5024,21 @@ def generate_json_feed(articles: List[Article], category: str, output_path: str,
             article_url=article.link,
         )
 
-        # image → badge → description. A retained item's text already carries its credit line.
+        # badge → description. The hero image is the item's `image`, not repeated here.
+        # A retained item's text already carries its credit line.
         if also_in_news and ALSO_IN_NEWS_CREDIT not in clean_desc[:200]:
             clean_desc = _also_in_news_credit(article) + clean_desc
         content_html = badge + clean_desc
-        if hasattr(article, 'image') and article.image:
-            content_html = _lead_image_html(article.image) + content_html
 
         item = {
             "id": article.link,
             "url": article.link,
             "title": article.title if has_source_in_title else f"[{article.source}] {article.title}",
             "content_html": content_html,
-            "date_published": article.pub_date.isoformat(),
-            "authors": [{"name": article.source, "url": article.source_url}]
+            "date_published": _published_iso(article.pub_date),
+            "authors": [{"name": article.source, "url": article.source_url}],
+            "image": _item_image(article),
         }
-
-        if hasattr(article, 'image') and article.image:
-            item["image"] = article.image
 
         item["_score"] = article.score
         item["_quality"] = article.quality
@@ -6557,7 +6636,7 @@ def generate_podcast_feed(theme_name: str, cached_articles: List[Dict], podcast_
         text = f"{article.title} {article.description or ''} {getattr(article, 'summary', '') or ''} {getattr(article, 'excerpt', '') or ''}".lower()
         kw_matches = _net_keyword_match_count(text, theme_keywords, theme_anti_keywords)
         is_bonus = _is_bonus_article(article)
-        clean_desc = _strip_markdown_links(article.description or "")
+        clean_desc = _clean_scraped_text(_strip_markdown_links(article.description or ""))
         has_source_in_title = (article.title.startswith(f"[{article.source}]")
                                or article.source in article.title)
         _item_body_len = max(
@@ -6591,19 +6670,19 @@ def generate_podcast_feed(theme_name: str, cached_articles: List[Dict], podcast_
             article_url=article.link,
         )
 
-        # image → badge → description
+        # badge → description (the hero image is the item's `image`)
         content_html = badge + clean_desc
-        if hasattr(article, 'image') and article.image:
-            content_html = _lead_image_html(article.image) + content_html
 
         item = {
             "id": article.link,
             "url": article.link,
             "title": article.title if has_source_in_title else f"[{article.source}] {article.title}",
             "content_html": content_html,
-            "summary": getattr(article, 'summary', '') or _clean_text(article.description, max_chars=300),
+            "summary": _clean_scraped_text(
+                getattr(article, 'summary', '') or _clean_text(article.description, max_chars=300)
+            ),
             "_excerpt": getattr(article, 'excerpt', '') or _clean_text(article.description, max_chars=600),
-            "date_published": article.pub_date.isoformat(),
+            "date_published": _published_iso(article.pub_date),
             "authors": [{"name": article.source, "url": article.source_url}],
             "ai_score": article.score,
             "_quality": getattr(article, 'quality', article.score),
@@ -6633,8 +6712,7 @@ def generate_podcast_feed(theme_name: str, cached_articles: List[Dict], podcast_
             **({"_thin_body": True} if _item_body_len < 280 else {}),
         }
 
-        if hasattr(article, 'image') and article.image:
-            item["image"] = article.image
+        item["image"] = _item_image(article)
 
         if _us_scope:
             item["_us_policy"] = True
@@ -8174,8 +8252,8 @@ def generate_review_feed(quality_articles: List[Article], scrubbed: List[Article
             "id": article.link,
             "url": article.link,
             "title": article.title,
-            "content_html": _strip_markdown_links(article.description or ""),
-            "date_published": article.pub_date.isoformat(),
+            "content_html": _clean_scraped_text(_strip_markdown_links(article.description or "")),
+            "date_published": _published_iso(article.pub_date),
             "authors": [{"name": article.source, "url": article.source_url}],
             "_score": article.score,
             "_quality": article.quality,
@@ -8196,8 +8274,7 @@ def generate_review_feed(quality_articles: List[Article], scrubbed: List[Article
             "_today": today_name,
             "_today_label": today_label,
         }
-        if getattr(article, 'image', None):
-            item['image'] = article.image
+        item['image'] = _item_image(article)
 
         # review.html keys every rating on `url` and the feedback ledger has to
         # stay joinable with pipeline links, so `url` is always the publisher URL
@@ -8449,16 +8526,12 @@ def bootstrap_feeds_from_podcast_cache(api_key: str = ''):
                 "url": article.link,
                 "title": (article.title if article.title.startswith(f"[{article.source}]")
                           else f"[{article.source}] {article.title}"),
-                "content_html": article.description,
-                "date_published": article.pub_date.isoformat(),
+                "content_html": _clean_scraped_text(article.description or ''),
+                "date_published": _published_iso(article.pub_date),
                 "authors": [{"name": article.source, "url": article.source_url}],
                 "_score": article.score,
+                "image": _item_image(article),
             }
-            if getattr(article, 'image', None):
-                feed_item['image'] = article.image
-                feed_item['content_html'] = (
-                    _lead_image_html(article.image) + (article.description or '')
-                )
             if cat_key == 'local':
                 feed_item['_local'] = True
                 feed_item['tags'] = ['local-priority']
