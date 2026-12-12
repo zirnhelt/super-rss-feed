@@ -1,49 +1,25 @@
 {
-  "generated_at": "2026-12-11T19:36:09Z",
-  "items": [
-    {
-      "id": "pr:curated-podcast-generator#652",
-      "kind": "pr",
-      "repo": "curated-podcast-generator",
-      "title": "One subject's roundup stories air together, and kept folds are counted (draft)",
-      "detail": "Built from your approval of the 12-10 roundup note, with the folded counts you asked for. A correction to my proposal: the subject check I said would group the Bill C-39 stories does not feed the plan, so grouping them needed a step that reorders the plan itself. As written it moves any story that shares a subject with an earlier one up beside it (a shared headline word pair or a bill number), never into the local block and never the kicker. That is broader than same-bill stories, so it is a draft. The fallback order is unchanged. The review now shows how many folded reports aired with their story (12-10: 1 of 3). Green and merges cleanly.",
-      "fix": "Approve to merge as is, comment to limit the regrouping to bill numbers, or decline to keep only the subject check and the fold count.",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/652",
-      "since": "2026-12-11",
-      "draft": true,
-      "ci": "green",
-      "merge": "clean"
-    },
-    {
-      "id": "note:2026-12-11:riley-card-burned-adverb",
-      "kind": "proposal",
-      "repo": "curated-podcast-generator",
-      "title": "Riley's host card uses a word the show has banned",
-      "detail": "Found by the new host-card check built for Casey's upkeep question. Riley's bio and debate style each use an adverb that is on the burned list, and the bio is in the script writer's cached instructions every night, which is how Casey's phrase spread. The check lists these four lines (two in the daily card, two in the parked bespoke card) as pending your call, because a host's persona is yours to change.",
-      "fix": "Drop the adverb from the four lines (the sentences keep their meaning) and remove the pending list from the test. No spend.",
-      "since": "2026-12-11"
-    },
-    {
-      "id": "note:2026-12-11:coderabbit-config-fixes",
-      "kind": "proposal",
-      "repo": "curated-podcast-generator",
-      "title": "Two one-line corrections to the CodeRabbit configs you approved",
-      "detail": "Both configs merged as approved today (#649 here, super-rss-feed #432). CodeRabbit flagged one small error in each, and I left both as they were for the merge. The podcast config hides the decision records from review, though the rules point reviewers at them. The feed config tells reviewers to require a commit action that the feed repo does not have (it commits with git and its push-retry script), so reviewers will flag a correct pattern. Neither changes what airs or costs anything.",
-      "fix": "Remove the decision-records exclusion from the podcast config, and in the feed config say commits use git commit and the push-retry script. One line each.",
-      "links": [
-        {
-          "label": "Podcast #649",
-          "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/649"
-        },
-        {
-          "label": "Feed #432",
-          "url": "https://github.com/zirnhelt/super-rss-feed/pull/432"
-        }
-      ],
-      "since": "2026-12-11"
-    }
-  ],
+  "generated_at": "2026-12-12T19:39:56Z",
+  "items": [],
   "done": [
+    {
+      "title": "One subject's roundup stories air together, and kept folds are counted",
+      "outcome": "Approved by you; main merged in, a guard added for a plan with no roundup, and merged on green. The fold count shows on the review page.",
+      "at": "2026-12-12",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/652"
+    },
+    {
+      "title": "Riley's host card uses a word the show has banned",
+      "outcome": "Built and merged: the adverb is gone from Riley's daily and bespoke cards, and the host-card check now has nothing pending.",
+      "at": "2026-12-12",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/655"
+    },
+    {
+      "title": "Two one-line corrections to the CodeRabbit configs you approved",
+      "outcome": "Built and merged in both repos: decision records are review context again here, and the feed config names its real commit path.",
+      "at": "2026-12-12",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/656"
+    },
     {
       "title": "The territory check could not see Vernon, Houston, Hope and five other B.C. towns",
       "outcome": "Approved by you; marked ready and merged on green. The check now asks the geocoder for Canada only.",
