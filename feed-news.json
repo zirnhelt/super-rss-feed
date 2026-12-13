@@ -14,9 +14,9 @@
   "items": [
     {
       "id": "https://zirnhelt.github.io/super-rss-feed/weekly-report-2026-W50.html",
-      "url": "https://zirnhelt.github.io/super-rss-feed/weekly-report-2026-W50.html",
-      "title": "State of the Feed — Week of December 7–13, 2026",
-      "content_html": "<h3>Verdict: better</h3>\n<p>The shipped feed is 43.1% wanted, up 5.0 points from 38.1% 4 weeks ago.</p>\n<h4>Fix next (a session can do these)</h4>\n<ol>\n<li><strong>The gate threw away 42.9% of the rejects you wanted</strong> (10 week(s) open, 11.8 → 42.9, worse). Read the wanted rejects from the named sources in feedback/, find what in quality_charter.txt or the gate prompt rejects them, and fix that one cause. <em>Done when: wanted share of rated rejects under 10%.</em></li>\n<li><strong>4 categories are unmeasured</strong> (10 week(s) open). Find why rotate_review_categories() leaves these categories short: a 12-a-day batch can give every category the floor. Fix the rotation, not the quota. <em>Done when: every category has 20+ ratings in 28 days.</em></li>\n<li><strong>Places you want that the pool barely carries</strong> (10 week(s) open). Trace the place's own outlets through a run (feed failing, filtered, or unanchored) and fix what keeps them out of the pool; add a source only if none exists. <em>Done when: the place is in 1%+ of the pool.</em></li>\n</ol>\n<h4>Yours to decide or rate</h4>\n<ol>\n<li><strong>Block candidates still unblocked</strong> (1 week(s) open). Say block or keep for each source; a block goes in filters.json. <em>Done when: each source is blocked or has a wanted rating.</em></li>\n<li><strong>The feeds missed 75.3% of the week's headlines</strong> (5 week(s) open, 85.8 → 75.3, better). Decide whether to build the headlines lane (TODO.md, roadmap B): ranked_out misses are the interest ranking working as designed, not a defect. <em>Done when: under 50% of widely covered stories missed.</em></li>\n</ol>\n<p>State of the Feed, Week of December 7–13, 2026</p>\n<p>The aggregator completed 10 runs this week, fetching an average of 1,697 articles per run and delivering an average of 84 quality-passing articles per run. Across the week, the largest category volumes were ai-tech (182), news (144), climate (118), wellness (100), and science (83). Smaller volumes were recorded for homelab (67), local (42), design (41), homestead (15), outdoors (15), and scifi (5). Pipeline efficiency averaged a noise-to-signal ratio of 2.1 articles fetched per article delivered over 18 runs, with a range of 0.85 to 3.3.</p>\n<p>Eleven feeds were added this period: GN Civil Eats, GN Wildfire Today, GN Neuroscience News, Richmond News, North Shore News, CKPG Today, RSS XML, My Property Life, three entries labeled Articles - passivehouseplus.ie, BlogCampaigning, and GN Logging and Sawmilling Journal. Feed health reported 17 feeds with errors, including Civil Eats, Wikipedia - Recent changes [en], Logging and Sawmilling Journal, EEVblog, and GN Parents. Affected feeds should be checked for URL changes, rate limiting, or format issues.</p>\n<p>Feed discovery surfaced three top candidates: Quesnel Cariboo Observer (score 75.9), blackMORE Ops (score 72.9), and Fix It Home Improvement (score 72.0). The scoring model used a dimensional Q/R/L composite weighting quality at 0.25, relevance at 0.55, and locality at 0.20.</p>\n<h3>New Feeds This Week</h3>\n<ul>\n<li>GN Civil Eats</li>\n<li>GN Wildfire Today</li>\n<li>GN Neuroscience News</li>\n<li>Richmond News: richmondnews</li>\n<li>North Shore News: nsnews</li>\n<li>CKPG Today</li>\n<li>RSS XML</li>\n<li>My Property Life</li>\n<li>Articles - passivehouseplus.ie</li>\n<li>Articles - passivehouseplus.ie</li>\n<li>Articles - passivehouseplus.ie</li>\n<li>BlogCampaigning</li>\n<li>GN Logging and Sawmilling Journal</li>\n</ul>\n<h3>Weekly Article Distribution</h3>\n<table><thead><tr><th>Category</th><th>Articles</th></tr></thead><tbody>\n<tr><td>local</td><td>42</td></tr>\n<tr><td>ai-tech</td><td>182</td></tr>\n<tr><td>climate</td><td>118</td></tr>\n<tr><td>homelab</td><td>67</td></tr>\n<tr><td>homestead</td><td>15</td></tr>\n<tr><td>wellness</td><td>100</td></tr>\n<tr><td>science</td><td>83</td></tr>\n<tr><td>scifi</td><td>5</td></tr>\n<tr><td>design</td><td>41</td></tr>\n<tr><td>outdoors</td><td>15</td></tr>\n<tr><td>news</td><td>144</td></tr>\n</tbody></table>\n<h3>Feed Issues</h3>\n<ul>\n<li><strong>Civil Eats</strong>: 520 Server Error: &lt;none&gt; for url: https://civileats.com/feed/</li>\n<li><strong>Wikipedia  - Recent changes [en]</strong>: 429 Client Error: We suspect this request is automated: if so, please respect ou</li>\n<li><strong>Logging and Sawmilling Journal</strong>: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without</li>\n<li><strong>EEVblog</strong>: 502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/</li>\n<li><strong>GN Parents</strong>: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?</li>\n</ul>\n<h3>Discovery Highlights</h3>\n<ul>\n<li>Quesnel Cariboo Observer (score: 75.9)</li>\n<li>blackMORE Ops (score: 72.9)</li>\n<li>Fix It Home Improvement (score: 72.0)</li>\n</ul>\n<h3>Pipeline Efficiency: Noise-to-Signal Ratio</h3>\n<p>Noise-to-signal = (articles fetched − articles in final feeds) ÷ final total. Lower is more efficient.</p>\n<table><thead><tr><th>Week</th><th>Mean N:S</th><th>Min</th><th>Max</th><th>Runs</th></tr></thead><tbody>\n<tr><td>2026-10-24</td><td>2.31</td><td>0.96</td><td>3.28</td><td>14</td></tr>\n<tr><td>2026-10-31</td><td>2.27</td><td>0.88</td><td>3.16</td><td>14</td></tr>\n<tr><td>2026-11-07</td><td>2.34</td><td>0.88</td><td>3.16</td><td>14</td></tr>\n<tr><td>2026-11-14</td><td>2.46</td><td>1.04</td><td>3.37</td><td>14</td></tr>\n<tr><td>2026-11-21</td><td>2.57</td><td>1.15</td><td>3.37</td><td>14</td></tr>\n<tr><td>2026-11-28</td><td>2.45</td><td>1.06</td><td>3.35</td><td>14</td></tr>\n<tr><td>2026-12-05</td><td>2.38</td><td>0.95</td><td>3.3</td><td>14</td></tr>\n<tr><td>2026-12-13</td><td>2.1</td><td>0.85</td><td>3.3</td><td>18</td></tr>\n</tbody></table>\n<h3>Quality Review</h3>\n<p>748 articles across 11 feeds. Scrub pass flagged 1 article(s), 1 recommended for removal.</p>\n<table><thead><tr><th>Feed</th><th>Articles</th><th>Avg composite</th><th>Stale</th><th>Top source</th></tr></thead><tbody>\n<tr><td>🤖 AI/ML &amp; Tech</td><td>135</td><td>44.6</td><td>96</td><td>Fast Company (8.9%)</td></tr>\n<tr><td>🌍 Climate &amp; Energy</td><td>85</td><td>43.2</td><td>63</td><td>CleanTechnica (17.6%)</td></tr>\n<tr><td>🏛️ Architecture &amp; Design</td><td>27</td><td>29.0</td><td>19</td><td>ArchDaily (66.7%)</td></tr>\n<tr><td>🏠 Homelab &amp; DIY</td><td>46</td><td>39.7</td><td>33</td><td>Bambu Lab Community Forum - Latest posts (15.2%)</td></tr>\n<tr><td>🌾 Homestead &amp; Hobby Farm</td><td>10</td><td>37.8</td><td>9</td><td>Hobby Farms (30.0%)</td></tr>\n<tr><td>🏔️ Williams Lake Local</td><td>45</td><td>68.1</td><td>32</td><td>Williams Lake Tribune (37.8%)</td></tr>\n<tr><td>📰 General News</td><td>237</td><td>49.4</td><td>184</td><td>NYT Business (8.0%)</td></tr>\n<tr><td>🥾 Outdoors &amp; Recreation</td><td>12</td><td>28.7</td><td>11</td><td>Outside Online (25.0%)</td></tr>\n<tr><td>🔬 Science</td><td>67</td><td>47.7</td><td>51</td><td>ScienceDaily (16.4%)</td></tr>\n<tr><td>🚀 Sci-Fi &amp; Culture</td><td>3</td><td>30.0</td><td>3</td><td>Reactor Magazine (66.7%)</td></tr>\n<tr><td>🌿 Health &amp; Wellness</td><td>81</td><td>36.6</td><td>58</td><td>ScienceDaily (8.6%)</td></tr>\n</tbody></table><p>Corpus alignment: 1684 articles analysed — 1609 direct-qualify, 51 rescue-dependent, 24 stranded, 10 filler (0.6%). <a href=\"https://github.com/zirnhelt/super-rss-feed/blob/main/reports/CORPUS_ALIGNMENT_REPORT_2026-12-13.md\">Full report</a>.</p>\n<p>Content type breakdown: null: 1044, analysis: 440, breaking: 238, feature: 140, opinion: 43, recap: 23, fluff: 11, wire: 8, news: 8.</p>\n<h3>User Feedback Audit</h3>\n<p>1373 articles rated (2026-09-15 → 2026-12-12): 288 good, 308 interesting, 169 podcast only, 605 bad. Shipped feed, reweighted: 41.9% good or interesting. Theme-day corrections: 385 of 1373 (28.0%). <a href=\"https://github.com/zirnhelt/curator-data/blob/main/reports/ARTICLE_REVIEW_AUDIT_2026-12-13.md\">Full audit</a>.</p>\n<h4>Needs attention</h4>\n<ul>\n<li><strong>The gate threw away 42.9% of the rejects you wanted</strong> <strong>(10 weeks running)</strong>: 21 of 49 rated rejects in 28 days. Most often, all time: NYT Well (14), MacRumors (9), Outside Online (9), 100 Mile Free Press (7), Fast Company (6), My Cariboo Now (6).</li>\n<li><strong>4 categories are unmeasured</strong> <strong>(10 weeks running)</strong>: Under 20 ratings in 28 days: homelab (19), homestead (19), scifi (19), outdoors (18). Their rates are noise, not \"fine\"; news took 17.9% of the ratings.</li>\n<li><strong>Places you want that the pool barely carries</strong> <strong>(10 weeks running)</strong>: 100 mile house: 74.5% wanted, 5 in the pool (0.3%). Baseline 43.7% wanted.</li>\n<li><strong>Block candidates still unblocked</strong>: Boing Boing, Ideal Home (Country Homes &amp; Interiors): n ≥ 8 with nothing wanted. Block them in filters.json or rate why not.</li>\n<li><strong>The feeds missed 75.3% of the week's headlines</strong> <strong>(5 weeks running)</strong>: 478 of 635 widely covered Kagi News stories in 10 runs reached no feed (dedup 44, gate_reject 35, show_only 1, ranked_out 398). gate_reject is the gate's junk flag, show_only a [show] line outside news, ranked_out the slots or the score.</li>\n</ul>\n<h4>What each score buys</h4>\n<p>Last 4 weeks, 296 ratings. AUC: 0.5 is a coin flip, 1.0 perfect.</p>\n<table><thead><tr><th>Signal</th><th>Paid by</th><th>AUC</th><th>AUC, news</th></tr></thead><tbody>\n<tr><td>final score</td><td>gate + deep_score</td><td>0.665</td><td>0.716</td></tr>\n<tr><td>quality (Q)</td><td>deep_score; q_gate elsewhere</td><td>0.613</td><td>0.433</td></tr>\n<tr><td>relevance (R)</td><td>deep_score</td><td>0.694</td><td>0.46</td></tr>\n<tr><td>local (L)</td><td>deep_score</td><td>0.56</td><td>0.552</td></tr>\n<tr><td>theme fit for that day's theme</td><td>theme_ingest / theme / theme_batch</td><td>0.646</td><td>0.5</td></tr>\n<tr><td>reader model</td><td>free: your earlier ratings</td><td>0.751</td><td>0.602</td></tr>\n</tbody></table>\n<h4>Claude cost by stage (7 days)</h4>\n<table><thead><tr><th>Stage</th><th>Calls</th><th>Est. cost</th></tr></thead><tbody>\n<tr><td>gate</td><td>238</td><td>$0.2098</td></tr>\n<tr><td>theme</td><td>230</td><td>$0.1829</td></tr>\n<tr><td>deep_score</td><td>114</td><td>$0.1315</td></tr>\n</tbody></table><table><thead><tr><th>Score band</th><th>Rated</th><th>% good</th><th>% good+interesting</th><th>% bad</th></tr></thead><tbody>\n<tr><td>80-100</td><td>116</td><td>57.8</td><td>79.3</td><td>8.6</td></tr>\n<tr><td>60-79</td><td>295</td><td>30.2</td><td>49.5</td><td>38.6</td></tr>\n<tr><td>40-59</td><td>529</td><td>19.7</td><td>46.5</td><td>39.3</td></tr>\n<tr><td>20-39</td><td>330</td><td>7.3</td><td>27.6</td><td>58.2</td></tr>\n<tr><td>0-19</td><td>103</td><td>3.9</td><td>20.4</td><td>78.6</td></tr>\n</tbody></table>\n<h3>API Cost Review</h3>\n<p>10 run(s) this week · total est. cost <strong>$1.8983</strong> · avg <strong>$0.1898</strong>/run · 6,510,684 Claude tokens</p>\n<table><thead><tr><th>Vendor</th><th>Calls (week)</th><th>Avg/run</th><th>Rate</th><th>Est. weekly cost</th></tr></thead><tbody>\n<tr><td>Claude</td><td>582</td><td>58.2</td><td>token-based</td><td>$0.5243</td></tr>\n<tr><td>Cohere</td><td>147</td><td>14.7</td><td>$0.0020/call</td><td>$0.2940</td></tr>\n<tr><td>Brave</td><td>36</td><td>3.6</td><td>$0.0050/call</td><td>$0.1800</td></tr>\n<tr><td>Kagi</td><td>120</td><td>12.0</td><td>$0.0075/call</td><td>$0.9000</td></tr>\n<tr><td>Kite</td><td>269</td><td>26.9</td><td>free</td><td>$0</td></tr>\n</tbody></table>\n<h3>Calibration</h3>\n<p>No config changes applied this run.</p>\n<h3>Actions Taken This Week</h3>\n<table><thead><tr><th>Component</th><th>Action</th><th>Commit</th></tr></thead><tbody>\n<tr><td>Discovery</td><td>Added feed “Quesnel Cariboo Observer” (local, score 75.9)</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Discovery</td><td>Added feed “Destination BC” (local, score 68.2)</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Discovery</td><td>Added feed “blackMORE Ops” (homelab, score 72.9)</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Discovery</td><td>Added feed “Fix It Home Improvement” (homestead, score 72.0)</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Discovery</td><td>Added feed “wildwoodsmallenginerepair” (homestead, score 68.6)</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Discovery</td><td>Added feed “American Solar Energy Society” (climate, score 69.5)</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Discovery</td><td>Added feed “The Daily Climate” (climate, score 66.7)</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Discovery</td><td>Added feed “Quanta Magazine” (tech, score 68.2)</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Discovery</td><td>Added feed “The singularity is nearer” (tech, score 67.1)</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Discovery</td><td>Added feed “Articles - passivehouseplus.ie” (design, score 68.1)</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Discovery</td><td>Added feed “Articles - passivehouseplus.ie” (design, score 68.1)</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Discovery</td><td>Added feed “Articles - passivehouseplus.ie” (design, score 68.1)</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Feed health</td><td>Substituted “Civil Eats” → https://news.google.com/rss/search?q=site:civileats.com&amp;hl=en&amp;gl=CA&amp;ceid=CA:en (outlet unreachable but still publishing; 5 failures over 6d (http_520, via feed_http_cache.json+FEED_ERRORS.md))</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Feed health</td><td>Substituted “Logging and Sawmilling Journal” → https://news.google.com/rss/search?q=site:forestnet.com&amp;hl=en&amp;gl=CA&amp;ceid=CA:en (outlet unreachable but still publishing; 5 failures over 6d (network, via feed_http_cache.json+FEED_ERRORS.md))</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Feed health</td><td>Substituted “Wildfire Today” → https://news.google.com/rss/search?q=site:wildfiretoday.com&amp;hl=en&amp;gl=CA&amp;ceid=CA:en (outlet unreachable but still publishing; 5 failures over 2d (network, via feed_http_cache.json+FEED_ERRORS.md))</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Feed health</td><td>Substituted “Neuroscience News” → https://news.google.com/rss/search?q=site:neurosciencenews.com&amp;hl=en&amp;gl=CA&amp;ceid=CA:en (outlet unreachable but still publishing; 4 failures over 5d (http_520, via FEED_ERRORS.md))</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Feed health</td><td>Restored “Engineering – The GitHub Blog” (retired source is reachable again; retired unknown)</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n</tbody></table>",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fzirnhelt.github.io%2Fsuper-rss-feed%2Fweekly-report-2026-W50.html&c=feed%3Anews&d=2026-12-13&s=47193cd14ec7173e42d49fe5a8cae283",
+      "title": "[AI Feed Curator] State of the Feed — Week of December 7–13, 2026",
+      "content_html": "<h3>Verdict: better</h3>\n<p>The shipped feed is 43.1% wanted, up 5.0 points from 38.1% 4 weeks ago.</p>\n<h4>Fix next (a session can do these)</h4>\n<ol>\n<li><strong>The gate threw away 42.9% of the rejects you wanted</strong> (10 week(s) open, 11.8 → 42.9, worse). Read the wanted rejects from the named sources in feedback/, find what in quality_charter.txt or the gate prompt rejects them, and fix that one cause. <em>Done when: wanted share of rated rejects under 10%.</em></li>\n<li><strong>4 categories are unmeasured</strong> (10 week(s) open). Find why rotate_review_categories() leaves these categories short: a 12-a-day batch can give every category the floor. Fix the rotation, not the quota. <em>Done when: every category has 20+ ratings in 28 days.</em></li>\n<li><strong>Places you want that the pool barely carries</strong> (10 week(s) open). Trace the place's own outlets through a run (feed failing, filtered, or unanchored) and fix what keeps them out of the pool; add a source only if none exists. <em>Done when: the place is in 1%+ of the pool.</em></li>\n</ol>\n<h4>Yours to decide or rate</h4>\n<ol>\n<li><strong>Block candidates still unblocked</strong> (1 week(s) open). Say block or keep for each source; a block goes in filters.json. <em>Done when: each source is blocked or has a wanted rating.</em></li>\n<li><strong>The feeds missed 75.3% of the week's headlines</strong> (5 week(s) open, 85.8 → 75.3, better). Decide whether to build the headlines lane (TODO.md, roadmap B): ranked_out misses are the interest ranking working as designed, not a defect. <em>Done when: under 50% of widely covered stories missed.</em></li>\n</ol>\n<p>State of the Feed, Week of December 7–13, 2026</p>\n<p>The aggregator completed 10 runs this week, fetching an average of 1,697 articles per run and delivering an average of 84 quality-passing articles per run. Across the week, the largest category volumes were ai-tech (182), news (144), climate (118), wellness (100), and science (83). Smaller volumes were recorded for homelab (67), local (42), design (41), homestead (15), outdoors (15), and scifi (5). Pipeline efficiency averaged a noise-to-signal ratio of 2.1 articles fetched per article delivered over 18 runs, with a range of 0.85 to 3.3.</p>\n<p>Eleven feeds were added this period: GN Civil Eats, GN Wildfire Today, GN Neuroscience News, Richmond News, North Shore News, CKPG Today, RSS XML, My Property Life, three entries labeled Articles - passivehouseplus.ie, BlogCampaigning, and GN Logging and Sawmilling Journal. Feed health reported 17 feeds with errors, including Civil Eats, Wikipedia - Recent changes [en], Logging and Sawmilling Journal, EEVblog, and GN Parents. Affected feeds should be checked for URL changes, rate limiting, or format issues.</p>\n<p>Feed discovery surfaced three top candidates: Quesnel Cariboo Observer (score 75.9), blackMORE Ops (score 72.9), and Fix It Home Improvement (score 72.0). The scoring model used a dimensional Q/R/L composite weighting quality at 0.25, relevance at 0.55, and locality at 0.20.</p>\n<h3>New Feeds This Week</h3>\n<ul>\n<li>GN Civil Eats</li>\n<li>GN Wildfire Today</li>\n<li>GN Neuroscience News</li>\n<li>Richmond News: richmondnews</li>\n<li>North Shore News: nsnews</li>\n<li>CKPG Today</li>\n<li>RSS XML</li>\n<li>My Property Life</li>\n<li>Articles - passivehouseplus.ie</li>\n<li></li>\n<li></li>\n<li>BlogCampaigning</li>\n<li>GN Logging and Sawmilling Journal</li>\n</ul>\n<h3>Weekly Article Distribution</h3>\n<table><thead><tr><th>Category</th><th>Articles</th></tr></thead><tbody>\n<tr><td>local</td><td>42</td></tr>\n<tr><td>ai-tech</td><td>182</td></tr>\n<tr><td>climate</td><td>118</td></tr>\n<tr><td>homelab</td><td>67</td></tr>\n<tr><td>homestead</td><td>15</td></tr>\n<tr><td>wellness</td><td>100</td></tr>\n<tr><td>science</td><td>83</td></tr>\n<tr><td>scifi</td><td>5</td></tr>\n<tr><td>design</td><td>41</td></tr>\n<tr><td>outdoors</td><td>15</td></tr>\n<tr><td>news</td><td>144</td></tr>\n</tbody></table>\n<h3>Feed Issues</h3>\n<ul>\n<li><strong>Civil Eats</strong>: 520 Server Error: &lt;none&gt; for url: https://civileats.com/feed/</li>\n<li><strong>Wikipedia  - Recent changes [en]</strong>: 429 Client Error: We suspect this request is automated: if so, please respect ou</li>\n<li><strong>Logging and Sawmilling Journal</strong>: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without</li>\n<li><strong>EEVblog</strong>: 502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/</li>\n<li><strong>GN Parents</strong>: 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?</li>\n</ul>\n<h3>Discovery Highlights</h3>\n<ul>\n<li>Quesnel Cariboo Observer (score: 75.9)</li>\n<li>blackMORE Ops (score: 72.9)</li>\n<li>Fix It Home Improvement (score: 72.0)</li>\n</ul>\n<h3>Pipeline Efficiency: Noise-to-Signal Ratio</h3>\n<p>Noise-to-signal = (articles fetched − articles in final feeds) ÷ final total. Lower is more efficient.</p>\n<table><thead><tr><th>Week</th><th>Mean N:S</th><th>Min</th><th>Max</th><th>Runs</th></tr></thead><tbody>\n<tr><td>2026-10-24</td><td>2.31</td><td>0.96</td><td>3.28</td><td>14</td></tr>\n<tr><td>2026-10-31</td><td>2.27</td><td>0.88</td><td>3.16</td><td>14</td></tr>\n<tr><td>2026-11-07</td><td>2.34</td><td>0.88</td><td>3.16</td><td>14</td></tr>\n<tr><td>2026-11-14</td><td>2.46</td><td>1.04</td><td>3.37</td><td>14</td></tr>\n<tr><td>2026-11-21</td><td>2.57</td><td>1.15</td><td>3.37</td><td>14</td></tr>\n<tr><td>2026-11-28</td><td>2.45</td><td>1.06</td><td>3.35</td><td>14</td></tr>\n<tr><td>2026-12-05</td><td>2.38</td><td>0.95</td><td>3.3</td><td>14</td></tr>\n<tr><td>2026-12-13</td><td>2.1</td><td>0.85</td><td>3.3</td><td>18</td></tr>\n</tbody></table>\n<h3>Quality Review</h3>\n<p>748 articles across 11 feeds. Scrub pass flagged 1 article(s), 1 recommended for removal.</p>\n<table><thead><tr><th>Feed</th><th>Articles</th><th>Avg composite</th><th>Stale</th><th>Top source</th></tr></thead><tbody>\n<tr><td>🤖 AI/ML &amp; Tech</td><td>135</td><td>44.6</td><td>96</td><td>Fast Company (8.9%)</td></tr>\n<tr><td>🌍 Climate &amp; Energy</td><td>85</td><td>43.2</td><td>63</td><td>CleanTechnica (17.6%)</td></tr>\n<tr><td>🏛️ Architecture &amp; Design</td><td>27</td><td>29.0</td><td>19</td><td>ArchDaily (66.7%)</td></tr>\n<tr><td>🏠 Homelab &amp; DIY</td><td>46</td><td>39.7</td><td>33</td><td>Bambu Lab Community Forum - Latest posts (15.2%)</td></tr>\n<tr><td>🌾 Homestead &amp; Hobby Farm</td><td>10</td><td>37.8</td><td>9</td><td>Hobby Farms (30.0%)</td></tr>\n<tr><td>🏔️ Williams Lake Local</td><td>45</td><td>68.1</td><td>32</td><td>Williams Lake Tribune (37.8%)</td></tr>\n<tr><td>📰 General News</td><td>237</td><td>49.4</td><td>184</td><td>NYT Business (8.0%)</td></tr>\n<tr><td>🥾 Outdoors &amp; Recreation</td><td>12</td><td>28.7</td><td>11</td><td>Outside Online (25.0%)</td></tr>\n<tr><td>🔬 Science</td><td>67</td><td>47.7</td><td>51</td><td>ScienceDaily (16.4%)</td></tr>\n<tr><td>🚀 Sci-Fi &amp; Culture</td><td>3</td><td>30.0</td><td>3</td><td>Reactor Magazine (66.7%)</td></tr>\n<tr><td>🌿 Health &amp; Wellness</td><td>81</td><td>36.6</td><td>58</td><td>ScienceDaily (8.6%)</td></tr>\n</tbody></table><p>Corpus alignment: 1684 articles analysed — 1609 direct-qualify, 51 rescue-dependent, 24 stranded, 10 filler (0.6%). <a href=\"https://github.com/zirnhelt/super-rss-feed/blob/main/reports/CORPUS_ALIGNMENT_REPORT_2026-12-13.md\">Full report</a>.</p>\n<p>Content type breakdown: null: 1044, analysis: 440, breaking: 238, feature: 140, opinion: 43, recap: 23, fluff: 11, wire: 8, news: 8.</p>\n<h3>User Feedback Audit</h3>\n<p>1373 articles rated (2026-09-15 → 2026-12-12): 288 good, 308 interesting, 169 podcast only, 605 bad. Shipped feed, reweighted: 41.9% good or interesting. Theme-day corrections: 385 of 1373 (28.0%). <a href=\"https://github.com/zirnhelt/curator-data/blob/main/reports/ARTICLE_REVIEW_AUDIT_2026-12-13.md\">Full audit</a>.</p>\n<h4>Needs attention</h4>\n<ul>\n<li><strong>The gate threw away 42.9% of the rejects you wanted</strong> <strong>(10 weeks running)</strong>: 21 of 49 rated rejects in 28 days. Most often, all time: NYT Well (14), MacRumors (9), Outside Online (9), 100 Mile Free Press (7), Fast Company (6), My Cariboo Now (6).</li>\n<li><strong>4 categories are unmeasured</strong> <strong>(10 weeks running)</strong>: Under 20 ratings in 28 days: homelab (19), homestead (19), scifi (19), outdoors (18). Their rates are noise, not \"fine\"; news took 17.9% of the ratings.</li>\n<li><strong>Places you want that the pool barely carries</strong> <strong>(10 weeks running)</strong>: 100 mile house: 74.5% wanted, 5 in the pool (0.3%). Baseline 43.7% wanted.</li>\n<li><strong>Block candidates still unblocked</strong>: Boing Boing, Ideal Home (Country Homes &amp; Interiors): n ≥ 8 with nothing wanted. Block them in filters.json or rate why not.</li>\n<li><strong>The feeds missed 75.3% of the week's headlines</strong> <strong>(5 weeks running)</strong>: 478 of 635 widely covered Kagi News stories in 10 runs reached no feed (dedup 44, gate_reject 35, show_only 1, ranked_out 398). gate_reject is the gate's junk flag, show_only a [show] line outside news, ranked_out the slots or the score.</li>\n</ul>\n<h4>What each score buys</h4>\n<p>Last 4 weeks, 296 ratings. AUC: 0.5 is a coin flip, 1.0 perfect.</p>\n<table><thead><tr><th>Signal</th><th>Paid by</th><th>AUC</th><th>AUC, news</th></tr></thead><tbody>\n<tr><td>final score</td><td>gate + deep_score</td><td>0.665</td><td>0.716</td></tr>\n<tr><td>quality (Q)</td><td>deep_score; q_gate elsewhere</td><td>0.613</td><td>0.433</td></tr>\n<tr><td>relevance (R)</td><td>deep_score</td><td>0.694</td><td>0.46</td></tr>\n<tr><td>local (L)</td><td>deep_score</td><td>0.56</td><td>0.552</td></tr>\n<tr><td>theme fit for that day's theme</td><td>theme_ingest / theme / theme_batch</td><td>0.646</td><td>0.5</td></tr>\n<tr><td>reader model</td><td>free: your earlier ratings</td><td>0.751</td><td>0.602</td></tr>\n</tbody></table>\n<h4>Claude cost by stage (7 days)</h4>\n<table><thead><tr><th>Stage</th><th>Calls</th><th>Est. cost</th></tr></thead><tbody>\n<tr><td>gate</td><td>238</td><td>$0.2098</td></tr>\n<tr><td>theme</td><td>230</td><td>$0.1829</td></tr>\n<tr><td>deep_score</td><td>114</td><td>$0.1315</td></tr>\n</tbody></table><table><thead><tr><th>Score band</th><th>Rated</th><th>% good</th><th>% good+interesting</th><th>% bad</th></tr></thead><tbody>\n<tr><td>80-100</td><td>116</td><td>57.8</td><td>79.3</td><td>8.6</td></tr>\n<tr><td>60-79</td><td>295</td><td>30.2</td><td>49.5</td><td>38.6</td></tr>\n<tr><td>40-59</td><td>529</td><td>19.7</td><td>46.5</td><td>39.3</td></tr>\n<tr><td>20-39</td><td>330</td><td>7.3</td><td>27.6</td><td>58.2</td></tr>\n<tr><td>0-19</td><td>103</td><td>3.9</td><td>20.4</td><td>78.6</td></tr>\n</tbody></table>\n<h3>API Cost Review</h3>\n<p>10 run(s) this week · total est. cost <strong>$1.8983</strong> · avg <strong>$0.1898</strong>/run · 6,510,684 Claude tokens</p>\n<table><thead><tr><th>Vendor</th><th>Calls (week)</th><th>Avg/run</th><th>Rate</th><th>Est. weekly cost</th></tr></thead><tbody>\n<tr><td>Claude</td><td>582</td><td>58.2</td><td>token-based</td><td>$0.5243</td></tr>\n<tr><td>Cohere</td><td>147</td><td>14.7</td><td>$0.0020/call</td><td>$0.2940</td></tr>\n<tr><td>Brave</td><td>36</td><td>3.6</td><td>$0.0050/call</td><td>$0.1800</td></tr>\n<tr><td>Kagi</td><td>120</td><td>12.0</td><td>$0.0075/call</td><td>$0.9000</td></tr>\n<tr><td>Kite</td><td>269</td><td>26.9</td><td>free</td><td>$0</td></tr>\n</tbody></table>\n<h3>Calibration</h3>\n<p>No config changes applied this run.</p>\n<h3>Actions Taken This Week</h3>\n<table><thead><tr><th>Component</th><th>Action</th><th>Commit</th></tr></thead><tbody>\n<tr><td>Discovery</td><td>Added feed “Quesnel Cariboo Observer” (local, score 75.9)</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Discovery</td><td>Added feed “Destination BC” (local, score 68.2)</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Discovery</td><td>Added feed “blackMORE Ops” (homelab, score 72.9)</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Discovery</td><td>Added feed “Fix It Home Improvement” (homestead, score 72.0)</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Discovery</td><td>Added feed “wildwoodsmallenginerepair” (homestead, score 68.6)</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Discovery</td><td>Added feed “American Solar Energy Society” (climate, score 69.5)</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Discovery</td><td>Added feed “The Daily Climate” (climate, score 66.7)</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Discovery</td><td>Added feed “Quanta Magazine” (tech, score 68.2)</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Discovery</td><td>Added feed “The singularity is nearer” (tech, score 67.1)</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Discovery</td><td>Added feed “Articles - passivehouseplus.ie” (design, score 68.1)</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Discovery</td><td>Added feed “Articles - passivehouseplus.ie” (design, score 68.1)</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Discovery</td><td>Added feed “Articles - passivehouseplus.ie” (design, score 68.1)</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Feed health</td><td>Substituted “Civil Eats” → https://news.google.com/rss/search?q=site:civileats.com&amp;hl=en&amp;gl=CA&amp;ceid=CA:en (outlet unreachable but still publishing; 5 failures over 6d (http_520, via feed_http_cache.json+FEED_ERRORS.md))</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Feed health</td><td>Substituted “Logging and Sawmilling Journal” → https://news.google.com/rss/search?q=site:forestnet.com&amp;hl=en&amp;gl=CA&amp;ceid=CA:en (outlet unreachable but still publishing; 5 failures over 6d (network, via feed_http_cache.json+FEED_ERRORS.md))</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Feed health</td><td>Substituted “Wildfire Today” → https://news.google.com/rss/search?q=site:wildfiretoday.com&amp;hl=en&amp;gl=CA&amp;ceid=CA:en (outlet unreachable but still publishing; 5 failures over 2d (network, via feed_http_cache.json+FEED_ERRORS.md))</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Feed health</td><td>Substituted “Neuroscience News” → https://news.google.com/rss/search?q=site:neurosciencenews.com&amp;hl=en&amp;gl=CA&amp;ceid=CA:en (outlet unreachable but still publishing; 4 failures over 5d (http_520, via FEED_ERRORS.md))</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n<tr><td>Feed health</td><td>Restored “Engineering – The GitHub Blog” (retired source is reachable again; retired unknown)</td><td><a href=\"https://github.com/zirnhelt/super-rss-feed/commit/bfcc1f2\"><code>bfcc1f2</code></a> (<code>git revert bfcc1f2</code> to undo)</td></tr>\n</tbody></table>",
       "date_published": "2026-12-13T05:28:05+00:00",
       "authors": [
         {
@@ -24,7 +24,12 @@
           "url": "https://zirnhelt.github.io/super-rss-feed"
         }
       ],
-      "_score": 99
+      "image": null,
+      "_score": 99,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local_score": 0,
+      "external_url": "https://zirnhelt.github.io/super-rss-feed/weekly-report-2026-W50.html"
     },
     {
       "id": "https://wltribune.com/2026/12/12/u-s-reaches-2-45m-settlement-over-2023-osoyoos-cross-border-wildfire/",
@@ -68,6 +73,26 @@
       "_local_score": 0,
       "_content_type": "breaking",
       "external_url": "https://www.aljazeera.com/video/newsfeed/2026/12/12/belgrade-rallies-to-help-victims-of-deadly-factory-explosions?traffic_source=rss"
+    },
+    {
+      "id": "https://www.aljazeera.com/video/newsfeed/2026/12/12/12-12-clip-trump-zelenskyy-ukraine-war-peace-deal?traffic_source=rss",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.aljazeera.com%2Fvideo%2Fnewsfeed%2F2026%2F12%2F12%2F12-12-clip-trump-zelenskyy-ukraine-war-peace-deal%3Ftraffic_source%3Drss&c=feed%3Anews&d=2026-12-13&s=8b2ada36474e7154e1dc708f74225fc8",
+      "title": "[Al Jazeera English] Trump urges Zelenskyy to make deal to end Ukraine war",
+      "content_html": "US President Donald Trump urged Ukrainian President Volodymyr Zelenskyy to reach a peace deal with Russia.",
+      "date_published": "2026-12-12T21:35:21+00:00",
+      "authors": [
+        {
+          "name": "Al Jazeera English",
+          "url": "https://www.aljazeera.com"
+        }
+      ],
+      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1797111281.jpg?resize=1200%2C675",
+      "_score": 12,
+      "_quality": 38,
+      "_relevance": 10,
+      "_local_score": 0,
+      "_content_type": "breaking",
+      "external_url": "https://www.aljazeera.com/video/newsfeed/2026/12/12/12-12-clip-trump-zelenskyy-ukraine-war-peace-deal?traffic_source=rss"
     },
     {
       "id": "https://www.aljazeera.com/news/2026/12/12/why-is-trump-ramping-up-pressure-on-cuba-and-where-does-turkiye-fit?traffic_source=rss",
@@ -197,6 +222,26 @@
       "external_url": "https://globalnation.inquirer.net/352446/punch-japans-baby-monkey-who-won-hearts-worldwide-dies"
     },
     {
+      "id": "https://jabel.blog/2026/12/12/the-conscience-of-a-localist.html",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fjabel.blog%2F2026%2F12%2F12%2Fthe-conscience-of-a-localist.html&c=feed%3Anews&d=2026-12-13&s=36325615d02a413a6f733c035092003c",
+      "title": "[jabel.blog] The conscience of a localist",
+      "content_html": "<p>Donny has <a href=\"https://tinyroofnail.com/present-centrifugal-possibilities/\">a great post</a> riffing (in part) on a quote from Scott Russell Sanders. It’s great, firstly, because it forced me to clarify some thoughts on localism below. It’s great, secondly, because it allows me to one-up him on Scott Russell Sanders. I not only have that book, I have a letter from the author in reply to twenty-nine year-old Jeremy’s fan letter to him.</p>\n<img alt=\"Auto-generated description: The excerpt shows a signed closing from Scott Russell Sanders, who is identified as a Distinguished Professor.\" height=\"399\" src=\"https://cdn.uploads.micro.blog/56576/2026/img-3501.jpg\" width=\"600\"/>\n<p>All of this Sanders discussion feels somewhat synchronicitous since he is giving a talk Sunday afternoon at the Presbyterian church in Paoli. I wasn’t planning to go but now I wonder if this is my sign!</p>\n<p>To the substance of his post, I take Donny’s concern to be with someone who adopts the localist position to preserve themselves from emotional overwhelm, and thus restricts their sphere of concern. That would indeed be a problem. As a counterpoint to this restriction of concern, he presents us with Pat:</p>\n<blockquote>\n<p>I have a friend named Pat from Kansas. I believe everyone should have a Pat from Kansas in their lives. Pat’s a farming, tractor-driving, horse-riding, country-idiom-for-every-occasion grandpa of the highest caliber. He is also a nurse who, on top of helping to maintain the operating room in his small local hospital, travels to many places overseas to work cataract surgeries, cleft lift repairs, and field hospitals. I first met him in Iraq in 2017, where he spent (I think) seven or nine straight months treating the wounded in Mosul. He sends regular updates from Kansas, especially when another grandchild is added to the clan.</p>\n<p>Is there some contradiction here? Or has Pat found a way to be <em>both</em> more local and more global than most of us would like to believe we can or ought to be?</p>\n</blockquote>\n<p>Personally, I <em>don’t</em> see a contradiction here, because I don’t believe local-global is the right tension. Localism is an insistence on proper human scale, a recognition of limits. It is a phenomenon of the modern world. I imagine no one thought much about “localism” before worldwide commerce, just like a fish never thinks of water until it’s on the end of a hook. And so, dragged from our places on capital’s hook, we thrash in the effort to go back home.</p>\n<p>We want to return home, not because it’s <em>here</em> rather than <em>there</em> (that would be simple chauvinism), but because it fits us to our capacity. With primary attention and work focused on my homeplace, my conscience is trained <em>not</em> to ignore the suffering around me, precisely because I must look the suffering ones in the eyes. For the localist, there is no “homelessness problem”; there are the guys at the shelter, and we can do something to help them.</p>\n<p>What does a localist do about far-away tragedy? Whatever they can, just as anyone else would. The enemy of the localist isn’t “distant” but “gigantic.” The localist would support the good work of Pat <em>there</em> just as much as <em>here</em>; the localist does not support the work of Monsanto <em>there or here</em>.</p>\n<p>I do believe the world is too wide for conscience. The world on that scale can only be represented statistically, which impairs comprehension and prevents the action of love. The localist orientation counteracts the despair of helplessness by training the conscience in work that fits its hands. Thus trained, the healthy conscience can, like Pat, do whatever work presents itself.</p>",
+      "date_published": "2026-12-12T11:13:37+00:00",
+      "authors": [
+        {
+          "name": "jabel.blog",
+          "url": "https://jabel.blog"
+        }
+      ],
+      "image": "https://micro.blog/jabel/avatar.jpg",
+      "_score": 51,
+      "_quality": 60,
+      "_relevance": 65,
+      "_local_score": 0,
+      "_content_type": "opinion",
+      "external_url": "https://jabel.blog/2026/12/12/the-conscience-of-a-localist.html"
+    },
+    {
       "id": "https://www.nytimes.com/2026/12/12/business/tiaa-trusted-contacts.html",
       "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.nytimes.com%2F2026%2F12%2F12%2Fbusiness%2Ftiaa-trusted-contacts.html&c=feed%3Anews&d=2026-12-13&s=c1e40eeb6d9039177817f170cab893ba",
       "title": "🔓 [NYT Business] TIAA Added Random People to a Woman’s Retirement Account. Why?",
@@ -243,6 +288,31 @@
       "external_url": "https://www.nytimes.com/2026/12/12/world/asia/nvidia-mexico-asia-trump-china.html"
     },
     {
+      "id": "https://abcnews.com/International/wireStory/huge-blast-serbian-explosives-factory-injures-forcing-evacuations-138867034",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fabcnews.com%2FInternational%2FwireStory%2Fhuge-blast-serbian-explosives-factory-injures-forcing-evacuations-138867034&c=feed%3Anews&d=2026-12-13&s=9c618cfcec80f2f0b909e1385a6ffd00",
+      "title": "[abcnews.com] Serbian explosives plant blast injures hundreds, forces Baric evacuation",
+      "content_html": "<p><small>📰 Also in the news · 21 outlets · World · summary by Kagi News (CC BY-NC)</small></p>\nA series of explosions struck the Prva Iskra explosives plant in Baric, southwest of Belgrade, early Saturday, injuring hundreds, damaging homes and prompting authorities to evacuate the settlement. Officials said the first blast occurred at about 3:30 a.m.; Belgrade’s Emergency Center received about 300 patients in the first wave, while other hospitals treated dozens more. Authorities have not established the cause. The fire spread from the plant to a neighboring factory and a truck parking area.\n\nFirefighters worked to keep flames from reaching another section of the plant containing large quantities of explosives, which officials warned could trigger further blasts. Emergency official Luka Causic said officials feared fatalities but had not confirmed any deaths. Residents of Baric and nearby settlements were evacuated or advised to stay indoors with windows closed because of smoke and combustion residue; municipal health officials monitored air quality.\n\nPrva Iskra general manager Stanoje Biocanin told Serbian state broadcaster RTS that the initial detonation apparently occurred in a section where explosives were stored, setting off a chain reaction. Authorities declared an emergency in the Obrenovac municipality and continued firefighting, evacuation and medical triage on Saturday.",
+      "date_published": "2026-12-12T06:45:47+00:00",
+      "authors": [
+        {
+          "name": "abcnews.com",
+          "url": "https://abcnews.com"
+        }
+      ],
+      "image": "https://kagiproxy.com/img/yJRHSlnaFfHf4UOZiSVvNI_rjZpGhEsZJArWXDYX0_4RBtx4BRMJx68uw37dpTBGMo6clHjspJyhdEcorWaUkMJvT7k-P3ne_uBh-nUIE3_83QxLt6fE_nYlRP0-wk9xGCNX5P8mbyYaKuzPchfhepa1qd3Uf81fxoOAAB_47llGn4L8Bm0_ENQ",
+      "_score": 14,
+      "_quality": 42,
+      "_relevance": 12,
+      "_local_score": 0,
+      "_content_type": "breaking",
+      "_also_in_news": true,
+      "_kite_label": "World",
+      "tags": [
+        "also-in-the-news"
+      ],
+      "external_url": "https://abcnews.com/International/wireStory/huge-blast-serbian-explosives-factory-injures-forcing-evacuations-138867034"
+    },
+    {
       "id": "https://japantoday.com/category/world/kyiv-car-bomb-kills-general-25-people-dead-in-%27insane%27-bus-strikes1",
       "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fjapantoday.com%2Fcategory%2Fworld%2Fkyiv-car-bomb-kills-general-25-people-dead-in-%2527insane%2527-bus-strikes1&c=feed%3Anews&d=2026-12-13&s=fae735d4f85b43f5066854216bd2bba6",
       "title": "[japantoday.com] EU agrees on new Russia sanctions after deadly attacks in Ukraine",
@@ -287,6 +357,57 @@
       "external_url": "https://www.thehindu.com/news/cities/chennai/escaped-vandalur-tiger-spotted-on-camera-traps-on-eighth-day-of-search-capture-efforts-continue/article71806859.ece"
     },
     {
+      "id": "https://www.france24.com/es/am%C3%A9rica-latina/20261212-est%C3%A1-muy-grave-daniel-ortega-medios-independientes-afirman-que-est%C3%A1-hospitalizado",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.france24.com%2Fes%2Fam%25C3%25A9rica-latina%2F20261212-est%25C3%25A1-muy-grave-daniel-ortega-medios-independientes-afirman-que-est%25C3%25A1-hospitalizado&c=feed%3Anews&d=2026-12-13&s=6e1981ee0e6eab1b0ed951980bd58c00",
+      "title": "[france24.com] Daniel Ortega is reportedly in serious condition and hospitalized at a military hospital in Managua",
+      "content_html": "<p><small>📰 Also in the news · 17 outlets · Central and South America · summary by Kagi News (CC BY-NC)</small></p>\nNicaragua Investiga, a Nicaraguan journalism platform in exile, and Divergentes, a digital news outlet, reported on December 11 that President Daniel Ortega, 81, was reportedly hospitalized in serious condition in an exclusive unit at the Alejandro Dávila Bolaños Military School Hospital in Managua after suffering a relapse in early December. The government has not confirmed his admission or released a diagnosis or medical bulletin.\n\nOrtega has not appeared at public events since November 9, when he took part in a ceremony lasting about 25 minutes after more than two months out of the public eye. His absence also coincided with the cancellation of the family celebration of La Purísima, scheduled for December 8 at his residence. A source cited by Nicaragua Investiga said those who were in contact with Ortega before his transfer were instructed not to disclose information.\n\nRosario Murillo, Ortega’s wife and Nicaragua’s co-president, reportedly asked her circle to keep government activities running normally and avoid comments about the president’s health, according to sources cited by Divergentes. Analysts and critics say Ortega has delegated executive duties to Murillo and his son, Laureano Facundo Ortega Murillo, while questions about succession persist. A source cited by Divergentes said news about the president’s health could emerge in the coming days or weeks.",
+      "date_published": "2026-12-12T05:07:58+00:00",
+      "authors": [
+        {
+          "name": "france24.com",
+          "url": "https://www.france24.com"
+        }
+      ],
+      "image": "https://kagiproxy.com/img/zU2iFx_Or-Tv7yVWKG9Zu-IPw4CLIinpawwz2OknRBY59T6yVGSaZ8BIFORCKrEmXhNCmB2Dyhz5z6B3WidsF9fzdVfkiQNoMwPBb1eq-nFoSnJqoqN3BsCiAbFP8fmAIYRtjxvv88fNFy7DX-tw_cviFRK3It_9vRLJybqFPuJVots0_YOtE01KYlWbe2nfNeCoxoLrJ4xCgqA79FzkM4HtnF6gUGMvpVuEowbh-4FCu_9kDao0K0xw7QLDgbYqZeIl6OY",
+      "_score": 45,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local_score": 0,
+      "_also_in_news": true,
+      "_kite_label": "Central and South America",
+      "tags": [
+        "also-in-the-news"
+      ],
+      "external_url": "https://www.france24.com/es/am%C3%A9rica-latina/20261212-est%C3%A1-muy-grave-daniel-ortega-medios-independientes-afirman-que-est%C3%A1-hospitalizado"
+    },
+    {
+      "id": "https://www.freepressjournal.in/business/us-fed-signals-more-rate-hikes-in-2027-can-indias-economic-strength-shield-stock-markets",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.freepressjournal.in%2Fbusiness%2Fus-fed-signals-more-rate-hikes-in-2027-can-indias-economic-strength-shield-stock-markets&c=feed%3Anews&d=2026-12-13&s=c11692f5700515c1e22926948366da6f",
+      "title": "[freepressjournal.in] Investors face diverging 2027 forecasts as rates, AI and oil shift",
+      "content_html": "<p><small>📰 Also in the news · 20 outlets · Business · summary by Kagi News (CC BY-NC)</small></p>\nStrategists’ forecasts for 2027 diverge as they weigh persistent inflation and further interest-rate increases against continued earnings growth and investment in artificial intelligence. The U.S. Federal Reserve raised its benchmark rate by a quarter-point on Dec. 9 to 4%-4.25%, and policymakers signaled at least another half-point of increases in 2027. A forecast compiled by Belgian newspaper La Libre expects global growth near 3.4% and corporate earnings growth of 10%-15% next year.\n\nForecasts for U.S. stocks range from a Seeking Alpha contributor’s year-end S&amp;P 500 target of 7,500, implying about 3% upside, to another contributor’s base case of 8,450. Both analyses cite constraints, including elevated yields, inflation or ambitious earnings expectations. Analysts also differ on whether the October correction in AI-related shares has eased valuation concerns: some point to lower price-to-earnings multiples, while others say returns on heavy AI spending remain the key test.\n\nHigher U.S. yields could draw foreign capital away from Indian equities and pressure the rupee, while Axis AMC fund manager Naveen Kulkarni says earnings growth—not broad valuation expansion—will increasingly drive returns. Oil supply risks and geopolitical tensions could fuel renewed inflation, while forecasts for Bitcoin and gold span wide price ranges.",
+      "date_published": "2026-12-12T05:02:52+00:00",
+      "authors": [
+        {
+          "name": "freepressjournal.in",
+          "url": "https://www.freepressjournal.in"
+        }
+      ],
+      "image": "https://kagiproxy.com/img/5Z67PgWg6gy51NS6D8y1OwckBtqCWfzNiqbkVUG5sYdJ4msSr0WaO-MHP_da4voxFU0vLvEq2iH5wkp_AALIJJQZ3hVUli1S-H_sssKxdOg0TeL-sXnJd1aZEYwYJiyHJw3FqiUG1fWN_LgcIx1EmxKs8tfPYHIkSh6RPB4AMK5QyzBOYYKk09ORAviWTf6jqSGSzQREzZfjeJ0dVB7KkhlcTy1vdzYNoMSEI3r29bN1Ra3_LLw6OCUPoZDr2tQsjNE8",
+      "_score": 45,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local_score": 0,
+      "_also_in_news": true,
+      "_kite_label": "Business",
+      "_us_policy": true,
+      "_us_policy_scope": "out-of-jurisdiction",
+      "tags": [
+        "also-in-the-news",
+        "us-policy"
+      ],
+      "external_url": "https://www.freepressjournal.in/business/us-fed-signals-more-rate-hikes-in-2027-can-indias-economic-strength-shield-stock-markets"
+    },
+    {
       "id": "https://timesofmaldives.com/13716/",
       "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Ftimesofmaldives.com%2F13716%2F&c=feed%3Anews&d=2026-12-13&s=dc6988567e56bdc0d73b4a85277248ad",
       "title": "[timesofmaldives.com] Maldives president inspects cyclone-hit islands, pledges aid for farmers",
@@ -309,6 +430,58 @@
         "also-in-the-news"
       ],
       "external_url": "https://timesofmaldives.com/13716/"
+    },
+    {
+      "id": "https://english.aaj.tv/news/330484496/oil-prices-plunge-6-to-lowest-level-since-august",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fenglish.aaj.tv%2Fnews%2F330484496%2Foil-prices-plunge-6-to-lowest-level-since-august&c=feed%3Anews&d=2026-12-13&s=cd9fecb9efb9ea02aa52cb9250875bdc",
+      "title": "[english.aaj.tv] Oil prices hit lowest level since August as Iran war risks ease",
+      "content_html": "<p><small>📰 Also in the news · 20 outlets · Middle East · summary by Kagi News (CC BY-NC)</small></p>\nOil prices fell about 6% on Friday to their lowest since August, with Brent settling at $84.77 a barrel and U.S. West Texas Intermediate (WTI) at $77.20. Traders reduced their estimates of the risk of further escalation after the U.S. House narrowly backed a resolution seeking to halt the U.S.-Israeli war on Iran unless Congress authorizes it, and former Israeli army chief Gadi Eisenkot replaced Benjamin Netanyahu as prime minister. Brent remained above its roughly $72 prewar level.\n\nAttacks on ships and damage to energy infrastructure continued to threaten supplies and disrupt shipping through the Strait of Hormuz. Weaker demand expectations, a stronger dollar and concerns about global growth also weighed on crude.\n\nThe International Energy Agency (IEA) cut its 2027 supply forecast, warning that attacks could slow the recovery in global output. It still expects a surplus, but a smaller one than previously projected. Analysts said renewed attacks on shipping or energy infrastructure could push prices higher even as Gulf exports recover.",
+      "date_published": "2026-12-12T04:25:30+00:00",
+      "authors": [
+        {
+          "name": "english.aaj.tv",
+          "url": "https://english.aaj.tv"
+        }
+      ],
+      "image": "https://kagiproxy.com/img/-j-kL1CThE4k7EYC1yNP1iaULL2Gy5ck1qvDmhRFU5MpuNJkId4YTlpMNZDa0FJTVBG2zPFu-v-k4dzWbYpNTJtqpR7eNyziN5WuKIFro1dBsosgVt-maq8L-ENVhE6dMiokSv0yY1ecwvNOdvYeGFHKnrUZd3nFOG5Gtxk9qQEkdTAiD2aX_yb7d626LHf-qUld_4g4G5QpG_8d",
+      "_score": 40,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local_score": 0,
+      "_also_in_news": true,
+      "_kite_label": "Middle East",
+      "_us_policy": true,
+      "_us_policy_scope": "out-of-jurisdiction",
+      "tags": [
+        "also-in-the-news",
+        "us-policy"
+      ],
+      "external_url": "https://english.aaj.tv/news/330484496/oil-prices-plunge-6-to-lowest-level-since-august"
+    },
+    {
+      "id": "https://www.arabtimesonline.com/news/tanker-struck-by-unknown-projectile-near-omans-khasab-113427/",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.arabtimesonline.com%2Fnews%2Ftanker-struck-by-unknown-projectile-near-omans-khasab-113427%2F&c=feed%3Anews&d=2026-12-13&s=0caf3f5fc1af1d618eff33c2032e2b35",
+      "title": "[arabtimesonline.com] Unidentified projectile hits tanker near Strait of Hormuz",
+      "content_html": "<p><small>📰 Also in the news · 23 outlets · Middle East · summary by Kagi News (CC BY-NC)</small></p>\nAn unidentified projectile hit a tanker leaving the Strait of Hormuz on Friday, about 15 nautical miles northeast of Khasab, Oman, the United Kingdom Maritime Trade Operations (UKMTO), a British maritime security monitoring agency, said. The vessel was struck on its port side at about 1535 GMT, according to a delayed report. The crew were safe and no environmental damage was reported.\n\nCommercial vessels have faced a series of threats since the war involving the United States, Israel and Iran began on Feb. 28. Iran’s state broadcaster reported Friday that the Islamic Revolutionary Guard Corps navy said two tankers had hit mines in the strait. The strait carried about one-fifth of global crude oil supplies before the war.\n\nThe vessel’s name and the projectile’s origin were not disclosed. Authorities are investigating, and UKMTO advised ships in the area to proceed cautiously and report suspicious activity. This week, U.S. officials urged shipping firms to send more vessels through the strait but offered no additional military support, according to people familiar with the discussions.",
+      "date_published": "2026-12-12T03:18:00+00:00",
+      "authors": [
+        {
+          "name": "arabtimesonline.com",
+          "url": "https://www.arabtimesonline.com"
+        }
+      ],
+      "image": null,
+      "_score": 18,
+      "_quality": 40,
+      "_relevance": 18,
+      "_local_score": 0,
+      "_content_type": "breaking",
+      "_also_in_news": true,
+      "_kite_label": "Middle East",
+      "tags": [
+        "also-in-the-news"
+      ],
+      "external_url": "https://www.arabtimesonline.com/news/tanker-struck-by-unknown-projectile-near-omans-khasab-113427/"
     },
     {
       "id": "https://www.castanet.net/news/Canada/640919/Explainer-How-the-Governor-General-s-comments-on-Israel-triggered-controversy",
@@ -501,6 +674,25 @@
       "external_url": "https://www.malaymail.com/news/money/2026/12/12/wall-street-rebounds-as-ai-fears-ease-after-bruising-sell-off/246901"
     },
     {
+      "id": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOLUU1VU1jTEY2QjVEVlpxWGdxcmM4MUZ6b2FPNjJNdWxhbS1NU05pdFlzUjZtc3BXSl92Rl9yb1JBbERtNGt1MGFraVExajgyekJVb1BuWm1oQ0g1R0Y3SkhhTGRkS3BpNkwwOFhNN3h3bThiazVNYzk2XzFRRTVOS2k1a21xc2hWZkdSQl9Zck9tSXVORXY3NWRaMlVlcjZvZXBNRFZRbnI5dw?oc=5",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fnews.google.com%2Frss%2Farticles%2FCBMiqgFBVV95cUxOLUU1VU1jTEY2QjVEVlpxWGdxcmM4MUZ6b2FPNjJNdWxhbS1NU05pdFlzUjZtc3BXSl92Rl9yb1JBbERtNGt1MGFraVExajgyekJVb1BuWm1oQ0g1R0Y3SkhhTGRkS3BpNkwwOFhNN3h3bThiazVNYzk2XzFRRTVOS2k1a21xc2hWZkdSQl9Zck9tSXVORXY3NWRaMlVlcjZvZXBNRFZRbnI5dw%3Foc%3D5&c=feed%3Anews&d=2026-12-13&s=1803f8744db98573cbb0f5a409bc12bf",
+      "title": "[Country Guide] Shared genomic tools could help accelerate Canadian oat breeding gains",
+      "content_html": "<a href=\"https://news.google.com/rss/articles/CBMiqgFBVV95cUxOLUU1VU1jTEY2QjVEVlpxWGdxcmM4MUZ6b2FPNjJNdWxhbS1NU05pdFlzUjZtc3BXSl92Rl9yb1JBbERtNGt1MGFraVExajgyekJVb1BuWm1oQ0g1R0Y3SkhhTGRkS3BpNkwwOFhNN3h3bThiazVNYzk2XzFRRTVOS2k1a21xc2hWZkdSQl9Zck9tSXVORXY3NWRaMlVlcjZvZXBNRFZRbnI5dw?oc=5\" rel=\"noopener noreferrer\" target=\"_blank\">Shared genomic tools could help accelerate Canadian oat breeding gains</a>  <font color=\"#6f6f6f\">Country Guide</font>",
+      "date_published": "2026-12-12T01:04:49+00:00",
+      "authors": [
+        {
+          "name": "Country Guide",
+          "url": "https://news.google.com"
+        }
+      ],
+      "image": "https://lh3.googleusercontent.com/J6_coFbogxhRI9iM864NL_liGXvsQp2AupsKei7z0cNNfDvGUmWUy20nuUhkREQyrpY4bEeIBuc=s0-w300",
+      "_score": 55,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local_score": 0,
+      "external_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOLUU1VU1jTEY2QjVEVlpxWGdxcmM4MUZ6b2FPNjJNdWxhbS1NU05pdFlzUjZtc3BXSl92Rl9yb1JBbERtNGt1MGFraVExajgyekJVb1BuWm1oQ0g1R0Y3SkhhTGRkS3BpNkwwOFhNN3h3bThiazVNYzk2XzFRRTVOS2k1a21xc2hWZkdSQl9Zck9tSXVORXY3NWRaMlVlcjZvZXBNRFZRbnI5dw?oc=5"
+    },
+    {
       "id": "https://cfjctoday.com/2026/12/11/contract-talks-between-usw-7619-teck-resources-to-continue-monday-after-fruitful-week/",
       "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fcfjctoday.com%2F2026%2F12%2F11%2Fcontract-talks-between-usw-7619-teck-resources-to-continue-monday-after-fruitful-week%2F&c=feed%3Anews&d=2026-12-13&s=5602be32cabf8e3b0369e5696f2ae7ec",
       "title": "[CFJC Today Kamloops] Contract talks between USW 7619, Teck Resources to continue Monday after ‘fruitful’ week",
@@ -545,10 +737,35 @@
       "external_url": "https://wltribune.com/2026/12/11/b-c-not-getting-any-money-from-tobacco-settlement-in-2026/"
     },
     {
+      "id": "https://www.washingtonpost.com/politics/2026/12/11/supreme-court-hear-case-trumps-us-attorney-picks/",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.washingtonpost.com%2Fpolitics%2F2026%2F12%2F11%2Fsupreme-court-hear-case-trumps-us-attorney-picks%2F&c=feed%3Anews&d=2026-12-13&s=b694f16db4009b99677dae1362c184fe",
+      "title": "[washingtonpost.com] Supreme Court to review Trump’s prosecutor appointments without Senate approval",
+      "content_html": "<p><small>📰 Also in the news · 19 outlets · USA · summary by Kagi News (CC BY-NC)</small></p>\nThe U.S. Supreme Court agreed Dec. 11 to hear challenges to President Donald Trump’s use of temporary appointments to keep John Sarcone leading the U.S. attorney’s office for the Northern District of New York and Sigal Chattah leading Nevada’s, without Senate confirmation. The cases concern whether the administration can use vacancy laws to keep officials in top federal prosecutor jobs after the ordinary appointment period expires.\n\nLower courts ruled the appointments unlawful, finding that the administration could not appoint Sarcone or Chattah as first assistant after the vacancies arose and then use that role to extend their authority. The Justice Department says its approach is lawful and warns that rejecting it could disrupt future presidential transitions and prosecutions in 14 judicial districts. Lawyers for New York Attorney General Letitia James say the maneuver weakens statutory limits and Senate oversight.\n\nThe court is expected to hear arguments in the spring and rule by the end of June 2027; its decision could affect appointments beyond the two offices before it.",
+      "date_published": "2026-12-11T23:53:11+00:00",
+      "authors": [
+        {
+          "name": "washingtonpost.com",
+          "url": "https://www.washingtonpost.com"
+        }
+      ],
+      "image": "https://kagiproxy.com/img/DwAkZA1SUGuNtQZl_SWhpfy9XWjJLJi0L7waXdYR_N8147YWWEuHbfdEQIISmZ5DHDc-3sIfLasBdzN-475g7TKnhj3ZYUm8xjTf31XSrEWzDUFwaLt_PuV3KfmtJFopVSegR1UNyElUP2KpnxdTPEkFaRHltXDNVR7YdfaY4TrNHRhDEIPyRKoV0cjYomK6kN8NX2TX",
+      "_score": 33,
+      "_quality": 70,
+      "_relevance": 35,
+      "_local_score": 0,
+      "_content_type": "breaking",
+      "_also_in_news": true,
+      "_kite_label": "USA",
+      "tags": [
+        "also-in-the-news"
+      ],
+      "external_url": "https://www.washingtonpost.com/politics/2026/12/11/supreme-court-hear-case-trumps-us-attorney-picks/"
+    },
+    {
       "id": "https://www.mycariboonow.com/318038/news/energy-utilities/b-c-unveils-new-oil-and-gas-royalty-system-starting-jan-1/",
       "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.mycariboonow.com%2F318038%2Fnews%2Fenergy-utilities%2Fb-c-unveils-new-oil-and-gas-royalty-system-starting-jan-1%2F&c=feed%3Anews&d=2026-12-13&s=55211950173ab797aa8dfc186b547ea0",
       "title": "[My Cariboo Now] B.C. unveils new oil and gas royalty system starting Jan. 1",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🏔️ <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.mycariboonow.com%2F318038%2Fnews%2Fenergy-utilities%2Fb-c-unveils-new-oil-and-gas-royalty-system-starting-jan-1%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"392\" src=\"https://i0.wp.com/www.mycariboonow.com/wp-content/uploads/2026/12/david-thielen-R5Ob28wpWzo-unsplash-scaled-1.jpg?fit=696%2C392&amp;quality=89&amp;ssl=1\" width=\"696\"/>British Columbia's new oil and gas royalty framework takes effect Jan. 1.</p>",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🏔️ 🔭 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.mycariboonow.com%2F318038%2Fnews%2Fenergy-utilities%2Fb-c-unveils-new-oil-and-gas-royalty-system-starting-jan-1%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"392\" src=\"https://i0.wp.com/www.mycariboonow.com/wp-content/uploads/2026/12/david-thielen-R5Ob28wpWzo-unsplash-scaled-1.jpg?fit=696%2C392&amp;quality=89&amp;ssl=1\" width=\"696\"/>British Columbia's new oil and gas royalty framework takes effect Jan. 1.</p>",
       "date_published": "2026-12-11T23:32:38+00:00",
       "authors": [
         {
@@ -612,6 +829,26 @@
       "external_url": "https://www.latimes.com/politics/story/2026-12-11/senators-poised-to-vote-on-bill-to-avert-shutdown-pushing-key-decisions-into-next-year"
     },
     {
+      "id": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-threaten-attacks-riyadh-financial-district-jeddah-port",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.al-monitor.com%2Foriginals%2F2026%2F12%2Fyemens-houthis-threaten-attacks-riyadh-financial-district-jeddah-port&c=feed%3Anews&d=2026-12-13&s=76997661e41eb3e5c627530a720fdab0",
+      "title": "[al-monitor.com] Saudi crown prince cancels G20 trip as Houthis threaten key sites",
+      "content_html": "Saudi Crown Prince Mohammed bin Salman canceled plans to attend next week’s Group of 20 summit in the United States and visit Greece and Italy to oversee security efforts, a senior Saudi official said. Yemen’s Houthi movement called for the evacuation of Jeddah’s port and towers in Riyadh’s King Abdullah Financial District, saying it could target them in retaliation for Saudi-led strikes on Yemen’s Hodeidah port.\n\nJeddah’s port is a major Red Sea cargo and container gateway, and the King Abdullah Financial District houses Saudi Arabia’s sovereign wealth fund and major financial institutions. The Houthis also urged shipping companies to avoid Jeddah. Saudi Foreign Minister Prince Faisal bin Farhan is set to lead the kingdom’s delegation at the Miami summit, scheduled for Sunday and Monday.\n\nThe warnings followed months of renewed cross-border attacks. The Saudi-led coalition said it intercepted Houthi missiles and drones, while the Houthis reported strikes on sites in Yemen. Casualty claims from those strikes have varied.",
+      "date_published": "2026-12-11T21:46:31+00:00",
+      "authors": [
+        {
+          "name": "al-monitor.com",
+          "url": "https://www.al-monitor.com"
+        }
+      ],
+      "image": "https://kagiproxy.com/img/F_lUCsF8PbF_b2GQu40Q5jex9L1hmF6iZQdpcuDa-4yb-SyzKXx6p1nL-IdaDcMs5tU6muyhl-EliP4Ww2UoJVvpcmpHnLl1-rl14p3Gl0ZBqgNQ4mc",
+      "_score": 14,
+      "_quality": 42,
+      "_relevance": 12,
+      "_local_score": 0,
+      "_content_type": "breaking",
+      "external_url": "https://www.al-monitor.com/originals/2026/12/yemens-houthis-threaten-attacks-riyadh-financial-district-jeddah-port"
+    },
+    {
       "id": "https://wltribune.com/2026/12/11/b-c-institutes-new-oil-and-gas-royalty-framework-similar-to-albertas/",
       "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwltribune.com%2F2026%2F12%2F11%2Fb-c-institutes-new-oil-and-gas-royalty-framework-similar-to-albertas%2F&c=feed%3Anews&d=2026-12-13&s=c68ff09a49b2e51b88f4411371776d80",
       "title": "🔓 [Williams Lake Tribune] B.C. institutes new oil and gas royalty framework similar to Alberta’s",
@@ -633,6 +870,30 @@
       ],
       "_subscriber_access": "Williams Lake Tribune",
       "external_url": "https://wltribune.com/2026/12/11/b-c-institutes-new-oil-and-gas-royalty-framework-similar-to-albertas/"
+    },
+    {
+      "id": "https://www.cnbc.com/2026/12/09/principal-outage-account-access.html",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.cnbc.com%2F2026%2F12%2F09%2Fprincipal-outage-account-access.html&c=feed%3Anews&d=2026-12-13&s=b1b8b143ef2bb0a2cb95e81f06815fd5",
+      "title": "[cnbc.com] Principal 401(k) outage prompts lawsuit, Labor Department investigation",
+      "content_html": "<p><small>📰 Also in the news · 17 outlets · Business · summary by Kagi News (CC BY-NC)</small></p>\nPrincipal Financial Group took customer-facing systems offline on Dec. 3 after detecting suspicious activity in its technology environment the previous day, leaving some workplace retirement-plan participants unable to view balances, change investments or contributions, or request withdrawals. The company administers about 42,000 defined-contribution plans covering 11.3 million eligible participants, with $625.3 billion in assets at the end of 2025; it has not said how many participants are affected.\n\nPrincipal says savings remain invested and its core trading and asset-management operations continue, but retirement-account transactions remain limited. It restored some automated pension and annuity payments, but physical checks remain delayed because it cannot print and mail them. It has not set a date for full restoration or confirmed whether personal information was compromised.\n\nTwo customers filed a proposed class-action lawsuit alleging that the disruption prevented transactions and caused financial losses. The U.S. Labor Department has opened an investigation, and the company says it is working with cybersecurity experts to restore services after security checks.",
+      "date_published": "2026-12-11T21:42:31+00:00",
+      "authors": [
+        {
+          "name": "cnbc.com",
+          "url": "https://www.cnbc.com"
+        }
+      ],
+      "image": "https://kagiproxy.com/img/WPuKvcLwYn5L6vqkWbphNyC2qyazMoLOqjmdQ_ve7uoFX39CB6eSKG9LOlkjjRT8f7B5fFPMCVPV_iDfFavG0OftHp74m5LIgAhVY_kAhhgEkBBdyjaMYaX4D7rgneGtXoz_JgTVsMQp7VqD5tsBhU-LVpCgnka7ehUofUDIjLzD9xTV2nmBJrKv4fOUUMi_BZJ01mcSSKxe3dB99QnQecztiTiD_l7thRMWdajE86hqhfm8kic8V4soUjmFzrqewVGpjhmLir2wnbnye5WZRhc9LV-flJFyka7akZdN6Lp4kzGy",
+      "_score": 45,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local_score": 0,
+      "_also_in_news": true,
+      "_kite_label": "Business",
+      "tags": [
+        "also-in-the-news"
+      ],
+      "external_url": "https://www.cnbc.com/2026/12/09/principal-outage-account-access.html"
     },
     {
       "id": "https://www.nytimes.com/2026/12/11/world/americas/us-cuba-blockade.html",
@@ -664,7 +925,7 @@
       "id": "https://www.al-monitor.com/originals/2026/12/iran-announces-second-shutdown-saturday-face-gas-shortages-flu-spread",
       "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.al-monitor.com%2Foriginals%2F2026%2F12%2Firan-announces-second-shutdown-saturday-face-gas-shortages-flu-spread&c=feed%3Anews&d=2026-12-13&s=51d833faa071898e979cc59864bd6f7f",
       "title": "[al-monitor.com] Iran's second shutdown prompts student protests over energy-driven campus closures",
-      "content_html": "<p><small>📰 Also in the news · 33 outlets · Middle East · summary by Kagi News (CC BY-NC)</small></p>\nIran declared a second nationwide shutdown in a week on Saturday, closing public institutions to cut energy use and slow the spread of influenza. Students protested campus and dormitory closures as winter gas shortages worsen. Schools and universities in Tehran and most provinces are moving classes online through Dec. 21. Iran's national gas company says damage to four processing plants during the war with the United States and Israel aggravated the shortages.\n\nAt Tehran University, Science Minister Hossein Simaei Sarraf told students that doctoral candidates could remain in dormitories and said he would seek the same arrangement for master's students. Students also demonstrated at other Tehran universities and in Tabriz, with some refusing to leave their dormitories, according to reports cited by The New Arab.\n\nGovernment spokesperson Fatemeh Mohajerani said Iran still needs to cut energy use by 20% to get through winter, particularly in the north. Gas consumption reached 601 million cubic meters on Thursday, up 41 million from the previous day, state news agency ISNA reported. The gas company says it is trying to repair the damaged plants.",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔭 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.al-monitor.com%2Foriginals%2F2026%2F12%2Firan-announces-second-shutdown-saturday-face-gas-shortages-flu-spread\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><small>📰 Also in the news · 33 outlets · Middle East · summary by Kagi News (CC BY-NC)</small></p>\nIran declared a second nationwide shutdown in a week on Saturday, closing public institutions to cut energy use and slow the spread of influenza. Students protested campus and dormitory closures as winter gas shortages worsen. Schools and universities in Tehran and most provinces are moving classes online through Dec. 21. Iran's national gas company says damage to four processing plants during the war with the United States and Israel aggravated the shortages.\n\nAt Tehran University, Science Minister Hossein Simaei Sarraf told students that doctoral candidates could remain in dormitories and said he would seek the same arrangement for master's students. Students also demonstrated at other Tehran universities and in Tabriz, with some refusing to leave their dormitories, according to reports cited by The New Arab.\n\nGovernment spokesperson Fatemeh Mohajerani said Iran still needs to cut energy use by 20% to get through winter, particularly in the north. Gas consumption reached 601 million cubic meters on Thursday, up 41 million from the previous day, state news agency ISNA reported. The gas company says it is trying to repair the damaged plants.",
       "date_published": "2026-12-11T20:46:33+00:00",
       "authors": [
         {
@@ -748,6 +1009,30 @@
       "external_url": "https://www.lemonde.fr/international/article/2026/12/11/budget-de-l-ue-emmanuel-macron-confirme-qu-il-participera-aux-negociations-en-janvier-au-plus-tard_6820770_3210.html"
     },
     {
+      "id": "https://www.nytimes.com/2026/12/11/world/canada/autos-trade-tariffs-stellantis.html",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.nytimes.com%2F2026%2F12%2F11%2Fworld%2Fcanada%2Fautos-trade-tariffs-stellantis.html&c=feed%3Anews&d=2026-12-13&s=b0c1a7b7fc8f3b1abcb87d636e293e84",
+      "title": "🔓 [NYT Business] Canada Pays Carmaker to Mothball Plant and Keep Workers Until Trump Leaves",
+      "content_html": "The Canadian and Ontario governments will give Stellantis hundreds of millions of dollars to keep a plant and its workers idle for the next three years.",
+      "date_published": "2026-12-11T18:38:08+00:00",
+      "authors": [
+        {
+          "name": "NYT Business",
+          "url": "https://www.nytimes.com/section/business"
+        }
+      ],
+      "image": "https://static01.nyt.com/images/2026/12/11/multimedia/11int-canada-autos-tgfb/11int-canada-autos-tgfb-mediumSquareAt3X.jpg",
+      "_score": 51,
+      "_quality": 80,
+      "_relevance": 60,
+      "_local_score": 0,
+      "_content_type": "analysis",
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "New York Times",
+      "external_url": "https://www.nytimes.com/2026/12/11/world/canada/autos-trade-tariffs-stellantis.html"
+    },
+    {
       "id": "https://www.nytimes.com/2026/12/11/business/trump-tariffs-democrats.html",
       "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.nytimes.com%2F2026%2F12%2F11%2Fbusiness%2Ftrump-tariffs-democrats.html&c=feed%3Anews&d=2026-12-13&s=84e00e8cd7c6542f613d848b742db13e",
       "title": "🔓 [NYT Business] Democrats Eye Ways to Repeal Trump’s Tariffs and Restrict Trade War",
@@ -772,6 +1057,33 @@
       ],
       "_subscriber_access": "New York Times",
       "external_url": "https://www.nytimes.com/2026/12/11/business/trump-tariffs-democrats.html"
+    },
+    {
+      "id": "https://www.scmp.com/news/world/middle-east/article/3377806/trump-invites-new-israel-pm-eisenkot-white-house",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.scmp.com%2Fnews%2Fworld%2Fmiddle-east%2Farticle%2F3377806%2Ftrump-invites-new-israel-pm-eisenkot-white-house&c=feed%3Anews&d=2026-12-13&s=196ae904632cf87d876b59ecb8f43a23",
+      "title": "[scmp.com] Trump invites new Israeli leader Eisenkot for talks on Iran, Gaza",
+      "content_html": "<p><small>📰 Also in the news · 27 outlets · Middle East · summary by Kagi News (CC BY-NC)</small></p>\nU.S. President Donald Trump invited Israel’s new prime minister, Gadi Eisenkot, to the White House for talks on Iran and Gaza during a phone call Thursday. No meeting date has been announced. Eisenkot took office after Israel’s parliament, the Knesset, approved his minority government, ending Benjamin Netanyahu’s tenure.\n\nEisenkot and Trump said they wanted closer cooperation. Eisenkot has pledged to work on the stalled U.S.-led Gaza ceasefire plan and prevent Iran from acquiring nuclear weapons. On Friday, Defense Minister Avigdor Liberman said authorities would again be able to use administrative detention against Israeli settlers accused of violence against Palestinians, a measure Netanyahu’s government had curtailed.\n\nIsraeli strikes continued in Gaza. Sky TG24, citing local medical sources, reported that strikes since dawn Saturday had killed five Palestinians, including a pregnant woman whose baby was delivered by emergency surgery. Eisenkot has pledged to establish a state inquiry into the failures before the Oct. 7, 2023, Hamas-led attack. He has limited support in parliament, and opposition leader Netanyahu has promised to bring down the government.",
+      "date_published": "2026-12-11T18:17:55+00:00",
+      "authors": [
+        {
+          "name": "scmp.com",
+          "url": "https://www.scmp.com"
+        }
+      ],
+      "image": "https://kagiproxy.com/img/uFgGlw5boxYUwhCXFVSxzr22ER3pqVRwBMJSjFPsve20xJzySbUTF0q3TkqZ9gO2_pqcr33oWv5nXbWpZ_OZu7kWxduvoX5k0hB5PcoSksk_pbu3EagODnVld-lB52mBq1ONyAlQnEi-yHZugbu4cA8DDw5ns98eez1r1OInSoXRDUWtYVlJIH1dcNhFSjNeSWqG9D4W66d0KOjMJ33Iclf94C7_eWRwxR9H-ej8THdtuprPzwufSdbZj4XAuyBuSxkduEi_xUQ",
+      "_score": 40,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local_score": 0,
+      "_also_in_news": true,
+      "_kite_label": "Middle East",
+      "_us_policy": true,
+      "_us_policy_scope": "out-of-jurisdiction",
+      "tags": [
+        "also-in-the-news",
+        "us-policy"
+      ],
+      "external_url": "https://www.scmp.com/news/world/middle-east/article/3377806/trump-invites-new-israel-pm-eisenkot-white-house"
     },
     {
       "id": "https://www.nytimes.com/2026/12/11/business/justice-department-lisa-cook-hearing.html",
@@ -919,6 +1231,29 @@
       "external_url": "https://www.al-monitor.com/originals/2026/12/israels-eisenkot-vows-boost-military-meets-netanyahu-first-day-power"
     },
     {
+      "id": "https://www.nytimes.com/2026/12/11/business/blumenthal-google-ai-schools.html",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.nytimes.com%2F2026%2F12%2F11%2Fbusiness%2Fblumenthal-google-ai-schools.html&c=feed%3Anews&d=2026-12-13&s=5228b340328b0efcc47afd8ee838649e",
+      "title": "🔓 [NYT Business] Blumenthal Urges Inquiry of Google for Potential School Tech ‘Monopoly’",
+      "content_html": "The Connecticut senator said federal agencies should investigate whether Google exploited its large presence in U.S. schools to push its A.I. into classrooms.",
+      "date_published": "2026-12-11T16:36:22+00:00",
+      "authors": [
+        {
+          "name": "NYT Business",
+          "url": "https://www.nytimes.com/section/business"
+        }
+      ],
+      "image": "https://static01.nyt.com/images/2026/12/11/multimedia/11biz-google-schools-antitrust-twpv/11biz-google-schools-antitrust-twpv-mediumSquareAt3X.jpg",
+      "_score": 53,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local_score": 0,
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "New York Times",
+      "external_url": "https://www.nytimes.com/2026/12/11/business/blumenthal-google-ai-schools.html"
+    },
+    {
       "id": "https://hackaday.com/2026/12/11/surface-mounting-a-nuclear-magnetic-resonance-sensing-qubit-sensor/",
       "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F11%2Fsurface-mounting-a-nuclear-magnetic-resonance-sensing-qubit-sensor%2F&c=feed%3Anews&d=2026-12-13&s=89569f5454b029c8c7a86f2575ca50f7",
       "title": "[Hackaday] Surface-Mounting a Nuclear Magnetic Resonance Sensing Qubit Sensor",
@@ -936,6 +1271,30 @@
       "_relevance": 0,
       "_local_score": 0,
       "external_url": "https://hackaday.com/2026/12/11/surface-mounting-a-nuclear-magnetic-resonance-sensing-qubit-sensor/"
+    },
+    {
+      "id": "https://www.elnacional.com/2026/12/new-york-times-ee-uu-propuso-a-la-cupula-cubana-exiliarse-en-turquia/",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.elnacional.com%2F2026%2F12%2Fnew-york-times-ee-uu-propuso-a-la-cupula-cubana-exiliarse-en-turquia%2F&c=feed%3Anews&d=2026-12-13&s=ef89ed1324fe2cbe280851a1a9292d7f",
+      "title": "[elnacional.com] Cuba receives U.S. crude as Washington proposes exile for its leaders",
+      "content_html": "<p><small>📰 Also in the news · 29 outlets · Central and South America · summary by Kagi News (CC BY-NC)</small></p>\nBetween February and September, Cuban distributors and private consumers received about 188,000 barrels of U.S. crude, while Washington’s oil restrictions disrupted supplies from Venezuela, Mexico, and Russia. Cuban production covers only part of the island’s energy needs, and it is suffering from fuel shortages and blackouts.\n\nThe U.S. newspaper The New York Times reported that Donald Trump’s administration offered between three and six senior Cuban officials the chance to leave power and go into exile in Turkey, warning that they could face a military operation if they refused. Those mentioned include President Miguel Díaz-Canel, former president Raúl Castro, and his grandson Raúl Guillermo Rodríguez Castro; Washington neither confirmed nor denied the report.\n\nCuban Deputy Foreign Minister Carlos Fernández de Cossío rejected the report, calling it “fairy tales”; U.S. Secretary of State Marco Rubio declined to comment on the negotiations. It has not been disclosed whether there is a deadline for responding. Rubio said those conversations cannot be discussed in the media.",
+      "date_published": "2026-12-11T16:17:16+00:00",
+      "authors": [
+        {
+          "name": "elnacional.com",
+          "url": "https://www.elnacional.com"
+        }
+      ],
+      "image": "https://kagiproxy.com/img/45434_wOBwJ8fDVUvU6OnQdMyj4gdqv7NCspKilCdNm2CEDoDyME56fjEBDxNf0uKLQhNKjgdHibfkX68NlKDISzPw9qT5rILl4y0E3hfL7m4JOUlBWbzbPMysmN7P-x3RaRxLViCGrjnmpuVPWwt58mJUjcKMwCEY7vjG_xFx3udGsKZOQQGrIUb1Eznbmzj6KLQ8oFYYHxvEK5c1kaE1F2-RoufyzqVhZwj0JM9ZyRwDW0_mKWejH6aVtwI4_FmRnv5lY",
+      "_score": 45,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local_score": 0,
+      "_also_in_news": true,
+      "_kite_label": "Central and South America",
+      "tags": [
+        "also-in-the-news"
+      ],
+      "external_url": "https://www.elnacional.com/2026/12/new-york-times-ee-uu-propuso-a-la-cupula-cubana-exiliarse-en-turquia/"
     },
     {
       "id": "https://www.dw.com/en/new-afd-state-premier-shakes-berlin-s-political-establishment/a-80199242",
@@ -962,6 +1321,30 @@
       "external_url": "https://www.dw.com/en/new-afd-state-premier-shakes-berlin-s-political-establishment/a-80199242"
     },
     {
+      "id": "https://www.rapporteur.com/news/spanish-standoff-threatens-eu-plan-to-lift-delcy-rodriguez-sanctions/",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.rapporteur.com%2Fnews%2Fspanish-standoff-threatens-eu-plan-to-lift-delcy-rodriguez-sanctions%2F&c=feed%3Anews&d=2026-12-13&s=a22b5da375e450d4310c6eff7a5ba438",
+      "title": "[rapporteur.com] Spain seeks delay in EU sanctions vote on Venezuela's Rodríguez",
+      "content_html": "<p><small>📰 Also in the news · 29 outlets · Europe · summary by Kagi News (CC BY-NC)</small></p>\nSpain’s caretaker government has asked the European Union to postpone a Dec. 14 vote on removing acting Venezuelan President Delcy Rodríguez from the bloc’s sanctions list, saying the decision should wait until a new Spanish government takes office. The request followed a demand by Spanish conservative Popular Party (PP) leader Alberto Núñez Feijóo that caretaker Prime Minister Pedro Sánchez oppose the delisting.\n\nThe package would renew an arms embargo and sanctions on 68 other Venezuelan officials while leaving Rodríguez off the list. The measures require unanimous approval and expire Jan. 10, 2027. If no agreement is reached by then, the embargo and restrictions on the 68 officials could also lapse. The EU’s stated rationale for excluding Rodríguez is to encourage democratic transition, maintain a diplomatic channel and align with gradual normalization by the United States.\n\nThe Spanish government says it will not bind its successor or impose the position of a party not yet in office. Feijóo says sanctions should remain until more than 300 people he describes as political prisoners are released. EU officials said they were considering Spain’s request. The ministers are scheduled to meet Monday in Brussels.",
+      "date_published": "2026-12-11T15:41:28+00:00",
+      "authors": [
+        {
+          "name": "rapporteur.com",
+          "url": "https://www.rapporteur.com"
+        }
+      ],
+      "image": "https://kagiproxy.com/img/8zDpb2rDI-9JrxMx1F4bzyqm-7mnP-lxfwFv67bcPTT48utFyMv2iqUTWKSXKhUDwuoiI_KqupCVffciczPAhs9ldpCWkj2dJ2sTjZxEYsKCFiqr1rfr3359efhnZZ4Xc5rUuAbDnAq7n6W3BYmhSu1tYsK6INq9KdRe3UtSxIzu",
+      "_score": 35,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local_score": 0,
+      "_also_in_news": true,
+      "_kite_label": "Europe",
+      "tags": [
+        "also-in-the-news"
+      ],
+      "external_url": "https://www.rapporteur.com/news/spanish-standoff-threatens-eu-plan-to-lift-delcy-rodriguez-sanctions/"
+    },
+    {
       "id": "https://www.lemonde.fr/en/international/article/2026/12/11/european-union-raises-tobacco-taxes-and-includes-vaping-products-for-first-time_6801379_4.html",
       "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.lemonde.fr%2Fen%2Finternational%2Farticle%2F2026%2F12%2F11%2Feuropean-union-raises-tobacco-taxes-and-includes-vaping-products-for-first-time_6801379_4.html&c=feed%3Anews&d=2026-12-13&s=29f7dd6461c87379900c1ff7ffee0264",
       "title": "[lemonde.fr] EU deal cuts cross-border cigarette allowance to 200, phases in new taxes",
@@ -986,6 +1369,52 @@
       "external_url": "https://www.lemonde.fr/en/international/article/2026/12/11/european-union-raises-tobacco-taxes-and-includes-vaping-products-for-first-time_6801379_4.html"
     },
     {
+      "id": "https://www.nytimes.com/2026/12/11/business/europe-space-airbus-leonardo-thales.html",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.nytimes.com%2F2026%2F12%2F11%2Fbusiness%2Feurope-space-airbus-leonardo-thales.html&c=feed%3Anews&d=2026-12-13&s=a52d0818d597fde97d110043c472b871",
+      "title": "🔓 [NYT Business] Elon Musk Spurs European Effort to Narrow Gaps in Global Space Race",
+      "content_html": "An alliance between three major firms could help strengthen Europe’s space sector, which has lagged behind those of the United States and China.",
+      "date_published": "2026-12-11T15:06:54+00:00",
+      "authors": [
+        {
+          "name": "NYT Business",
+          "url": "https://www.nytimes.com/section/business"
+        }
+      ],
+      "image": "https://static01.nyt.com/images/2026/12/09/multimedia/00biz-europe-space-01-jbfz/00biz-europe-space-01-jbfz-mediumSquareAt3X.jpg",
+      "_score": 55,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local_score": 0,
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "New York Times",
+      "external_url": "https://www.nytimes.com/2026/12/11/business/europe-space-airbus-leonardo-thales.html"
+    },
+    {
+      "id": "https://www.nytimes.com/2026/12/11/business/democrats-kpmg-venezuelan-oil-money.html",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.nytimes.com%2F2026%2F12%2F11%2Fbusiness%2Fdemocrats-kpmg-venezuelan-oil-money.html&c=feed%3Anews&d=2026-12-13&s=ff347bd209d2061117eb8b58dc290282",
+      "title": "🔓 [NYT Business] Democrats Question KPMG for Details on How Trump Uses Venezuelan Oil Money",
+      "content_html": "The audit firm has been monitoring a Treasury Department account that holds revenue collected from Venezuela’s exports of natural resources.",
+      "date_published": "2026-12-11T14:32:03+00:00",
+      "authors": [
+        {
+          "name": "NYT Business",
+          "url": "https://www.nytimes.com/section/business"
+        }
+      ],
+      "image": "https://static01.nyt.com/images/2026/12/11/multimedia/11dc-venezuela-kpmg-vlzh/11dc-venezuela-kpmg-vlzh-mediumSquareAt3X.jpg",
+      "_score": 55,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local_score": 0,
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "New York Times",
+      "external_url": "https://www.nytimes.com/2026/12/11/business/democrats-kpmg-venezuelan-oil-money.html"
+    },
+    {
       "id": "https://www.theatlantic.com/ideas/2026/12/supreme-court-trump-dvd-dhs/689753/?utm_source=feed",
       "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.theatlantic.com%2Fideas%2F2026%2F12%2Fsupreme-court-trump-dvd-dhs%2F689753%2F%3Futm_source%3Dfeed&c=feed%3Anews&d=2026-12-13&s=0eb486015be9523cce69472b7025d56e",
       "title": "🔓 [The Atlantic] The ‘Banal Horror’ of Third-Country Removals",
@@ -1007,6 +1436,77 @@
       ],
       "_subscriber_access": "Apple News+",
       "external_url": "https://www.theatlantic.com/ideas/2026/12/supreme-court-trump-dvd-dhs/689753/?utm_source=feed"
+    },
+    {
+      "id": "https://english.alarabiya.net/News/middle-east/2026/12/11/hezbollah-protests-lebanon-government-in-areas-far-from-its-traditional-strongholds",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fenglish.alarabiya.net%2FNews%2Fmiddle-east%2F2026%2F12%2F11%2Fhezbollah-protests-lebanon-government-in-areas-far-from-its-traditional-strongholds&c=feed%3Anews&d=2026-12-13&s=c3c8157705e78f3b6426b5a0d572aa99",
+      "title": "[english.alarabiya.net] Hezbollah protests widen across Beirut as Lebanon presses disarmament case",
+      "content_html": "<p><small>📰 Also in the news · 18 outlets · Middle East · summary by Kagi News (CC BY-NC)</small></p>\nHezbollah supporters rallied in Beirut’s Christian-majority northern suburbs and blocked several central roads on Friday, Dec. 11, the 11th day of protests against Lebanon’s decision to refer a case involving a seized explosives shipment linked to the group to a special criminal court. The demonstrations extended beyond Hezbollah’s usual strongholds; the previous day, roadblocks had prevented ministers from reaching government headquarters and forced Prime Minister Nawaf Salam to postpone a cabinet meeting.\n\nThe case concerns about half a ton of explosives intercepted en route to Beirut. The government approved the court referral on Dec. 1, after banning Hezbollah’s armed wing and military activities in March. Hezbollah has acknowledged ownership of the shipment and says it was intended for use against Israel. Lebanon’s judicial authorities appointed investigative judge Naji al-Dahdah to lead the investigation, and 13 people have been charged in the case.\n\nSalam said the government would not reverse the referral under pressure, while Hezbollah leader Naim Qassem has called the dispute existential and the group has threatened to expand its protests. Security forces deployed across Beirut and northern Metn; the UN human rights chief urged all sides to avoid violence and inflammatory rhetoric.",
+      "date_published": "2026-12-11T14:19:52+00:00",
+      "authors": [
+        {
+          "name": "english.alarabiya.net",
+          "url": "https://english.alarabiya.net"
+        }
+      ],
+      "image": "https://kagiproxy.com/img/YePwfVDxxXF8wLBcbe9fLUfyMYNoc3W8xg-axkjotMkhBYLMJ8Xtlc1i0-wUraGIQnG2xxNyJFYu7n89vUA0FuecoQOy_P2-701XZBtbd-3A2bYhjdqr9SCeFne3sbZ6u6k5rg3IJML3XBrffHjArhycd3_1DqS1Ygn2AEC31ht9r_HrtpomtKUFYSmxAj1-LQLzFpTSCZNC3PvkIKOJj-NljWHv-YvN5hV8Ztqi2b3HNNWK4_PeHMglfrQN7FrLixaNQ-4",
+      "_score": 45,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local_score": 0,
+      "_also_in_news": true,
+      "_kite_label": "Middle East",
+      "tags": [
+        "also-in-the-news"
+      ],
+      "external_url": "https://english.alarabiya.net/News/middle-east/2026/12/11/hezbollah-protests-lebanon-government-in-areas-far-from-its-traditional-strongholds"
+    },
+    {
+      "id": "https://www.nytimes.com/2026/12/11/your-money/charitable-contributions-tax-deduction.html",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.nytimes.com%2F2026%2F12%2F11%2Fyour-money%2Fcharitable-contributions-tax-deduction.html&c=feed%3Anews&d=2026-12-13&s=cd45f6b1d92b0c664ca581c113eddfb4",
+      "title": "🔓 [NYT Business] Donating to Charity Has an Added Bonus This Year: A Tax Deduction",
+      "content_html": "People who don’t itemize have been unable in recent years to claim a deduction for contributions. But the 2025 tax law changed that. Itemizers also face new rules.",
+      "date_published": "2026-12-11T14:00:05+00:00",
+      "authors": [
+        {
+          "name": "NYT Business",
+          "url": "https://www.nytimes.com/section/business"
+        }
+      ],
+      "image": "https://static01.nyt.com/images/2026/12/11/business/11biz-adviser/11biz-adviser-mediumSquareAt3X.png",
+      "_score": 55,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local_score": 0,
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "New York Times",
+      "external_url": "https://www.nytimes.com/2026/12/11/your-money/charitable-contributions-tax-deduction.html"
+    },
+    {
+      "id": "https://english.alarabiya.net/News/middle-east/2026/12/11/new-israel-government-reinstates-military-detention-for-settlers-who-carry-out-violence",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fenglish.alarabiya.net%2FNews%2Fmiddle-east%2F2026%2F12%2F11%2Fnew-israel-government-reinstates-military-detention-for-settlers-who-carry-out-violence&c=feed%3Anews&d=2026-12-13&s=018683446b1d9c320ff755e8bb8d1bc8",
+      "title": "[english.alarabiya.net] Israel restores military detention orders for violent West Bank settlers",
+      "content_html": "<p><small>📰 Also in the news · 18 outlets · Middle East · summary by Kagi News (CC BY-NC)</small></p>\nIsrael’s new government said on Dec. 11 that the military could again detain Israeli settlers suspected of violence in the occupied West Bank without charge or trial. Defense Minister Avigdor Lieberman announced the reversal less than a day after Prime Minister Gadi Eisenkot took office. The initial detention period can last six months and may be extended.\n\nEisenkot has pledged to restore the rule of law in the territory, where settler attacks against Palestinians have damaged Israel’s standing abroad and prompted several Western countries to sanction settler entities. Lieberman said he would coordinate efforts across government agencies, describing violent settlers as harming both the settlement project and international support for Israel.\n\nThe previous government had halted administrative detention for Israeli citizens but continued to use it against Palestinians. The new measure restores military authorities’ ability to use it against settlers. Senior military officials had previously warned that they lacked a key tool to curb violence.",
+      "date_published": "2026-12-11T13:35:54+00:00",
+      "authors": [
+        {
+          "name": "english.alarabiya.net",
+          "url": "https://english.alarabiya.net"
+        }
+      ],
+      "image": "https://kagiproxy.com/img/hei7JYVTCr3VZJf4E8ExmxGNcQPkEQnBJZRfzSns0DE3x_O2F0RRS5mJPnF0yZaMk-M0qUJos9vX4PzIH4BUwsimBABDKaO9Sb_1paH9FbqK",
+      "_score": 45,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local_score": 0,
+      "_also_in_news": true,
+      "_kite_label": "Middle East",
+      "tags": [
+        "also-in-the-news"
+      ],
+      "external_url": "https://english.alarabiya.net/News/middle-east/2026/12/11/new-israel-government-reinstates-military-detention-for-settlers-who-carry-out-violence"
     },
     {
       "id": "https://www.nytimes.com/2026/12/11/well/breast-cancer-metastatic-stop-treatment.html",
@@ -1075,6 +1575,25 @@
       "external_url": "https://indiginews.com/news/day-of-action-against-bill-c-39/"
     },
     {
+      "id": "https://www.northernminer.com/news/fraud-pollution-shadow-canadas-manhattan-project-role/1003898869/",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.northernminer.com%2Fnews%2Ffraud-pollution-shadow-canadas-manhattan-project-role%2F1003898869%2F&c=feed%3Anews&d=2026-12-13&s=699de330d40f2d5d9b9fcd8869da860b",
+      "title": "[The Northern Miner] Fraud, pollution shadow Canada’s Manhattan Project role",
+      "content_html": "<p>The Manhattan Project is remembered for the Allied effort to develop the first atomic bomb. But a new book from UBC Press reveals its darker...</p>",
+      "date_published": "2026-12-11T12:15:30+00:00",
+      "authors": [
+        {
+          "name": "The Northern Miner",
+          "url": "https://www.northernminer.com"
+        }
+      ],
+      "image": "https://www.northernminer.com/wp-content/uploads/2026/12/authors-scaled.jpeg",
+      "_score": 55,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local_score": 0,
+      "external_url": "https://www.northernminer.com/news/fraud-pollution-shadow-canadas-manhattan-project-role/1003898869/"
+    },
+    {
       "id": "https://www.wired.com/story/the-federal-government-just-banned-your-favorite-hemp-based-thc-drinks-and-gummies/",
       "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.wired.com%2Fstory%2Fthe-federal-government-just-banned-your-favorite-hemp-based-thc-drinks-and-gummies%2F&c=feed%3Anews&d=2026-12-13&s=d7697651e7121104d526ab409b2f7199",
       "title": "🔓 [WIRED] The Federal Government Just Banned Your Favorite Hemp-Based THC Drinks and Gummies",
@@ -1099,6 +1618,25 @@
       ],
       "_subscriber_access": "Apple News+",
       "external_url": "https://www.wired.com/story/the-federal-government-just-banned-your-favorite-hemp-based-thc-drinks-and-gummies/"
+    },
+    {
+      "id": "https://hu.euronews.com/2026/12/11/izrael-uj-kulugyminisztere-talalkozik-kaja-kallasszal-a-honapok-ota-tarto-diplomaciai-csen",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fhu.euronews.com%2F2026%2F12%2F11%2Fizrael-uj-kulugyminisztere-talalkozik-kaja-kallasszal-a-honapok-ota-tarto-diplomaciai-csen&c=feed%3Anews&d=2026-12-13&s=4688204c7862c2b61f331c6198573b34",
+      "title": "[hu.euronews.com] EU seeks Gaza aid access and crackdown on settler violence from Israel’s new government",
+      "content_html": "European Union leaders say they are open to repairing ties with Israel under new Prime Minister Gadi Eisenkot, but want his government to ease aid access to Gaza and curb violence by Israeli settlers in the occupied West Bank. EU foreign ministers are due to discuss the bloc’s approach on Monday, Dec. 14, after EU foreign policy chief Kaja Kallas spoke with Israel’s new foreign minister, Yair Lapid.\n\nEisenkot replaced Benjamin Netanyahu after his coalition won a confidence vote, 58-50, in Israel’s 120-seat parliament on Dec. 10. The minority government brings together parties across the political spectrum and relies on support from Arab lawmakers outside the coalition. Eisenkot has promised to rein in settler violence, though Israel’s special envoy for trade and innovation, Fleur Hassan-Nahoum, said she does not expect a major policy shift. She said the Israeli consensus remains that Hamas must be disarmed and Iran’s government is a threat.\n\nEU diplomats are considering whether to drop some proposed measures, including a settlement-goods trade ban, in return for immediate steps on aid access and settler violence. Lapid may be invited to a meeting of EU foreign ministers as early as January or February for further discussions on regional security.",
+      "date_published": "2026-12-11T11:33:19+00:00",
+      "authors": [
+        {
+          "name": "hu.euronews.com",
+          "url": "https://hu.euronews.com"
+        }
+      ],
+      "image": "https://kagiproxy.com/img/T1I0hPm1G5H3THgf1WSnsLlEn1k6fBJoeXnZWzXdCZz92HLP8GciujOscSV8VmBkh372I8ui7vuLqI7jKzGAS61eG-jxQiQxnZRY_t78moEdRsHFM7pqzQBu1zc",
+      "_score": 45,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local_score": 0,
+      "external_url": "https://hu.euronews.com/2026/12/11/izrael-uj-kulugyminisztere-talalkozik-kaja-kallasszal-a-honapok-ota-tarto-diplomaciai-csen"
     },
     {
       "id": "https://thewalrus.ca/canada-india-trade-lentils/",
@@ -1144,6 +1682,99 @@
       "external_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE13TFo2aG53a2daUWtLREFlaWxfQ1lZRFhFRWZCUG9KdDdRSmwxaUhaaE9ielJkNXhYZmlJSHFPUVU5MzZ5WkFOdDFuUTV4ajYwREZ6akg4cmlQelBG?oc=5"
     },
     {
+      "id": "https://www.bbc.co.uk/news/articles/cmglr31p7w87o",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.bbc.co.uk%2Fnews%2Farticles%2Fcmglr31p7w87o&c=feed%3Anews&d=2026-12-13&s=fc53b16055a0bace7c5e42e889d4341b",
+      "title": "[bbc.co.uk] Nvidia shares slide as chip probe weighs on AI-linked stocks",
+      "content_html": "<p><small>📰 Also in the news · 19 outlets · Economy · summary by Kagi News (CC BY-NC)</small></p>\nNvidia shares fell below their November low Friday as a U.S. inquiry into how the company’s advanced AI chips reached China widened beyond the chipmaker. Chief Executive Jensen Huang’s closed-door testimony before the House Intelligence Committee on Dec. 10 failed to satisfy lawmakers probing export controls and possible security lapses.\n\nNvidia fell 5.46% in Thursday trading, while Dell lost 10%, cloud-computing company Nebius fell 9.9% and data-center operator CoreWeave dropped 6.4%, Frandroid reported. NPR said Nvidia’s recent share-price decline had erased nearly $2.5 trillion in value.\n\nRepresentative Maxine Waters asked the Securities and Exchange Commission to investigate how White House assurances about Huang’s return as CEO were conveyed and whether Nvidia’s disclosures complied with regulations. Commerce Secretary Howard Lutnick is scheduled to testify before the Senate Banking Committee on Dec. 17, where senators want answers about export-control enforcement.",
+      "date_published": "2026-12-11T11:15:53+00:00",
+      "authors": [
+        {
+          "name": "bbc.co.uk",
+          "url": "https://www.bbc.co.uk"
+        }
+      ],
+      "image": "https://kagiproxy.com/img/RX5lZMo5SVfYLcyJLvEMxSQkjYck7UExXvzPLEapI0a-L2snnJvUy-e8WCZwC9l2PdPf_JTSpywItB00KiAItPN0IoLymLp8V9HCx3IJ8AEftYboHsFypTH3x7dWdlryKwHV7LNH8eYN-eLPV65DNOjfJ9UDNpF6BbqIH98QKR9AukWiQITo",
+      "_score": 40,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local_score": 0,
+      "_also_in_news": true,
+      "_kite_label": "Economy",
+      "_us_policy": true,
+      "_us_policy_scope": "out-of-jurisdiction",
+      "tags": [
+        "also-in-the-news",
+        "us-policy"
+      ],
+      "external_url": "https://www.bbc.co.uk/news/articles/cmglr31p7w87o"
+    },
+    {
+      "id": "https://www.wired.com/story/this-chinese-copycat-ev-byd-is-banned-from-europe/",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.wired.com%2Fstory%2Fthis-chinese-copycat-ev-byd-is-banned-from-europe%2F&c=feed%3Anews&d=2026-12-13&s=fc0445e8f2674fc6a73f9545e135fcbc",
+      "title": "🔓 [WIRED] This Chinese ‘Copycat’ EV Is Banned From Europe",
+      "content_html": "Lawsuits over auto design are rare in the European Union. Jaguar Land Rover just won one defending the Defender.",
+      "date_published": "2026-12-11T10:30:00+00:00",
+      "authors": [
+        {
+          "name": "WIRED",
+          "url": "https://www.wired.com"
+        }
+      ],
+      "image": "https://media.wired.com/photos/6b12f3ec1b7b568cd5ab6123/master/pass/120426-BYD%20Defender%20Copy.jpg",
+      "_score": 53,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local_score": 0,
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "Apple News+",
+      "external_url": "https://www.wired.com/story/this-chinese-copycat-ev-byd-is-banned-from-europe/"
+    },
+    {
+      "id": "https://www.nucnet.org/news/edf-board-backs-investment-in-france-s-first-six-epr2-reactors-12-5-2026",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.nucnet.org%2Fnews%2Fedf-board-backs-investment-in-france-s-first-six-epr2-reactors-12-5-2026&c=feed%3Anews&d=2026-12-13&s=d7b65c3a1c7cf45e15ee6dfd73945f24",
+      "title": "[nucnet.org] French utility EDF commits to six EPR2 reactors costing €72.8 billion",
+      "content_html": "French state-owned utility EDF’s board has unanimously approved a final investment decision for six EPR2 nuclear reactors, two each at Penly, Gravelines and Bugey. The estimated cost is €72.8 billion in 2020 euros. The decision remains conditional on European Commission approval of state aid and France’s 2027 Finance Act authorising a state guarantee.\n\nEDF aims to pour the first concrete at Penly in 2029 and commission its first reactor in 2038; the other five are scheduled to follow at 12-to-18-month intervals. The financing proposal includes a state-backed public loan covering 60% of costs and a 40-year contract for difference at about €100 per megawatt-hour in 2024 prices.\n\nThe government has also asked EDF to prepare a second phase of eight reactors, with a separate investment decision targeted for 2030. The French Nuclear Policy Council expects the European Commission’s agreement in principle on support for the first six to be formalised in early 2027.",
+      "date_published": "2026-12-11T10:25:46+00:00",
+      "authors": [
+        {
+          "name": "nucnet.org",
+          "url": "https://www.nucnet.org"
+        }
+      ],
+      "image": "https://kagiproxy.com/img/IBSGviTs2Oten8FQpv7YYhDvAF6sbTm-pCdbjycxrP7bjgdO-LmNXuX4VXcaX3xBpYgIhgx70OwAuQxcaT6eG5Yo9C1bAjsHzNba_t2hRb-_fk8qzw",
+      "_score": 32,
+      "_quality": 65,
+      "_relevance": 35,
+      "_local_score": 0,
+      "_content_type": "breaking",
+      "external_url": "https://www.nucnet.org/news/edf-board-backs-investment-in-france-s-first-six-epr2-reactors-12-5-2026"
+    },
+    {
+      "id": "https://www.nytimes.com/2026/12/11/business/buffett-stock-market-dividends-index-funds.html",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.nytimes.com%2F2026%2F12%2F11%2Fbusiness%2Fbuffett-stock-market-dividends-index-funds.html&c=feed%3Anews&d=2026-12-13&s=642deb0d5cf74d8ac934b12882f276ce",
+      "title": "🔓 [NYT Business] Since 2009, Even Buffett Didn’t Beat the Stock Market",
+      "content_html": "When you include dividends, Berkshire Hathaway’s returns lagged those of S&amp;P 500 index funds. No wonder the great investor recommended them.",
+      "date_published": "2026-12-11T10:01:40+00:00",
+      "authors": [
+        {
+          "name": "NYT Business",
+          "url": "https://www.nytimes.com/section/business"
+        }
+      ],
+      "image": "https://static01.nyt.com/images/2026/12/13/business/13strategies-illo/13strategies-illo-mediumSquareAt3X.jpg",
+      "_score": 53,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local_score": 0,
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "New York Times",
+      "external_url": "https://www.nytimes.com/2026/12/11/business/buffett-stock-market-dividends-index-funds.html"
+    },
+    {
       "id": "https://www.koreaherald.com/article/10966419",
       "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.koreaherald.com%2Farticle%2F10966419&c=feed%3Anews&d=2026-12-13&s=ac99bdcf73ebdc37e8969ba3479e3578",
       "title": "[koreaherald.com] North Korea stays silent after two days of missile launches",
@@ -1186,6 +1817,74 @@
       "_local_score": 45,
       "_content_type": "feature",
       "external_url": "https://thetyee.ca/Tyeenews/2026/12/11/Tyee-Podcast-Dispatches-News-Desert/"
+    },
+    {
+      "id": "https://www.channelnewsasia.com/asia/indonesia-vice-president-andi-amran-sulaiman-6683521",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.channelnewsasia.com%2Fasia%2Findonesia-vice-president-andi-amran-sulaiman-6683521&c=feed%3Anews&d=2026-12-13&s=fbe46643a027a73ac418398b23735819",
+      "title": "[channelnewsasia.com] Indonesia's parliament selects Agriculture Minister Amran Sulaiman as vice-president",
+      "content_html": "<p><small>📰 Also in the news · 22 outlets · Asia · summary by Kagi News (CC BY-NC)</small></p>\nIndonesia’s People’s Consultative Assembly (MPR) selected Agriculture Minister Andi Amran Sulaiman as vice-president on Dec. 11, replacing Gibran Rakabuming Raka, who resigned last month. The assembly reached consensus after the other nominee, Coordinating Minister Sugiono, withdrew. President Prabowo Subianto attended Amran’s swearing-in. Amran will serve for the remainder of the 2024-2029 term.\n\nGibran, the son of former president Joko Widodo, resigned on Nov. 12 following scrutiny and legal challenges over his academic credentials. Prabowo nominated Amran and Sugiono on Nov. 23 under the constitutional process for filling a vice-presidential vacancy. Authorities are also investigating allegations that senior police officers spied on Prabowo’s phone calls; Widodo has not been implicated in the investigation.\n\nAmran, a businessman, has served as agriculture minister under both Prabowo and Widodo. Analysts say his business networks may help the government carry out its programs, while his lack of a party affiliation could complicate ties with coalition partners. Economists say his immediate challenges include food prices, employment and pressure on the rupiah.",
+      "date_published": "2026-12-11T08:26:00+00:00",
+      "authors": [
+        {
+          "name": "channelnewsasia.com",
+          "url": "https://www.channelnewsasia.com"
+        }
+      ],
+      "image": "https://kagiproxy.com/img/M_3KhN0CocwH1bIUbEaZ9G-wMABl_ZECI-hhnGJpZQIPrq1Ra1UWT_lJCzhMPFT3sqj854oDf6a3AfnF-IfetTYS9qys-dZsIPsLl2bf8gwmnjF0R5xBSQezLoF3uW1tdqrUoumJMYo9HqNloO4pVWSiLcxRr-KfDvluBB98dPooH8qI8p8Hq6nDv2k12uzsknD04-rLBBqx1Ojx_qGG6FuzXz0ZSiaOuFY4XhQqgt4Rjy-Gj_ohMyUIzSb9YKiubJZoyfW_2bpfE7X1COSoXs-KuMtAHu5HB5u1jQevPxL18CXbA3nk1vudoWDzNP9fbkcOWgX3AZ8gvaTJ1FFFIMtrYhds6DFaSzatlQWX86VpTlic108Y",
+      "_score": 45,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local_score": 0,
+      "_also_in_news": true,
+      "_kite_label": "Asia",
+      "tags": [
+        "also-in-the-news"
+      ],
+      "external_url": "https://www.channelnewsasia.com/asia/indonesia-vice-president-andi-amran-sulaiman-6683521"
+    },
+    {
+      "id": "https://news.rthk.hk/rthk/en/component/k2/1881174-20261211.htm",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fnews.rthk.hk%2Frthk%2Fen%2Fcomponent%2Fk2%2F1881174-20261211.htm&c=feed%3Anews&d=2026-12-13&s=0725802011e057388f63e3674b1b7487",
+      "title": "[news.rthk.hk] China confirms Xi’s Miami G20 trip as trade truce extension remains unclear",
+      "content_html": "China confirmed Friday that President Xi Jinping will travel to Miami from Dec. 13 to 16 for the Group of 20 summit. He will deliver a speech on economic growth and is expected to meet President Donald Trump for their fourth face-to-face meeting this year. The two governments are weighing the future of a trade truce due to expire Jan. 10.\n\nTrump said the United States would extend the truce and China would buy more U.S. soybeans, but Beijing has not confirmed an extension or provided new terms. Foreign Ministry spokeswoman Mao Ning referred questions about Trump’s claim to other government departments and urged both sides to implement agreements already reached.\n\nThe leaders are expected to discuss trade, tariffs and critical minerals. U.S. lawmakers are considering tighter restrictions on China’s access to advanced chips and chipmaking equipment. The Miami summit is scheduled for Dec. 14-15; Xi’s visit runs through Dec. 16.",
+      "date_published": "2026-12-11T07:50:35+00:00",
+      "authors": [
+        {
+          "name": "news.rthk.hk",
+          "url": "https://news.rthk.hk"
+        }
+      ],
+      "image": "https://kagiproxy.com/img/r7b6TtQ690umxe3F_G1iSoYYaWiKovkLhbxRnyEK9Hs01bvXra8-6IDIGyLs4Z2CKS9BsTA9cSbsVG8qDKJgqTQwmIrtdPEUbTCLHUh60vZ-qPx9QuPem7df7DUHP0hnOwzbCdMtltYsktbJJLtJ9g",
+      "_score": 20,
+      "_quality": 35,
+      "_relevance": 22,
+      "_local_score": 0,
+      "_content_type": "wire",
+      "external_url": "https://news.rthk.hk/rthk/en/component/k2/1881174-20261211.htm"
+    },
+    {
+      "id": "https://www.theguardian.com/world/2026/dec/11/japan-deploys-long-range-missiles-near-russia-amid-rising-tensions-with-moscow",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.theguardian.com%2Fworld%2F2026%2Fdec%2F11%2Fjapan-deploys-long-range-missiles-near-russia-amid-rising-tensions-with-moscow&c=feed%3Anews&d=2026-12-13&s=fb48a9f84bcc49f728aef800836a8cbe",
+      "title": "[theguardian.com] Japan activates Hokkaido hypersonic missile battery despite Russian warning",
+      "content_html": "<p><small>📰 Also in the news · 18 outlets · Asia · summary by Kagi News (CC BY-NC)</small></p>\nJapan’s Defense Ministry activated a Type-25 Hyper Velocity Gliding Projectile missile system on Dec. 11 at Camp Kamifurano on Hokkaido, its third deployment of surface-based counterattack missiles. The base is about 250 kilometers from Kunashir, one of the disputed Kuril Islands controlled by Russia since the end of World War II. Tokyo says the long-planned system is intended to deter attacks. Russia protested on Dec. 7, calling it a direct security threat and warning of countermeasures.\n\nJapan says its defense policy does not target any particular country, while China described the deployment as military expansion under the label of defense. Japan-Russia relations have deteriorated over the islands, the detention of a Japanese journalist in Russia and Russian control of assets belonging to a Japanese tobacco company.\n\nThe deployment is part of Tokyo’s counterstrike buildup, announced in 2022. Japan plans to deploy the Type-25 system at Camp Ebino in Miyazaki by March 2027. Residents near Kamifurano have objected to the deployment there, and the defense minister said the ministry would not hold a public briefing at Kamifurano.",
+      "date_published": "2026-12-11T06:51:08+00:00",
+      "authors": [
+        {
+          "name": "theguardian.com",
+          "url": "https://www.theguardian.com"
+        }
+      ],
+      "image": "https://kagiproxy.com/img/9emlkkbg7Ed1zpQgb2tVuy0lfRTmMX79R8ZMVANqhddbPrBhTOh9qofJOVa3KOja5e_blRDWamtm0RqhJJ-fwCCV5nRDBtWccxBwPPw-ap1Cz7njofR6vJ888--VC2bfFjEiD2GmM2zWYI5CrhATHD-xORHrN-ZnrvJ6npf3eWP6OF054oO0VBTdrwZQp0E83wlX_8y7rcC40jIMR28OLPdi9JV8SVZyDtqETOXSkslX0hxP1zzepmSAa7HYmLfBGRXsimJScscZUwdFB95A",
+      "_score": 40,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local_score": 0,
+      "_also_in_news": true,
+      "_kite_label": "Asia",
+      "tags": [
+        "also-in-the-news"
+      ],
+      "external_url": "https://www.theguardian.com/world/2026/dec/11/japan-deploys-long-range-missiles-near-russia-amid-rising-tensions-with-moscow"
     },
     {
       "id": "https://www.theguardian.com/world/2026/dec/11/colombia-20-farc-dissidents-killed-airstrike-camp",
@@ -3323,7 +4022,7 @@
       "id": "https://www.mycariboonow.com/317971/news/education/unbc/unbc-announces-its-seventh-president-and-vice-chancellor/",
       "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.mycariboonow.com%2F317971%2Fnews%2Feducation%2Funbc%2Funbc-announces-its-seventh-president-and-vice-chancellor%2F&c=feed%3Anews&d=2026-12-13&s=88b3c6caeb591ab08c7ff45a91b5fcb9",
       "title": "[My Cariboo Now] UNBC announces its seventh President and Vice-Chancellor",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🪶 🌲 🏔️ <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.mycariboonow.com%2F317971%2Fnews%2Feducation%2Funbc%2Funbc-announces-its-seventh-president-and-vice-chancellor%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"392\" src=\"https://i0.wp.com/www.mycariboonow.com/wp-content/uploads/2026/12/UNBC-President.jpg?fit=696%2C392&amp;quality=89&amp;ssl=1\" width=\"696\"/>The University of Northern British Columbia's Board of Governors announced Dr. Teresa Balser as its seventh President and Vice-Chancellor.</p>",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🪶 🌲 🏔️ 🔭 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.mycariboonow.com%2F317971%2Fnews%2Feducation%2Funbc%2Funbc-announces-its-seventh-president-and-vice-chancellor%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"392\" src=\"https://i0.wp.com/www.mycariboonow.com/wp-content/uploads/2026/12/UNBC-President.jpg?fit=696%2C392&amp;quality=89&amp;ssl=1\" width=\"696\"/>The University of Northern British Columbia's Board of Governors announced Dr. Teresa Balser as its seventh President and Vice-Chancellor.</p>",
       "date_published": "2026-12-09T20:19:08+00:00",
       "authors": [
         {
@@ -4322,7 +5021,7 @@
       "id": "https://www.mycariboonow.com/317955/news/indigenous/b-c-protesters-urge-senators-to-reject-bill-c-39-as-national-day-of-action-held/",
       "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.mycariboonow.com%2F317955%2Fnews%2Findigenous%2Fb-c-protesters-urge-senators-to-reject-bill-c-39-as-national-day-of-action-held%2F&c=feed%3Anews&d=2026-12-13&s=4e8cf123a298c6aec8594112305953ed",
       "title": "[My Cariboo Now] B.C. protesters urge senators to reject Bill C-39 as national day of action held",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🪶 🌲 🏔️ <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.mycariboonow.com%2F317955%2Fnews%2Findigenous%2Fb-c-protesters-urge-senators-to-reject-bill-c-39-as-national-day-of-action-held%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"392\" src=\"https://i0.wp.com/www.mycariboonow.com/wp-content/uploads/2026/12/IMG_1925-scaled-1.jpeg?fit=696%2C392&amp;quality=89&amp;ssl=1\" width=\"696\"/>Protesters rallied in communities across British Columbia on Tuesday as part of a national day of action against the federal Liberals' Bill C-39.</p>",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🪶 🌲 🏔️ 🔭 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.mycariboonow.com%2F317955%2Fnews%2Findigenous%2Fb-c-protesters-urge-senators-to-reject-bill-c-39-as-national-day-of-action-held%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"392\" src=\"https://i0.wp.com/www.mycariboonow.com/wp-content/uploads/2026/12/IMG_1925-scaled-1.jpeg?fit=696%2C392&amp;quality=89&amp;ssl=1\" width=\"696\"/>Protesters rallied in communities across British Columbia on Tuesday as part of a national day of action against the federal Liberals' Bill C-39.</p>",
       "date_published": "2026-12-09T03:14:40+00:00",
       "authors": [
         {
@@ -4740,7 +5439,7 @@
       "id": "https://www.scientificamerican.com/article/the-arctic-ocean-is-in-such-dire-straits-that-it-is-becoming-corrosive-report-warns/",
       "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.scientificamerican.com%2Farticle%2Fthe-arctic-ocean-is-in-such-dire-straits-that-it-is-becoming-corrosive-report-warns%2F&c=feed%3Anews&d=2026-12-13&s=f9519227aa8977d5377e7d3bdec0104f",
       "title": "🔓 [Scientific American] The Arctic Ocean is in such dire straits that it is becoming ‘corrosive,’ report warns",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🪶 🌲 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.scientificamerican.com%2Farticle%2Fthe-arctic-ocean-is-in-such-dire-straits-that-it-is-becoming-corrosive-report-warns%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>High temperatures, melting sea ice and extreme ocean conditions threaten the northernmost region of our planet as never before</p>",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🪶 🌲 🔭 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.scientificamerican.com%2Farticle%2Fthe-arctic-ocean-is-in-such-dire-straits-that-it-is-becoming-corrosive-report-warns%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>High temperatures, melting sea ice and extreme ocean conditions threaten the northernmost region of our planet as never before</p>",
       "date_published": "2026-12-08T19:00:00+00:00",
       "authors": [
         {
@@ -5326,124 +6025,6 @@
         "also-in-the-news"
       ],
       "external_url": "https://www.bloomberg.com/news/articles/2026-12-08/wall-street-longer-trading-hours-show-early-promise-in-asia"
-    },
-    {
-      "id": "https://www.nytimes.com/2026/12/08/business/japan-women-pension-poverty.html",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.nytimes.com%2F2026%2F12%2F08%2Fbusiness%2Fjapan-women-pension-poverty.html&c=feed%3Anews&d=2026-12-13&s=b85bf46fcfaf36735c650684fbaa4df1",
-      "title": "🔓 [NYT Business] The Women Who Built Japan’s Economy Now Struggle to Get By",
-      "content_html": "Decades of low pay have left a generation of Japanese women with meager pensions. Rising prices are making their retirement even more precarious.",
-      "date_published": "2026-12-08T05:00:16+00:00",
-      "authors": [
-        {
-          "name": "NYT Business",
-          "url": "https://www.nytimes.com/section/business"
-        }
-      ],
-      "image": "https://static01.nyt.com/images/2026/12/03/multimedia/Biz-Japan-Pension-Poverty-01-ckmf/Biz-Japan-Pension-Poverty-01-ckmf-mediumSquareAt3X.jpg",
-      "_score": 65,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local_score": 0,
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "New York Times",
-      "external_url": "https://www.nytimes.com/2026/12/08/business/japan-women-pension-poverty.html"
-    },
-    {
-      "id": "https://www.dw.com/en/trump-threatens-ukraine-aid-cuts-if-us-government-shuts-down/a-80163841",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.dw.com%2Fen%2Ftrump-threatens-ukraine-aid-cuts-if-us-government-shuts-down%2Fa-80163841&c=feed%3Anews&d=2026-12-13&s=22eb57255c47550733dc4d7cb95c485d",
-      "title": "[dw.com] Trump threatens Ukraine aid freeze and overseas troop pullback over shutdown",
-      "content_html": "<p><small>📰 Also in the news · 48 outlets · World · summary by Kagi News (CC BY-NC)</small></p>\nPresident Donald Trump on Dec. 7 threatened to move U.S. troops from Asia, Europe and Africa and halt further foreign aid, including assistance to Ukraine, if Congress fails to fund the government. Defense Secretary Pete Hegseth has prepared an unsigned draft memo directing the Pentagon to suspend support for Ukraine and begin redeploying some U.S. forces in Europe if a shutdown occurs. The memo does not specify how many troops would move. The United States has no combat troops stationed in Ukraine.\n\nThe dispute centers on Trump’s request for $1.5 trillion in defense spending for 2027, up from the $901 billion Congress approved for 2026, and Democratic efforts to restrict funding for U.S. military operations against Iran. Democrats say they want Congress to authorize further offensive action; the current conflict began in February without congressional approval, according to DW.\n\nCurrent government funding expires at midnight on Dec. 11, and agencies could begin shutting down the next day without an agreement. Lawmakers are weighing a short-term extension that would fund the government into March but leave disputes over defense spending and Iran unresolved.",
-      "date_published": "2026-12-08T04:53:00+00:00",
-      "authors": [
-        {
-          "name": "dw.com",
-          "url": "https://www.dw.com"
-        }
-      ],
-      "image": "https://kagiproxy.com/img/UoppKWlxk7UPkPwvkzZiX7nSovSjcL_em-f3uqVgc4tV-k8HmvOPWMLNMJp3UO9NPmSxIsCn8UJNYHpsZGnrmAYGf5DyMxtsk1rcA7mQ0yIWYBRkNUPqGWabIXxwKYdSVxx-qbYLkcd6cwuNKq58kcQ_d-mcuStygr227ToPMz97XQWtj8jb6xEUSUigIq3uz7akCi8wELge0wnDhv-3uXHa3jXzFXaojAG6rW8kJP1-qNuWKVI-queo3IRI7vaOa6D6ZL437pLkaGwo4Q",
-      "_score": 45,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local_score": 0,
-      "_also_in_news": true,
-      "_kite_label": "World",
-      "_us_policy": true,
-      "_us_policy_scope": "out-of-jurisdiction",
-      "tags": [
-        "also-in-the-news",
-        "us-policy"
-      ],
-      "external_url": "https://www.dw.com/en/trump-threatens-ukraine-aid-cuts-if-us-government-shuts-down/a-80163841"
-    },
-    {
-      "id": "https://www.mycariboonow.com/317921/news/indigenous/dripa-repeal-wont-erase-aboriginal-rights-pam-palmater-says/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.mycariboonow.com%2F317921%2Fnews%2Findigenous%2Fdripa-repeal-wont-erase-aboriginal-rights-pam-palmater-says%2F&c=feed%3Anews&d=2026-12-13&s=00863981c327850bcf69dbd37a2a3d86",
-      "title": "[My Cariboo Now] DRIPA repeal won’t erase Aboriginal rights, Pam Palmater says",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 🪶 🌲 🏔️ <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.mycariboonow.com%2F317921%2Fnews%2Findigenous%2Fdripa-repeal-wont-erase-aboriginal-rights-pam-palmater-says%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"337\" src=\"https://i0.wp.com/www.mycariboonow.com/wp-content/uploads/2026/12/Pam.jpg?fit=599%2C337&amp;quality=89&amp;ssl=1\" width=\"599\"/>Mi'kmaw lawyer and activist Pam Palmater said the B.C. government's plan to repeal the Declaration on the Rights of Indigenous Peoples Act, or DRIPA, would only create more uncertainty in the province.</p>",
-      "date_published": "2026-12-08T03:31:02+00:00",
-      "authors": [
-        {
-          "name": "My Cariboo Now",
-          "url": "https://www.mycariboonow.com"
-        }
-      ],
-      "image": "https://www.mycariboonow.com/wp-content/uploads/2026/12/Pam.jpg",
-      "_score": 81,
-      "_quality": 75,
-      "_relevance": 88,
-      "_local_score": 65,
-      "_content_type": "analysis",
-      "external_url": "https://www.mycariboonow.com/317921/news/indigenous/dripa-repeal-wont-erase-aboriginal-rights-pam-palmater-says/"
-    },
-    {
-      "id": "https://www.thenationalnews.com/news/mena/2026/12/07/syria-reconstruction-economy-assad/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.thenationalnews.com%2Fnews%2Fmena%2F2026%2F12%2F07%2Fsyria-reconstruction-economy-assad%2F&c=feed%3Anews&d=2026-12-13&s=f92e54793ff649ea090d067d9dd3ba2f",
-      "title": "[thenationalnews.com] Syrians mark two years since Assad’s fall as recovery stalls",
-      "content_html": "<p><small>📰 Also in the news · 32 outlets · Middle East · summary by Kagi News (CC BY-NC)</small></p>\nSyria marked the second anniversary of Bashar al-Assad’s fall on Dec. 8, 2024, with celebrations alongside mounting frustration over poverty, high prices and slow rebuilding. President Ahmad al-Sharaa’s government has secured sanctions relief and renewed diplomatic ties, but the World Bank estimates reconstruction will cost about $216 billion, while investment commitments have yet to bring broad improvements in living conditions.\n\nInvestment and visible construction are concentrated in real estate and commercial projects, while residents of heavily damaged districts say they are clearing rubble and repairing homes themselves. Investors cite insecurity, weak courts, limited banking links and the lack of a clear investment framework as barriers; the Syrian pound also lost 12% against the dollar this year.\n\nCritics point to concentrated executive power, unresolved questions over constitutional and electoral arrangements, and unequal accountability for violence against civilians. Millions remain displaced or need humanitarian assistance, and government plans to close the remaining tent camps by 2027 depend on restoring housing and essential services.",
-      "date_published": "2026-12-08T03:00:00+00:00",
-      "authors": [
-        {
-          "name": "thenationalnews.com",
-          "url": "https://www.thenationalnews.com"
-        }
-      ],
-      "image": "https://kagiproxy.com/img/9_dAm5xl10R4HIppKWoF-oMHujwhFvGTRZcPxvcF6Y4oZCeeQFfLVujQfOi0pR0c9vvmuD6-S6-6Sd1nu45FeuyxCKAgsNatpLrDMZCbIcvjga4qy5R2g8vLbklAYPsbuyXbFrRcvEUfuWDcV1GzGfVzxx_R8BWtA6FCjjNRoxLojn0vTFwappLds5I8u8VdfvoZ9FrwWcvOOug9x_rFJlfM-7gr2TGV80w5dhkOH2YMajyH4SRvX_eAH5b0PwcrsoiNI4W3MA",
-      "_score": 45,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local_score": 0,
-      "_also_in_news": true,
-      "_kite_label": "Middle East",
-      "tags": [
-        "also-in-the-news"
-      ],
-      "external_url": "https://www.thenationalnews.com/news/mena/2026/12/07/syria-reconstruction-economy-assad/"
-    },
-    {
-      "id": "https://www.scmp.com/news/asia/australasia/article/3377213/police-arrest-australian-man-sydney-accused-spying-china",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.scmp.com%2Fnews%2Fasia%2Faustralasia%2Farticle%2F3377213%2Fpolice-arrest-australian-man-sydney-accused-spying-china&c=feed%3Anews&d=2026-12-13&s=ff1456a1d301b755bafb800d1c8c54a3",
-      "title": "[scmp.com] Hong Kong exile's personal data allegedly targeted in Australia-China case",
-      "content_html": "<p><small>📰 Also in the news · 40 outlets · Asia · summary by Kagi News (CC BY-NC)</small></p>\nAustralian police allege an accountant hired a private investigator to obtain personal and financial details about a Hong Kong democracy activist living in Australia. The BBC identified the activist as Ted Hui, a former Hong Kong legislator now based in Adelaide. Hui said Australian police had contacted him and carried out safety checks over the past year.\n\nPolice arrested and charged 40-year-old Australian citizen Yixin Shen in Sydney on Dec. 8, alleging he gathered information for China’s Ministry of State Security and compiled dossiers on activists, religious leaders and Australian officials. Authorities said they had no information indicating that people named in the dossiers faced a threat.\n\nIn 2023, Hong Kong police offered rewards for information leading to the arrest of eight overseas democracy activists, including Hui. Shen is due to appear in court on Dec. 9.",
-      "date_published": "2026-12-08T02:17:51+00:00",
-      "authors": [
-        {
-          "name": "scmp.com",
-          "url": "https://www.scmp.com"
-        }
-      ],
-      "image": "https://kagiproxy.com/img/r6YlzHnoJG3_-wnojn8HCu1hDuM56spG11qzbkE_tDfP2gXf8MmGph9IuOgXFbFW7APPd9FF1-GXCmb_D24s3lwonQsZPVaSqcu2uSk_t5FiVJrlaRbYfGlfZjlSY8UfOpTWlPi1IVAOm0O_ydhjQHlYu_bJu7fUpcG0Xe4Z68VgcDlOuflhcMzINuds9b1_oGERBtaFGlrJgXsy4H-6KacGNmeApH09Ts1ZBhw",
-      "_score": 45,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local_score": 0,
-      "_also_in_news": true,
-      "_kite_label": "Asia",
-      "tags": [
-        "also-in-the-news"
-      ],
-      "external_url": "https://www.scmp.com/news/asia/australasia/article/3377213/police-arrest-australian-man-sydney-accused-spying-china"
     }
   ]
 }

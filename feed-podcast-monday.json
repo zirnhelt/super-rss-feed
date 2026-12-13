@@ -23,9 +23,9 @@
     ],
     "theme_scoring_prompt": "Rate how well this article fits the theme 'Arts, Culture & Digital Storytelling' — how communities create, preserve, and share culture, with particular interest in the Cariboo and rural BC.\n\nOUT OF SCOPE — score 0-14: medical and health research with no cultural angle; resource-economy stories with no cultural framing; wildlife and nature stories without a creative or community-media context; data centre and AI investment news; geopolitical conflict, war, and crime coverage; financial market stories.\n\nCALIBRATION — apply this ladder to everything else. A Cariboo tie raises a score but is NOT required to reach the top band: judge on the strength of the arts/culture/storytelling reporting first.\n- 80-100: Excellent arts, culture, or storytelling journalism. Cariboo/Williams Lake arts news lands here (arts council grants, murals, local festivals, Indigenous film, community theatre, heritage programs, a Cariboo author or artist honoured) — and so does outstanding national or international cultural reporting with real depth.\n- 55-79: Solid arts/culture/media journalism. Rural BC and Canadian cultural coverage, CBC Arts features, regional festivals, community media projects, heritage preservation, creative-economy stories, digital storytelling tools and platforms, community media tech (podcasting, streaming, local publishing), animation and film production. Most genuine cultural journalism belongs HERE, not below.\n- 30-54: Mainstream entertainment-industry coverage with modest substance (awards-show results, film/TV/music business news, publishing trade news).\n- 15-29: Tangentially creative — a tech feature touching media/publishing/streaming, or Cariboo civic news with no arts angle.\n\nANCHORS: 'Repatriated Tŝilhqot'in baskets arrive in Williams Lake from Brooklyn Museum' → 95. 'How a BC First Nation is digitizing its oral histories' → 80. 'CBC Arts: the quiet revival of small-town prairie theatre' → 68. 'Netflix reports Q3 subscriber growth' → 20.\n\nScore 0-100 where 100 is a perfect thematic match and 0 is completely unrelated.",
     "day": "monday",
-    "generated_at": "2026-12-13T01:54:11.177226+00:00",
-    "article_count": 104,
-    "bonus_count": 80,
+    "generated_at": "2026-12-13T06:07:48.502292+00:00",
+    "article_count": 100,
+    "bonus_count": 75,
     "scoring_method": "claude_theme_evaluation_weekly_cache"
   },
   "items": [
@@ -63,9 +63,9 @@
       ],
       "_subscriber_access": "Williams Lake Tribune",
       "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-12T03:13:45.671774+00:00"
+        "day": "sunday",
+        "label": "Science, Wonder & the Natural World",
+        "shown_at": "2026-12-13T01:54:05.905858+00:00"
       }
     },
     {
@@ -139,7 +139,12 @@
       "tags": [
         "subscriber-access"
       ],
-      "_subscriber_access": "Williams Lake Tribune"
+      "_subscriber_access": "Williams Lake Tribune",
+      "_cross_theme": {
+        "day": "sunday",
+        "label": "Science, Wonder & the Natural World",
+        "shown_at": "2026-12-13T01:54:05.905858+00:00"
+      }
     },
     {
       "id": "https://www.mycariboonow.com/317960/news/municipal-news/staff-asked-to-find-cuts-to-proposed-8-increase-to-the-cost-of-recreation-in-the-north-cariboo/",
@@ -277,41 +282,6 @@
       "image": null
     },
     {
-      "id": "https://www.mycariboonow.com/317908/news/emergency-services/search-and-rescue/changing-of-the-guard-at-quesnel-search-and-rescue/",
-      "url": "https://www.mycariboonow.com/317908/news/emergency-services/search-and-rescue/changing-of-the-guard-at-quesnel-search-and-rescue/",
-      "title": "[My Cariboo Now] Changing of the guard at Quesnel Search and Rescue",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.mycariboonow.com%2F317908%2Fnews%2Femergency-services%2Fsearch-and-rescue%2Fchanging-of-the-guard-at-quesnel-search-and-rescue%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"759\" src=\"https://i0.wp.com/www.mycariboonow.com/wp-content/uploads/2026/12/bob-hollowenko.jpg?fit=696%2C759&amp;quality=89&amp;ssl=1\" width=\"696\"/>For the first time in a long time, Quesnel Search and Rescue has a new President.</p>",
-      "summary": "For the first time in a long time, Quesnel Search and Rescue has a new President.",
-      "_excerpt": "For the first time in a long time, Quesnel Search and Rescue has a new President. The post Changing of the guard at Quesnel Search and Rescue appeared first on My Cariboo Now .",
-      "date_published": "2026-12-07T21:18:59+00:00",
-      "authors": [
-        {
-          "name": "My Cariboo Now",
-          "url": "https://www.mycariboonow.com"
-        }
-      ],
-      "ai_score": 75,
-      "_quality": 50,
-      "_relevance": 75,
-      "_local": 100,
-      "_theme_score": 81,
-      "_theme_score_raw": 12,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 80,
-      "_keyword_matches": 0,
-      "_category": "local",
-      "_source_category": "local",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": null,
-      "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-12T03:13:45.671774+00:00"
-      }
-    },
-    {
       "id": "https://boingboing.net/2026/12/08/frankenstein-1910-dettlaff.html",
       "url": "https://boingboing.net/2026/12/08/frankenstein-1910-dettlaff.html",
       "title": "[Boing Boing] A Wisconsin collector owned the only copy of the first Frankenstein film and wouldn't let anyone preserve it",
@@ -359,7 +329,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 89,
+      "_theme_score": 88,
       "_theme_score_raw": 28,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -401,9 +371,9 @@
       "_niche": false,
       "image": "https://www.dailyclimate.org/media-library/a-person-holding-a-sign-saying-there-is-no-planet-b.jpg?id=68863224&width=980",
       "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-12T03:13:45.671774+00:00"
+        "day": "sunday",
+        "label": "Science, Wonder & the Natural World",
+        "shown_at": "2026-12-13T01:54:05.905858+00:00"
       }
     },
     {
@@ -437,25 +407,25 @@
       "image": "https://www.niemanlab.org/images/karinamontoya.jpg"
     },
     {
-      "id": "https://quesnelobserver.com/2026/12/10/significant-progress-made-on-johnston-bridge-rehabilitation-project-in-quesnel/",
-      "url": "https://quesnelobserver.com/2026/12/10/significant-progress-made-on-johnston-bridge-rehabilitation-project-in-quesnel/",
-      "title": "[Quesnel Cariboo Observer] Significant progress made on Johnston Bridge Rehabilitation Project in Quesnel",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fquesnelobserver.com%2F2026%2F12%2F10%2Fsignificant-progress-made-on-johnston-bridge-rehabilitation-project-in-quesnel%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nWork on the Johnston Bridge Rehabilitation Project began in mid-May and has now been underway for approximately 28 weeks. The Johnston Bridge Rehabilitation Project in Quesnel remains on schedule, with the crossing expected to reopen as early as February 2027. Chris Coben, director of capital works and infrastructure with the City of Quesnel, said crews are currently focused on completing the bridge’s sandblasting, coating and painting, which is expected to be finished by late next week. “Once that’s done, we’ll finish up the water maintenance installation and the sidewalk panels, and the",
-      "summary": "Work on the Johnston Bridge Rehabilitation Project began in mid-May and has now been underway for approximately 28 weeks. The Johnston Bridge Rehabilitation Project in Quesnel remains on schedule, with the crossing expected to reopen as early as February 2027. Chris Coben, director of capital works",
-      "_excerpt": "Work on the Johnston Bridge Rehabilitation Project began in mid-May and has now been underway for approximately 28 weeks. The Johnston Bridge Rehabilitation Project in Quesnel remains on schedule, with the crossing expected to reopen as early as February 2027. Chris Coben, director of capital works and infrastructure with the City of Quesnel, said crews are currently focused on completing the bridge’s sandblasting, coating and painting, which is expected to be finished by late next week. “Once that’s done, we’ll finish up the water maintenance installation and the sidewalk panels, and the street lighting,” he said. According to the city’s website, the project has now been underway for approximately 28 weeks, with significant progress made across multiple components of the project, including major bridge repairs, coating work, concrete rehabilitation and water main installations nearing completion. Coben said structural engineers and civil engineers will then conduct an inspection of the bridge to determine if any further work is required. “We’re on track to have the bridge completed in early January, minus the deficiencies,” he explained. “So, the earliest, I think, we would see it open would be the end of January, early February.” Coben said the project experienced a delayed start, with construction not getting underway until the end of May due to material availability and scheduling considerations. He added that the city had anticipated the project would extend into the winter months, although the exact timeline was uncertain. Coben also said the rehabilitation has gone well overall, but working on an older steel bridge has presented some challenges. “We’re dealing with an old bridge, an older steel bridge that’s wide open and the bridge piers are old. They are original piers, so there was lots of concrete work completed on those,” he explained. “There was some additional work needed on the steel because, of course, it was impossible to inspect all the underside",
-      "date_published": "2026-12-11T03:03:01.294621+00:00",
+      "id": "https://www.mycariboonow.com/317908/news/emergency-services/search-and-rescue/changing-of-the-guard-at-quesnel-search-and-rescue/",
+      "url": "https://www.mycariboonow.com/317908/news/emergency-services/search-and-rescue/changing-of-the-guard-at-quesnel-search-and-rescue/",
+      "title": "[My Cariboo Now] Changing of the guard at Quesnel Search and Rescue",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.mycariboonow.com%2F317908%2Fnews%2Femergency-services%2Fsearch-and-rescue%2Fchanging-of-the-guard-at-quesnel-search-and-rescue%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"759\" src=\"https://i0.wp.com/www.mycariboonow.com/wp-content/uploads/2026/12/bob-hollowenko.jpg?fit=696%2C759&amp;quality=89&amp;ssl=1\" width=\"696\"/>For the first time in a long time, Quesnel Search and Rescue has a new President.</p>",
+      "summary": "For the first time in a long time, Quesnel Search and Rescue has a new President.",
+      "_excerpt": "For the first time in a long time, Quesnel Search and Rescue has a new President. The post Changing of the guard at Quesnel Search and Rescue appeared first on My Cariboo Now .",
+      "date_published": "2026-12-07T21:18:59+00:00",
       "authors": [
         {
-          "name": "Quesnel Cariboo Observer",
-          "url": "https://quesnelobserver.com"
+          "name": "My Cariboo Now",
+          "url": "https://www.mycariboonow.com"
         }
       ],
-      "ai_score": 76,
-      "_quality": 55,
+      "ai_score": 75,
+      "_quality": 50,
       "_relevance": 75,
       "_local": 100,
-      "_theme_score": 77,
-      "_theme_score_raw": 10,
+      "_theme_score": 80,
+      "_theme_score_raw": 12,
       "_kite_sources": 0,
       "_kite_context": "",
       "_composite_podcast": 79,
@@ -466,9 +436,9 @@
       "_niche": false,
       "image": null,
       "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-12T03:13:45.671774+00:00"
+        "day": "sunday",
+        "label": "Science, Wonder & the Natural World",
+        "shown_at": "2026-12-13T01:54:05.905858+00:00"
       }
     },
     {
@@ -536,36 +506,6 @@
       "image": null
     },
     {
-      "id": "https://www.dezeen.com/2026/12/11/all-male-panel-share-festival/",
-      "url": "https://www.dezeen.com/2026/12/11/all-male-panel-share-festival/",
-      "title": "[Dezeen] RIBA president calls out London architecture festival for all-male panel",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.dezeen.com%2F2026%2F12%2F11%2Fall-male-panel-share-festival%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>RIBA president Chris Williamson is among those who have drawn attention to an all-male panel that took place during the Share Architecture Festival at the Barbican in London last week.</p>",
-      "summary": "RIBA president Chris Williamson is among those who have drawn attention to an all-male panel that took place during the Share Architecture Festival at the Barbican in London last week.",
-      "_excerpt": "RIBA president Chris Williamson is among those who have drawn attention to an all-male panel that took place during the Share Architecture Festival at the Barbican in London last week. The post RIBA president calls out London architecture festival for all-male panel appeared first on Dezeen .",
-      "date_published": "2026-12-11T10:00:00+00:00",
-      "authors": [
-        {
-          "name": "Dezeen",
-          "url": "https://www.dezeen.com"
-        }
-      ],
-      "ai_score": 21,
-      "_quality": 45,
-      "_relevance": 20,
-      "_local": 0,
-      "_theme_score": 91,
-      "_theme_score_raw": 40,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 78,
-      "_keyword_matches": 2,
-      "_category": "design",
-      "_source_category": "design",
-      "_is_bonus": false,
-      "_niche": true,
-      "image": "https://static-2026.dezeen.com/uploads/2026/12/all-male-panel-share-festival_dezeen_2364_col_0-1024x1024.jpg"
-    },
-    {
       "id": "https://www.archdaily.com/1189942/lingjiatan-archaeological-site-museum-gad-architecture",
       "url": "https://www.archdaily.com/1189942/lingjiatan-archaeological-site-museum-gad-architecture",
       "title": "[ArchDaily] Lingjiatan Archaeological Site Museum / GAD Architecture",
@@ -596,6 +536,71 @@
       "image": null
     },
     {
+      "id": "https://www.dezeen.com/2026/12/11/all-male-panel-share-festival/",
+      "url": "https://www.dezeen.com/2026/12/11/all-male-panel-share-festival/",
+      "title": "[Dezeen] RIBA president calls out London architecture festival for all-male panel",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.dezeen.com%2F2026%2F12%2F11%2Fall-male-panel-share-festival%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>RIBA president Chris Williamson is among those who have drawn attention to an all-male panel that took place during the Share Architecture Festival at the Barbican in London last week.</p>",
+      "summary": "RIBA president Chris Williamson is among those who have drawn attention to an all-male panel that took place during the Share Architecture Festival at the Barbican in London last week.",
+      "_excerpt": "RIBA president Chris Williamson is among those who have drawn attention to an all-male panel that took place during the Share Architecture Festival at the Barbican in London last week. The post RIBA president calls out London architecture festival for all-male panel appeared first on Dezeen .",
+      "date_published": "2026-12-11T10:00:00+00:00",
+      "authors": [
+        {
+          "name": "Dezeen",
+          "url": "https://www.dezeen.com"
+        }
+      ],
+      "ai_score": 21,
+      "_quality": 45,
+      "_relevance": 20,
+      "_local": 0,
+      "_theme_score": 91,
+      "_theme_score_raw": 40,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 78,
+      "_keyword_matches": 2,
+      "_category": "design",
+      "_source_category": "design",
+      "_is_bonus": false,
+      "_niche": true,
+      "image": "https://static-2026.dezeen.com/uploads/2026/12/all-male-panel-share-festival_dezeen_2364_col_0-1024x1024.jpg"
+    },
+    {
+      "id": "https://quesnelobserver.com/2026/12/10/significant-progress-made-on-johnston-bridge-rehabilitation-project-in-quesnel/",
+      "url": "https://quesnelobserver.com/2026/12/10/significant-progress-made-on-johnston-bridge-rehabilitation-project-in-quesnel/",
+      "title": "[Quesnel Cariboo Observer] Significant progress made on Johnston Bridge Rehabilitation Project in Quesnel",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fquesnelobserver.com%2F2026%2F12%2F10%2Fsignificant-progress-made-on-johnston-bridge-rehabilitation-project-in-quesnel%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nWork on the Johnston Bridge Rehabilitation Project began in mid-May and has now been underway for approximately 28 weeks. The Johnston Bridge Rehabilitation Project in Quesnel remains on schedule, with the crossing expected to reopen as early as February 2027. Chris Coben, director of capital works and infrastructure with the City of Quesnel, said crews are currently focused on completing the bridge’s sandblasting, coating and painting, which is expected to be finished by late next week. “Once that’s done, we’ll finish up the water maintenance installation and the sidewalk panels, and the",
+      "summary": "Work on the Johnston Bridge Rehabilitation Project began in mid-May and has now been underway for approximately 28 weeks. The Johnston Bridge Rehabilitation Project in Quesnel remains on schedule, with the crossing expected to reopen as early as February 2027. Chris Coben, director of capital works",
+      "_excerpt": "Work on the Johnston Bridge Rehabilitation Project began in mid-May and has now been underway for approximately 28 weeks. The Johnston Bridge Rehabilitation Project in Quesnel remains on schedule, with the crossing expected to reopen as early as February 2027. Chris Coben, director of capital works and infrastructure with the City of Quesnel, said crews are currently focused on completing the bridge’s sandblasting, coating and painting, which is expected to be finished by late next week. “Once that’s done, we’ll finish up the water maintenance installation and the sidewalk panels, and the street lighting,” he said. According to the city’s website, the project has now been underway for approximately 28 weeks, with significant progress made across multiple components of the project, including major bridge repairs, coating work, concrete rehabilitation and water main installations nearing completion. Coben said structural engineers and civil engineers will then conduct an inspection of the bridge to determine if any further work is required. “We’re on track to have the bridge completed in early January, minus the deficiencies,” he explained. “So, the earliest, I think, we would see it open would be the end of January, early February.” Coben said the project experienced a delayed start, with construction not getting underway until the end of May due to material availability and scheduling considerations. He added that the city had anticipated the project would extend into the winter months, although the exact timeline was uncertain. Coben also said the rehabilitation has gone well overall, but working on an older steel bridge has presented some challenges. “We’re dealing with an old bridge, an older steel bridge that’s wide open and the bridge piers are old. They are original piers, so there was lots of concrete work completed on those,” he explained. “There was some additional work needed on the steel because, of course, it was impossible to inspect all the underside",
+      "date_published": "2026-12-11T03:03:01.294621+00:00",
+      "authors": [
+        {
+          "name": "Quesnel Cariboo Observer",
+          "url": "https://quesnelobserver.com"
+        }
+      ],
+      "ai_score": 76,
+      "_quality": 55,
+      "_relevance": 75,
+      "_local": 100,
+      "_theme_score": 76,
+      "_theme_score_raw": 10,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 78,
+      "_keyword_matches": 0,
+      "_category": "local",
+      "_source_category": "local",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null,
+      "_cross_theme": {
+        "day": "saturday",
+        "label": "Cariboo Local Affairs",
+        "shown_at": "2026-12-12T03:13:45.671774+00:00"
+      }
+    },
+    {
       "id": "https://indiginews.com/news/day-of-action-against-bill-c-39/",
       "url": "https://indiginews.com/news/day-of-action-against-bill-c-39/",
       "title": "[IndigiNews] Indigenous Youth lead national day of action against Bill C-39",
@@ -613,7 +618,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 88,
+      "_theme_score": 87,
       "_theme_score_raw": 24,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -666,6 +671,36 @@
       }
     },
     {
+      "id": "https://www.sciencedaily.com/releases/2026/12/261209235637.htm",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261209235637.htm",
+      "title": "[ScienceDaily] AI beats humans at creative writing but has one surprising weakness",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F12%2F261209235637.htm\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nScientists have discovered that humans and AI bring surprisingly complementary strengths to creative tasks, with AI boosting imagination and humans preserving diversity. Working together, they achieved a balance of creativity and originality that neither could match independently.",
+      "summary": "Scientists have discovered that humans and AI bring surprisingly complementary strengths to creative tasks, with AI boosting imagination and humans preserving diversity. Working together, they achieved a balance of creativity and originality that neither could match independently.",
+      "_excerpt": "Scientists have discovered that humans and AI bring surprisingly complementary strengths to creative tasks, with AI boosting imagination and humans preserving diversity. Working together, they achieved a balance of creativity and originality that neither could match independently.",
+      "date_published": "2026-12-11T12:54:29+00:00",
+      "authors": [
+        {
+          "name": "ScienceDaily",
+          "url": "https://www.sciencedaily.com"
+        }
+      ],
+      "ai_score": 49,
+      "_quality": 65,
+      "_relevance": 60,
+      "_local": 0,
+      "_theme_score": 88,
+      "_theme_score_raw": 28,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 76,
+      "_keyword_matches": 1,
+      "_category": "science",
+      "_source_category": "science",
+      "_is_bonus": false,
+      "_niche": false,
+      "image": null
+    },
+    {
       "id": "https://www.niemanlab.org/2026/12/mistrust-of-national-outlets-will-grow/",
       "url": "https://www.niemanlab.org/2026/12/mistrust-of-national-outlets-will-grow/",
       "title": "[Nieman Lab] Mistrust of national outlets will grow",
@@ -683,7 +718,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 89,
+      "_theme_score": 88,
       "_theme_score_raw": 28,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -718,7 +753,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 81,
+      "_theme_score": 80,
       "_theme_score_raw": 12,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -734,36 +769,6 @@
         "label": "Wild Spaces & Outdoor Life",
         "shown_at": "2026-12-11T03:14:41.389258+00:00"
       }
-    },
-    {
-      "id": "https://indiginews.com/news/okanagan-lake-sees-historic-lows-as-drought-looms/",
-      "url": "https://indiginews.com/news/okanagan-lake-sees-historic-lows-as-drought-looms/",
-      "title": "[IndigiNews] kɬúsx̌nítkʷ (Okanagan Lake) sees historic lows, as another year of drought looms",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Findiginews.com%2Fnews%2Fokanagan-lake-sees-historic-lows-as-drought-looms%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>With regional water systems being 'mismanaged for over 100 years,' an expert says that 'we need a new normal'</p>",
-      "summary": "With regional water systems being 'mismanaged for over 100 years,' an expert says that 'we need a new normal'",
-      "_excerpt": "With regional water systems being 'mismanaged for over 100 years,' an expert says that 'we need a new normal' The post kɬúsx̌nítkʷ (Okanagan Lake) sees historic lows, as another year of drought looms appeared first on Indiginews .",
-      "date_published": "2026-12-12T14:02:07+00:00",
-      "authors": [
-        {
-          "name": "IndigiNews",
-          "url": "https://indiginews.com/"
-        }
-      ],
-      "ai_score": 79,
-      "_quality": 75,
-      "_relevance": 88,
-      "_local": 55,
-      "_theme_score": 71,
-      "_theme_score_raw": 8,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 72,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://media.indiginews.com/2026/12/OkanaganLakeDroughtDec2026-15-1024x683.jpg"
     },
     {
       "id": "https://indiginews.com/features/as-cop31-ends-in-failure-attendees-voice-frustration/",
@@ -795,31 +800,31 @@
       "_niche": false,
       "image": "https://media.indiginews.com/2026/12/55657287893_39ddbb60b2_o-1024x681.png",
       "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-12T03:13:45.671774+00:00"
+        "day": "sunday",
+        "label": "Science, Wonder & the Natural World",
+        "shown_at": "2026-12-13T01:54:05.905858+00:00"
       }
     },
     {
-      "id": "https://hackaday.com/2026/12/10/roman-space-telescope-opens-eyes-starts-new-era/",
-      "url": "https://hackaday.com/2026/12/10/roman-space-telescope-opens-eyes-starts-new-era/",
-      "title": "[Hackaday] Roman Space Telescope Opens Eyes, Starts New Era",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F10%2Froman-space-telescope-opens-eyes-starts-new-era%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<div><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"484\" src=\"https://hackaday.com/wp-content/uploads/2026/09/RomanTelescope.jpg?w=800\" style=\"margin:0 auto;margin-bottom:15px;\" width=\"800\"/></div>On Monday NASA released the first images taken by the Nancy Grace Roman Space Telescope, the space agency’s latest deep-space observatory. Even though the telescope technically hasn’t finished its commissioning <a class=\"read-more\" href=\"https://hackaday.com/2026/12/10/roman-space-telescope-opens-eyes-starts-new-era/\">…read more</a>",
-      "summary": "On Monday NASA released the first images taken by the Nancy Grace Roman Space Telescope, the space agency’s latest deep-space observatory. Even though the telescope technically hasn’t finished its commissioning …read more",
-      "_excerpt": "On Monday NASA released the first images taken by the Nancy Grace Roman Space Telescope, the space agency’s latest deep-space observatory. Even though the telescope technically hasn’t finished its commissioning …read more",
-      "date_published": "2026-12-10T18:00:13+00:00",
+      "id": "https://indiginews.com/news/okanagan-lake-sees-historic-lows-as-drought-looms/",
+      "url": "https://indiginews.com/news/okanagan-lake-sees-historic-lows-as-drought-looms/",
+      "title": "[IndigiNews] kɬúsx̌nítkʷ (Okanagan Lake) sees historic lows, as another year of drought looms",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Findiginews.com%2Fnews%2Fokanagan-lake-sees-historic-lows-as-drought-looms%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>With regional water systems being 'mismanaged for over 100 years,' an expert says that 'we need a new normal'</p>",
+      "summary": "With regional water systems being 'mismanaged for over 100 years,' an expert says that 'we need a new normal'",
+      "_excerpt": "With regional water systems being 'mismanaged for over 100 years,' an expert says that 'we need a new normal' The post kɬúsx̌nítkʷ (Okanagan Lake) sees historic lows, as another year of drought looms appeared first on Indiginews .",
+      "date_published": "2026-12-12T14:02:07+00:00",
       "authors": [
         {
-          "name": "Hackaday",
-          "url": "https://hackaday.com"
+          "name": "IndigiNews",
+          "url": "https://indiginews.com/"
         }
       ],
-      "ai_score": 63,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 77,
-      "_theme_score_raw": 10,
+      "ai_score": 79,
+      "_quality": 75,
+      "_relevance": 88,
+      "_local": 55,
+      "_theme_score": 69,
+      "_theme_score_raw": 8,
       "_kite_sources": 0,
       "_kite_context": "",
       "_composite_podcast": 70,
@@ -828,11 +833,11 @@
       "_source_category": "news",
       "_is_bonus": true,
       "_niche": false,
-      "image": "https://hackaday.com/wp-content/uploads/2026/09/RomanTelescope.jpg",
+      "image": "https://media.indiginews.com/2026/12/OkanaganLakeDroughtDec2026-15-1024x683.jpg",
       "_cross_theme": {
-        "day": "friday",
-        "label": "Wild Spaces & Outdoor Life",
-        "shown_at": "2026-12-11T03:14:41.389258+00:00"
+        "day": "sunday",
+        "label": "Science, Wonder & the Natural World",
+        "shown_at": "2026-12-13T01:54:05.905858+00:00"
       }
     },
     {
@@ -872,6 +877,41 @@
       }
     },
     {
+      "id": "https://hackaday.com/2026/12/10/roman-space-telescope-opens-eyes-starts-new-era/",
+      "url": "https://hackaday.com/2026/12/10/roman-space-telescope-opens-eyes-starts-new-era/",
+      "title": "[Hackaday] Roman Space Telescope Opens Eyes, Starts New Era",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F10%2Froman-space-telescope-opens-eyes-starts-new-era%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<div><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"484\" src=\"https://hackaday.com/wp-content/uploads/2026/09/RomanTelescope.jpg?w=800\" style=\"margin:0 auto;margin-bottom:15px;\" width=\"800\"/></div>On Monday NASA released the first images taken by the Nancy Grace Roman Space Telescope, the space agency’s latest deep-space observatory. Even though the telescope technically hasn’t finished its commissioning <a class=\"read-more\" href=\"https://hackaday.com/2026/12/10/roman-space-telescope-opens-eyes-starts-new-era/\">…read more</a>",
+      "summary": "On Monday NASA released the first images taken by the Nancy Grace Roman Space Telescope, the space agency’s latest deep-space observatory. Even though the telescope technically hasn’t finished its commissioning …read more",
+      "_excerpt": "On Monday NASA released the first images taken by the Nancy Grace Roman Space Telescope, the space agency’s latest deep-space observatory. Even though the telescope technically hasn’t finished its commissioning …read more",
+      "date_published": "2026-12-10T18:00:13+00:00",
+      "authors": [
+        {
+          "name": "Hackaday",
+          "url": "https://hackaday.com"
+        }
+      ],
+      "ai_score": 63,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 76,
+      "_theme_score_raw": 10,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 69,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://hackaday.com/wp-content/uploads/2026/09/RomanTelescope.jpg",
+      "_cross_theme": {
+        "day": "sunday",
+        "label": "Science, Wonder & the Natural World",
+        "shown_at": "2026-12-13T01:54:05.905858+00:00"
+      }
+    },
+    {
       "id": "https://www.reuters.com/business/perplexity-ais-comet-browser-snoops-users-who-shut-off-tracking-feature-lawsuit-2026-11-30/",
       "url": "https://www.reuters.com/business/perplexity-ais-comet-browser-snoops-users-who-shut-off-tracking-feature-lawsuit-2026-11-30/",
       "title": "[reuters.com] Perplexity sued over Comet browser’s alleged tracking after opt-out",
@@ -889,11 +929,11 @@
       "_quality": 62,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 77,
+      "_theme_score": 76,
       "_theme_score_raw": 10,
       "_kite_sources": 16,
       "_kite_context": "Where: San Francisco, CA, United States\nTimeline: October 2025: Perplexity made Comet generally available at no cost (pymnts.com)\nTimeline: February 2026: Libiran installed Comet and disabled its history-access setting (medianama.com)\nTimeline: April 2026: Martin installed Comet and also disabled the setting (medianama.com)\nTimeline: 27 November 2026: Libiran and Martin filed their proposed class action (medianama.com, superpowerdaily.com)\nBackground: In September 2025, a federal jury in San Francisco ordered Google to pay $425.7 million over claims that it collected browsing data from users who had disabled a tracking feature; Google appealed the verdict (reuters.com, biggo.com). The Perplexity complaint",
-      "_composite_podcast": 68,
+      "_composite_podcast": 67,
       "_keyword_matches": 0,
       "_category": "ai-tech",
       "_source_category": "ai-tech",
@@ -1039,41 +1079,6 @@
       "image": null
     },
     {
-      "id": "https://fossilhuntress.blogspot.com/2026/11/helicoprion-the-shark-that-looked-like-a-buzz-saw.html",
-      "url": "https://fossilhuntress.blogspot.com/2026/11/helicoprion-the-shark-that-looked-like-a-buzz-saw.html",
-      "title": "[FOSSIL HUNTRESS] THE SHARK THAT LOOKED LIKE A BUZZ SAW",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Ffossilhuntress.blogspot.com%2F2026%2F11%2Fhelicoprion-the-shark-that-looked-like-a-buzz-saw.html\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nHelicoprion SharkAs entertaining as the thought of a prehistoric fish with a spinning circular saw in its mouth might be, that is not how Helicoprion is thought to have fed.The spiral was not a freely rotating wheel.Instead, the movement of its lower jaw brought the exposed teeth against its prey.The good folk studying its feeding mechanics have suggested that the shape and arrangement of its",
-      "summary": "Helicoprion SharkAs entertaining as the thought of a prehistoric fish with a spinning circular saw in its mouth might be, that is not how Helicoprion is thought to have fed.The spiral was not a freely rotating wheel.Instead, the movement of its lower jaw brought the exposed teeth against its",
-      "_excerpt": "Helicoprion SharkAs entertaining as the thought of a prehistoric fish with a spinning circular saw in its mouth might be, that is not how Helicoprion is thought to have fed.The spiral was not a freely rotating wheel.Instead, the movement of its lower jaw brought the exposed teeth against its prey.The good folk studying its feeding mechanics have suggested that the shape and arrangement of its",
-      "date_published": "2026-12-09T13:00:00+00:00",
-      "authors": [
-        {
-          "name": "FOSSIL HUNTRESS",
-          "url": "https://fossilhuntress.blogspot.com/2011/11/mountains-water-sky-cariboo-country.html"
-        }
-      ],
-      "ai_score": 62,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 71,
-      "_theme_score_raw": 8,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 67,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhphHQsPdy-44FSVH1Wu9KJygCFM7Ts0M1f4EZ5oWF8lZ61bSwK4313QuGFtk4fceumqp8q4A2xb1BcAjh1iC3KN2qi73O8MaxDpJP_lWOcgS3RWTvkC_W1pdPnIWjBLvnGYYTlkvFA6MkF4j6ZRpzekdSOGyzsvC_f9NrPjOsL3rgIoCoDu7l5XjS3qqA/s72-w206-h309-c/Helicoprion%E2%80%99s%20hidden%20spiral%20jaw.png",
-      "_cross_theme": {
-        "day": "friday",
-        "label": "Wild Spaces & Outdoor Life",
-        "shown_at": "2026-12-11T03:14:41.389258+00:00"
-      }
-    },
-    {
       "id": "https://globalnews.ca/news/12168107/supreme-court-quebec-bill-21-charter-ruling/",
       "url": "https://globalnews.ca/news/12168107/supreme-court-quebec-bill-21-charter-ruling/",
       "title": "[globalnews.ca] Canada’s top court to rule on Quebec religious-symbols ban",
@@ -1091,11 +1096,11 @@
       "_quality": 60,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 71,
+      "_theme_score": 69,
       "_theme_score_raw": 8,
       "_kite_sources": 13,
       "_kite_context": "Where: Ottawa, Canada\nPerspective: Quebec government: Premier Paul St-Pierre Plamondon argues that Quebec’s ability to make its own laws is at stake, saying the province never agreed to the Constitution being used against its legislature (cp24.com). (CP24)\nPerspective: Government of Canada: Ottawa intervened to ask the court to place limits on provincial use of the notwithstanding clause (globalnews.ca, theglobeandmail.com). (Global News)\nPerspective: National Council of Canadian Muslims: CEO Stephen Brown said the law forces some people to choose between their livelihood and religious convictions (aljazeera.com). (Al Jazeera)\nQuote: \"If the answer to that question is yes, that is a massive problem for who we are as a country. Because if politicians can play wedge politics with our rights, we don't have rights — what we actually have are permissions.\" (Stephen Brown, CEO of the National Council of Canadian Muslims, CBC News)\nTimeline: 29 February 2024: Quebec Court of Appeal unanimously upheld the law and removed a school-board exemption (theglobeandmail.com).\nTimeline: 23 January 2025: Supreme Court agreed to hear six appeals of the appellate ruling (theglobeandmail.com).\nTimeline: March 2026: Supreme Court heard four days of arguments about Bill 21 (globalnews.ca, theglobeandmail.com).\nTimeline: 27 November 2026: Supreme Court scheduled its Bill 21 ruling for 9:45 a.m. Ottawa time (theglobeandmail.com).",
-      "_composite_podcast": 67,
+      "_composite_podcast": 66,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -1180,41 +1185,6 @@
       "_subscriber_access": "New York Times"
     },
     {
-      "id": "https://hackaday.com/2026/12/07/behold-the-all-seeing-sao/",
-      "url": "https://hackaday.com/2026/12/07/behold-the-all-seeing-sao/",
-      "title": "[Hackaday] Behold the All-Seeing SAO",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F07%2Fbehold-the-all-seeing-sao%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<div><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"450\" src=\"https://hackaday.com/wp-content/uploads/2026/12/saoeye_feat.jpg?w=800\" style=\"margin:0 auto;margin-bottom:15px;\" width=\"800\"/></div>Just a few years ago, all most people expected from a badge Simple Add-On (SAO) was a few blinking LEDs and some PCB artwork. But the state of the art <a class=\"read-more\" href=\"https://hackaday.com/2026/12/07/behold-the-all-seeing-sao/\">…read more</a>",
-      "summary": "Just a few years ago, all most people expected from a badge Simple Add-On (SAO) was a few blinking LEDs and some PCB artwork. But the state of the art …read more",
-      "_excerpt": "Just a few years ago, all most people expected from a badge Simple Add-On (SAO) was a few blinking LEDs and some PCB artwork. But the state of the art …read more",
-      "date_published": "2026-12-08T00:00:40+00:00",
-      "authors": [
-        {
-          "name": "Hackaday",
-          "url": "https://hackaday.com"
-        }
-      ],
-      "ai_score": 65,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 71,
-      "_theme_score_raw": 8,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 66,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://hackaday.com/wp-content/uploads/2026/12/saoeye_feat.jpg",
-      "_cross_theme": {
-        "day": "friday",
-        "label": "Wild Spaces & Outdoor Life",
-        "shown_at": "2026-12-11T03:14:41.389258+00:00"
-      }
-    },
-    {
       "id": "https://quesnelobserver.com/2026/12/09/india-born-officer-finds-his-calling-with-quesnel-rcmp/",
       "url": "https://quesnelobserver.com/2026/12/09/india-born-officer-finds-his-calling-with-quesnel-rcmp/",
       "title": "[Quesnel Cariboo Observer] India-born officer finds his calling with Quesnel RCMP",
@@ -1249,36 +1219,6 @@
         "label": "Cariboo Local Affairs",
         "shown_at": "2026-12-12T03:13:45.671774+00:00"
       }
-    },
-    {
-      "id": "https://delfino.cr/2026/11/magistrado-de-la-sala-iv-emite-medida-cautelar-a-favor-de-francesca-albanese",
-      "url": "https://delfino.cr/2026/11/magistrado-de-la-sala-iv-emite-medida-cautelar-a-favor-de-francesca-albanese",
-      "title": "[delfino.cr] Constitutional Chamber halts deportation of UN rapporteur and demands report",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fdelfino.cr%2F2026%2F11%2Fmagistrado-de-la-sala-iv-emite-medida-cautelar-a-favor-de-francesca-albanese\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nCosta Rica’s Constitutional Chamber ordered Immigration authorities to prevent the forced deportation of Francesca Albanese, the UN special rapporteur on the occupied Palestinian territories, while it considers a habeas corpus petition. It also gave authorities 24 hours to report under oath why they denied her entry. The government cited an international alert over alleged links to terrorist acts, but Immigration Director Omer Badilla did not identify who issued it or provide details about those alleged links.\n\nAlbanese had traveled to San José at the invitation of the University of Costa Rica (UCR), a public institution that had scheduled the presentation of her honorary doctorate for Friday, November 27. The denial of entry drew criticism in the Legislative Assembly and a formal protest from the Office of the Rector, which asked the government for legal grounds and guarantees of due process.\n\nThe court order does not authorize her entry or resolve the petition: it prevents her forced departure while the court examines the case. AJUFIDH, a Latin American association of human rights lawyers, asked the government to reconsider the measure and the Inter-American Commission on Human Rights (IACHR) to consider requesting explanations from Costa Rica.",
-      "summary": "Costa Rica’s Constitutional Chamber ordered Immigration authorities to prevent the forced deportation of Francesca Albanese, the UN special rapporteur on the occupied Palestinian territories, while it considers a habeas corpus petition. It also gave authorities 24 hours to report under oath why",
-      "_excerpt": "Costa Rica’s Constitutional Chamber ordered Immigration authorities to prevent the forced deportation of Francesca Albanese, the UN special rapporteur on the occupied Palestinian territories, while it considers a habeas corpus petition. It also gave authorities 24 hours to report under oath why they denied her entry (nacion.com, delfino.cr). The government cited an international alert over alleged links to terrorist acts, but Immigration Director Omer Badilla did not identify who issued it or provide details about those alleged links (nacion.com, abc.com.py). Albanese had traveled to San José at the invitation of the University of Costa Rica (UCR), a public institution that had scheduled the presentation of her honorary doctorate for Friday, November 27. The denial of entry drew criticism in the Legislative Assembly and a formal protest from the Office of the Rector, which asked the government for legal grounds and guarantees of due process (nacion.com). The court order does not authorize her entry or resolve the petition: it prevents her forced departure while the court examines the case. AJUFIDH, a Latin American association of human rights lawyers, asked the government to reconsider the measure and the Inter-American Commission on Human Rights (IACHR) to consider requesting explanations from Costa Rica (delfino.cr, nacion.com). UCR ceremony: The university expected more than 500 people in the Main Auditorium to hear Albanese during the ceremony scheduled for Friday (semanariouniversidad.com). Legal basis: Immigration authorities invoked Articles 13 and 61 of the General Migration Law; Article 61 allows entry to be denied if there are well-founded grounds to believe there is a risk to public security (elfinancierocr.com, semanariouniversidad.com). Request for explanations: Legislator Joselyn Sáenz asked whether the restriction was related to US sanctions against Albanese or to the executive branch’s commitments under the Shield of the Americas (nacion.com).",
-      "date_published": "2026-11-27T02:25:46+00:00",
-      "authors": [
-        {
-          "name": "delfino.cr",
-          "url": "https://delfino.cr"
-        }
-      ],
-      "ai_score": 17,
-      "_quality": 50,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 76,
-      "_theme_score_raw": 9,
-      "_kite_sources": 29,
-      "_kite_context": "Where: Alajuela, Costa Rica\nPerspective: Francesca Albanese: She rejected the allegations of links to terrorism and demanded that Costa Rican authorities substantiate them or retract the claims and apologize (aa.com.tr). (Anadolu)\nPerspective: University of Costa Rica: The institution acknowledged that the state has authority to impose immigration controls, but appealed to Costa Rica’s tradition of respect for international law, the United Nations system, and freedom of thought (nacion.com). (La Nación)\nPerspective: Pro-government legislator José Miguel Villalobos: Although he described Albanese’s views as mistaken, he defended her right to enter the country and argued that Costa Rica must also protect the right to hear views one disagrees with (nacion.com). (La Nación)\nQuote: \"That a UN rapporteur cannot enter the country to receive an academic distinction is an extremely serious matter that demands a clear and public explanation\" (Office of the Rector of the University of Costa Rica, La Nación)\nTimeline: Diciembre de 2025: Albanese criticized the trade agreement between Costa Rica and Israel; the government rebuked her (globo.com).\nTimeline: 26 de noviembre de 2026: Albanese arrived at Juan Santamaría Airport, and Immigration authorities denied her entry (nacion.com).\nTimeline: 26 de noviembre de 2026: The Chamber ordered authorities to prevent her forced departure and requested a report within 24 hours (delfino.cr).",
-      "_composite_podcast": 66,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://kagiproxy.com/img/WaVqWqn71Ev9c0lkQpGCJSTJIssMQnveF76-Bl_2AhTvmlSttat8k2Yuy3qIlGyjWrYZlDwFsCOs3jrFINaH2lSeNopb9NSVtR8xj1WZfWYSrTpGq2fRSVGB7r_oOd4qL9jY1YxRWr7wDknGf0NRIy6aavJVeCjwTvkWOkrcrxM4jdRvublsPtmMuul3M9biIOpwUmw-ugKtz3jlG-WzTyGIbeDgE_DrwlC5OoAOedqFsI_gsINMOCXE4S61K3HXLpRS"
     },
     {
       "id": "https://publicdomainreview.org/blog/2026/12/q&a-with-creative-commons-at-25",
@@ -1343,6 +1283,36 @@
       "image": "https://cdn.mos.cms.futurecdn.net/idSfSq7sRSraTv4422rXHA-1920-80.jpg"
     },
     {
+      "id": "https://delfino.cr/2026/11/magistrado-de-la-sala-iv-emite-medida-cautelar-a-favor-de-francesca-albanese",
+      "url": "https://delfino.cr/2026/11/magistrado-de-la-sala-iv-emite-medida-cautelar-a-favor-de-francesca-albanese",
+      "title": "[delfino.cr] Constitutional Chamber halts deportation of UN rapporteur and demands report",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fdelfino.cr%2F2026%2F11%2Fmagistrado-de-la-sala-iv-emite-medida-cautelar-a-favor-de-francesca-albanese\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nCosta Rica’s Constitutional Chamber ordered Immigration authorities to prevent the forced deportation of Francesca Albanese, the UN special rapporteur on the occupied Palestinian territories, while it considers a habeas corpus petition. It also gave authorities 24 hours to report under oath why they denied her entry. The government cited an international alert over alleged links to terrorist acts, but Immigration Director Omer Badilla did not identify who issued it or provide details about those alleged links.\n\nAlbanese had traveled to San José at the invitation of the University of Costa Rica (UCR), a public institution that had scheduled the presentation of her honorary doctorate for Friday, November 27. The denial of entry drew criticism in the Legislative Assembly and a formal protest from the Office of the Rector, which asked the government for legal grounds and guarantees of due process.\n\nThe court order does not authorize her entry or resolve the petition: it prevents her forced departure while the court examines the case. AJUFIDH, a Latin American association of human rights lawyers, asked the government to reconsider the measure and the Inter-American Commission on Human Rights (IACHR) to consider requesting explanations from Costa Rica.",
+      "summary": "Costa Rica’s Constitutional Chamber ordered Immigration authorities to prevent the forced deportation of Francesca Albanese, the UN special rapporteur on the occupied Palestinian territories, while it considers a habeas corpus petition. It also gave authorities 24 hours to report under oath why",
+      "_excerpt": "Costa Rica’s Constitutional Chamber ordered Immigration authorities to prevent the forced deportation of Francesca Albanese, the UN special rapporteur on the occupied Palestinian territories, while it considers a habeas corpus petition. It also gave authorities 24 hours to report under oath why they denied her entry (nacion.com, delfino.cr). The government cited an international alert over alleged links to terrorist acts, but Immigration Director Omer Badilla did not identify who issued it or provide details about those alleged links (nacion.com, abc.com.py). Albanese had traveled to San José at the invitation of the University of Costa Rica (UCR), a public institution that had scheduled the presentation of her honorary doctorate for Friday, November 27. The denial of entry drew criticism in the Legislative Assembly and a formal protest from the Office of the Rector, which asked the government for legal grounds and guarantees of due process (nacion.com). The court order does not authorize her entry or resolve the petition: it prevents her forced departure while the court examines the case. AJUFIDH, a Latin American association of human rights lawyers, asked the government to reconsider the measure and the Inter-American Commission on Human Rights (IACHR) to consider requesting explanations from Costa Rica (delfino.cr, nacion.com). UCR ceremony: The university expected more than 500 people in the Main Auditorium to hear Albanese during the ceremony scheduled for Friday (semanariouniversidad.com). Legal basis: Immigration authorities invoked Articles 13 and 61 of the General Migration Law; Article 61 allows entry to be denied if there are well-founded grounds to believe there is a risk to public security (elfinancierocr.com, semanariouniversidad.com). Request for explanations: Legislator Joselyn Sáenz asked whether the restriction was related to US sanctions against Albanese or to the executive branch’s commitments under the Shield of the Americas (nacion.com).",
+      "date_published": "2026-11-27T02:25:46+00:00",
+      "authors": [
+        {
+          "name": "delfino.cr",
+          "url": "https://delfino.cr"
+        }
+      ],
+      "ai_score": 17,
+      "_quality": 50,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 75,
+      "_theme_score_raw": 9,
+      "_kite_sources": 29,
+      "_kite_context": "Where: Alajuela, Costa Rica\nPerspective: Francesca Albanese: She rejected the allegations of links to terrorism and demanded that Costa Rican authorities substantiate them or retract the claims and apologize (aa.com.tr). (Anadolu)\nPerspective: University of Costa Rica: The institution acknowledged that the state has authority to impose immigration controls, but appealed to Costa Rica’s tradition of respect for international law, the United Nations system, and freedom of thought (nacion.com). (La Nación)\nPerspective: Pro-government legislator José Miguel Villalobos: Although he described Albanese’s views as mistaken, he defended her right to enter the country and argued that Costa Rica must also protect the right to hear views one disagrees with (nacion.com). (La Nación)\nQuote: \"That a UN rapporteur cannot enter the country to receive an academic distinction is an extremely serious matter that demands a clear and public explanation\" (Office of the Rector of the University of Costa Rica, La Nación)\nTimeline: Diciembre de 2025: Albanese criticized the trade agreement between Costa Rica and Israel; the government rebuked her (globo.com).\nTimeline: 26 de noviembre de 2026: Albanese arrived at Juan Santamaría Airport, and Immigration authorities denied her entry (nacion.com).\nTimeline: 26 de noviembre de 2026: The Chamber ordered authorities to prevent her forced departure and requested a report within 24 hours (delfino.cr).",
+      "_composite_podcast": 65,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://kagiproxy.com/img/WaVqWqn71Ev9c0lkQpGCJSTJIssMQnveF76-Bl_2AhTvmlSttat8k2Yuy3qIlGyjWrYZlDwFsCOs3jrFINaH2lSeNopb9NSVtR8xj1WZfWYSrTpGq2fRSVGB7r_oOd4qL9jY1YxRWr7wDknGf0NRIy6aavJVeCjwTvkWOkrcrxM4jdRvublsPtmMuul3M9biIOpwUmw-ugKtz3jlG-WzTyGIbeDgE_DrwlC5OoAOedqFsI_gsINMOCXE4S61K3HXLpRS"
+    },
+    {
       "id": "https://www.popularmechanics.com/science/archaeology/a74578753/maya-mathematician-inscription/",
       "url": "https://www.popularmechanics.com/science/archaeology/a74578753/maya-mathematician-inscription/",
       "title": "[Popular Mechanics] Archaeologists Studying Ancient Inscriptions Discovered the Name of an Unknown Maya Mathematician",
@@ -1378,31 +1348,101 @@
       "_subscriber_access": "Apple News+"
     },
     {
-      "id": "https://100milefreepress.net/2026/11/27/100-mile-house-christmas-bird-count-searching-for-new-birders/",
-      "url": "https://100milefreepress.net/2026/11/27/100-mile-house-christmas-bird-count-searching-for-new-birders/",
-      "title": "[100 Mile Free Press] 100 Mile House Christmas Bird Count searching for new birders",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2F100milefreepress.net%2F2026%2F11%2F27%2F100-mile-house-christmas-bird-count-searching-for-new-birders%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nThis year's Christmas Bird Count is scheduled for Saturday, Dec. 19",
-      "summary": "This year's Christmas Bird Count is scheduled for Saturday, Dec. 19",
-      "_excerpt": "This year's Christmas Bird Count is scheduled for Saturday, Dec. 19",
-      "date_published": "2026-12-03T06:03:18.311520+00:00",
+      "id": "https://hackaday.com/2026/12/07/behold-the-all-seeing-sao/",
+      "url": "https://hackaday.com/2026/12/07/behold-the-all-seeing-sao/",
+      "title": "[Hackaday] Behold the All-Seeing SAO",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F07%2Fbehold-the-all-seeing-sao%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<div><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"450\" src=\"https://hackaday.com/wp-content/uploads/2026/12/saoeye_feat.jpg?w=800\" style=\"margin:0 auto;margin-bottom:15px;\" width=\"800\"/></div>Just a few years ago, all most people expected from a badge Simple Add-On (SAO) was a few blinking LEDs and some PCB artwork. But the state of the art <a class=\"read-more\" href=\"https://hackaday.com/2026/12/07/behold-the-all-seeing-sao/\">…read more</a>",
+      "summary": "Just a few years ago, all most people expected from a badge Simple Add-On (SAO) was a few blinking LEDs and some PCB artwork. But the state of the art …read more",
+      "_excerpt": "Just a few years ago, all most people expected from a badge Simple Add-On (SAO) was a few blinking LEDs and some PCB artwork. But the state of the art …read more",
+      "date_published": "2026-12-08T00:00:40+00:00",
       "authors": [
         {
-          "name": "100 Mile Free Press",
-          "url": "https://100milefreepress.net"
+          "name": "Hackaday",
+          "url": "https://hackaday.com"
         }
       ],
-      "ai_score": 59,
-      "_quality": 45,
+      "ai_score": 65,
+      "_quality": 0,
       "_relevance": 0,
-      "_local": 100,
-      "_theme_score": 81,
-      "_theme_score_raw": 12,
+      "_local": 0,
+      "_theme_score": 69,
+      "_theme_score_raw": 8,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 65,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://hackaday.com/wp-content/uploads/2026/12/saoeye_feat.jpg",
+      "_cross_theme": {
+        "day": "sunday",
+        "label": "Science, Wonder & the Natural World",
+        "shown_at": "2026-12-13T01:54:05.905858+00:00"
+      }
+    },
+    {
+      "id": "https://fossilhuntress.blogspot.com/2026/11/helicoprion-the-shark-that-looked-like-a-buzz-saw.html",
+      "url": "https://fossilhuntress.blogspot.com/2026/11/helicoprion-the-shark-that-looked-like-a-buzz-saw.html",
+      "title": "[FOSSIL HUNTRESS] THE SHARK THAT LOOKED LIKE A BUZZ SAW",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Ffossilhuntress.blogspot.com%2F2026%2F11%2Fhelicoprion-the-shark-that-looked-like-a-buzz-saw.html\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nHelicoprion SharkAs entertaining as the thought of a prehistoric fish with a spinning circular saw in its mouth might be, that is not how Helicoprion is thought to have fed.The spiral was not a freely rotating wheel.Instead, the movement of its lower jaw brought the exposed teeth against its prey.The good folk studying its feeding mechanics have suggested that the shape and arrangement of its",
+      "summary": "Helicoprion SharkAs entertaining as the thought of a prehistoric fish with a spinning circular saw in its mouth might be, that is not how Helicoprion is thought to have fed.The spiral was not a freely rotating wheel.Instead, the movement of its lower jaw brought the exposed teeth against its",
+      "_excerpt": "Helicoprion SharkAs entertaining as the thought of a prehistoric fish with a spinning circular saw in its mouth might be, that is not how Helicoprion is thought to have fed.The spiral was not a freely rotating wheel.Instead, the movement of its lower jaw brought the exposed teeth against its prey.The good folk studying its feeding mechanics have suggested that the shape and arrangement of its",
+      "date_published": "2026-12-09T13:00:00+00:00",
+      "authors": [
+        {
+          "name": "FOSSIL HUNTRESS",
+          "url": "https://fossilhuntress.blogspot.com/2011/11/mountains-water-sky-cariboo-country.html"
+        }
+      ],
+      "ai_score": 62,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 69,
+      "_theme_score_raw": 8,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 65,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhphHQsPdy-44FSVH1Wu9KJygCFM7Ts0M1f4EZ5oWF8lZ61bSwK4313QuGFtk4fceumqp8q4A2xb1BcAjh1iC3KN2qi73O8MaxDpJP_lWOcgS3RWTvkC_W1pdPnIWjBLvnGYYTlkvFA6MkF4j6ZRpzekdSOGyzsvC_f9NrPjOsL3rgIoCoDu7l5XjS3qqA/s72-w206-h309-c/Helicoprion%E2%80%99s%20hidden%20spiral%20jaw.png",
+      "_cross_theme": {
+        "day": "sunday",
+        "label": "Science, Wonder & the Natural World",
+        "shown_at": "2026-12-13T01:54:05.905858+00:00"
+      }
+    },
+    {
+      "id": "https://www.cjr.org/kicker/trust-and-trauma-annie-farmer-sisters-epstein-vanity-fair.php",
+      "url": "https://www.cjr.org/kicker/trust-and-trauma-annie-farmer-sisters-epstein-vanity-fair.php",
+      "title": "[Columbia Journalism Review] Trust and Trauma",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.cjr.org%2Fkicker%2Ftrust-and-trauma-annie-farmer-sisters-epstein-vanity-fair.php\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nAnnie Farmer, an Epstein survivor, has guidance for journalists.",
+      "summary": "Annie Farmer, an Epstein survivor, has guidance for journalists.",
+      "_excerpt": "Annie Farmer, an Epstein survivor, has guidance for journalists.",
+      "date_published": "2026-12-10T11:00:00+00:00",
+      "authors": [
+        {
+          "name": "Columbia Journalism Review",
+          "url": "https://www.cjr.org"
+        }
+      ],
+      "ai_score": 55,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 92,
+      "_theme_score_raw": 42,
       "_kite_sources": 0,
       "_kite_context": "",
       "_composite_podcast": 64,
       "_keyword_matches": 0,
-      "_category": "local",
-      "_source_category": "local",
+      "_category": "news",
+      "_source_category": "news",
       "_is_bonus": true,
       "_niche": false,
       "_thin_body": true,
@@ -1428,37 +1468,6 @@
       "_local": 0,
       "_theme_score": 90,
       "_theme_score_raw": 34,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 64,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": null
-    },
-    {
-      "id": "https://www.cjr.org/kicker/trust-and-trauma-annie-farmer-sisters-epstein-vanity-fair.php",
-      "url": "https://www.cjr.org/kicker/trust-and-trauma-annie-farmer-sisters-epstein-vanity-fair.php",
-      "title": "[Columbia Journalism Review] Trust and Trauma",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.cjr.org%2Fkicker%2Ftrust-and-trauma-annie-farmer-sisters-epstein-vanity-fair.php\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nAnnie Farmer, an Epstein survivor, has guidance for journalists.",
-      "summary": "Annie Farmer, an Epstein survivor, has guidance for journalists.",
-      "_excerpt": "Annie Farmer, an Epstein survivor, has guidance for journalists.",
-      "date_published": "2026-12-10T11:00:00+00:00",
-      "authors": [
-        {
-          "name": "Columbia Journalism Review",
-          "url": "https://www.cjr.org"
-        }
-      ],
-      "ai_score": 55,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 92,
-      "_theme_score_raw": 42,
       "_kite_sources": 0,
       "_kite_context": "",
       "_composite_podcast": 64,
@@ -1502,6 +1511,42 @@
       "image": null
     },
     {
+      "id": "https://100milefreepress.net/2026/11/27/100-mile-house-christmas-bird-count-searching-for-new-birders/",
+      "url": "https://100milefreepress.net/2026/11/27/100-mile-house-christmas-bird-count-searching-for-new-birders/",
+      "title": "[100 Mile Free Press] 100 Mile House Christmas Bird Count searching for new birders",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2F100milefreepress.net%2F2026%2F11%2F27%2F100-mile-house-christmas-bird-count-searching-for-new-birders%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nThis year's Christmas Bird Count is scheduled for Saturday, Dec. 19",
+      "summary": "This year's Christmas Bird Count is scheduled for Saturday, Dec. 19",
+      "_excerpt": "This year's Christmas Bird Count is scheduled for Saturday, Dec. 19",
+      "date_published": "2026-12-03T06:03:18.311520+00:00",
+      "authors": [
+        {
+          "name": "100 Mile Free Press",
+          "url": "https://100milefreepress.net"
+        }
+      ],
+      "ai_score": 59,
+      "_quality": 45,
+      "_relevance": 0,
+      "_local": 100,
+      "_theme_score": 80,
+      "_theme_score_raw": 12,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 63,
+      "_keyword_matches": 0,
+      "_category": "local",
+      "_source_category": "local",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": null,
+      "_cross_theme": {
+        "day": "sunday",
+        "label": "Science, Wonder & the Natural World",
+        "shown_at": "2026-12-13T01:54:05.905858+00:00"
+      }
+    },
+    {
       "id": "https://www.nytimes.com/2026/12/09/us/kodak-return-microfilm-document-storage.html",
       "url": "https://www.nytimes.com/2026/12/09/us/kodak-return-microfilm-document-storage.html",
       "title": "[NYT Business] Amid Digital Wariness, Kodak Bets on Bringing Back Microfilm",
@@ -1535,36 +1580,6 @@
         "subscriber-access"
       ],
       "_subscriber_access": "New York Times"
-    },
-    {
-      "id": "https://100milefreepress.net/2026/12/12/puzzle-table-a-hit-for-peter-skene-ogden-secondary-school-students/",
-      "url": "https://100milefreepress.net/2026/12/12/puzzle-table-a-hit-for-peter-skene-ogden-secondary-school-students/",
-      "title": "[100 Mile Free Press] Puzzle table a hit for Peter Skene Ogden Secondary School students",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2F100milefreepress.net%2F2026%2F12%2F12%2Fpuzzle-table-a-hit-for-peter-skene-ogden-secondary-school-students%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nPeter Skene Ogden Secondary School student Lincoln Burt has spent the last few weeks building puzzles with his friends and peers. Peter Skene Ogden Secondary School students work together on a puzzle on Wednesday, Dec. 9. Peter Skene Ogden Secondary School student Lincoln Burt has spent the last few weeks building puzzles with his friends and peers. Peter Skene Ogden Secondary School students work together on a puzzle on Wednesday, Dec. 9. Peter Skene Ogden Secondary School students work together on a puzzle on Wednesday, Dec. 9. Students of Peter Skene Ogden Secondary School are finding new",
-      "summary": "Peter Skene Ogden Secondary School student Lincoln Burt has spent the last few weeks building puzzles with his friends and peers. Peter Skene Ogden Secondary School students work together on a puzzle on Wednesday, Dec. 9. Peter Skene Ogden Secondary School student Lincoln Burt has spent the last",
-      "_excerpt": "Peter Skene Ogden Secondary School student Lincoln Burt has spent the last few weeks building puzzles with his friends and peers. Peter Skene Ogden Secondary School students work together on a puzzle on Wednesday, Dec. 9. Peter Skene Ogden Secondary School student Lincoln Burt has spent the last few weeks building puzzles with his friends and peers. Peter Skene Ogden Secondary School students work together on a puzzle on Wednesday, Dec. 9. Peter Skene Ogden Secondary School students work together on a puzzle on Wednesday, Dec. 9. Students of Peter Skene Ogden Secondary School are finding new ways to connect with one another, one puzzle piece at a time. For the last three weeks, close to 50 students have been working together on the school’s new puzzle table, building puzzles during their spare time throughout the weekend. Nicki Jackson, PSO’s receptionist, said it’s providing students a new avenue to form connections outside of the classroom and their phones. “It’s kind of old school. They could go on their phones but they’re choosing not to, it’s kind of really neat to see,” Jackson said. “It just keeps growing. Different kids keep coming and it’s kind of a neat thing. Just to see something really simple and old school in a sense take off is really neat. I think it’s super positive for these kids. The idea for the puzzle table originated with Jackson. A few weeks ago, she explained, she and a few of her coworkers were part of a puzzle making competition hosted at the 108 Mile Ranch Community Centre. Following the competition, Jackson said she and those coworkers were discussing how relaxed they felt while puzzling. After initially bringing in a puzzle for the staff room, which proved to be a popular decision, the suggestion was made to include the students. Jackson said she put a small puzzle out on a table in PSO’s lobby just to see what level of interest the student body had in it. “I think they’ve done five (puzzles) now in the last two and a half weeks,”",
-      "date_published": "2026-12-13T01:48:46.435277+00:00",
-      "authors": [
-        {
-          "name": "100 Mile Free Press",
-          "url": "https://100milefreepress.net"
-        }
-      ],
-      "ai_score": 47,
-      "_quality": 40,
-      "_relevance": 40,
-      "_local": 75,
-      "_theme_score": 69,
-      "_theme_score_raw": null,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 62,
-      "_keyword_matches": 0,
-      "_category": "local",
-      "_source_category": "local",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": null
     },
     {
       "id": "https://hyperallergic.com/beverly-buchanan-made-ruins-bloom/",
@@ -1695,41 +1710,6 @@
       "image": "https://globalnews.ca/wp-content/uploads/2026/12/surrey-band-project.png"
     },
     {
-      "id": "https://www.woodbusiness.ca/lil%cc%93wat-forestry-ventures-champions-forest-restoration-through-canadas-2-billion-trees-program/",
-      "url": "https://www.woodbusiness.ca/lil%cc%93wat-forestry-ventures-champions-forest-restoration-through-canadas-2-billion-trees-program/",
-      "title": "[Canadian Forest Industries] Líl̓wat Forestry Ventures champions forest restoration through Canada’s 2 Billion Trees Program",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.woodbusiness.ca%2Flil%25cc%2593wat-forestry-ventures-champions-forest-restoration-through-canadas-2-billion-trees-program%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"\" class=\"attachment-full size-full wp-post-image\" height=\"2048\" src=\"https://www.woodbusiness.ca/wp-content/uploads/2026/12/e2441908-0778-79be-b7ee-3bce4ff4f5f5.jpeg\" style=\"height:auto;\" width=\"1536\"/></p>With support through the Government of Canada’s 2 Billion Trees program, which provides financial support to organizations to plant trees throughout 2021 to 2031, Líl̓wat Nation is actively working toward restoring landscapes affected by natural disturbances and supporting the long-term health of local forest ecosystems in Líl̓wat Territory at the Mount Meager landslide area. Planting...",
-      "summary": "With support through the Government of Canada’s 2 Billion Trees program, which provides financial support to organizations to plant trees throughout 2021 to 2031, Líl̓wat Nation is actively working toward restoring landscapes affected by natural disturbances and supporting the long-term health of",
-      "_excerpt": "With support through the Government of Canada’s 2 Billion Trees program, which provides financial support to organizations to plant trees throughout 2021 to 2031, Líl̓wat Nation is actively working toward restoring landscapes affected by natural disturbances and supporting the long-term health of local forest ecosystems in Líl̓wat Territory at the Mount Meager landslide area. Planting...",
-      "date_published": "2026-12-07T15:24:02+00:00",
-      "authors": [
-        {
-          "name": "Canadian Forest Industries",
-          "url": "https://www.woodbusiness.ca"
-        }
-      ],
-      "ai_score": 65,
-      "_quality": 55,
-      "_relevance": 78,
-      "_local": 35,
-      "_theme_score": 77,
-      "_theme_score_raw": 10,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 61,
-      "_keyword_matches": 0,
-      "_category": "homestead",
-      "_source_category": "homestead",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://www.woodbusiness.ca/wp-content/uploads/2026/12/e2441908-0778-79be-b7ee-3bce4ff4f5f5-768x1024.jpeg",
-      "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-12T03:13:45.671774+00:00"
-      }
-    },
-    {
       "id": "https://thetyee.ca/Analysis/2026/12/08/I-Staked-Out-Racist-Group-Gathering/",
       "url": "https://thetyee.ca/Analysis/2026/12/08/I-Staked-Out-Racist-Group-Gathering/",
       "title": "[The Tyee] I Staked Out a Racist Group’s Gathering. Here’s What I Learned",
@@ -1766,38 +1746,38 @@
       }
     },
     {
-      "id": "https://www.sciencedaily.com/releases/2026/11/261130004227.htm",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261130004227.htm",
-      "title": "[ScienceDaily] Scientists challenge a Nobel Prize-winning theory of how we hear",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261130004227.htm\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nNew research challenges a Nobel Prize-winning understanding of hearing, revealing that low-frequency sounds trigger synchronized vibrations across distant regions of the inner ear. The discovery could transform scientists’ understanding of how we process sound and lead to significant improvements in cochlear implant technology.",
-      "summary": "New research challenges a Nobel Prize-winning understanding of hearing, revealing that low-frequency sounds trigger synchronized vibrations across distant regions of the inner ear. The discovery could transform scientists’ understanding of how we process sound and lead to significant improvements",
-      "_excerpt": "New research challenges a Nobel Prize-winning understanding of hearing, revealing that low-frequency sounds trigger synchronized vibrations across distant regions of the inner ear. The discovery could transform scientists’ understanding of how we process sound and lead to significant improvements in cochlear implant technology.",
-      "date_published": "2026-11-30T12:34:53+00:00",
+      "id": "https://www.woodbusiness.ca/lil%cc%93wat-forestry-ventures-champions-forest-restoration-through-canadas-2-billion-trees-program/",
+      "url": "https://www.woodbusiness.ca/lil%cc%93wat-forestry-ventures-champions-forest-restoration-through-canadas-2-billion-trees-program/",
+      "title": "[Canadian Forest Industries] Líl̓wat Forestry Ventures champions forest restoration through Canada’s 2 Billion Trees Program",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.woodbusiness.ca%2Flil%25cc%2593wat-forestry-ventures-champions-forest-restoration-through-canadas-2-billion-trees-program%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"\" class=\"attachment-full size-full wp-post-image\" height=\"2048\" src=\"https://www.woodbusiness.ca/wp-content/uploads/2026/12/e2441908-0778-79be-b7ee-3bce4ff4f5f5.jpeg\" style=\"height:auto;\" width=\"1536\"/></p>With support through the Government of Canada’s 2 Billion Trees program, which provides financial support to organizations to plant trees throughout 2021 to 2031, Líl̓wat Nation is actively working toward restoring landscapes affected by natural disturbances and supporting the long-term health of local forest ecosystems in Líl̓wat Territory at the Mount Meager landslide area. Planting...",
+      "summary": "With support through the Government of Canada’s 2 Billion Trees program, which provides financial support to organizations to plant trees throughout 2021 to 2031, Líl̓wat Nation is actively working toward restoring landscapes affected by natural disturbances and supporting the long-term health of",
+      "_excerpt": "With support through the Government of Canada’s 2 Billion Trees program, which provides financial support to organizations to plant trees throughout 2021 to 2031, Líl̓wat Nation is actively working toward restoring landscapes affected by natural disturbances and supporting the long-term health of local forest ecosystems in Líl̓wat Territory at the Mount Meager landslide area. Planting...",
+      "date_published": "2026-12-07T15:24:02+00:00",
       "authors": [
         {
-          "name": "ScienceDaily",
-          "url": "https://www.sciencedaily.com"
+          "name": "Canadian Forest Industries",
+          "url": "https://www.woodbusiness.ca"
         }
       ],
-      "ai_score": 47,
-      "_quality": 70,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 71,
-      "_theme_score_raw": 8,
+      "ai_score": 65,
+      "_quality": 55,
+      "_relevance": 78,
+      "_local": 35,
+      "_theme_score": 76,
+      "_theme_score_raw": 10,
       "_kite_sources": 0,
       "_kite_context": "",
       "_composite_podcast": 60,
       "_keyword_matches": 0,
-      "_category": "science",
-      "_source_category": "science",
+      "_category": "homestead",
+      "_source_category": "homestead",
       "_is_bonus": true,
       "_niche": false,
-      "image": null,
+      "image": "https://www.woodbusiness.ca/wp-content/uploads/2026/12/e2441908-0778-79be-b7ee-3bce4ff4f5f5-768x1024.jpeg",
       "_cross_theme": {
-        "day": "wednesday",
-        "label": "Repair Culture & Practical Tech",
-        "shown_at": "2026-12-09T06:11:29.842626+00:00"
+        "day": "sunday",
+        "label": "Science, Wonder & the Natural World",
+        "shown_at": "2026-12-13T01:54:05.905858+00:00"
       }
     },
     {
@@ -1836,6 +1816,41 @@
       "_subscriber_access": "Apple News+"
     },
     {
+      "id": "https://www.sciencedaily.com/releases/2026/11/261130004227.htm",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261130004227.htm",
+      "title": "[ScienceDaily] Scientists challenge a Nobel Prize-winning theory of how we hear",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261130004227.htm\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nNew research challenges a Nobel Prize-winning understanding of hearing, revealing that low-frequency sounds trigger synchronized vibrations across distant regions of the inner ear. The discovery could transform scientists’ understanding of how we process sound and lead to significant improvements in cochlear implant technology.",
+      "summary": "New research challenges a Nobel Prize-winning understanding of hearing, revealing that low-frequency sounds trigger synchronized vibrations across distant regions of the inner ear. The discovery could transform scientists’ understanding of how we process sound and lead to significant improvements",
+      "_excerpt": "New research challenges a Nobel Prize-winning understanding of hearing, revealing that low-frequency sounds trigger synchronized vibrations across distant regions of the inner ear. The discovery could transform scientists’ understanding of how we process sound and lead to significant improvements in cochlear implant technology.",
+      "date_published": "2026-11-30T12:34:53+00:00",
+      "authors": [
+        {
+          "name": "ScienceDaily",
+          "url": "https://www.sciencedaily.com"
+        }
+      ],
+      "ai_score": 47,
+      "_quality": 70,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 69,
+      "_theme_score_raw": 8,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 59,
+      "_keyword_matches": 0,
+      "_category": "science",
+      "_source_category": "science",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null,
+      "_cross_theme": {
+        "day": "wednesday",
+        "label": "Repair Culture & Practical Tech",
+        "shown_at": "2026-12-09T06:11:29.842626+00:00"
+      }
+    },
+    {
       "id": "https://www.sciencedaily.com/releases/2026/11/261125045259.htm",
       "url": "https://www.sciencedaily.com/releases/2026/11/261125045259.htm",
       "title": "[ScienceDaily] Scientists discover mysterious lakes more than a mile beneath the Red Sea",
@@ -1853,7 +1868,7 @@
       "_quality": 70,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 70,
+      "_theme_score": 69,
       "_theme_score_raw": 7,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -1924,7 +1939,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 84,
+      "_theme_score": 83,
       "_theme_score_raw": 14,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -1955,11 +1970,11 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 81,
+      "_theme_score": 80,
       "_theme_score_raw": 12,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 58,
+      "_composite_podcast": 57,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -1970,41 +1985,11 @@
       "tags": [
         "subscriber-access"
       ],
-      "_subscriber_access": "Apple News+"
-    },
-    {
-      "id": "https://www.sciencedaily.com/releases/2026/12/261208005146.htm",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261208005146.htm",
-      "title": "[ScienceDaily] One earthquake can trigger another thousands of miles away. Now we may know why",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F12%2F261208005146.htm\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nScientists have uncovered a potential explanation for how major earthquakes can trigger seismic activity thousands of miles away. Simulations suggest that passing seismic waves can increase fluid pressure inside geological faults, gradually weakening them without directly causing a rupture. This vulnerability can persist long after the waves have passed, potentially explaining mysterious delayed earthquakes.",
-      "summary": "Scientists have uncovered a potential explanation for how major earthquakes can trigger seismic activity thousands of miles away. Simulations suggest that passing seismic waves can increase fluid pressure inside geological faults, gradually weakening them without directly causing a rupture. This",
-      "_excerpt": "Scientists have uncovered a potential explanation for how major earthquakes can trigger seismic activity thousands of miles away. Simulations suggest that passing seismic waves can increase fluid pressure inside geological faults, gradually weakening them without directly causing a rupture. This vulnerability can persist long after the waves have passed, potentially explaining mysterious delayed earthquakes.",
-      "date_published": "2026-12-09T12:31:22+00:00",
-      "authors": [
-        {
-          "name": "ScienceDaily",
-          "url": "https://www.sciencedaily.com"
-        }
-      ],
-      "ai_score": 62,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 57,
-      "_theme_score_raw": 6,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 58,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": null,
+      "_subscriber_access": "Apple News+",
       "_cross_theme": {
-        "day": "friday",
-        "label": "Wild Spaces & Outdoor Life",
-        "shown_at": "2026-12-11T03:14:41.389258+00:00"
+        "day": "sunday",
+        "label": "Science, Wonder & the Natural World",
+        "shown_at": "2026-12-13T01:54:05.905858+00:00"
       }
     },
     {
@@ -2025,11 +2010,11 @@
       "_quality": 75,
       "_relevance": 78,
       "_local": 10,
-      "_theme_score": 88,
+      "_theme_score": 87,
       "_theme_score_raw": 24,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 57,
+      "_composite_podcast": 56,
       "_keyword_matches": 0,
       "_category": "science",
       "_source_category": "science",
@@ -2038,40 +2023,10 @@
       "_thin_body": true,
       "image": "https://media-cdn.socastsrm.com/wordpress/wp-content/blogs.dir/3254/files/2026/12/screenshot-2026-12-08-at-12635-pm.png",
       "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-12T03:13:45.671774+00:00"
+        "day": "sunday",
+        "label": "Science, Wonder & the Natural World",
+        "shown_at": "2026-12-13T01:54:05.905858+00:00"
       }
-    },
-    {
-      "id": "https://japantoday.com/category/world/kyiv-car-bomb-kills-general-25-people-dead-in-%27insane%27-bus-strikes1",
-      "url": "https://japantoday.com/category/world/kyiv-car-bomb-kills-general-25-people-dead-in-%27insane%27-bus-strikes1",
-      "title": "[japantoday.com] EU agrees on new Russia sanctions after deadly attacks in Ukraine",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fjapantoday.com%2Fcategory%2Fworld%2Fkyiv-car-bomb-kills-general-25-people-dead-in-%2527insane%2527-bus-strikes1\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nEuropean Union governments reached a political agreement Friday on a 22nd sanctions package against Russia, covering energy and banking, visa restrictions, sports and cultural participation, and ships used to evade oil restrictions. Member states were expected to finalize the package the following week.\n\nThe agreement followed deadly attacks in Ukraine on Dec. 11: Russian strikes on two passenger buses in Zaporizhzhia killed at least 25 people, while a car bomb in central Kyiv killed four, including senior military officers. Ukrainian prosecutors opened a terrorism investigation into the Kyiv blast. Ukraine’s Security Service blamed Russia; Moscow had not commented on the attack and denies deliberately targeting civilians.\n\nPresident Volodymyr Zelensky said authorities had identified a suspect in the bombing, a retired serviceman with ties to Russia who crossed into Poland and was then taken through Belarus. Zaporizhzhia’s regional authorities declared Dec. 12 a day of mourning.",
-      "summary": "European Union governments reached a political agreement Friday on a 22nd sanctions package against Russia, covering energy and banking, visa restrictions, sports and cultural participation, and ships used to evade oil restrictions. Member states were expected to finalize the package the following",
-      "_excerpt": "European Union governments reached a political agreement Friday on a 22nd sanctions package against Russia, covering energy and banking, visa restrictions, sports and cultural participation, and ships used to evade oil restrictions (portfolio.hu, capital.gr, hrt.hr). Member states were expected to finalize the package the following week (portfolio.hu). The agreement followed deadly attacks in Ukraine on Dec. 11: Russian strikes on two passenger buses in Zaporizhzhia killed at least 25 people, while a car bomb in central Kyiv killed four, including senior military officers (japantoday.com, theguardian.com, lemonde.fr). Ukrainian prosecutors opened a terrorism investigation into the Kyiv blast. Ukraine’s Security Service blamed Russia; Moscow had not commented on the attack and denies deliberately targeting civilians (timesofisrael.com, japantoday.com). President Volodymyr Zelensky said authorities had identified a suspect in the bombing, a retired serviceman with ties to Russia who crossed into Poland and was then taken through Belarus (france24.com, japantoday.com). Zaporizhzhia’s regional authorities declared Dec. 12 a day of mourning (theguardian.com). Corporate roles: The agreement would extend a ban preventing Europeans from serving on boards of Russian companies (portfolio.hu). Bus route: The municipal bus was route No. 18 and was crossing the Balkovyi Bridge over the Dnipro River when it was hit; 11 people, including a child, were reported injured (bbc.co.uk, nation.com.pk). Displaced residents: Zaporizhzhia hosts about 160,000 people displaced from areas affected by fighting, according to the Greek outlet Efsyn (efsyn.gr). Attack barrage: Ukraine’s Air Force said Russia launched 158 attack drones and 36 cruise missiles, along with ballistic missiles, overnight; it reported 164 targets downed or electronically suppressed by noon (actualno.com).",
-      "date_published": "2026-12-12T06:10:26+00:00",
-      "authors": [
-        {
-          "name": "japantoday.com",
-          "url": "https://japantoday.com"
-        }
-      ],
-      "ai_score": 23,
-      "_quality": 35,
-      "_relevance": 28,
-      "_local": 0,
-      "_theme_score": 57,
-      "_theme_score_raw": 6,
-      "_kite_sources": 64,
-      "_kite_context": "Perspective: Valerii Zaluzhnyi, Ukraine’s ambassador to Britain and former commander-in-chief, called the Kyiv bombing a terrorist act and said it showed that the battlefield extends beyond the front line into Ukraine’s rear (humenglish.com). (Hum English)\nQuote: \"If, even after such killings, anyone continues to delay the delivery of life-saving assistance to Ukraine, it is difficult to call that anything other than complicity in these killings\" (President Volodymyr Zelensky, RFE/RL)",
-      "_composite_podcast": 57,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://kagiproxy.com/img/ejnChdisxDK8vH2jJhVXt_JFNdFdALhfnEYsIX1VXDgQ7mqUsPfSWdwItORyJ_cr8Nx8cnzZCvc16GE_dB0CRxp0oewRxrwpgryAcz4AzdFuDob7A8o-jqqwKxl96GEHEAxDYidiMwx3EL3XEXA2_4dsGC4lt_qk4phV7aszczeNyD7JJDMi6A0RsKgZ_oGa4_T7ZvVMTpGFN72qScVL444qZBFTN7iUg8fIyZmTJaNWQfAhSltFVMOwYCDRjpl6fdudMg8MzPWlpnJGORaTtPU"
     },
     {
       "id": "https://www.aljazeera.com/video/newsfeed/2026/12/2/aje-onl-nf_2-12-sv-workers-students-nationwide-strike-021226?traffic_source=rss",
@@ -2091,11 +2046,11 @@
       "_quality": 40,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 77,
+      "_theme_score": 76,
       "_theme_score_raw": 10,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 56,
+      "_composite_podcast": 55,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -2122,52 +2077,17 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 57,
+      "_theme_score": 56,
       "_theme_score_raw": 6,
       "_kite_sources": 4,
       "_kite_context": "Where: Ottawa, Canada\nPerspective: Federal Finance Minister François-Philippe Champagne’s office: Spokesperson John Fragos argued that Statistics Canada data show the government is attracting foreign direct investment and sustaining annual growth despite trade and supply-chain uncertainty (CBC News)\nQuote: \"The plan is simple: low taxes. The goal: to save Canadians money on taxes, bureaucracy, accounting fees and boost take-home pay by rewarding work, investment and productivity\" (Pierre Poilievre, Conservative Party leader, CBC News)",
-      "_composite_podcast": 55,
+      "_composite_podcast": 54,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
       "_is_bonus": true,
       "_niche": false,
       "image": null,
-      "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-12T03:13:45.671774+00:00"
-      }
-    },
-    {
-      "id": "https://www.castanet.net/news/Canada/639571/Liberals-limit-debate-on-controversial-major-projects-legislation-C-39",
-      "url": "https://www.castanet.net/news/Canada/639571/Liberals-limit-debate-on-controversial-major-projects-legislation-C-39",
-      "title": "[Castanet.net - Canada] Liberals limit debate on controversial major projects legislation C-39",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🎨 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.castanet.net%2Fnews%2FCanada%2F639571%2FLiberals-limit-debate-on-controversial-major-projects-legislation-C-39\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nThe Liberals have limited debate on their controversial major projects legislation, even as opposition parties and the Assembly of First Nations call for closer study of the sweeping legislation.\n\nGovernment House leader Steven MacKinnon introduced a motion Monday to limit debate on Bill C-39 to n...",
-      "summary": "The Liberals have limited debate on their controversial major projects legislation, even as opposition parties and the Assembly of First Nations call for closer study of the sweeping legislation. Government House leader Steven MacKinnon introduced a motion Monday to limit debate on Bill C-39 to n...",
-      "_excerpt": "The Liberals have limited debate on their controversial major projects legislation, even as opposition parties and the Assembly of First Nations call for closer study of the sweeping legislation. Government House leader Steven MacKinnon introduced a motion Monday to limit debate on Bill C-39 to n...",
-      "date_published": "2026-11-30T20:33:00+00:00",
-      "authors": [
-        {
-          "name": "Castanet.net - Canada",
-          "url": "https://castanet.net"
-        }
-      ],
-      "ai_score": 50,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 57,
-      "_theme_score_raw": 6,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 55,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://www.castanet.net/content/2026/11/9743e95ed48c9ab8da5a819b2b14ed5e688c4de62095994b52a172b8315c3e80.jpg",
       "_cross_theme": {
         "day": "saturday",
         "label": "Cariboo Local Affairs",
@@ -2192,11 +2112,11 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 76,
+      "_theme_score": 75,
       "_theme_score_raw": 9,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 54,
+      "_composite_podcast": 53,
       "_keyword_matches": 1,
       "_category": "news",
       "_source_category": "news",
@@ -2223,11 +2143,11 @@
       "_quality": 60,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 57,
+      "_theme_score": 56,
       "_theme_score_raw": 6,
       "_kite_sources": 6,
       "_kite_context": "Where: Antalya, Türkiye\nPerspective: UN Climate Change: Stiell said the secretariat would focus more on implementing existing commitments and increasingly measure success by changes outside negotiating rooms (thehindu.com). (The Hindu)\nPerspective: Harjeet Singh, climate campaigner: Singh welcomed Stiell’s candid assessment but argued procedural changes would not deliver results without governments’ intent, finance and concrete action (eco-business.com). (Eco-Business)\nPerspective: Simon Pirani: He argued the summit’s collapse reflected structural limits in climate negotiations and criticized reliance on carbon capture and net-zero pathways as substitutes for emissions cuts (links.org.au). (Links International Journal of Socialist Renewal)\nQuote: \"Now is the time to build on what works, while acknowledging that the next phase of global climate cooperation demands a stronger, more strategic and more impactful multilateral process\" (Simon Stiell, executive secretary of UN Climate Change, The Hindu)\nTimeline: 2025: Countries agreed to triple adaptation finance by 2035 at COP30 (eco-business.com)\nTimeline: 20 November 2026: Activists staged a silent protest against a proposed summit text (leparisien.fr)\nTimeline: 22 November 2026: COP31 closed after a record-length summit without an overarching pact (eco-business.com)\nTimeline: 3 December 2026: Simon Stiell outlined changes to the UN climate secretariat’s work (thehindu.com, eco-business.com)",
-      "_composite_podcast": 53,
+      "_composite_podcast": 52,
       "_keyword_matches": 0,
       "_category": "climate",
       "_source_category": "climate",
@@ -2258,11 +2178,11 @@
       "_quality": 55,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 57,
+      "_theme_score": 56,
       "_theme_score_raw": 6,
       "_kite_sources": 7,
       "_kite_context": "Where: Brussels, Belgium\nPerspective: Copa and Cogeca, EU farm organizations: Their “CAP Grows Our Defence” campaign describes agriculture as a historic pillar of Europe’s common defense. Separately, SPPK chair Jozef Šumichrast argued that Europe cannot speak of security, strategic independence (SME)\nPerspective: Food Policy Coalition and environmental groups: The coalition says governments should direct some funds freed by limits on payments to large farms toward sustainable practices, and argues that requiring national co-financing for green aid could favor (SME)\nPerspective: Forum of Professional Farmers and Processors of Romania: The group wants investment in irrigation, water storage and efficient water management recognized as critical resilience infrastructure (agroinfo.ro). (Agroinfo)\nTimeline: 10 October 2026: EU Council ministers’ negotiating position omitted a fixed green-spending share (sme.sk)\nTimeline: 26 November 2026: Farmers marched in Brussels as EU budget talks ended without agreement (sme.sk)\nTimeline: 17 December 2026: EU leaders are scheduled to resume negotiations on the 2028-2034 budget (sme.sk)\nBackground: Under the current EU farm policy, each member state must allocate at least 35% of its agricultural subsidy package to green measures. The European Commission’s proposed successor policy removes that requirement, while the European Parliament’s position would",
-      "_composite_podcast": 49,
+      "_composite_podcast": 48,
       "_keyword_matches": 0,
       "_category": "homestead",
       "_source_category": "homestead",
@@ -2335,9 +2255,9 @@
       "_niche": false,
       "image": "https://kagiproxy.com/img/rtn2JLUJazGl2iy-_R-TVzmnFMKuMmCo1371IvVdMIggtiKSMhk68v03mim2rSOr8FjnG7jNrFFpQJ5qqmOazPlWtRX3k6dSw9d5-gdWtmLr5pX1QO-F0FRmfayxWmgfhVYcxWvceu_kaw",
       "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-12T03:13:45.671774+00:00"
+        "day": "sunday",
+        "label": "Science, Wonder & the Natural World",
+        "shown_at": "2026-12-13T01:54:05.905858+00:00"
       }
     },
     {
@@ -2358,7 +2278,7 @@
       "_quality": 55,
       "_relevance": 0,
       "_local": 70,
-      "_theme_score": 46,
+      "_theme_score": 45,
       "_theme_score_raw": 5,
       "_kite_sources": 0,
       "_kite_context": "",
