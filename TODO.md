@@ -8,6 +8,10 @@ Add your own notes in the **Notes & Review** section — it is never overwritten
 
 | Date | Slot | Issue | Detail |
 |------|------|-------|--------|
+| 2026-12-12 | 🌙 8:30 PM Pacific | ⚠️ **Civil Eats** failed | `520 Server Error: <none> for url: https://civileats.com/feed/` |
+| 2026-12-12 | 🌙 8:30 PM Pacific | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
+| 2026-12-12 | 🌙 8:30 PM Pacific | ⚠️ **Logging and Sawmilling Journal** failed | `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))` |
+| 2026-12-12 | 🌙 8:30 PM Pacific | ⚠️ **EEVblog** failed | `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/` |
 | 2026-12-11 | 🌙 8:30 PM Pacific | ⚠️ **Civil Eats** failed | `520 Server Error: <none> for url: https://civileats.com/feed/` |
 | 2026-12-11 | 🌙 8:30 PM Pacific | ⚠️ **GN Parents** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.com&hl=en-CA&gl=CA&ceid=C` |
 | 2026-12-11 | 🌙 8:30 PM Pacific | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
@@ -52,11 +56,6 @@ Add your own notes in the **Notes & Review** section — it is never overwritten
 | 2026-12-06 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy. If you think you were in` |
 | 2026-12-06 | 🔧 Manual Run | ⚠️ **Neuroscience News** failed | `520 Server Error: <none> for url: https://neurosciencenews.com/feed/` |
 | 2026-12-06 | 🔧 Manual Run | ⚠️ **Logging and Sawmilling Journal** failed | `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))` |
-| 2026-12-05 | 🔧 Manual Run | ⚠️ **Civil Eats** failed | `520 Server Error: <none> for url: https://civileats.com/feed/` |
-| 2026-12-05 | 🔧 Manual Run | ⚠️ **Canadian Architect** failed | `520 Server Error: <none> for url: https://canadianarchitect.com/feed/` |
-| 2026-12-05 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy. If you think you were in` |
-| 2026-12-05 | 🔧 Manual Run | ⚠️ **Neuroscience News** failed | `520 Server Error: <none> for url: https://neurosciencenews.com/feed/` |
-| 2026-12-05 | 🔧 Manual Run | ⚠️ **Logging and Sawmilling Journal** failed | `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))` |
 
 _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 
@@ -64,6 +63,7 @@ _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 
 | Date | Slot | Quality | Mix (top 3) |
 |------|------|---------|-------------|
+| 2026-12-12 | 🌙 evening | 84 | ai-tech:18(22%), news:15(19%), climate:12(15%) |
 | 2026-12-11 | 🌙 evening | 88 | ai-tech:18(21%), news:14(16%), climate:12(14%) |
 | 2026-12-11 | 🔧 manual | 65 | ai-tech:18(29%), news:14(23%), wellness:10(16%) |
 | 2026-12-10 | 🌙 evening | 91 | ai-tech:18(20%), news:14(16%), climate:12(14%) |
@@ -73,11 +73,11 @@ _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 | 2026-12-08 | 🔧 manual | 92 | ai-tech:19(21%), news:14(16%), climate:12(13%) |
 | 2026-12-07 | 🔧 manual | 96 | ai-tech:18(19%), news:14(15%), climate:13(14%) |
 | 2026-12-06 | 🔧 manual | 81 | ai-tech:18(23%), news:15(19%), climate:12(15%) |
-| 2026-12-05 | 🔧 manual | 78 | ai-tech:18(24%), news:14(19%), climate:13(17%) |
 
-_Last updated by log\_feed\_results.py · 2026-12-12 06:07 UTC_
+_Last updated by log\_feed\_results.py · 2026-12-13 01:54 UTC_
 
 <!-- AUTO:END -->
+
 
 
 
