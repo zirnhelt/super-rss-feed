@@ -23,12 +23,102 @@
     ],
     "theme_scoring_prompt": "Rate how well this article fits the theme 'Repair Culture & Practical Tech': fixing, maintaining and making things last, told so a handy rural household could follow it or use it. The right to repair, gear that outlasts its manufacturer, DIY fixes, and tools built for longevity.\n\nOUT OF SCOPE — score 0-9: geopolitical conflict; natural disasters without an engineering or preparedness angle; wildlife and conservation; working-lands policy; Indigenous governance; science discoveries with no DIY or hardware relevance; financial market news.\n\nCALIBRATION — ask whether a capable DIYer without an electronics lab could follow it, use it, or decide something from it. Apply this ladder to everything else.\n- 80-100: Repair a household meets — right-to-repair legislation wins and losses, teardowns scoring repairability, gear designed for user serviceability, products outliving manufacturer support and how owners keep them running, replacement parts (3D-printed included), battery and screen replacement guides, appliance, tool, vehicle and small-engine repair, rural and off-grid repair self-sufficiency.\n- 55-79: Hands-on projects and how-tos a capable DIYer can follow — workshop and woodworking techniques, home and building maintenance, practical electronics with a clear everyday use (home automation, mesh radio, solar and backup power), 3D printing, off-grid gear, tool and equipment reviews with real technical substance.\n- 30-54: Enthusiast hardware for specialists — chip and CPU internals, retro computing and emulators, firmware rooting and reverse engineering, component-level electronics; gadget and device reviews with some technical substance; consumer electronics touching software longevity or ecosystem lock-in.\n- 10-29: Surface-level product announcements, gadget speculation, leaked specs, trade and import rules on gadgets with no repair angle, general tech news with no hardware or repair angle.\n\nANCHORS: 'Framework Laptop 16 teardown: a 9/10 repairability score' → 98. 'Oregon's right-to-repair law takes effect' → 92. 'How to replace the recoil starter on a chainsaw' → 85. 'Building a solar-powered Raspberry Pi weather station' → 68. 'Inside the Intel 8087 chip: floating-point addition' → 35. 'Samsung teases thinner bezels on next Galaxy' → 15.\n\nScore 0-100 where 100 is a perfect thematic match and 0 is completely unrelated.",
     "day": "wednesday",
-    "generated_at": "2026-12-13T06:07:55.559458+00:00",
-    "article_count": 101,
-    "bonus_count": 79,
+    "generated_at": "2026-12-14T01:40:24.432197+00:00",
+    "article_count": 100,
+    "bonus_count": 77,
     "scoring_method": "claude_theme_evaluation_weekly_cache"
   },
   "items": [
+    {
+      "id": "https://hackaday.com/2026/12/13/restoring-a-philips-pm-4422-microcomputer-development-system/",
+      "url": "https://hackaday.com/2026/12/13/restoring-a-philips-pm-4422-microcomputer-development-system/",
+      "title": "[Hackaday] Restoring a Philips PM 4422 Microcomputer Development System",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F13%2Frestoring-a-philips-pm-4422-microcomputer-development-system%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<div><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"492\" src=\"https://hackaday.com/wp-content/uploads/2026/12/philips_pm_4422_microcomputer_development_system_rik.jpg?w=800\" style=\"margin:0 auto;margin-bottom:15px;\" width=\"800\"/></div>Recently [Rik] got another offer he could not refuse. Fortunately the only violence that was involved in this transaction entailed lugging a very bulky 68000-based Philips computer with built-in CRT monitor <a class=\"read-more\" href=\"https://hackaday.com/2026/12/13/restoring-a-philips-pm-4422-microcomputer-development-system/\">…read more</a>",
+      "summary": "Recently [Rik] got another offer he could not refuse. Fortunately the only violence that was involved in this transaction entailed lugging a very bulky 68000-based Philips computer with built-in CRT monitor …read more",
+      "_excerpt": "Recently [Rik] got another offer he could not refuse. Fortunately the only violence that was involved in this transaction entailed lugging a very bulky 68000-based Philips computer with built-in CRT monitor …read more",
+      "date_published": "2026-12-13T21:00:00+00:00",
+      "authors": [
+        {
+          "name": "Hackaday",
+          "url": "https://hackaday.com"
+        }
+      ],
+      "ai_score": 44,
+      "_quality": 70,
+      "_relevance": 50,
+      "_local": 0,
+      "_theme_score": 96,
+      "_theme_score_raw": 48,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 87,
+      "_keyword_matches": 0,
+      "_category": "homelab",
+      "_source_category": "homelab",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://hackaday.com/wp-content/uploads/2026/12/philips_pm_4422_microcomputer_development_system_rik.jpg"
+    },
+    {
+      "id": "https://hackaday.com/2026/12/13/openscad-generates-a-printable-pet-palace/",
+      "url": "https://hackaday.com/2026/12/13/openscad-generates-a-printable-pet-palace/",
+      "title": "[Hackaday] OpenSCAD Generates a Printable Pet Palace",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F13%2Fopenscad-generates-a-printable-pet-palace%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<div><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"450\" src=\"https://hackaday.com/wp-content/uploads/2026/12/scadcat_feat.jpg?w=800\" style=\"margin:0 auto;margin-bottom:15px;\" width=\"800\"/></div>We know OpenSCAD isn’t for everyone. Expressing complex 3D designs with code is an acquired taste, to say the least. But if it clicks for you, OpenSCAD is an incredibly <a class=\"read-more\" href=\"https://hackaday.com/2026/12/13/openscad-generates-a-printable-pet-palace/\">…read more</a>",
+      "summary": "We know OpenSCAD isn’t for everyone. Expressing complex 3D designs with code is an acquired taste, to say the least. But if it clicks for you, OpenSCAD is an incredibly …read more",
+      "_excerpt": "We know OpenSCAD isn’t for everyone. Expressing complex 3D designs with code is an acquired taste, to say the least. But if it clicks for you, OpenSCAD is an incredibly …read more",
+      "date_published": "2026-12-13T18:00:37+00:00",
+      "authors": [
+        {
+          "name": "Hackaday",
+          "url": "https://hackaday.com"
+        }
+      ],
+      "ai_score": 48,
+      "_quality": 60,
+      "_relevance": 60,
+      "_local": 0,
+      "_theme_score": 98,
+      "_theme_score_raw": 62,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 84,
+      "_keyword_matches": 0,
+      "_category": "homelab",
+      "_source_category": "homelab",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://hackaday.com/wp-content/uploads/2026/12/scadcat_feat.jpg"
+    },
+    {
+      "id": "https://hackaday.com/2026/12/13/reviving-a-mini-laptop-with-a-custom-ssd/",
+      "url": "https://hackaday.com/2026/12/13/reviving-a-mini-laptop-with-a-custom-ssd/",
+      "title": "[Hackaday] Reviving a Mini Laptop with a Custom SSD",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F13%2Freviving-a-mini-laptop-with-a-custom-ssd%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<div><img alt=\"A small blue circuit board with two prominent black BGA integrated circuits is being held by alligator clips above a metal work surface.\" class=\"attachment-large size-large wp-post-image\" height=\"450\" src=\"https://hackaday.com/wp-content/uploads/2026/12/custom_SSD.png?w=800\" style=\"margin:0 auto;margin-bottom:15px;\" width=\"800\"/></div>The Sony Vaio P-series mini laptops were impressive computers for their time: lightweight, small enough to fit in a pocket, with a high-resolution display and a sturdier build than most <a class=\"read-more\" href=\"https://hackaday.com/2026/12/13/reviving-a-mini-laptop-with-a-custom-ssd/\">…read more</a>",
+      "summary": "The Sony Vaio P-series mini laptops were impressive computers for their time: lightweight, small enough to fit in a pocket, with a high-resolution display and a sturdier build than most …read more",
+      "_excerpt": "The Sony Vaio P-series mini laptops were impressive computers for their time: lightweight, small enough to fit in a pocket, with a high-resolution display and a sturdier build than most …read more",
+      "date_published": "2026-12-13T09:00:18+00:00",
+      "authors": [
+        {
+          "name": "Hackaday",
+          "url": "https://hackaday.com"
+        }
+      ],
+      "ai_score": 47,
+      "_quality": 70,
+      "_relevance": 55,
+      "_local": 0,
+      "_theme_score": 97,
+      "_theme_score_raw": 58,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 83,
+      "_keyword_matches": 1,
+      "_category": "homelab",
+      "_source_category": "homelab",
+      "_is_bonus": false,
+      "_niche": false,
+      "image": "https://hackaday.com/wp-content/uploads/2026/12/custom_SSD.png"
+    },
     {
       "id": "https://blog.adafruit.com/2026/12/09/i-made-my-own-perfect-alarm-clock-by-hacking-an-echo-show-5/",
       "url": "https://blog.adafruit.com/2026/12/09/i-made-my-own-perfect-alarm-clock-by-hacking-an-echo-show-5/",
@@ -47,7 +137,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 98,
+      "_theme_score": 97,
       "_theme_score_raw": 58,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -89,40 +179,10 @@
       "_niche": false,
       "image": null,
       "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-12T03:13:45.671774+00:00"
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-14T01:40:08.321032+00:00"
       }
-    },
-    {
-      "id": "https://hackaday.com/2026/12/09/cheap-led-clock-fixed-by-new-esp32-brain/",
-      "url": "https://hackaday.com/2026/12/09/cheap-led-clock-fixed-by-new-esp32-brain/",
-      "title": "[Hackaday] Cheap LED Clock Fixed by New ESP32 Brain",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F09%2Fcheap-led-clock-fixed-by-new-esp32-brain%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<div><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"450\" src=\"https://hackaday.com/wp-content/uploads/2026/12/Lets-make-this-cheap-Wi-Fi-clock-awesome-11-59-screenshot-banner.png?w=800\" style=\"margin:0 auto;margin-bottom:15px;\" width=\"800\"/></div>[Adrian] got his hands on a multi-color LED clock that not only looked good but was cheap. Unfortunately, looks and low cost is about all it had going for it. <a class=\"read-more\" href=\"https://hackaday.com/2026/12/09/cheap-led-clock-fixed-by-new-esp32-brain/\">…read more</a>",
-      "summary": "[Adrian] got his hands on a multi-color LED clock that not only looked good but was cheap. Unfortunately, looks and low cost is about all it had going for it. …read more",
-      "_excerpt": "[Adrian] got his hands on a multi-color LED clock that not only looked good but was cheap. Unfortunately, looks and low cost is about all it had going for it. …read more",
-      "date_published": "2026-12-10T06:00:48+00:00",
-      "authors": [
-        {
-          "name": "Hackaday",
-          "url": "https://hackaday.com"
-        }
-      ],
-      "ai_score": 57,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 99,
-      "_theme_score_raw": 60,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 82,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://hackaday.com/wp-content/uploads/2026/12/Lets-make-this-cheap-Wi-Fi-clock-awesome-11-59-screenshot-banner.png"
     },
     {
       "id": "https://blog.adafruit.com/2026/12/09/ms-dos-without-the-bloat-on-raspberry-pi/",
@@ -142,11 +202,11 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 97,
+      "_theme_score": 95,
       "_theme_score_raw": 45,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 82,
+      "_composite_podcast": 81,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -155,73 +215,13 @@
       "image": null
     },
     {
-      "id": "https://hackaday.com/2026/12/09/taming-an-aircon-without-touching-it/",
-      "url": "https://hackaday.com/2026/12/09/taming-an-aircon-without-touching-it/",
-      "title": "[Hackaday] Taming An Aircon, Without Touching It",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F09%2Ftaming-an-aircon-without-touching-it%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<div><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"450\" src=\"https://hackaday.com/wp-content/uploads/2026/12/airco-controller-featured.jpg?w=800\" style=\"margin:0 auto;margin-bottom:15px;\" width=\"800\"/></div>Air conditioners are one of the miracles of modern technology, but for all their convenience they can still harbour annoyances. [Setownley] has a Midea portable air conditioner that does the <a class=\"read-more\" href=\"https://hackaday.com/2026/12/09/taming-an-aircon-without-touching-it/\">…read more</a>",
-      "summary": "Air conditioners are one of the miracles of modern technology, but for all their convenience they can still harbour annoyances. [Setownley] has a Midea portable air conditioner that does the …read more",
-      "_excerpt": "Air conditioners are one of the miracles of modern technology, but for all their convenience they can still harbour annoyances. [Setownley] has a Midea portable air conditioner that does the …read more",
-      "date_published": "2026-12-09T21:00:20+00:00",
-      "authors": [
-        {
-          "name": "Hackaday",
-          "url": "https://hackaday.com"
-        }
-      ],
-      "ai_score": 53,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 99,
-      "_theme_score_raw": 62,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 81,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://hackaday.com/wp-content/uploads/2026/12/airco-controller-featured.jpg"
-    },
-    {
-      "id": "https://hackaday.com/2026/12/10/drink-carton-clock-shows-everyone-a-trashy-time/",
-      "url": "https://hackaday.com/2026/12/10/drink-carton-clock-shows-everyone-a-trashy-time/",
-      "title": "[Hackaday] Drink Carton Clock Shows Everyone a Trashy Time",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F10%2Fdrink-carton-clock-shows-everyone-a-trashy-time%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<div><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"450\" src=\"https://hackaday.com/wp-content/uploads/2026/12/Niklas_Roy_Diary_12850-banner-1.png?w=800\" style=\"margin:0 auto;margin-bottom:15px;\" width=\"800\"/></div>[Niklas Roy] pulled off something pretty wild with his Carton Clock. Despite being made primarily from empty drink cartons, it’s a fully-functioning pendulum clock with working hour, minute, and second <a class=\"read-more\" href=\"https://hackaday.com/2026/12/10/drink-carton-clock-shows-everyone-a-trashy-time/\">…read more</a>",
-      "summary": "[Niklas Roy] pulled off something pretty wild with his Carton Clock. Despite being made primarily from empty drink cartons, it’s a fully-functioning pendulum clock with working hour, minute, and second …read more",
-      "_excerpt": "[Niklas Roy] pulled off something pretty wild with his Carton Clock. Despite being made primarily from empty drink cartons, it’s a fully-functioning pendulum clock with working hour, minute, and second …read more",
-      "date_published": "2026-12-11T06:00:33+00:00",
-      "authors": [
-        {
-          "name": "Hackaday",
-          "url": "https://hackaday.com"
-        }
-      ],
-      "ai_score": 60,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 96,
-      "_theme_score_raw": 42,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 81,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://hackaday.com/wp-content/uploads/2026/12/Niklas_Roy_Diary_12850-banner-1.png"
-    },
-    {
-      "id": "https://blog.adafruit.com/2026/12/09/an-pen-source-gpu-first-em-simulation-for-kicad/",
-      "url": "https://blog.adafruit.com/2026/12/09/an-pen-source-gpu-first-em-simulation-for-kicad/",
-      "title": "[Adafruit Blog] An open-source, GPU-first EM simulation for KiCad",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fblog.adafruit.com%2F2026%2F12%2F09%2Fan-pen-source-gpu-first-em-simulation-for-kicad%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n0xSufi has released FieldForge on GitHub, an open-source electromagnetic simulation tool for KiCad. It’s built for PCB signal integrity work up to 50 GHz, where trace and via details shape how a radio frequency signal arrives. Selecting a net or a differential pair in KiCad pulls the geometry and stackup over the IPC API. The […]",
-      "summary": "0xSufi has released FieldForge on GitHub, an open-source electromagnetic simulation tool for KiCad. It’s built for PCB signal integrity work up to 50 GHz, where trace and via details shape how a radio frequency signal arrives. Selecting a net or a differential pair in KiCad pulls the geometry and",
-      "_excerpt": "0xSufi has released FieldForge on GitHub, an open-source electromagnetic simulation tool for KiCad. It’s built for PCB signal integrity work up to 50 GHz, where trace and via details shape how a radio frequency signal arrives. Selecting a net or a differential pair in KiCad pulls the geometry and stackup over the IPC API. The […]",
-      "date_published": "2026-12-09T23:00:54+00:00",
+      "id": "https://blog.adafruit.com/2026/12/09/st-said-no-so-a-team-wrote-open-source-st-link-compatible-firmware/",
+      "url": "https://blog.adafruit.com/2026/12/09/st-said-no-so-a-team-wrote-open-source-st-link-compatible-firmware/",
+      "title": "[Adafruit Blog] ST said no – so a team wrote open source ST-Link compatible firmware",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fblog.adafruit.com%2F2026%2F12%2F09%2Fst-said-no-so-a-team-wrote-open-source-st-link-compatible-firmware%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nSTM32World has released Hybridlink, open source debug probe firmware. It works as an ST-Link/V2-1 or as a CMSIS-DAP probe, switchable over USB. In ST-Link mode it works with STM32CubeIDE and OpenOCD. In DAPLink compatible mode, it programs and debugs non-ST targets such as the RP2350. ST declined to open source the ST-Link firmware when asked […]",
+      "summary": "STM32World has released Hybridlink, open source debug probe firmware. It works as an ST-Link/V2-1 or as a CMSIS-DAP probe, switchable over USB. In ST-Link mode it works with STM32CubeIDE and OpenOCD. In DAPLink compatible mode, it programs and debugs non-ST targets such as the RP2350. ST declined",
+      "_excerpt": "STM32World has released Hybridlink, open source debug probe firmware. It works as an ST-Link/V2-1 or as a CMSIS-DAP probe, switchable over USB. In ST-Link mode it works with STM32CubeIDE and OpenOCD. In DAPLink compatible mode, it programs and debugs non-ST targets such as the RP2350. ST declined to open source the ST-Link firmware when asked […]",
+      "date_published": "2026-12-09T19:04:07+00:00",
       "authors": [
         {
           "name": "Adafruit Blog",
@@ -232,8 +232,8 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 91,
-      "_theme_score_raw": 35,
+      "_theme_score": 92,
+      "_theme_score_raw": 40,
       "_kite_sources": 0,
       "_kite_context": "",
       "_composite_podcast": 79,
@@ -262,7 +262,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 96,
+      "_theme_score": 94,
       "_theme_score_raw": 42,
       "_kite_sources": 47,
       "_kite_context": "Where: Damascus, Syria\nPerspective: President Ahmad al-Sharaa: He said the new state should be built around justice and equal citizenship, with wrongdoers held accountable under the law rather than through vengeance (alquds.com). (Al-Quds)\nPerspective: Mazloum Abdi, Kurdish leader and presidential adviser: Abdi said Kurdish participation in shaping Syria’s future was unprecedented and called for a state based on partnership, justice and equal rights (newarab.com, naharnet.com). (The New Arab)\nQuote: \"The state we all aspire to calls on us to transform the euphoria of victory into a robust institutional system, make our unity a bulwark that protects the country from every setback, and make knowledge, work and production the weapon for building what the\" (President Ahmad al-Sharaa, The Times of Israel)\nDid you know: A national flag sewn by Syrian women in northern displacement camps was carried by cyclists across several provinces to Damascus for the anniversary (al-monitor.com).",
@@ -273,6 +273,41 @@
       "_is_bonus": false,
       "_niche": false,
       "image": "https://kagiproxy.com/img/KtIf7nhIUiDnRqxJPSyidTlCIcqIbCt-CU6IZtceWEEJYyC_1d7KPxWvO0aAs6YwoPq7CAr_bUnLaT7vW9opWM8gLXNbrL3lYgnxEk1o39CC0u9X8Mg1LH_iHSlOpzY4KvBWCiSLv-oiydzNTs9LZ5QE78KwnfpTMSGDw_bpyr-EzHQ51imTQvKBW_--NISsxJXaeyT2wPpaji6mBDpgUy_DwKJxqLyiOYNunj0"
+    },
+    {
+      "id": "https://nautil.us/why-robots-can-do-a-backflip-but-cant-change-a-diaper-1287499/",
+      "url": "https://nautil.us/why-robots-can-do-a-backflip-but-cant-change-a-diaper-1287499/",
+      "title": "[Nautilus] Why Robots Can Do a Backflip but Can’t Change a Diaper",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fnautil.us%2Fwhy-robots-can-do-a-backflip-but-cant-change-a-diaper-1287499%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>A conversation with a roboticist working to give machines a sense of touch</p>",
+      "summary": "A conversation with a roboticist working to give machines a sense of touch",
+      "_excerpt": "A conversation with a roboticist working to give machines a sense of touch The post Why Robots Can Do a Backflip but Can’t Change a Diaper appeared first on Nautilus .",
+      "date_published": "2026-12-09T21:00:00+00:00",
+      "authors": [
+        {
+          "name": "Nautilus",
+          "url": "https://nautil.us/"
+        }
+      ],
+      "ai_score": 62,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 85,
+      "_theme_score_raw": 22,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 76,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://lede-admin.nautil.us/wp-content/uploads/sites/70/2026/12/shutterstock_1614869377.jpg?w=564",
+      "_cross_theme": {
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-14T01:40:08.321032+00:00"
+      }
     },
     {
       "id": "https://www.sciencedaily.com/releases/2026/12/261209060230.htm",
@@ -292,47 +327,17 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 91,
+      "_theme_score": 89,
       "_theme_score_raw": 34,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 76,
+      "_composite_podcast": 75,
       "_keyword_matches": 1,
       "_category": "news",
       "_source_category": "news",
       "_is_bonus": false,
       "_niche": false,
       "image": null
-    },
-    {
-      "id": "https://3dprintingindustry.com/news/interview-carbons-consumer-growth-strategy-build-demand-then-scale-production-257772/?utm_source=rss&utm_medium=rss&utm_campaign=interview-carbons-consumer-growth-strategy-build-demand-then-scale-production",
-      "url": "https://3dprintingindustry.com/news/interview-carbons-consumer-growth-strategy-build-demand-then-scale-production-257772/?utm_source=rss&utm_medium=rss&utm_campaign=interview-carbons-consumer-growth-strategy-build-demand-then-scale-production",
-      "title": "[3D Printing Industry] INTERVIEW: Carbon’s consumer growth strategy: build demand, then scale production",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2F3dprintingindustry.com%2Fnews%2Finterview-carbons-consumer-growth-strategy-build-demand-then-scale-production-257772%2F%3Futm_source%3Drss%26utm_medium%3Drss%26utm_campaign%3Dinterview-carbons-consumer-growth-strategy-build-demand-then-scale-production\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nAt Formnext 2026, Carbon’s CTO Jason Rolland discussed tenfold growth in helmet volumes, a million-saddle milestone and the shift towards developing products with brands. Carbon’s consumer products strategy increasingly starts with designing something a brand can sell. The company works with partners to develop products, establish demand and direct production to contract manufacturers using its…",
-      "summary": "At Formnext 2026, Carbon’s CTO Jason Rolland discussed tenfold growth in helmet volumes, a million-saddle milestone and the shift towards developing products with brands. Carbon’s consumer products strategy increasingly starts with designing something a brand can sell. The company works with",
-      "_excerpt": "At Formnext 2026, Carbon’s CTO Jason Rolland discussed tenfold growth in helmet volumes, a million-saddle milestone and the shift towards developing products with brands. Carbon’s consumer products strategy increasingly starts with designing something a brand can sell. The company works with partners to develop products, establish demand and direct production to contract manufacturers using its…",
-      "date_published": "2026-12-07T16:48:45+00:00",
-      "authors": [
-        {
-          "name": "3D Printing Industry",
-          "url": "https://3dprintingindustry.com"
-        }
-      ],
-      "ai_score": 60,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 84,
-      "_theme_score_raw": 22,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 76,
-      "_keyword_matches": 1,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": false,
-      "_niche": false,
-      "image": "https://3dprintingindustry.com/wp-content/uploads/2026/02/Jason-Rolland-has-been-promoted-to-the-position-of-Chief-Technology-Officer-at-Carbon-760x570-1-150x100.jpg"
     },
     {
       "id": "https://wltribune.com/2026/12/10/cataline-elementary-christmas-fair-an-annual-favourite-for-williams-lake-couple/",
@@ -368,9 +373,9 @@
       ],
       "_subscriber_access": "Williams Lake Tribune",
       "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-12T03:13:45.671774+00:00"
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-14T01:40:08.321032+00:00"
       }
     },
     {
@@ -407,31 +412,31 @@
       ],
       "_subscriber_access": "Williams Lake Tribune",
       "_cross_theme": {
-        "day": "sunday",
-        "label": "Science, Wonder & the Natural World",
-        "shown_at": "2026-12-13T01:54:05.905858+00:00"
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-14T01:40:08.321032+00:00"
       }
     },
     {
-      "id": "https://nautil.us/why-robots-can-do-a-backflip-but-cant-change-a-diaper-1287499/",
-      "url": "https://nautil.us/why-robots-can-do-a-backflip-but-cant-change-a-diaper-1287499/",
-      "title": "[Nautilus] Why Robots Can Do a Backflip but Can’t Change a Diaper",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fnautil.us%2Fwhy-robots-can-do-a-backflip-but-cant-change-a-diaper-1287499%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>A conversation with a roboticist working to give machines a sense of touch</p>",
-      "summary": "A conversation with a roboticist working to give machines a sense of touch",
-      "_excerpt": "A conversation with a roboticist working to give machines a sense of touch The post Why Robots Can Do a Backflip but Can’t Change a Diaper appeared first on Nautilus .",
-      "date_published": "2026-12-09T21:00:00+00:00",
+      "id": "https://newatlas.com/engineering/inventor-marvel-hoverboard-china-song-xingyu/",
+      "url": "https://newatlas.com/engineering/inventor-marvel-hoverboard-china-song-xingyu/",
+      "title": "[New Atlas] Inventor rides DIY electric hoverboard over city and through river canyons",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fnewatlas.com%2Fengineering%2Finventor-marvel-hoverboard-china-song-xingyu%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"Song soars over Badong County, China\" src=\"https://assets.newatlas.com/dims4/default/079cd23/2147483647/strip/true/crop/1842x1196+0+0/resize/1440x935!/format/webp/quality/85/?url=https%3A%2F%2Fnewatlas-brightspot.s3.ap-southeast-2.amazonaws.com%2F2a%2Fcb%2Feb5aea6e4de6b012bb85b91222ca%2Fscreenshot-2026-12-10-at-11-58-22-pm.png\"/><p>A 26-year-old self-taught inventor has built a Marvel-inspired electric hoverboard and successfully \"surfed\" it over his home town of Badong County and the famous Yangtze River in western Hubei Province, China.</p><p><a href=\"https://newatlas.com/engineering/inventor-marvel-hoverboard-china-song-xingyu/\">Continue Reading</a></p><p><b>Category:</b> <a href=\"https://newatlas.com/engineering/\">Engineering</a></p><p><b>Tags:</b> <a href=\"https://newatlas.com/tag/china/\" rel=\"tag\">China</a>, <a href=\"https://newatlas.com/tag/flight/\" rel=\"tag\">Flight</a>, <a href=\"https://newatlas.com/tag/ai-agent/\" rel=\"tag\">AI agent</a>, <a href=\"https://newatlas.com/tag/young-inventors/\" rel=\"tag\">Young Inventors</a>, <a href=\"https://newatlas.com/tag/hoverboard/\" rel=\"tag\">Hoverboard</a></p></p>",
+      "summary": "A 26-year-old self-taught inventor has built a Marvel-inspired electric hoverboard and successfully \"surfed\" it over his home town of Badong County and the famous Yangtze River in western Hubei Province, China. Continue Reading Category: Engineering Tags: China , Flight , AI agent , Young Inventors",
+      "_excerpt": "A 26-year-old self-taught inventor has built a Marvel-inspired electric hoverboard and successfully \"surfed\" it over his home town of Badong County and the famous Yangtze River in western Hubei Province, China. Continue Reading Category: Engineering Tags: China , Flight , AI agent , Young Inventors , Hoverboard",
+      "date_published": "2026-12-13T22:03:00+00:00",
       "authors": [
         {
-          "name": "Nautilus",
-          "url": "https://nautil.us/"
+          "name": "New Atlas",
+          "url": "https://newatlas.com"
         }
       ],
-      "ai_score": 62,
-      "_quality": 0,
-      "_relevance": 0,
+      "ai_score": 38,
+      "_quality": 55,
+      "_relevance": 45,
       "_local": 0,
-      "_theme_score": 84,
-      "_theme_score_raw": 22,
+      "_theme_score": 92,
+      "_theme_score_raw": 40,
       "_kite_sources": 0,
       "_kite_context": "",
       "_composite_podcast": 75,
@@ -440,12 +445,7 @@
       "_source_category": "news",
       "_is_bonus": true,
       "_niche": false,
-      "image": "https://lede-admin.nautil.us/wp-content/uploads/sites/70/2026/12/shutterstock_1614869377.jpg?w=564",
-      "_cross_theme": {
-        "day": "friday",
-        "label": "Wild Spaces & Outdoor Life",
-        "shown_at": "2026-12-11T03:14:41.389258+00:00"
-      }
+      "image": null
     },
     {
       "id": "https://aphyr.com/posts/432-rip-kovacs",
@@ -465,7 +465,7 @@
       "_quality": 72,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 92,
+      "_theme_score": 90,
       "_theme_score_raw": 38,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -518,6 +518,36 @@
       }
     },
     {
+      "id": "https://solar.lowtechmagazine.com/",
+      "url": "https://solar.lowtechmagazine.com/",
+      "title": "[Low-tech Magazine] LOW←TECH MAGAZINE",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fsolar.lowtechmagazine.com%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nLow-tech Magazine: The Uncompressed Book Series Low-tech Magazine’s original book series is available again, redesigned and based on the edits made for the compressed edition. March 30, 2026 ... <strong>This is a solar-powered website</strong>, which means it sometimes goes offline · Low-tech Magazine now offers its complete book collection in epub format. ... <strong>This is a solar-powered website</strong>, which means it sometimes goes offline · Can we make modern health care carbon-neutral a",
+      "summary": "Low-tech Magazine: The Uncompressed Book Series Low-tech Magazine’s original book series is available again, redesigned and based on the edits made for the compressed edition. March 30, 2026 ... This is a solar-powered website , which means it sometimes goes offline · Low-tech Magazine now offers",
+      "_excerpt": "Low-tech Magazine: The Uncompressed Book Series Low-tech Magazine’s original book series is available again, redesigned and based on the edits made for the compressed edition. March 30, 2026 ... This is a solar-powered website , which means it sometimes goes offline · Low-tech Magazine now offers its complete book collection in epub format. ... This is a solar-powered website , which means it sometimes goes offline · Can we make modern health care carbon-neutral a",
+      "date_published": "2026-12-14T01:35:36.613514+00:00",
+      "authors": [
+        {
+          "name": "Low-tech Magazine",
+          "url": "https://solar.lowtechmagazine.com"
+        }
+      ],
+      "ai_score": 29,
+      "_quality": 40,
+      "_relevance": 35,
+      "_local": 0,
+      "_theme_score": 96,
+      "_theme_score_raw": 55,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 72,
+      "_keyword_matches": 0,
+      "_category": "homestead",
+      "_source_category": "homestead",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null
+    },
+    {
       "id": "https://wltribune.com/2026/12/11/drones-could-help-b-c-s-avalanche-control-but-face-key-limits-against-howitzers/",
       "url": "https://wltribune.com/2026/12/11/drones-could-help-b-c-s-avalanche-control-but-face-key-limits-against-howitzers/",
       "title": "[Williams Lake Tribune] Drones could help B.C.’s avalanche control, but face key limits against howitzers",
@@ -551,9 +581,9 @@
       ],
       "_subscriber_access": "Williams Lake Tribune",
       "_cross_theme": {
-        "day": "sunday",
-        "label": "Science, Wonder & the Natural World",
-        "shown_at": "2026-12-13T01:54:05.905858+00:00"
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-14T01:40:08.321032+00:00"
       }
     },
     {
@@ -586,10 +616,40 @@
       "_niche": false,
       "image": null,
       "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-12T06:07:08.163311+00:00"
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-14T01:40:08.321032+00:00"
       }
+    },
+    {
+      "id": "https://newatlas.com/military/lockheed-martin-drone-swarm-control-voice/",
+      "url": "https://newatlas.com/military/lockheed-martin-drone-swarm-control-voice/",
+      "title": "[New Atlas] Single operator controls a 30+ drone swarm via voice command",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fnewatlas.com%2Fmilitary%2Flockheed-martin-drone-swarm-control-voice%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"The swarm was made up of more than 30 winged aircraft and quadcopters\" src=\"https://assets.newatlas.com/dims4/default/a51f157/2147483647/strip/true/crop/1920x1125+0+0/resize/1440x844!/format/webp/quality/85/?url=https%3A%2F%2Fnewatlas-brightspot.s3.ap-southeast-2.amazonaws.com%2Fa1%2F8b%2Fb66382fa450ba91f4f5012b400e5%2Flion-autonomy-rsds-1920.jpg\"/><p>Lockheed Martin seems to have stepped over the line into science fiction as it demonstrates its Lion Swarm Autonomy system that allows a single operator to direct an entire swarm of autonomous drones by speaking in natural language.</p><p><a href=\"https://newatlas.com/military/lockheed-martin-drone-swarm-control-voice/\">Continue Reading</a></p><p><b>Category:</b> <a href=\"https://newatlas.com/military/\">Military</a>, <a href=\"https://newatlas.com/engineering/\">Engineering</a></p><p><b>Tags:</b> <a href=\"https://newatlas.com/tag/lockheed+martin/\" rel=\"tag\">Lockheed Martin</a>, <a href=\"https://newatlas.com/tag/drones/\" rel=\"tag\">drones</a>, <a href=\"https://newatlas.com/tag/flight/\" rel=\"tag\">Flight</a></p></p>",
+      "summary": "Lockheed Martin seems to have stepped over the line into science fiction as it demonstrates its Lion Swarm Autonomy system that allows a single operator to direct an entire swarm of autonomous drones by speaking in natural language. Continue Reading Category: Military , Engineering Tags: Lockheed",
+      "_excerpt": "Lockheed Martin seems to have stepped over the line into science fiction as it demonstrates its Lion Swarm Autonomy system that allows a single operator to direct an entire swarm of autonomous drones by speaking in natural language. Continue Reading Category: Military , Engineering Tags: Lockheed Martin , drones , Flight",
+      "date_published": "2026-12-13T12:03:00+00:00",
+      "authors": [
+        {
+          "name": "New Atlas",
+          "url": "https://newatlas.com"
+        }
+      ],
+      "ai_score": 42,
+      "_quality": 60,
+      "_relevance": 50,
+      "_local": 0,
+      "_theme_score": 81,
+      "_theme_score_raw": 14,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 70,
+      "_keyword_matches": 0,
+      "_category": "ai-tech",
+      "_source_category": "ai-tech",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null
     },
     {
       "id": "https://www.hackster.io/news/building-an-ssd-from-scratch-ed33d93e7be1",
@@ -609,11 +669,11 @@
       "_quality": 65,
       "_relevance": 50,
       "_local": 0,
-      "_theme_score": 100,
+      "_theme_score": 99,
       "_theme_score_raw": 78,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 70,
+      "_composite_podcast": 69,
       "_keyword_matches": 0,
       "_category": "homelab",
       "_source_category": "homelab",
@@ -621,36 +681,6 @@
       "_niche": false,
       "_thin_body": true,
       "image": "https://hackster.imgix.net/uploads/attachments/2037517/_lsSIhC0Gf4.blob?auto=compress%2Cformat&w=400&h=300&fit=min"
-    },
-    {
-      "id": "https://www.independent.co.uk/voices/editorials/governments-cooperate-cyber-attacks-ai-b3093239.html",
-      "url": "https://www.independent.co.uk/voices/editorials/governments-cooperate-cyber-attacks-ai-b3093239.html",
-      "title": "[independent.co.uk] UK benefits agency takes systems offline after serious cyber incident",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.independent.co.uk%2Fvoices%2Feditorials%2Fgovernments-cooperate-cyber-attacks-ai-b3093239.html\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nBritain’s Department for Work and Pensions (DWP) took most of its systems offline on Nov. 27 after a serious cyber incident. The department said routine benefit and pension payments continued and it had no evidence that personal data had been exposed. Work and Pensions Secretary Pat McFadden said the cause remained under investigation.\n\nThe shutdown followed a week of reported security incidents affecting the U.S. Treasury’s Financial Crimes Enforcement Network, FIFA, the CIA and other institutions. Analysts say artificial intelligence can identify software vulnerabilities faster, though it remains unclear whether all the reported government incidents resulted from cyberattacks.",
-      "summary": "Britain’s Department for Work and Pensions (DWP) took most of its systems offline on Nov. 27 after a serious cyber incident. The department said routine benefit and pension payments continued and it had no evidence that personal data had been exposed. Work and Pensions Secretary Pat McFadden said",
-      "_excerpt": "Britain’s Department for Work and Pensions (DWP) took most of its systems offline on Nov. 27 after a serious cyber incident. The department said routine benefit and pension payments continued and it had no evidence that personal data had been exposed. Work and Pensions Secretary Pat McFadden said the cause remained under investigation (ltn.com.tw, independent.co.uk). The shutdown followed a week of reported security incidents affecting the U.S. Treasury’s Financial Crimes Enforcement Network, FIFA, the CIA and other institutions (ltn.com.tw, biziday.ro). Analysts say artificial intelligence can identify software vulnerabilities faster, though it remains unclear whether all the reported government incidents resulted from cyberattacks (ltn.com.tw). European threat: The International Institute for Strategic Studies reported that Russian intelligence services and proxies increased sabotage targeting Europe’s railways, energy networks and defense industry by 16% over 12 months; more than half of the operations targeted critical infrastructure (ltn.com.tw). Attack methods: A Sophos threat intelligence director said AI tools are used most often to scale up phishing, while experts expect attacks to become more complex and frequent (ltn.com.tw).",
-      "date_published": "2026-11-28T18:47:40+00:00",
-      "authors": [
-        {
-          "name": "independent.co.uk",
-          "url": "https://www.independent.co.uk"
-        }
-      ],
-      "ai_score": 35,
-      "_quality": 60,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 81,
-      "_theme_score_raw": 14,
-      "_kite_sources": 4,
-      "_kite_context": "Perspective: OpenAI President Greg Brockman sees cybersecurity as a potentially larger commercial opportunity than AI coding. Chief Financial Officer Sarah Friar said current estimates of the global market may be too low (biziday.ro). (Biziday)",
-      "_composite_podcast": 69,
-      "_keyword_matches": 1,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": false,
-      "_niche": false,
-      "image": null
     },
     {
       "id": "https://www.nytimes.com/2026/12/09/us/kodak-return-microfilm-document-storage.html",
@@ -670,7 +700,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 98,
+      "_theme_score": 97,
       "_theme_score_raw": 58,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -685,7 +715,12 @@
       "tags": [
         "subscriber-access"
       ],
-      "_subscriber_access": "New York Times"
+      "_subscriber_access": "New York Times",
+      "_cross_theme": {
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-14T01:40:08.321032+00:00"
+      }
     },
     {
       "id": "https://www.mycariboonow.com/318036/news/court/quesnel-gas-station-gets-large-fine-for-breaking-environmental-laws/",
@@ -717,9 +752,9 @@
       "_niche": false,
       "image": null,
       "_cross_theme": {
-        "day": "sunday",
-        "label": "Science, Wonder & the Natural World",
-        "shown_at": "2026-12-13T01:54:05.905858+00:00"
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-14T01:40:08.321032+00:00"
       }
     },
     {
@@ -842,7 +877,7 @@
       "_quality": 55,
       "_relevance": 60,
       "_local": 0,
-      "_theme_score": 97,
+      "_theme_score": 96,
       "_theme_score_raw": 48,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -873,7 +908,7 @@
       "_quality": 45,
       "_relevance": 40,
       "_local": 0,
-      "_theme_score": 90,
+      "_theme_score": 88,
       "_theme_score_raw": 32,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -952,107 +987,6 @@
       "image": null
     },
     {
-      "id": "https://www.techradar.com/ai-platforms-assistants/you-fear-what-you-dont-know-claude-just-figured-out-a-fault-in-a-car-using-nothing-but-a-two-minute-audio-recording-and-a-mechanic-confirmed-its-exact-diagnosis",
-      "url": "https://www.techradar.com/ai-platforms-assistants/you-fear-what-you-dont-know-claude-just-figured-out-a-fault-in-a-car-using-nothing-but-a-two-minute-audio-recording-and-a-mechanic-confirmed-its-exact-diagnosis",
-      "title": "[TechRadar] Claude just figured out a fault in a car using nothing but a two-minute audio recording",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.techradar.com%2Fai-platforms-assistants%2Fyou-fear-what-you-dont-know-claude-just-figured-out-a-fault-in-a-car-using-nothing-but-a-two-minute-audio-recording-and-a-mechanic-confirmed-its-exact-diagnosis\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nClaude just used a two minute audio recording of a fault to correctly diagnose the exact problem.",
-      "summary": "Claude just used a two minute audio recording of a fault to correctly diagnose the exact problem.",
-      "_excerpt": "Claude just used a two minute audio recording of a fault to correctly diagnose the exact problem.",
-      "date_published": "2026-12-03T17:15:45+00:00",
-      "authors": [
-        {
-          "name": "TechRadar",
-          "url": "https://www.techradar.com"
-        }
-      ],
-      "ai_score": 55,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 94,
-      "_theme_score_raw": 40,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 64,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://cdn.mos.cms.futurecdn.net/Bp9EBYsaP7g53JhA6Cfe5e-1920-80.jpg"
-    },
-    {
-      "id": "https://www.homebuilding.co.uk/heating/what-is-a-heat-battery",
-      "url": "https://www.homebuilding.co.uk/heating/what-is-a-heat-battery",
-      "title": "[Homebuilding & Renovating] Could a heat battery provide a better way to heat your hot water? Our energy expert weighs up the pros and cons",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.homebuilding.co.uk%2Fheating%2Fwhat-is-a-heat-battery\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nNot to be confused with solar batteries, heat batteries store heat for generating hot water. Energy expert David Hilton explains the technology, how it works and whether it could suit your home",
-      "summary": "Not to be confused with solar batteries, heat batteries store heat for generating hot water. Energy expert David Hilton explains the technology, how it works and whether it could suit your home",
-      "_excerpt": "Not to be confused with solar batteries, heat batteries store heat for generating hot water. Energy expert David Hilton explains the technology, how it works and whether it could suit your home",
-      "date_published": "2026-12-10T07:00:00+00:00",
-      "authors": [
-        {
-          "name": "Homebuilding & Renovating",
-          "url": "https://www.homebuilding.co.uk"
-        }
-      ],
-      "ai_score": 50,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 96,
-      "_theme_score_raw": 42,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 64,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://cdn.mos.cms.futurecdn.net/pLb5AgRKpMfaF2hHQZqG5c-1920-80.jpg",
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "Apple News+"
-    },
-    {
-      "id": "https://www.nytimes.com/2026/12/10/business/airbus-320-new-zealand-engines.html",
-      "url": "https://www.nytimes.com/2026/12/10/business/airbus-320-new-zealand-engines.html",
-      "title": "[NYT Business] Airbus Jet Switches Could Trigger Engine Shutdowns, Investigators Say",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.nytimes.com%2F2026%2F12%2F10%2Fbusiness%2Fairbus-320-new-zealand-engines.html\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nNew Zealand aviation safety authorities cited a 2024 flight in which a fire switch probably released by itself, causing an engine shutdown. Airbus said a modification of the switches is underway.",
-      "summary": "New Zealand aviation safety authorities cited a 2024 flight in which a fire switch probably released by itself, causing an engine shutdown. Airbus said a modification of the switches is underway.",
-      "_excerpt": "New Zealand aviation safety authorities cited a 2024 flight in which a fire switch probably released by itself, causing an engine shutdown. Airbus said a modification of the switches is underway.",
-      "date_published": "2026-12-10T13:16:53+00:00",
-      "authors": [
-        {
-          "name": "NYT Business",
-          "url": "https://www.nytimes.com/section/business"
-        }
-      ],
-      "ai_score": 60,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 92,
-      "_theme_score_raw": 38,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 64,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://static01.nyt.com/images/2026/12/10/multimedia/biz-airbus-engines-fqtc/biz-airbus-engines-fqtc-mediumSquareAt3X.jpg",
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "New York Times"
-    },
-    {
       "id": "https://www.woodbusiness.ca/setting-the-record-straight-for-as-long-as-it-takes-the-softwood-lumber-trade-between-canada-and-the-u-s/",
       "url": "https://www.woodbusiness.ca/setting-the-record-straight-for-as-long-as-it-takes-the-softwood-lumber-trade-between-canada-and-the-u-s/",
       "title": "[Canadian Forest Industries] Setting the record straight – For as long as it takes: The softwood lumber trade between Canada and the U.S.",
@@ -1105,7 +1039,7 @@
       "_quality": 62,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 96,
+      "_theme_score": 94,
       "_theme_score_raw": 42,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -1117,6 +1051,142 @@
       "_niche": false,
       "_thin_body": true,
       "image": "https://cdn.mos.cms.futurecdn.net/A82PGoHMrF6q929mZe4eg6-1920-80.png"
+    },
+    {
+      "id": "https://www.techradar.com/ai-platforms-assistants/you-fear-what-you-dont-know-claude-just-figured-out-a-fault-in-a-car-using-nothing-but-a-two-minute-audio-recording-and-a-mechanic-confirmed-its-exact-diagnosis",
+      "url": "https://www.techradar.com/ai-platforms-assistants/you-fear-what-you-dont-know-claude-just-figured-out-a-fault-in-a-car-using-nothing-but-a-two-minute-audio-recording-and-a-mechanic-confirmed-its-exact-diagnosis",
+      "title": "[TechRadar] Claude just figured out a fault in a car using nothing but a two-minute audio recording",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.techradar.com%2Fai-platforms-assistants%2Fyou-fear-what-you-dont-know-claude-just-figured-out-a-fault-in-a-car-using-nothing-but-a-two-minute-audio-recording-and-a-mechanic-confirmed-its-exact-diagnosis\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nClaude just used a two minute audio recording of a fault to correctly diagnose the exact problem.",
+      "summary": "Claude just used a two minute audio recording of a fault to correctly diagnose the exact problem.",
+      "_excerpt": "Claude just used a two minute audio recording of a fault to correctly diagnose the exact problem.",
+      "date_published": "2026-12-03T17:15:45+00:00",
+      "authors": [
+        {
+          "name": "TechRadar",
+          "url": "https://www.techradar.com"
+        }
+      ],
+      "ai_score": 55,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 92,
+      "_theme_score_raw": 40,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 62,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://cdn.mos.cms.futurecdn.net/Bp9EBYsaP7g53JhA6Cfe5e-1920-80.jpg"
+    },
+    {
+      "id": "https://www.homebuilding.co.uk/heating/what-is-a-heat-battery",
+      "url": "https://www.homebuilding.co.uk/heating/what-is-a-heat-battery",
+      "title": "[Homebuilding & Renovating] Could a heat battery provide a better way to heat your hot water? Our energy expert weighs up the pros and cons",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.homebuilding.co.uk%2Fheating%2Fwhat-is-a-heat-battery\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nNot to be confused with solar batteries, heat batteries store heat for generating hot water. Energy expert David Hilton explains the technology, how it works and whether it could suit your home",
+      "summary": "Not to be confused with solar batteries, heat batteries store heat for generating hot water. Energy expert David Hilton explains the technology, how it works and whether it could suit your home",
+      "_excerpt": "Not to be confused with solar batteries, heat batteries store heat for generating hot water. Energy expert David Hilton explains the technology, how it works and whether it could suit your home",
+      "date_published": "2026-12-10T07:00:00+00:00",
+      "authors": [
+        {
+          "name": "Homebuilding & Renovating",
+          "url": "https://www.homebuilding.co.uk"
+        }
+      ],
+      "ai_score": 50,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 94,
+      "_theme_score_raw": 42,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 62,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://cdn.mos.cms.futurecdn.net/pLb5AgRKpMfaF2hHQZqG5c-1920-80.jpg",
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "Apple News+"
+    },
+    {
+      "id": "https://www.nytimes.com/2026/12/10/business/airbus-320-new-zealand-engines.html",
+      "url": "https://www.nytimes.com/2026/12/10/business/airbus-320-new-zealand-engines.html",
+      "title": "[NYT Business] Airbus Jet Switches Could Trigger Engine Shutdowns, Investigators Say",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.nytimes.com%2F2026%2F12%2F10%2Fbusiness%2Fairbus-320-new-zealand-engines.html\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nNew Zealand aviation safety authorities cited a 2024 flight in which a fire switch probably released by itself, causing an engine shutdown. Airbus said a modification of the switches is underway.",
+      "summary": "New Zealand aviation safety authorities cited a 2024 flight in which a fire switch probably released by itself, causing an engine shutdown. Airbus said a modification of the switches is underway.",
+      "_excerpt": "New Zealand aviation safety authorities cited a 2024 flight in which a fire switch probably released by itself, causing an engine shutdown. Airbus said a modification of the switches is underway.",
+      "date_published": "2026-12-10T13:16:53+00:00",
+      "authors": [
+        {
+          "name": "NYT Business",
+          "url": "https://www.nytimes.com/section/business"
+        }
+      ],
+      "ai_score": 60,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 90,
+      "_theme_score_raw": 38,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 62,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://static01.nyt.com/images/2026/12/10/multimedia/biz-airbus-engines-fqtc/biz-airbus-engines-fqtc-mediumSquareAt3X.jpg",
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "New York Times"
+    },
+    {
+      "id": "https://indiginews.com/news/okanagan-lake-sees-historic-lows-as-drought-looms/",
+      "url": "https://indiginews.com/news/okanagan-lake-sees-historic-lows-as-drought-looms/",
+      "title": "[IndigiNews] kɬúsx̌nítkʷ (Okanagan Lake) sees historic lows, as another year of drought looms",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Findiginews.com%2Fnews%2Fokanagan-lake-sees-historic-lows-as-drought-looms%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>With regional water systems being 'mismanaged for over 100 years,' an expert says that 'we need a new normal'</p>",
+      "summary": "With regional water systems being 'mismanaged for over 100 years,' an expert says that 'we need a new normal'",
+      "_excerpt": "With regional water systems being 'mismanaged for over 100 years,' an expert says that 'we need a new normal' The post kɬúsx̌nítkʷ (Okanagan Lake) sees historic lows, as another year of drought looms appeared first on Indiginews .",
+      "date_published": "2026-12-12T14:02:07+00:00",
+      "authors": [
+        {
+          "name": "IndigiNews",
+          "url": "https://indiginews.com/"
+        }
+      ],
+      "ai_score": 79,
+      "_quality": 75,
+      "_relevance": 88,
+      "_local": 55,
+      "_theme_score": 54,
+      "_theme_score_raw": 4,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 61,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://media.indiginews.com/2026/12/OkanaganLakeDroughtDec2026-15-1024x683.jpg",
+      "_cross_theme": {
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-14T01:40:08.321032+00:00"
+      }
     },
     {
       "id": "https://www.hackster.io/news/taking-passwords-out-of-the-cloud-8f106eda2970",
@@ -1136,11 +1206,11 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 89,
+      "_theme_score": 86,
       "_theme_score_raw": 28,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 62,
+      "_composite_podcast": 60,
       "_keyword_matches": 1,
       "_category": "news",
       "_source_category": "news",
@@ -1167,11 +1237,11 @@
       "_quality": 75,
       "_relevance": 55,
       "_local": 0,
-      "_theme_score": 90,
+      "_theme_score": 88,
       "_theme_score_raw": 32,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 61,
+      "_composite_podcast": 60,
       "_keyword_matches": 0,
       "_category": "ai-tech",
       "_source_category": "ai-tech",
@@ -1179,71 +1249,6 @@
       "_niche": false,
       "_thin_body": true,
       "image": "https://www.engadget.com/img/gallery/computers-hit-a-speed-wall-in-the-00s-but-the-tech-industry-adapted-heres-how/l-intro-1796672229.jpg"
-    },
-    {
-      "id": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-says-three-tankers-hit-mines-hormuz-fire",
-      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-says-three-tankers-hit-mines-hormuz-fire",
-      "title": "[middleeasteye.net] Iran says three tankers hit mines in or east of Strait of Hormuz",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.middleeasteye.net%2Flive-blog%2Flive-blog-update%2Firan-says-three-tankers-hit-mines-hormuz-fire\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nIran’s Revolutionary Guard and navy said Saturday that three oil tankers caught fire after hitting naval mines in or east of the Strait of Hormuz. The Guard said two vessels, including a supertanker, caught fire in the southern strait, while Iran’s regular navy separately reported a third tanker disabled in a prohibited area to the east. The claims have not been independently verified. Iran did not identify the ships or their flags, and the reports gave no casualty details.\n\nTehran says the vessels were using unauthorized routes with their tracking systems switched off and warns shipping companies to coordinate passage with Iranian authorities. The United States says it has cleared the main shipping lanes of mines while imposing a naval blockade on Iranian ports and supporting tankers transiting the waterway.\n\nFires and explosions at sea have been reported repeatedly in recent weeks. The UK Maritime Trade Operations monitoring agency had not reported the alleged mine blasts, though it recorded five incidents in the strait that week. Qatar and Pakistan are mediating diplomatic efforts between Washington and Tehran.",
-      "summary": "Iran’s Revolutionary Guard and navy said Saturday that three oil tankers caught fire after hitting naval mines in or east of the Strait of Hormuz. The Guard said two vessels, including a supertanker, caught fire in the southern strait, while Iran’s regular navy separately reported a third tanker",
-      "_excerpt": "Iran’s Revolutionary Guard and navy said Saturday that three oil tankers caught fire after hitting naval mines in or east of the Strait of Hormuz. The Guard said two vessels, including a supertanker, caught fire in the southern strait, while Iran’s regular navy separately reported a third tanker disabled in a prohibited area to the east (middleeasteye.net, adaderana.lk, irna.ir). The claims have not been independently verified. Iran did not identify the ships or their flags, and the reports gave no casualty details (rudaw.net, fakti.bg). Tehran says the vessels were using unauthorized routes with their tracking systems switched off and warns shipping companies to coordinate passage with Iranian authorities. The United States says it has cleared the main shipping lanes of mines while imposing a naval blockade on Iranian ports and supporting tankers transiting the waterway (gulfnews.com, aaj.tv, rudaw.net). Fires and explosions at sea have been reported repeatedly in recent weeks. The UK Maritime Trade Operations monitoring agency had not reported the alleged mine blasts, though it recorded five incidents in the strait that week (rudaw.net). Qatar and Pakistan are mediating diplomatic efforts between Washington and Tehran (rudaw.net). Traffic decline: The National, citing the UK Maritime Trade Operations agency, reported shipping traffic through Hormuz remained 65% below pre-war levels (thenationalnews.com). Blockade measures: U.S. Central Command said it had redirected nearly 150 commercial vessels and disabled five merchant ships that refused blockade orders; Washington said the restrictions had blocked more than $30 billion in Iranian crude exports (rudaw.net). Route dispute: Iran wants ships to use a route along its coast, while the United States presses for a southern passage along Oman’s coast (ad.nl). Prior report: The connection, if any, between the Nov. 12 unidentified-projectile incident and Iran’s mine claims has not been established (fakti.bg).",
-      "date_published": "2026-11-14T07:07:28+00:00",
-      "authors": [
-        {
-          "name": "middleeasteye.net",
-          "url": "https://www.middleeasteye.net"
-        }
-      ],
-      "ai_score": 28,
-      "_quality": 55,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 70,
-      "_theme_score_raw": 6,
-      "_kite_sources": 28,
-      "_kite_context": "Where: Strait of Hormuz\nQuote: \"There is no doubt that any oil tanker violating the rules by transiting the prohibited zone east of the Strait of Hormuz will burst into flames upon striking naval mines\" (Iranian Army Navy statement, IRNA)\nTimeline: 28 February 2026: U.S. and Israeli strikes on Iran began the war (nrk.no)\nTimeline: 12 November 2026: The UK Maritime Trade Operations agency classified an unidentified projectile strike on a tanker as an attack (fakti.bg)\nTimeline: 13 November 2026: Iran’s Revolutionary Guard released footage of an alleged mine strike on a gas carrier (gulfnews.com)\nTimeline: 14 November 2026: Iranian naval statements reported a total of three tanker fires (adaderana.lk)",
-      "_composite_podcast": 61,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://kagiproxy.com/img/207R_9vI-ROosmtjPrrEQZDW1pE_cCxB3zY3ISc6CgNC0mfYOgx5-iu7hmNCxjM8e_6Ew6gAVnKNopRSq4cEDyaiNl6g9DHWzc_kpBakx3x6qogb1vu8G9UevSsRMK6x8SiSkC3Bp38hNwfgfbjkiFVDEHtMchqq8DfY3PteOK3YwBB6GWKxPqkb4IhAqP1x8ka7kmcV2xujfv-5LChloWv4lixYO6yzrGOdyFejhs4b698Syfx3hu_Xjr_9VBaGaTMJLngyhgaFwxU7yyOBwdWZd-FJN54YaVOnzL8iUXKaw5i9xzS2-P3JCrrdc_MD62DbnR8At4AwrPbbHZa6J8xZMpcxaJzUGNwGlUPf"
-    },
-    {
-      "id": "https://indiginews.com/news/okanagan-lake-sees-historic-lows-as-drought-looms/",
-      "url": "https://indiginews.com/news/okanagan-lake-sees-historic-lows-as-drought-looms/",
-      "title": "[IndigiNews] kɬúsx̌nítkʷ (Okanagan Lake) sees historic lows, as another year of drought looms",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Findiginews.com%2Fnews%2Fokanagan-lake-sees-historic-lows-as-drought-looms%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>With regional water systems being 'mismanaged for over 100 years,' an expert says that 'we need a new normal'</p>",
-      "summary": "With regional water systems being 'mismanaged for over 100 years,' an expert says that 'we need a new normal'",
-      "_excerpt": "With regional water systems being 'mismanaged for over 100 years,' an expert says that 'we need a new normal' The post kɬúsx̌nítkʷ (Okanagan Lake) sees historic lows, as another year of drought looms appeared first on Indiginews .",
-      "date_published": "2026-12-12T14:02:07+00:00",
-      "authors": [
-        {
-          "name": "IndigiNews",
-          "url": "https://indiginews.com/"
-        }
-      ],
-      "ai_score": 79,
-      "_quality": 75,
-      "_relevance": 88,
-      "_local": 55,
-      "_theme_score": 53,
-      "_theme_score_raw": 4,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 60,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://media.indiginews.com/2026/12/OkanaganLakeDroughtDec2026-15-1024x683.jpg",
-      "_cross_theme": {
-        "day": "sunday",
-        "label": "Science, Wonder & the Natural World",
-        "shown_at": "2026-12-13T01:54:05.905858+00:00"
-      }
     },
     {
       "id": "https://www.wired.com/story/an-ex-anthropic-researcher-wants-to-fix-ais-broken-safety-testing/",
@@ -1263,11 +1268,11 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 83,
+      "_theme_score": 84,
       "_theme_score_raw": 18,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 59,
+      "_composite_podcast": 60,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -1280,45 +1285,9 @@
       ],
       "_subscriber_access": "Apple News+",
       "_cross_theme": {
-        "day": "sunday",
-        "label": "Science, Wonder & the Natural World",
-        "shown_at": "2026-12-13T01:54:05.905858+00:00"
-      }
-    },
-    {
-      "id": "https://www.techradar.com/pro/could-wood-replace-metal-in-future-spacecraft-swiss-firm-is-sending-four-wooden-samples-to-the-iss-to-find-out",
-      "url": "https://www.techradar.com/pro/could-wood-replace-metal-in-future-spacecraft-swiss-firm-is-sending-four-wooden-samples-to-the-iss-to-find-out",
-      "title": "[TechRadar] Could wood replace metal in future spacecraft? Swiss firm is sending four wooden samples to the ISS to find out",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.techradar.com%2Fpro%2Fcould-wood-replace-metal-in-future-spacecraft-swiss-firm-is-sending-four-wooden-samples-to-the-iss-to-find-out\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nSwiss researchers are testing four densified wood samples outside the ISS to determine whether timber could replace aluminum in future spacecraft.",
-      "summary": "Swiss researchers are testing four densified wood samples outside the ISS to determine whether timber could replace aluminum in future spacecraft.",
-      "_excerpt": "Swiss researchers are testing four densified wood samples outside the ISS to determine whether timber could replace aluminum in future spacecraft.",
-      "date_published": "2026-12-07T00:05:00+00:00",
-      "authors": [
-        {
-          "name": "TechRadar",
-          "url": "https://www.techradar.com"
-        }
-      ],
-      "ai_score": 50,
-      "_quality": 70,
-      "_relevance": 60,
-      "_local": 0,
-      "_theme_score": 84,
-      "_theme_score_raw": 22,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 58,
-      "_keyword_matches": 0,
-      "_category": "science",
-      "_source_category": "science",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://cdn.mos.cms.futurecdn.net/88RKkWhNKYNtB8uLhXN5mU-1920-80.png",
-      "_cross_theme": {
         "day": "monday",
         "label": "Arts, Culture & Digital Storytelling",
-        "shown_at": "2026-12-07T06:07:35.975078+00:00"
+        "shown_at": "2026-12-14T01:40:08.321032+00:00"
       }
     },
     {
@@ -1386,45 +1355,10 @@
       "_niche": false,
       "image": "https://www.niemanlab.org/images/190708_Celeste_Headlee_headshot_086_rev_screen-1024x683-1.jpg",
       "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-12T03:13:45.671774+00:00"
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-14T01:40:08.321032+00:00"
       }
-    },
-    {
-      "id": "https://www.nytimes.com/2026/12/10/technology/nvidia-ceo-jensen-huang-hearing.html",
-      "url": "https://www.nytimes.com/2026/12/10/technology/nvidia-ceo-jensen-huang-hearing.html",
-      "title": "[NYT Top Stories] Jensen Huang Pledges to Remake Nvidia’s Chip Business to Prevent Smuggling",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.nytimes.com%2F2026%2F12%2F10%2Ftechnology%2Fnvidia-ceo-jensen-huang-hearing.html\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nThe embattled Nvidia chief executive outlined new security measures in a statement released before he faced a House panel. He is expected to discuss classified matters behind closed doors.",
-      "summary": "The embattled Nvidia chief executive outlined new security measures in a statement released before he faced a House panel. He is expected to discuss classified matters behind closed doors.",
-      "_excerpt": "The embattled Nvidia chief executive outlined new security measures in a statement released before he faced a House panel. He is expected to discuss classified matters behind closed doors.",
-      "date_published": "2026-12-10T23:03:46+00:00",
-      "authors": [
-        {
-          "name": "NYT Top Stories",
-          "url": "https://nytimes.com"
-        }
-      ],
-      "ai_score": 60,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 84,
-      "_theme_score_raw": 22,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 58,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://static01.nyt.com/images/2026/12/10/multimedia/10biz-huang-hearing-bhkp/10biz-huang-hearing-bhkp-mediumSquareAt3X.jpg",
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "New York Times"
     },
     {
       "id": "https://macleans.ca/society/technology/the-ai-crash-is-inevitable-thats-a-good-thing/",
@@ -1587,25 +1521,25 @@
       "image": "https://www.castanet.net/content/2026/11/2f335fd18b39b4670337992b6b925cb1aa10ae109fd6d82320a202d277fd85e1.jpg"
     },
     {
-      "id": "https://www.techradar.com/pro/samsung-raises-dram-costs-as-the-memory-price-hikes-continue-to-bite-but-could-we-be-reaching-a-turning-point",
-      "url": "https://www.techradar.com/pro/samsung-raises-dram-costs-as-the-memory-price-hikes-continue-to-bite-but-could-we-be-reaching-a-turning-point",
-      "title": "[TechRadar] Samsung raises DRAM costs as the memory price hikes continue to bite — but could we be reaching a turning point?",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.techradar.com%2Fpro%2Fsamsung-raises-dram-costs-as-the-memory-price-hikes-continue-to-bite-but-could-we-be-reaching-a-turning-point\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nMemory costs are still rising, but with consumers deciding enough is enough, could this be the turning point we've all been waiting for?",
-      "summary": "Memory costs are still rising, but with consumers deciding enough is enough, could this be the turning point we've all been waiting for?",
-      "_excerpt": "Memory costs are still rising, but with consumers deciding enough is enough, could this be the turning point we've all been waiting for?",
-      "date_published": "2026-12-08T23:55:00+00:00",
+      "id": "https://www.techradar.com/pro/starlink-is-pulling-1-000-satellites-back-to-earth-to-comply-with-new-safety-requirements",
+      "url": "https://www.techradar.com/pro/starlink-is-pulling-1-000-satellites-back-to-earth-to-comply-with-new-safety-requirements",
+      "title": "[TechRadar] Starlink is pulling 1,000 satellites back to Earth to comply with new safety requirements",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.techradar.com%2Fpro%2Fstarlink-is-pulling-1-000-satellites-back-to-earth-to-comply-with-new-safety-requirements\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nSpaceX plans to deorbit 1,000 Starlink satellites under stricter communication requirements amid continuing concerns about orbital safety and atmospheric pollution.",
+      "summary": "SpaceX plans to deorbit 1,000 Starlink satellites under stricter communication requirements amid continuing concerns about orbital safety and atmospheric pollution.",
+      "_excerpt": "SpaceX plans to deorbit 1,000 Starlink satellites under stricter communication requirements amid continuing concerns about orbital safety and atmospheric pollution.",
+      "date_published": "2026-12-10T00:20:00+00:00",
       "authors": [
         {
           "name": "TechRadar",
           "url": "https://www.techradar.com"
         }
       ],
-      "ai_score": 53,
+      "ai_score": 63,
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 84,
-      "_theme_score_raw": 22,
+      "_theme_score": 81,
+      "_theme_score_raw": 14,
       "_kite_sources": 0,
       "_kite_context": "",
       "_composite_podcast": 57,
@@ -1615,7 +1549,79 @@
       "_is_bonus": true,
       "_niche": false,
       "_thin_body": true,
-      "image": "https://cdn.mos.cms.futurecdn.net/G8j4gwZuMzk6ehkBmKv5ki-1920-80.jpg"
+      "image": "https://cdn.mos.cms.futurecdn.net/gwVV6Z8GhPpK3jA669Q6wd-1920-80.jpg",
+      "_cross_theme": {
+        "day": "friday",
+        "label": "Wild Spaces & Outdoor Life",
+        "shown_at": "2026-12-11T03:14:41.389258+00:00"
+      }
+    },
+    {
+      "id": "https://publicdomainreview.org/blog/2026/12/q&a-with-creative-commons-at-25",
+      "url": "https://publicdomainreview.org/blog/2026/12/q&a-with-creative-commons-at-25",
+      "title": "[The Public Domain Review] Licence to Share: A Q&amp;A with Creative Commons at 25",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fpublicdomainreview.org%2Fblog%2F2026%2F12%2Fq%26a-with-creative-commons-at-25\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nA quarter century after its founding, Creative Commons reflects on its origins, its evolution as an organisation, and the challenges facing the commons in the age of AI.",
+      "summary": "A quarter century after its founding, Creative Commons reflects on its origins, its evolution as an organisation, and the challenges facing the commons in the age of AI.",
+      "_excerpt": "A quarter century after its founding, Creative Commons reflects on its origins, its evolution as an organisation, and the challenges facing the commons in the age of AI.",
+      "date_published": "2026-12-08T17:02:00+00:00",
+      "authors": [
+        {
+          "name": "The Public Domain Review",
+          "url": "https://publicdomainreview.org"
+        }
+      ],
+      "ai_score": 62,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 79,
+      "_theme_score_raw": 10,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 57,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": null,
+      "_cross_theme": {
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-14T01:40:08.321032+00:00"
+      }
+    },
+    {
+      "id": "https://www.engadget.com/2334455/nvidia-dlss-open-source-alternative-apex-compute/",
+      "url": "https://www.engadget.com/2334455/nvidia-dlss-open-source-alternative-apex-compute/",
+      "title": "[Engadget] This open-source alternative could give NVIDIA's DLSS a run for its money",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.engadget.com%2F2334455%2Fnvidia-dlss-open-source-alternative-apex-compute%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nNVIDIA's DLSS is generally the gold standard for AI-powered upscaling and frame generation, but this new open-source rival is gunning for its crown.",
+      "summary": "NVIDIA's DLSS is generally the gold standard for AI-powered upscaling and frame generation, but this new open-source rival is gunning for its crown.",
+      "_excerpt": "NVIDIA's DLSS is generally the gold standard for AI-powered upscaling and frame generation, but this new open-source rival is gunning for its crown.",
+      "date_published": "2026-12-07T00:00:00+00:00",
+      "authors": [
+        {
+          "name": "Engadget",
+          "url": "http://www.engadget.com"
+        }
+      ],
+      "ai_score": 50,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 85,
+      "_theme_score_raw": 22,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 56,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://www.engadget.com/img/gallery/this-open-source-alternative-could-give-nvidias-dlss-a-run-for-its-money/l-intro-1795766522.jpg"
     },
     {
       "id": "https://www.atlasobscura.com/places/indianola",
@@ -1676,37 +1682,6 @@
       "_is_bonus": true,
       "_niche": false,
       "image": "https://kagiproxy.com/img/n7Zm4ZmNt5kT_5uUBwqh1UfI3NI-w_pqLxC8naTjREw4NNzxgmIJTRwoSjStUB3nucu3EnY7Z14l9hkGZ1hfuPgaChpzvslJVyUcQZZA7A"
-    },
-    {
-      "id": "https://www.engadget.com/2334455/nvidia-dlss-open-source-alternative-apex-compute/",
-      "url": "https://www.engadget.com/2334455/nvidia-dlss-open-source-alternative-apex-compute/",
-      "title": "[Engadget] This open-source alternative could give NVIDIA's DLSS a run for its money",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.engadget.com%2F2334455%2Fnvidia-dlss-open-source-alternative-apex-compute%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nNVIDIA's DLSS is generally the gold standard for AI-powered upscaling and frame generation, but this new open-source rival is gunning for its crown.",
-      "summary": "NVIDIA's DLSS is generally the gold standard for AI-powered upscaling and frame generation, but this new open-source rival is gunning for its crown.",
-      "_excerpt": "NVIDIA's DLSS is generally the gold standard for AI-powered upscaling and frame generation, but this new open-source rival is gunning for its crown.",
-      "date_published": "2026-12-07T00:00:00+00:00",
-      "authors": [
-        {
-          "name": "Engadget",
-          "url": "http://www.engadget.com"
-        }
-      ],
-      "ai_score": 50,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 84,
-      "_theme_score_raw": 22,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 56,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://www.engadget.com/img/gallery/this-open-source-alternative-could-give-nvidias-dlss-a-run-for-its-money/l-intro-1795766522.jpg"
     },
     {
       "id": "https://www.wired.com/story/the-malware-iran-used-to-hack-us-water-utilities-was-disruptive-simple-and-likely-ai-coded/",
@@ -1789,6 +1764,41 @@
       }
     },
     {
+      "id": "https://fossilhuntress.blogspot.com/2026/11/helicoprion-the-shark-that-looked-like-a-buzz-saw.html",
+      "url": "https://fossilhuntress.blogspot.com/2026/11/helicoprion-the-shark-that-looked-like-a-buzz-saw.html",
+      "title": "[FOSSIL HUNTRESS] THE SHARK THAT LOOKED LIKE A BUZZ SAW",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Ffossilhuntress.blogspot.com%2F2026%2F11%2Fhelicoprion-the-shark-that-looked-like-a-buzz-saw.html\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nHelicoprion SharkAs entertaining as the thought of a prehistoric fish with a spinning circular saw in its mouth might be, that is not how Helicoprion is thought to have fed.The spiral was not a freely rotating wheel.Instead, the movement of its lower jaw brought the exposed teeth against its prey.The good folk studying its feeding mechanics have suggested that the shape and arrangement of its",
+      "summary": "Helicoprion SharkAs entertaining as the thought of a prehistoric fish with a spinning circular saw in its mouth might be, that is not how Helicoprion is thought to have fed.The spiral was not a freely rotating wheel.Instead, the movement of its lower jaw brought the exposed teeth against its",
+      "_excerpt": "Helicoprion SharkAs entertaining as the thought of a prehistoric fish with a spinning circular saw in its mouth might be, that is not how Helicoprion is thought to have fed.The spiral was not a freely rotating wheel.Instead, the movement of its lower jaw brought the exposed teeth against its prey.The good folk studying its feeding mechanics have suggested that the shape and arrangement of its",
+      "date_published": "2026-12-09T13:00:00+00:00",
+      "authors": [
+        {
+          "name": "FOSSIL HUNTRESS",
+          "url": "https://fossilhuntress.blogspot.com/2011/11/mountains-water-sky-cariboo-country.html"
+        }
+      ],
+      "ai_score": 62,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 54,
+      "_theme_score_raw": 4,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 56,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhphHQsPdy-44FSVH1Wu9KJygCFM7Ts0M1f4EZ5oWF8lZ61bSwK4313QuGFtk4fceumqp8q4A2xb1BcAjh1iC3KN2qi73O8MaxDpJP_lWOcgS3RWTvkC_W1pdPnIWjBLvnGYYTlkvFA6MkF4j6ZRpzekdSOGyzsvC_f9NrPjOsL3rgIoCoDu7l5XjS3qqA/s72-w206-h309-c/Helicoprion%E2%80%99s%20hidden%20spiral%20jaw.png",
+      "_cross_theme": {
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-14T01:40:08.321032+00:00"
+      }
+    },
+    {
       "id": "https://www.businessinsider.com/satellite-images-show-damage-to-crimean-bridge-after-ukraine-strikes-2026-11",
       "url": "https://www.businessinsider.com/satellite-images-show-damage-to-crimean-bridge-after-ukraine-strikes-2026-11",
       "title": "[Business Insider] Before-and-after satellite images show the damage Ukraine did to Russia's Crimean Bridge",
@@ -1820,40 +1830,66 @@
       "image": "https://i.insider.com/6aff0bef73f126f9eccb840d?format=jpeg"
     },
     {
-      "id": "https://news.mit.edu/2026/ai-sensor-can-tell-when-someone-takes-an-antidepressant-1209",
-      "url": "https://news.mit.edu/2026/ai-sensor-can-tell-when-someone-takes-an-antidepressant-1209",
-      "title": "[MIT News] An AI sensor can tell from thin air when someone is taking an antidepressant",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fnews.mit.edu%2F2026%2Fai-sensor-can-tell-when-someone-takes-an-antidepressant-1209\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nAn AI model from MIT CSAIL detects signs of antidepressant use from breathing during sleep, which could help clinicians spot a lapse in treatment before symptoms return.",
-      "summary": "An AI model from MIT CSAIL detects signs of antidepressant use from breathing during sleep, which could help clinicians spot a lapse in treatment before symptoms return.",
-      "_excerpt": "An AI model from MIT CSAIL detects signs of antidepressant use from breathing during sleep, which could help clinicians spot a lapse in treatment before symptoms return.",
-      "date_published": "2026-12-09T16:25:00+00:00",
+      "id": "https://www.techradar.com/pro/xerox-forced-to-fix-printer-qr-code-after-it-sends-uk-users-to-adult-websites",
+      "url": "https://www.techradar.com/pro/xerox-forced-to-fix-printer-qr-code-after-it-sends-uk-users-to-adult-websites",
+      "title": "[TechRadar] Xerox forced to fix printer QR code after it sends UK users to adult websites",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.techradar.com%2Fpro%2Fxerox-forced-to-fix-printer-qr-code-after-it-sends-uk-users-to-adult-websites\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nXerox is replacing printer labels after QR codes linked to an expired domain began directing users to Chinese adult content.",
+      "summary": "Xerox is replacing printer labels after QR codes linked to an expired domain began directing users to Chinese adult content.",
+      "_excerpt": "Xerox is replacing printer labels after QR codes linked to an expired domain began directing users to Chinese adult content.",
+      "date_published": "2026-12-06T15:00:00+00:00",
       "authors": [
         {
-          "name": "MIT News",
-          "url": ""
+          "name": "TechRadar",
+          "url": "https://www.techradar.com"
         }
       ],
-      "ai_score": 63,
-      "_quality": 75,
-      "_relevance": 80,
+      "ai_score": 27,
+      "_quality": 50,
+      "_relevance": 0,
       "_local": 0,
-      "_theme_score": 70,
-      "_theme_score_raw": 6,
+      "_theme_score": 84,
+      "_theme_score_raw": 18,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 51,
+      "_composite_podcast": 55,
       "_keyword_matches": 0,
-      "_category": "ai-tech",
-      "_source_category": "ai-tech",
+      "_category": "news",
+      "_source_category": "news",
       "_is_bonus": true,
       "_niche": false,
       "_thin_body": true,
-      "image": "https://news.mit.edu/sites/default/files/styles/news_article__cover_image__original/public/images/202612/MIT-CSAIL-sleep-01-press.jpg?itok=LxKU_p4_",
-      "_cross_theme": {
-        "day": "sunday",
-        "label": "Science, Wonder & the Natural World",
-        "shown_at": "2026-12-13T01:54:05.905858+00:00"
-      }
+      "image": "https://cdn.mos.cms.futurecdn.net/ojjNm9SezGEaNcojqYTA9a-1920-80.jpg"
+    },
+    {
+      "id": "https://www.engadget.com/2339216/usb-ports-what-happens-when-you-plug-too-many-things/",
+      "url": "https://www.engadget.com/2339216/usb-ports-what-happens-when-you-plug-too-many-things/",
+      "title": "[Engadget] What happens when you plug too many things into your USB ports",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.engadget.com%2F2339216%2Fusb-ports-what-happens-when-you-plug-too-many-things%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nYou'll want to use powered USB hubs if you have a lot of devices to connect.",
+      "summary": "You'll want to use powered USB hubs if you have a lot of devices to connect.",
+      "_excerpt": "You'll want to use powered USB hubs if you have a lot of devices to connect.",
+      "date_published": "2026-12-14T00:00:00+00:00",
+      "authors": [
+        {
+          "name": "Engadget",
+          "url": "http://www.engadget.com"
+        }
+      ],
+      "ai_score": 45,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 85,
+      "_theme_score_raw": 22,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 55,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://www.engadget.com/img/gallery/what-happens-when-you-plug-too-many-things-into-your-usb-ports/l-intro-1796742235.jpg"
     },
     {
       "id": "https://eaglefeathernews.com/2026/12/08/canadas-first-female-indigenous-astrophysicist-uncovers-ancient-indigenous-astronomy/",
@@ -1886,88 +1922,9 @@
       "_thin_body": true,
       "image": "https://media-cdn.socastsrm.com/wordpress/wp-content/blogs.dir/3254/files/2026/12/screenshot-2026-12-08-at-12635-pm.png",
       "_cross_theme": {
-        "day": "sunday",
-        "label": "Science, Wonder & the Natural World",
-        "shown_at": "2026-12-13T01:54:05.905858+00:00"
-      }
-    },
-    {
-      "id": "https://www.scientificamerican.com/article/is-there-a-better-way-of-diagnosing-obesity-than-bmi/",
-      "url": "https://www.scientificamerican.com/article/is-there-a-better-way-of-diagnosing-obesity-than-bmi/",
-      "title": "[Scientific American] Is there a better way of diagnosing obesity than BMI?",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.scientificamerican.com%2Farticle%2Fis-there-a-better-way-of-diagnosing-obesity-than-bmi%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nFor decades, doctors have relied on body mass index, or BMI, to diagnose obesity. The calculation—simply a person’s weight divided by their squared height—gained popularity because it was quick and easy to use in a doctor's office. But BMI is far from perfect. It reveals little about an individual’s body composition—is the weight fat or muscle, for example?—and perhaps most importantly, it says little about whether excess body fat is actually affecting a person’s health. Despite these shortcomings, scientists have struggled to come up with a different way to diagnose obesity. But a landmark",
-      "summary": "For decades, doctors have relied on body mass index, or BMI, to diagnose obesity. The calculation—simply a person’s weight divided by their squared height—gained popularity because it was quick and easy to use in a doctor's office. But BMI is far from perfect. It reveals little about an",
-      "_excerpt": "For decades, doctors have relied on body mass index, or BMI, to diagnose obesity. The calculation—simply a person’s weight divided by their squared height—gained popularity because it was quick and easy to use in a doctor's office. But BMI is far from perfect. It reveals little about an individual’s body composition—is the weight fat or muscle, for example?—and perhaps most importantly, it says little about whether excess body fat is actually affecting a person’s health. Despite these shortcomings, scientists have struggled to come up with a different way to diagnose obesity. But a landmark study published in _Nature_ this week tests an alternative vision that would distinguish between what researchers call clinical obesity—when excess body fat impairs organ function or everyday activities—and preclinical obesity, in which excess body fat is present but function remains intact. The idea was first proposed in January 202500316-4/fulltext) by an international research group writing in the _Lancet Diabetes & Endocrinology_. The new study is the first major test of whether it could supplant BMI—and the results are encouraging. The 2025 _Lancet_ study recommended supplementing BMI with measurements such as waist circumference and waist-to-height ratio to better identify excess body fat. It also proposed assessing whether that fat was causing measurable organ dysfunction. In the new study, by analyzing health data from more than 844,000 adults across four countries, the researchers found that BMI both overestimated and underestimated obesity in certain groups compared with the new framework. They also found that people with clinical and preclinical obesity faced markedly different long-term health risks. Most people with preclinical obesity did not go on to develop clinical obesity over a decade, while those with clinical obesity faced a substantially higher risk of death. The researchers also found that most people identified as having obesity under the new framework",
-      "date_published": "2026-11-14T13:00:00+00:00",
-      "authors": [
-        {
-          "name": "Scientific American",
-          "url": "https://www.scientificamerican.com"
-        }
-      ],
-      "ai_score": 40,
-      "_quality": 67,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 53,
-      "_theme_score_raw": 4,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 49,
-      "_keyword_matches": 0,
-      "_category": "wellness",
-      "_source_category": "wellness",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": null,
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "Apple News+",
-      "_cross_theme": {
-        "day": "thursday",
-        "label": "Indigenous Lands & Innovation",
-        "shown_at": "2026-12-10T00:47:38.740785+00:00"
-      }
-    },
-    {
-      "id": "https://www.scientificamerican.com/article/amateur-astronomers-and-ai-spot-a-potential-dwarf-planet/",
-      "url": "https://www.scientificamerican.com/article/amateur-astronomers-and-ai-spot-a-potential-dwarf-planet/",
-      "title": "[Scientific American] Amateur astronomers and AI spot a potential dwarf planet",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.scientificamerican.com%2Farticle%2Famateur-astronomers-and-ai-spot-a-potential-dwarf-planet%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>A software engineer and his colleagues used large language models to find what could be a hidden world</p>",
-      "summary": "A software engineer and his colleagues used large language models to find what could be a hidden world",
-      "_excerpt": "A software engineer and his colleagues used large language models to find what could be a hidden world",
-      "date_published": "2026-11-29T11:00:00+00:00",
-      "authors": [
-        {
-          "name": "Scientific American",
-          "url": "https://www.scientificamerican.com"
-        }
-      ],
-      "ai_score": 62,
-      "_quality": 85,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 70,
-      "_theme_score_raw": 6,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 49,
-      "_keyword_matches": 0,
-      "_category": "science",
-      "_source_category": "science",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": null,
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "Apple News+",
-      "_cross_theme": {
-        "day": "sunday",
-        "label": "Science, Wonder & the Natural World",
-        "shown_at": "2026-12-06T06:08:13.740310+00:00"
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-14T01:40:08.321032+00:00"
       }
     },
     {
@@ -2042,34 +1999,99 @@
       "_subscriber_access": "New York Times"
     },
     {
-      "id": "https://www.lemonde.fr/en/international/article/2026/12/04/kyiv-says-exposed-russian-network-preparing-to-carry-out-attacks-in-ukraine-eu_6795109_4.html",
-      "url": "https://www.lemonde.fr/en/international/article/2026/12/04/kyiv-says-exposed-russian-network-preparing-to-carry-out-attacks-in-ukraine-eu_6795109_4.html",
-      "title": "[lemonde.fr] Ukraine and Poland uncover alleged Russian sabotage network targeting EU",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.lemonde.fr%2Fen%2Finternational%2Farticle%2F2026%2F12%2F04%2Fkyiv-says-exposed-russian-network-preparing-to-carry-out-attacks-in-ukraine-eu_6795109_4.html\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nUkrainian and Polish authorities said on Dec. 4 they had uncovered a network linked to Russian intelligence that was preparing attacks and sabotage in Ukraine and the European Union. Ukraine’s Security Service, the SBU, said investigators identified 42 members in Ukraine during the first phase of an international operation called Proxy Break; alleged plans included attacks using improvised explosives, incendiary mixtures and poisons.\n\nUkrainian police said they are investigating 23 suspected murders and attempted murders by poisoning: 13 Ukrainian soldiers died and 10 survived. Investigators also conducted 40 searches, and Ukrainian authorities said the operation was continuing to identify and prosecute members, including those abroad.",
-      "summary": "Ukrainian and Polish authorities said on Dec. 4 they had uncovered a network linked to Russian intelligence that was preparing attacks and sabotage in Ukraine and the European Union. Ukraine’s Security Service, the SBU, said investigators identified 42 members in Ukraine during the first phase of",
-      "_excerpt": "Ukrainian and Polish authorities said on Dec. 4 they had uncovered a network linked to Russian intelligence that was preparing attacks and sabotage in Ukraine and the European Union. Ukraine’s Security Service, the SBU, said investigators identified 42 members in Ukraine during the first phase of an international operation called Proxy Break; alleged plans included attacks using improvised explosives, incendiary mixtures and poisons (lemonde.fr, stirileprotv.ro, stvr.sk). Ukrainian police said they are investigating 23 suspected murders and attempted murders by poisoning: 13 Ukrainian soldiers died and 10 survived. Investigators also conducted 40 searches, and Ukrainian authorities said the operation was continuing to identify and prosecute members, including those abroad (stirileprotv.ro, radiomoldova.md, adevarul.ro). Recruitment pool: Investigators said Russian services targeted unemployed people and people with drug dependencies who were seeking easy money (actualno.com, adevarul.ro). Potential targets: Ukrainian police listed railway and energy infrastructure, military vehicles, recruitment centers and police buildings among the alleged targets (stirileprotv.ro, nv.ua). Arrests and charges: Reports citing Ukrainian police said 16 people were detained in connection with killings and poisonings and another 19 in connection with attacks or preparations for them; one suspect faced a charge carrying up to 12 years in prison (stirileprotv.ro, radiomoldova.md). Cross-border activity: The network was reported to have operated in Poland and the Baltic states, while police said they had documented recruitment activity in the United States (stvr.sk, radiomoldova.md).",
-      "date_published": "2026-12-04T11:55:36+00:00",
+      "id": "https://www.sciencedaily.com/releases/2026/12/261208005142.htm",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261208005142.htm",
+      "title": "[ScienceDaily] Man starts seeing his cat’s eyes on human faces after brain surgery",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F12%2F261208005142.htm\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nA rare neurological condition causes a man to see features of his cat on human faces, revealing a surprising way in which the brain blends memory with reality. Scientists are using AI to recreate his extraordinary visual experiences and better understand the brain’s mysterious face-processing mechanisms.",
+      "summary": "A rare neurological condition causes a man to see features of his cat on human faces, revealing a surprising way in which the brain blends memory with reality. Scientists are using AI to recreate his extraordinary visual experiences and better understand the brain’s mysterious face-processing",
+      "_excerpt": "A rare neurological condition causes a man to see features of his cat on human faces, revealing a surprising way in which the brain blends memory with reality. Scientists are using AI to recreate his extraordinary visual experiences and better understand the brain’s mysterious face-processing mechanisms.",
+      "date_published": "2026-12-09T04:22:14+00:00",
       "authors": [
         {
-          "name": "lemonde.fr",
-          "url": "https://www.lemonde.fr"
+          "name": "ScienceDaily",
+          "url": "https://www.sciencedaily.com"
         }
       ],
-      "ai_score": 29,
-      "_quality": 65,
+      "ai_score": 62,
+      "_quality": 70,
+      "_relevance": 80,
+      "_local": 0,
+      "_theme_score": 31,
+      "_theme_score_raw": 3,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 41,
+      "_keyword_matches": 0,
+      "_category": "science",
+      "_source_category": "science",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null
+    },
+    {
+      "id": "https://www.cbsnews.com/live-updates/iran-war-donald-trump-strait-of-hormuz-israel-strikes-doubles-down-demands/",
+      "url": "https://www.cbsnews.com/live-updates/iran-war-donald-trump-strait-of-hormuz-israel-strikes-doubles-down-demands/",
+      "title": "[cbsnews.com] U.S. forces disable tanker as Iranian oil blockade tightens",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.cbsnews.com%2Flive-updates%2Firan-war-donald-trump-strait-of-hormuz-israel-strikes-doubles-down-demands%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nU.S. forces disabled an Angola-flagged commercial tanker in the Gulf of Oman on Sunday after it allegedly tried to evade the naval blockade on Iranian ports and ships, U.S. Central Command said. CIA Director John Ratcliffe said at a California defense forum on Saturday that the U.S. campaign would cut off Iran’s remaining oil income by the end of December.\n\nCentral Command said the tanker’s crew repeatedly ignored directions and reported no injuries. The military says it has redirected 166 commercial vessels and disabled seven since July. Ratcliffe said the loss of oil revenue would add to severe economic pressure, including inflation he put at 100%, but did not explain the basis for his end-of-month forecast.\n\nIranian President Masoud Pezeshkian said Tehran remains ready to negotiate under an Islamabad memorandum, while criticizing Washington for attacking Iran during negotiations. Pakistani Prime Minister Shehbaz Sharif called restraint, dialogue and diplomacy the only route to lasting peace. The United States says it is relying on the blockade rather than daily airstrikes to maintain pressure.",
+      "summary": "U.S. forces disabled an Angola-flagged commercial tanker in the Gulf of Oman on Sunday after it allegedly tried to evade the naval blockade on Iranian ports and ships, U.S. Central Command said. CIA Director John Ratcliffe said at a California defense forum on Saturday that the U.S. campaign would",
+      "_excerpt": "U.S. forces disabled an Angola-flagged commercial tanker in the Gulf of Oman on Sunday after it allegedly tried to evade the naval blockade on Iranian ports and ships, U.S. Central Command said. CIA Director John Ratcliffe said at a California defense forum on Saturday that the U.S. campaign would cut off Iran’s remaining oil income by the end of December (cbsnews.com, nbcnews.com). Central Command said the tanker’s crew repeatedly ignored directions and reported no injuries. The military says it has redirected 166 commercial vessels and disabled seven since July. Ratcliffe said the loss of oil revenue would add to severe economic pressure, including inflation he put at 100%, but did not explain the basis for his end-of-month forecast (cbsnews.com, kurdistan24.net, nbcnews.com). Iranian President Masoud Pezeshkian said Tehran remains ready to negotiate under an Islamabad memorandum, while criticizing Washington for attacking Iran during negotiations. Pakistani Prime Minister Shehbaz Sharif called restraint, dialogue and diplomacy the only route to lasting peace. The United States says it is relying on the blockade rather than daily airstrikes to maintain pressure (alhadath.net, nbcnews.com). Naval deployment: NBC reported that two U.S. aircraft carriers and more than a dozen destroyers and other warships are deployed in the region to enforce the blockade (nbcnews.com). Military strategy: U.S. forces regularly intercept Iranian drones and missiles along the waterway, NBC reported (nbcnews.com). Nuclear dispute: Ratcliffe said Washington knows where Iran’s enriched uranium is; Iranian officials have rejected giving up the nuclear program, which Tehran says is for civilian purposes (nbcnews.com, kurdistan24.net). Military rationale: Acting Navy Secretary Hung Cao said waiting another year could have allowed Iran to build up its drones and cruise missiles, making its defenses much harder to penetrate (sabq.org). Iranian leadership: Ratcliffe described the Islamic",
+      "date_published": "2026-12-06T20:17:58+00:00",
+      "authors": [
+        {
+          "name": "cbsnews.com",
+          "url": "https://www.cbsnews.com"
+        }
+      ],
+      "ai_score": 55,
+      "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 29,
+      "_theme_score": 31,
       "_theme_score_raw": 3,
-      "_kite_sources": 12,
-      "_kite_context": "Background: Ukraine’s military intelligence agency warned on Nov. 23 that Russian services were using Telegram, Discord and WhatsApp to recruit agents across Europe. The agency said it had found more than 20 million concealed job listings on Discord since the start of",
-      "_composite_podcast": 42,
+      "_kite_sources": 17,
+      "_kite_context": "Where: Simi Valley, CA, United States\nPerspective: U.S. administration: Ratcliffe argued that sustained economic pressure could force Tehran to make concessions on its nuclear program and said President Donald Trump does not need an agreement to end the war (nbcnews.com). (NBC News)\nPerspective: Iranian government: Pezeshkian said U.S. economic pressure aimed to prevent Iran from cooperating with countries in the region and said Tehran would resist it (alhadath.net). (Al Hadath)\nPerspective: Pakistan: Prime Minister Shehbaz Sharif offered Pakistan’s constructive help in efforts to secure peace (alhadath.net). (Al Hadath)\nQuote: \"They have an opportunity to survive if they give up the thing that is taking them down. If they’re willing to abandon their nuclear ambitions and their nuclear program, they can survive.\" (CIA Director John Ratcliffe, NBC News)\nTimeline: June 2026: The blockade was briefly lifted after a ceasefire (nbcnews.com)\nTimeline: July 2026: Washington reinstated the naval blockade on Iran (poder360.com.br)\nTimeline: 5 December 2026: Ratcliffe predicted that the remaining oil outside the blockade would run out (nbcnews.com)\nTimeline: 6 December 2026: U.S. forces disabled a tanker accused of trying to evade the blockade (cbsnews.com)\nBackground: NBC reported that a joint U.S.-Israeli air campaign began on Feb. 28 and killed senior Iranian officials, including then-Supreme Leader Ayatollah Ali Khamenei (nbcnews.com).",
+      "_composite_podcast": 40,
       "_keyword_matches": 1,
       "_category": "news",
       "_source_category": "news",
       "_is_bonus": false,
       "_niche": false,
-      "image": "https://kagiproxy.com/img/Ifg1-c1SJ99pZh3KiQOSpd31fj1-YnDhZXsTd61Os9pYrdmpPRuxRWAJ-xepd2WWISRK_58ZVwtBh4jls6Q1gnmGKT66IaYeRLJ5pEy6RywrqZkS-YGRSceBIuxTYoQT7Sda-wOtUiteTOgFVvCRix9SivQF2Y77hy3XE3gRnSK5rBCBHq8DDkQM4lkDueo"
+      "image": "https://kagiproxy.com/img/oKGSxWirkJu7BqRoAmz0bEQ_ZcHvX9k_ImKEGyk-o6a-8Z0rDOYx9l4rnGtgOxEQJg1AfYfFER4Tc0YRiRZ0VX4OD7NTR-1gqKp19mwvGQ"
+    },
+    {
+      "id": "https://www.sciencedaily.com/releases/2026/11/261125045259.htm",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261125045259.htm",
+      "title": "[ScienceDaily] Scientists discover mysterious lakes more than a mile beneath the Red Sea",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261125045259.htm\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nMore than a mile beneath the surface of the Red Sea, scientists have discovered rare underwater lakes that could reveal secrets about Earth's ancient oceans and the possibility of alien life. Known as brine pools, these extremely salty, oxygen-free environments are surprisingly teeming with microbial life, challenging our understanding of where living organisms can survive.",
+      "summary": "More than a mile beneath the surface of the Red Sea, scientists have discovered rare underwater lakes that could reveal secrets about Earth's ancient oceans and the possibility of alien life. Known as brine pools, these extremely salty, oxygen-free environments are surprisingly teeming with",
+      "_excerpt": "More than a mile beneath the surface of the Red Sea, scientists have discovered rare underwater lakes that could reveal secrets about Earth's ancient oceans and the possibility of alien life. Known as brine pools, these extremely salty, oxygen-free environments are surprisingly teeming with microbial life, challenging our understanding of where living organisms can survive.",
+      "date_published": "2026-11-26T02:42:37+00:00",
+      "authors": [
+        {
+          "name": "ScienceDaily",
+          "url": "https://www.sciencedaily.com"
+        }
+      ],
+      "ai_score": 57,
+      "_quality": 70,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 31,
+      "_theme_score_raw": 3,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 39,
+      "_keyword_matches": 0,
+      "_category": "science",
+      "_source_category": "science",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null,
+      "_cross_theme": {
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-14T01:40:08.321032+00:00"
+      }
     },
     {
       "id": "https://www.castanet.net/news/Canada/640507/Strong-El-Nino-will-mean-warmer-Canadian-winter-but-cold-snaps-still-expected",
@@ -2089,11 +2111,11 @@
       "_quality": 55,
       "_relevance": 75,
       "_local": 60,
-      "_theme_score": 29,
+      "_theme_score": 31,
       "_theme_score_raw": 3,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 38,
+      "_composite_podcast": 39,
       "_keyword_matches": 0,
       "_category": "climate",
       "_source_category": "climate",
@@ -2124,55 +2146,21 @@
       "_quality": 75,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 29,
+      "_theme_score": 31,
       "_theme_score_raw": 3,
       "_kite_sources": 7,
       "_kite_context": "Perspective: Akshay Deoras, a senior research scientist at the University of Reading: El Niño alone could not account for the scale of the temperature rise without the added influence of human-produced greenhouse gases, Deoras said. He called repeated records a danger (Financial Times)\nPerspective: Daniel Swain, a climate scientist at the University of California Agriculture and Natural Resources: Exceptionally warm ocean water likely contributed to recent San Francisco Bay waterspouts, Swain said. He described the coastal marine heat wave as more than\nQuote: \"El Niño will come and go; the underlying warming from greenhouse gas emissions will not, unless we bring those emissions down.\" (Samantha Burgess, strategic lead for Climate at the European Centre for Medium-Range Weather Forecasts, Financial Times)\nTimeline: June 2026: The current global warming cycle began, according to the Financial Times (ft.com)\nTimeline: 20 November 2026: A seven-day run above 2°C relative to preindustrial levels began (ft.com)\nTimeline: 23 November 2026: Daily global temperature anomaly reached a record 2.25°C above preindustrial levels (ft.com)\nTimeline: March 2027: El Niño is expected to continue at least until this month (ft.com)",
-      "_composite_podcast": 35,
+      "_composite_podcast": 37,
       "_keyword_matches": 0,
       "_category": "climate",
       "_source_category": "climate",
       "_is_bonus": true,
       "_niche": false,
-      "image": "https://kagiproxy.com/img/rquX4477c0ggc_LUY33OXUFOPl1uh0NYzH92LwJaxdPZYEF8iOKj1ouoQAovVTSnjrb-grvOgWzOfezw6HJ_xqcb40UK3UtgOtbAQILBa7uRwYg--QXdo_iGPU4Q2vfl_r2uGciB4fhYCEkTQgF66avJqhlMOAffmHuiCJoQuaF2VdmQIsTQaglBucnU5nrhgJfvpcV55drkt3ewnADVkm10nLip3wDgM9a5RPcC4D_9DoFyStoqjYf0AnEf2jbMhxFq81l498WgFx-bD_VstSlYWRHdFGMW8XkwUysMtb7NShu906cmUnl_j_A2YPz4BPGWnYZZ7r6HnteIGzgRZnSBUxXx7w"
-    },
-    {
-      "id": "https://www.vox.com/podcasts/513118/daughters-elder-care-parents-snl-mulaney-sisters",
-      "url": "https://www.vox.com/podcasts/513118/daughters-elder-care-parents-snl-mulaney-sisters",
-      "title": "[Vox] Why daughters become the default caregivers for elderly parents",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.vox.com%2Fpodcasts%2F513118%2Fdaughters-elder-care-parents-snl-mulaney-sisters\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nIt’s not often that a comedy sketch manages to elicit laughs — and rage — over the burden that women face caring for their elderly parents. But last month, the Saturday Night Live sketch “Sister” briefly became a cultural phenomenon, sparking conversations online and in family group chats across the country. The sketch parodied common […]",
-      "summary": "It’s not often that a comedy sketch manages to elicit laughs — and rage — over the burden that women face caring for their elderly parents. But last month, the Saturday Night Live sketch “Sister” briefly became a cultural phenomenon, sparking conversations online and in family group chats across",
-      "_excerpt": "It’s not often that a comedy sketch manages to elicit laughs — and rage — over the burden that women face caring for their elderly parents. But last month, the Saturday Night Live sketch “Sister” briefly became a cultural phenomenon, sparking conversations online and in family group chats across the country. The sketch parodied common […]",
-      "date_published": "2026-12-06T12:30:00+00:00",
-      "authors": [
-        {
-          "name": "Vox",
-          "url": "https://www.vox.com"
-        }
-      ],
-      "ai_score": 63,
-      "_quality": 75,
-      "_relevance": 80,
-      "_local": 0,
-      "_theme_score": 29,
-      "_theme_score_raw": 3,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 34,
-      "_keyword_matches": 0,
-      "_category": "wellness",
-      "_source_category": "wellness",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": null,
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "Apple News+",
+      "image": "https://kagiproxy.com/img/rquX4477c0ggc_LUY33OXUFOPl1uh0NYzH92LwJaxdPZYEF8iOKj1ouoQAovVTSnjrb-grvOgWzOfezw6HJ_xqcb40UK3UtgOtbAQILBa7uRwYg--QXdo_iGPU4Q2vfl_r2uGciB4fhYCEkTQgF66avJqhlMOAffmHuiCJoQuaF2VdmQIsTQaglBucnU5nrhgJfvpcV55drkt3ewnADVkm10nLip3wDgM9a5RPcC4D_9DoFyStoqjYf0AnEf2jbMhxFq81l498WgFx-bD_VstSlYWRHdFGMW8XkwUysMtb7NShu906cmUnl_j_A2YPz4BPGWnYZZ7r6HnteIGzgRZnSBUxXx7w",
       "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-12T03:13:45.671774+00:00"
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-14T01:40:08.321032+00:00"
       }
     },
     {
@@ -2193,11 +2181,11 @@
       "_quality": 55,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 6,
+      "_theme_score": 12,
       "_theme_score_raw": 2,
       "_kite_sources": 17,
       "_kite_context": "Where: Zaporizhzhia, Ukraine\nPerspective: Estonian government: Estonia’s foreign minister called the attack “absolutely horrific” and said Tallinn’s response should be increased pressure on Moscow and greater support for Ukraine (kyivindependent.com, digi24.ro). (The Kyiv Independent)\nPerspective: Zaporizhzhia municipal workers: Worker Olga Slipehenko said the holiday display mattered as a sign that residents could continue ordinary life despite repeated attacks: “It is a holiday. It shows Zaporizhzhia is still alive. Life goes on. We are still here” (The Guardian)\nQuote: \"While some people call Russians ‘friends’, they are aiming their weapons at children.\" (Volodymyr Zelenskyy, president of Ukraine, The Guardian)\nTimeline: 30 November 2026: Ukrainian forces said they repelled a Russian mechanized assault in southeastern Zaporizhzhia region (kyivindependent.com)\nTimeline: 4 December 2026: The EU, NATO, Ukraine and five European countries called for talks involving envoys from Ukraine, Russia, Europe and the U.S. to begin as soon as possible (theguardian.com)\nTimeline: 5 December 2026: A Russian drone exploded near the Christmas tree in Artists’ Square (theguardian.com, kyivindependent.com)",
-      "_composite_podcast": 24,
+      "_composite_podcast": 28,
       "_keyword_matches": 1,
       "_category": "news",
       "_source_category": "news",
@@ -2223,11 +2211,11 @@
       "_quality": 55,
       "_relevance": 0,
       "_local": 70,
-      "_theme_score": 29,
+      "_theme_score": 31,
       "_theme_score_raw": 3,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 23,
+      "_composite_podcast": 25,
       "_keyword_matches": 0,
       "_category": "wellness",
       "_source_category": "wellness",
@@ -2239,6 +2227,144 @@
         "day": "tuesday",
         "label": "Working Lands & Industry",
         "shown_at": "2026-12-08T06:11:25.289436+00:00"
+      }
+    },
+    {
+      "id": "https://www.lemonde.fr/en/international/article/2026/12/04/kyiv-says-exposed-russian-network-preparing-to-carry-out-attacks-in-ukraine-eu_6795109_4.html",
+      "url": "https://www.lemonde.fr/en/international/article/2026/12/04/kyiv-says-exposed-russian-network-preparing-to-carry-out-attacks-in-ukraine-eu_6795109_4.html",
+      "title": "[lemonde.fr] Ukraine and Poland uncover alleged Russian sabotage network targeting EU",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.lemonde.fr%2Fen%2Finternational%2Farticle%2F2026%2F12%2F04%2Fkyiv-says-exposed-russian-network-preparing-to-carry-out-attacks-in-ukraine-eu_6795109_4.html\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nUkrainian and Polish authorities said on Dec. 4 they had uncovered a network linked to Russian intelligence that was preparing attacks and sabotage in Ukraine and the European Union. Ukraine’s Security Service, the SBU, said investigators identified 42 members in Ukraine during the first phase of an international operation called Proxy Break; alleged plans included attacks using improvised explosives, incendiary mixtures and poisons.\n\nUkrainian police said they are investigating 23 suspected murders and attempted murders by poisoning: 13 Ukrainian soldiers died and 10 survived. Investigators also conducted 40 searches, and Ukrainian authorities said the operation was continuing to identify and prosecute members, including those abroad.",
+      "summary": "Ukrainian and Polish authorities said on Dec. 4 they had uncovered a network linked to Russian intelligence that was preparing attacks and sabotage in Ukraine and the European Union. Ukraine’s Security Service, the SBU, said investigators identified 42 members in Ukraine during the first phase of",
+      "_excerpt": "Ukrainian and Polish authorities said on Dec. 4 they had uncovered a network linked to Russian intelligence that was preparing attacks and sabotage in Ukraine and the European Union. Ukraine’s Security Service, the SBU, said investigators identified 42 members in Ukraine during the first phase of an international operation called Proxy Break; alleged plans included attacks using improvised explosives, incendiary mixtures and poisons (lemonde.fr, stirileprotv.ro, stvr.sk). Ukrainian police said they are investigating 23 suspected murders and attempted murders by poisoning: 13 Ukrainian soldiers died and 10 survived. Investigators also conducted 40 searches, and Ukrainian authorities said the operation was continuing to identify and prosecute members, including those abroad (stirileprotv.ro, radiomoldova.md, adevarul.ro). Recruitment pool: Investigators said Russian services targeted unemployed people and people with drug dependencies who were seeking easy money (actualno.com, adevarul.ro). Potential targets: Ukrainian police listed railway and energy infrastructure, military vehicles, recruitment centers and police buildings among the alleged targets (stirileprotv.ro, nv.ua). Arrests and charges: Reports citing Ukrainian police said 16 people were detained in connection with killings and poisonings and another 19 in connection with attacks or preparations for them; one suspect faced a charge carrying up to 12 years in prison (stirileprotv.ro, radiomoldova.md). Cross-border activity: The network was reported to have operated in Poland and the Baltic states, while police said they had documented recruitment activity in the United States (stvr.sk, radiomoldova.md).",
+      "date_published": "2026-12-04T11:55:36+00:00",
+      "authors": [
+        {
+          "name": "lemonde.fr",
+          "url": "https://www.lemonde.fr"
+        }
+      ],
+      "ai_score": 29,
+      "_quality": 65,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 0,
+      "_theme_score_raw": 0,
+      "_kite_sources": 12,
+      "_kite_context": "Background: Ukraine’s military intelligence agency warned on Nov. 23 that Russian services were using Telegram, Discord and WhatsApp to recruit agents across Europe. The agency said it had found more than 20 million concealed job listings on Discord since the start of",
+      "_composite_podcast": 24,
+      "_keyword_matches": 1,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": false,
+      "_niche": false,
+      "image": "https://kagiproxy.com/img/Ifg1-c1SJ99pZh3KiQOSpd31fj1-YnDhZXsTd61Os9pYrdmpPRuxRWAJ-xepd2WWISRK_58ZVwtBh4jls6Q1gnmGKT66IaYeRLJ5pEy6RywrqZkS-YGRSceBIuxTYoQT7Sda-wOtUiteTOgFVvCRix9SivQF2Y77hy3XE3gRnSK5rBCBHq8DDkQM4lkDueo"
+    },
+    {
+      "id": "https://kffhealthnews.org/medicaid/natural-disasters-medicaid-work-requirements-eligibility-barriers-hawaii/",
+      "url": "https://kffhealthnews.org/medicaid/natural-disasters-medicaid-work-requirements-eligibility-barriers-hawaii/",
+      "title": "[KFF Health News] When Disaster Strikes, Medicaid Work Rules Add Barriers for Potential Enrollees",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fkffhealthnews.org%2Fmedicaid%2Fnatural-disasters-medicaid-work-requirements-eligibility-barriers-hawaii%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nMedicaid provides a critical safety net for people to maintain healthcare coverage. But new work requirements create barriers for those trying to recover from natural disasters.",
+      "summary": "Medicaid provides a critical safety net for people to maintain healthcare coverage. But new work requirements create barriers for those trying to recover from natural disasters.",
+      "_excerpt": "Medicaid provides a critical safety net for people to maintain healthcare coverage. But new work requirements create barriers for those trying to recover from natural disasters.",
+      "date_published": "2026-11-24T10:00:00+00:00",
+      "authors": [
+        {
+          "name": "KFF Health News",
+          "url": "https://kffhealthnews.org"
+        }
+      ],
+      "ai_score": 50,
+      "_quality": 68,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 31,
+      "_theme_score_raw": 3,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 20,
+      "_keyword_matches": 0,
+      "_category": "wellness",
+      "_source_category": "wellness",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://kffhealthnews.org/wp-content/uploads/sites/8/2026/11/Disaster_03.jpg",
+      "_us_policy": true,
+      "_us_policy_scope": "out-of-jurisdiction",
+      "tags": [
+        "us-policy"
+      ]
+    },
+    {
+      "id": "https://www.aljazeera.com/news/2026/11/23/who-chief-calls-for-peace-amid-heavy-fighting-in-ebola-hit-dr-congo-region?traffic_source=rss",
+      "url": "https://www.aljazeera.com/news/2026/11/23/who-chief-calls-for-peace-amid-heavy-fighting-in-ebola-hit-dr-congo-region?traffic_source=rss",
+      "title": "[Al Jazeera English] WHO chief calls for peace amid heavy fighting in Ebola-hit DR Congo region",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.aljazeera.com%2Fnews%2F2026%2F11%2F23%2Fwho-chief-calls-for-peace-amid-heavy-fighting-in-ebola-hit-dr-congo-region%3Ftraffic_source%3Drss\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nFighting near a DRC hospital disrupts Ebola efforts, putting patients and workers at 'grave risk', WHO warns.",
+      "summary": "Fighting near a DRC hospital disrupts Ebola efforts, putting patients and workers at 'grave risk', WHO warns.",
+      "_excerpt": "Fighting near a DRC hospital disrupts Ebola efforts, putting patients and workers at 'grave risk', WHO warns.",
+      "date_published": "2026-11-23T00:39:51+00:00",
+      "authors": [
+        {
+          "name": "Al Jazeera English",
+          "url": "https://www.aljazeera.com"
+        }
+      ],
+      "ai_score": 25,
+      "_quality": 50,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 31,
+      "_theme_score_raw": 3,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 16,
+      "_keyword_matches": 0,
+      "_category": "wellness",
+      "_source_category": "wellness",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": null,
+      "_cross_theme": {
+        "day": "sunday",
+        "label": "Science, Wonder & the Natural World",
+        "shown_at": "2026-12-13T06:07:44.574579+00:00"
+      }
+    },
+    {
+      "id": "https://globalnews.ca/news/12190755/prometrium-menopause-pill-complaints-class-action/",
+      "url": "https://globalnews.ca/news/12190755/prometrium-menopause-pill-complaints-class-action/",
+      "title": "[Global News] Quebec class-action launched against menopause pill maker amid complaints",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fglobalnews.ca%2Fnews%2F12190755%2Fprometrium-menopause-pill-complaints-class-action%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nThe Menopause Foundation of Canada also stresses if people have concerns to talk to their health-care provider or pharmacist and report any side effects to Health Canada.",
+      "summary": "The Menopause Foundation of Canada also stresses if people have concerns to talk to their health-care provider or pharmacist and report any side effects to Health Canada.",
+      "_excerpt": "The Menopause Foundation of Canada also stresses if people have concerns to talk to their health-care provider or pharmacist and report any side effects to Health Canada.",
+      "date_published": "2026-12-13T23:49:54+00:00",
+      "authors": [
+        {
+          "name": "Global News",
+          "url": "https://globalnews.ca"
+        }
+      ],
+      "ai_score": 28,
+      "_quality": 35,
+      "_relevance": 35,
+      "_local": 0,
+      "_theme_score": 0,
+      "_theme_score_raw": 0,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 4,
+      "_keyword_matches": 1,
+      "_category": "wellness",
+      "_source_category": "wellness",
+      "_is_bonus": false,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://globalnews.ca/wp-content/uploads/2026/12/c73c395a344a021d60e6a8ccd831b9a8926272753328e19741049f9103aecd73_fc11ae.jpg?quality=65&strip=all",
+      "_cross_theme": {
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-14T01:40:08.321032+00:00"
       }
     }
   ]
