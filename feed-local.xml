@@ -6,13 +6,70 @@
 <atom:link href="https://zirnhelt.github.io/super-rss-feed/feed-local.xml" rel="self" type="application/rss+xml" />
 <description>AI-curated local news articles</description>
 <language>en</language>
-<lastBuildDate>Mon, 14 Dec 2026 06:06:14 +0000</lastBuildDate>
+<lastBuildDate>Mon, 14 Dec 2026 10:15:06 +0000</lastBuildDate>
 <generator>Super RSS Feed Curator</generator>
 <image>
 <url>https://zirnhelt.github.io/super-rss-feed/favicon.ico</url>
 <title>🏔️ Williams Lake Local</title>
 <link>https://zirnhelt.github.io/super-rss-feed</link>
 </image>
+<item>
+<title>[Cariboo Signals Reviews] Episode Review — Arts, Culture &amp; Digital Storytelling, December 14, 2026</title>
+<link>https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fzirnhelt.github.io%2Fcurated-podcast-generator%2Fpodcasts%2Freviews%2Fepisode-review-2026-12-14.html&amp;c=feed%3Alocal&amp;d=2026-12-14&amp;s=9ba1a9784f465e47053d83a1846ef115</link>
+<guid isPermaLink="false">https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-14.html</guid>
+<pubDate>Mon, 14 Dec 2026 10:06:09 +0000</pubDate>
+<dc:creator>Cariboo Signals Reviews</dc:creator>
+<category>local-priority</category>
+<description>&lt;p class=&quot;meta&quot;&gt;Theme: Arts, Culture &amp;amp; Digital Storytelling. Focus: Small-Town Journalism (week 5 of 5). Run &lt;a href=&quot;https://github.com/zirnhelt/curated-podcast-generator/actions/runs/49240846737&quot;&gt;49240846737&lt;/a&gt;.&lt;/p&gt;
+&lt;div class=&quot;verdict lvl-warn&quot;&gt;&lt;span class=&quot;icon&quot;&gt;▲&lt;/span&gt;&lt;div&gt;&lt;strong&gt;Shipped, needs a look&lt;/strong&gt;3 things to look at before tomorrow&#x27;s run.&lt;/div&gt;&lt;/div&gt;
+&lt;h2&gt;What to do&lt;/h2&gt;
+&lt;ol class=&quot;actions&quot;&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;script/cold-open-greeting&lt;/code&gt; fell back. Search the run log for &lt;code&gt;Degraded &#x27;script/cold-open-greeting&#x27;&lt;/code&gt; and decide whether the fallback is acceptable or the cause needs fixing.&lt;/strong&gt;&lt;br/&gt;&lt;span class=&quot;evidence&quot;&gt;degrade() row: the cold open still repeats a greeting from the past week: &#x27;good to have you with us for the friday wildfire and climate stretch&#x27;&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;script/roundup-order&lt;/code&gt; fell back. Search the run log for &lt;code&gt;Degraded &#x27;script/roundup-order&#x27;&lt;/code&gt; and decide whether the fallback is acceptable or the cause needs fixing.&lt;/strong&gt;&lt;br/&gt;&lt;span class=&quot;evidence&quot;&gt;degrade() row: 4 story(ies) still aired after a later block after 2 repair passes&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Investigate.&lt;/strong&gt;&lt;br/&gt;&lt;span class=&quot;evidence&quot;&gt;4 local stor(ies) in the pool, 4 aired, roundup opened local: no&lt;/span&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2&gt;What happened&lt;/h2&gt;
+&lt;h3&gt;Two degradations shipped, and one of them is a live problem&lt;/h3&gt;
+&lt;p&gt;The script went through two repair passes and still aired four stories after a later block, so the roundup order did not hold. The cold open also repeats a greeting from the past week (&quot;good to have you with us for the friday wildfire and climate stretch&quot;), and the warning fired again on the same line. Both reached the listener. Change the cold-open greeting step to check the past week&#x27;s openers before it accepts a draft, and make the roundup-order repair stop and flag the episode when it fails twice instead of shipping with the misordering.&lt;/p&gt;
+&lt;h3&gt;The script came in under target and shipped as is&lt;/h3&gt;
+&lt;p&gt;The first draft ran 3126 words against a target of 3400. It went back for one expand pass, and 2995 words shipped, which is 405 words under the target and inside the range the pipeline accepts for a thin day. The short-episode threshold did not trigger. Only one TTS take came back short and one retry still did, and the longer take was kept, so no audio was dropped.&lt;/p&gt;
+&lt;h3&gt;The local focus held back all three stories it had queued&lt;/h3&gt;
+&lt;p&gt;The Small-Town Journalism focus was in week 5 of a 5-week cycle, and 3 articles were held for other focus weeks while none were released. The roundup still aired all 4 local stories it had available, and the deep dive led with the Cariboo piece, so the focus shaped the episode through the pool rather than through routing. The held items were Indigenous youth action, a space telescope, and a hoverboard build. Each waits for its own focus week, so nothing is lost, but the routing is worth a look if the Journalism week should have pulled in anything at all.&lt;/p&gt;
+&lt;h3&gt;Four deep dive sources, all matched to their citations&lt;/h3&gt;
+&lt;p&gt;The deep dive ran 4 sources, and every citation matched. The roundup matched 16 of its 18 citations. The 17 unused on-theme candidates and the 33 roundup stories cut by the airtime budget are the reserve for future days, and nothing in this run marks them as a problem. The storyboard placed 17 roundup pairs against 15 in plan order and named 8 of 17 bridges, so the transitions were thinner than the plan called for.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Script vs. storyboard: loosely kept.&lt;/strong&gt; The deep dive keeps its central question, stances and landing, but several planned beats are reshaped or dropped, and the roundup reorders and adds material outside the plan. The biggest gap is that the Bill C-39 story, Frankenstein/Dettlaff story and Beverly Buchanan story are aired with extra detail, while the Russian archive beat expands into a multi-part argument the plan did not include.&lt;/p&gt;
+&lt;h3&gt;The day&#x27;s triggers&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Trigger&lt;/th&gt;&lt;th&gt;Created&lt;/th&gt;&lt;th&gt;Drift&lt;/th&gt;&lt;th&gt;Outcome&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Primary (1:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;1:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;2:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3&gt;What shipped&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Measure&lt;/th&gt;&lt;th&gt;Value&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Articles loaded&lt;/td&gt;&lt;td&gt;74&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Kept after dedup&lt;/td&gt;&lt;td&gt;59&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Held / released&lt;/td&gt;&lt;td&gt;0 released, 3 held&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Roundup pool&lt;/td&gt;&lt;td&gt;18 stories — theme:14, local:4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Deep dive&lt;/td&gt;&lt;td&gt;4 articles&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Script&lt;/td&gt;&lt;td&gt;0 pattern hit(s), voice ratio 0.83, 2995 words&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Deep dive split&lt;/td&gt;&lt;td&gt;Casey 43% of the words&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Audio&lt;/td&gt;&lt;td&gt;18.1 min&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Audio size&lt;/td&gt;&lt;td&gt;16.5 MB&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Citations matched&lt;/td&gt;&lt;td&gt;16/18 roundup, 4/4 deep dive&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Feed&lt;/td&gt;&lt;td&gt;320 episodes&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;YouTube&lt;/td&gt;&lt;td&gt;ok — processed, public&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Anthropic input tokens&lt;/td&gt;&lt;td&gt;89,569&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;API calls&lt;/td&gt;&lt;td&gt;131 total: openai-tts 89 · claude 17 · brave-search 11 · kagi-extract 5 · cohere 5 · brave-answers 4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Anthropic cost&lt;/td&gt;&lt;td&gt;$0.19 at list price (estimate)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Total cost&lt;/td&gt;&lt;td&gt;$0.69 at list price: OpenAI TTS $0.257 · Anthropic $0.193 · Brave Answers $0.164 · Brave Search $0.055 · Kagi Extract $0.020 · Cohere $0.001&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;OpenAI balance (est.)&lt;/td&gt;&lt;td&gt;$9.13 left, about 31 episodes&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;</description>
+</item>
 <item>
 <title>[100 Mile Free Press] 100 Mile Nordics look to diversify and grow</title>
 <link>https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2F100milefreepress.net%2F2026%2F12%2F11%2F100-mile-nordics-look-to-diversify-and-grow%2F&amp;c=feed%3Alocal&amp;d=2026-12-14&amp;s=f14ca41a1556ca2265fe0ca258d823c9</link>
