@@ -18,6 +18,20 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Full detail kept for the la
 
 
 
+
+#### 🔧 Manual Run (10:06 PM Pacific)
+- Fetched **831** → dedup **647** → new **516** → quality **48**
+- Mix: local:1(2%), ai-tech:18(38%), climate:1(2%), homelab:3(6%), wellness:1(2%), science:9(19%), news:14(30%)
+- Feeds: local:31, ai-tech:173, climate:88, homelab:53, homestead:8, wellness:89, science:77, scifi:2, design:24, outdoors:10, news:277
+- Images: 45/48
+- Topic queries: **disabled** (config/system.json)
+- API calls: Claude:24, Cohere:9, Kagi:10, Kite:25 · 236,805 Claude tokens · est. cost $0.1182
+
+
+---
+
+
+
 ## 2026-12-12 (Saturday)
 
 #### 🌙 8:30 PM Pacific

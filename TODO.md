@@ -9,6 +9,13 @@ Add your own notes in the **Notes & Review** section — it is never overwritten
 | Date | Slot | Issue | Detail |
 |------|------|-------|--------|
 | 2026-12-13 | 🌙 8:30 PM Pacific | ⚠️ **EEVblog** failed | `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/` |
+| 2026-12-13 | 🔧 Manual Run | ⚠️ **GN Western Producer** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en-CA&gl=CA&ceid=` |
+| 2026-12-13 | 🔧 Manual Run | ⚠️ **GN The Walrus** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:thewalrus.ca&hl=en-CA&gl=CA&ceid=` |
+| 2026-12-13 | 🔧 Manual Run | ⚠️ **GN Dwell** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en&gl=CA&ceid=CA:en` |
+| 2026-12-13 | 🔧 Manual Run | ⚠️ **GN Consumer Reports** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:consumerreports.org&hl=en&gl=CA&c` |
+| 2026-12-13 | 🔧 Manual Run | ⚠️ **GN Parents** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.com&hl=en-CA&gl=CA&ceid=C` |
+| 2026-12-13 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
+| 2026-12-13 | 🔧 Manual Run | ⚠️ **GN Neuroscience News** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:neurosciencenews.com&hl=en-CA&gl=` |
 | 2026-12-12 | 🌙 8:30 PM Pacific | ⚠️ **Civil Eats** failed | `520 Server Error: <none> for url: https://civileats.com/feed/` |
 | 2026-12-12 | 🌙 8:30 PM Pacific | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
 | 2026-12-12 | 🌙 8:30 PM Pacific | ⚠️ **Logging and Sawmilling Journal** failed | `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))` |
@@ -64,6 +71,7 @@ _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 | Date | Slot | Quality | Mix (top 3) |
 |------|------|---------|-------------|
 | 2026-12-13 | 🌙 evening | 76 | ai-tech:18(24%), news:14(19%), climate:11(15%) |
+| 2026-12-13 | 🔧 manual | 48 | ai-tech:18(38%), news:14(30%), science:9(19%) |
 | 2026-12-12 | 🌙 evening | 84 | ai-tech:18(22%), news:15(19%), climate:12(15%) |
 | 2026-12-12 | 🔧 manual | 61 | ai-tech:18(30%), news:15(25%), science:8(13%) |
 | 2026-12-11 | 🌙 evening | 88 | ai-tech:18(21%), news:14(16%), climate:12(14%) |
@@ -75,9 +83,10 @@ _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 | 2026-12-08 | 🔧 manual | 92 | ai-tech:19(21%), news:14(16%), climate:12(13%) |
 | 2026-12-07 | 🔧 manual | 96 | ai-tech:18(19%), news:14(15%), climate:13(14%) |
 
-_Last updated by log\_feed\_results.py · 2026-12-14 01:40 UTC_
+_Last updated by log\_feed\_results.py · 2026-12-14 06:06 UTC_
 
 <!-- AUTO:END -->
+
 
 
 
