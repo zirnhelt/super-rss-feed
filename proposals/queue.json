@@ -1,7 +1,57 @@
 {
-  "generated_at": "2026-12-12T19:39:56Z",
-  "items": [],
+  "generated_at": "2026-12-14T19:31:45Z",
+  "items": [
+    {
+      "id": "note:2026-12-12:cold-open-retry",
+      "kind": "proposal",
+      "repo": "curated-podcast-generator",
+      "title": "The cold open's greeting retry keeps the length, and one detail",
+      "detail": "Episode 2026-12-12: the cold open ran 84 words and walked through three stories in detail before the deep-dive question. The first draft reopened with a greeting already used on 12-07, so the code asked once more; that retry asks for a greeting built on a detail from today's stories and does not restate the 45-70 word length, and the second draft came back longer and denser (about 60 words to 84). The same retry fired on 12-14. Needs your call: it is cold-open prompt wording.",
+      "fix": "The greeting retry note (COLD_OPEN_FRESH_GREETING) restates 45-70 words and asks for one detail from today's stories as the hook, not a list of them. One string and a test; no new calls.",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/actions/runs/48950363626",
+      "links": [
+        {
+          "label": "12-14 run, same retry",
+          "url": "https://github.com/zirnhelt/curated-podcast-generator/actions/runs/49240846737"
+        }
+      ],
+      "since": "2026-12-14",
+      "draft": false,
+      "ci": "none",
+      "merge": "clean",
+      "response": "",
+      "acted": {}
+    },
+    {
+      "id": "note:2026-12-13:starved-focus",
+      "kind": "proposal",
+      "repo": "curated-podcast-generator",
+      "title": "A starved Sunday focus looks in the wellness feed before the day moves",
+      "detail": "Episode 2026-12-13: Sunday's scheduled focus, Health, Wellness and Aging (its one week of five), matched no story in the Sunday science pool, and Cohere's check scored every candidate under 0.04 against a 0.30 cutoff, so the day moved to Discovery, Health and How Science Works. Working as designed, but upstream's wellness feed carried dementia, Alzheimer's and caregiving stories that week that never reached the Sunday pool, because Sunday ranks on the science charter. Needs your call: it changes what can lead a deep dive.",
+      "fix": "When a week's focus is starved, read the matching upstream category feed (feed-wellness for this focus; one free fetch) for focus-keyword matches at the charter floor before moving the day. Alternatives: fold this focus into its sibling, or have super-rss-feed reserve Sunday slots for the aging keywords.",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/actions/runs/49085187578",
+      "links": [],
+      "since": "2026-12-14",
+      "draft": false,
+      "ci": "none",
+      "merge": "clean",
+      "response": "",
+      "acted": {}
+    }
+  ],
   "done": [
+    {
+      "title": "Roundup order check: \"today\" places no story",
+      "outcome": "Review 2026-12-14: the episode opened local, but the order check placed a headline with \"Today's\" in it at the opening frame line, chased four misorders that were not there with two paid repair passes, and degraded. The matcher now ignores \"today\". Merged on green.",
+      "at": "2026-12-14",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/659"
+    },
+    {
+      "title": "Meta Moment guard: the segment's own name is not a name",
+      "outcome": "Run failure 2026-12-13: the guard refused the words Meta and Moment, the name the prompt gives the segment, and the Sunday shipped without it and went red. The phrase now passes; Meta alone is still checked. Norwegian, also refused that night, is left to the guard. Merged on green.",
+      "at": "2026-12-14",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/660"
+    },
     {
       "title": "One subject's roundup stories air together, and kept folds are counted",
       "outcome": "Approved by you; main merged in, a guard added for a plan with no roundup, and merged on green. The fold count shows on the review page.",
@@ -178,33 +228,6 @@
       "outcome": "Marked ready, main merged in, merged on green: the cold-open prompt now lists past openings and closings as words, not sentences.",
       "at": "2026-12-08",
       "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/622"
-    },
-    {
-      "title": "Evolution runbook: the branch ruleset isn't available on a personal account",
-      "outcome": "The branch is gone: its session deleted it or the merged-branch cleanup did. Nothing left to decide.",
-      "at": "2026-12-07"
-    },
-    {
-      "title": "Evolution policy follow-up: feed envelope; calibration and discovery propose under the lock",
-      "outcome": "The branch is gone: its session deleted it or the merged-branch cleanup did. Nothing left to decide.",
-      "at": "2026-12-07"
-    },
-    {
-      "title": "Evolution policy follow-up: fitting-only changes and feed additions in the shared check",
-      "outcome": "The branch is gone: its session deleted it or the merged-branch cleanup did. Nothing left to decide.",
-      "at": "2026-12-07"
-    },
-    {
-      "title": "Horsefly loses its weather figure about one night in five",
-      "outcome": "Built and merged (option a): on a night Open-Meteo is capped, MET Norway gives Horsefly its figure and Environment Canada the region; the credits name both with their licences. Without MET Norway, the Environment Canada night stands as before.",
-      "at": "2026-12-07",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/623"
-    },
-    {
-      "title": "A broader way to tell whether a story fits the week's focus",
-      "outcome": "Design written for (a) and (c): one focus-fit score per story from the upstream rescore and from Cohere similarity, a no-repeat veto for a borrowed focus, and three phases (shadow, upstream, switch). Three open questions for you at its end; phase 1 is proposed below.",
-      "at": "2026-12-07",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/624"
     }
   ]
 }
