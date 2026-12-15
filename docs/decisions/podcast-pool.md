@@ -356,8 +356,7 @@ still pass the quality floor, the gate's reject verdict and the source exclusion
 (`_pool_eligible`). `run_stats['podcast_intake']` records how many came in through the reserve.
 Monday, Thursday and Friday got source lists, held to outlets on-theme by design (the Popular
 Mechanics lesson): Monday CBC Arts, The Atlantic Culture, Open Culture, The Public Domain Review,
-Dezeen, Canadian Architect, Nieman Storyboard; Thursday APTN News; Friday The Narwhal, Wildfire
-Today. Atlas Obscura sits between Friday and Sunday and was left off until its scores are seen.
+Dezeen, Canadian Architect, Nieman Storyboard; Thursday APTN News; Friday The Narwhal. Atlas Obscura sits between Friday and Sunday and was left off until its scores are seen.
 Friday's charter reads outdoors through a tech lens, so pure nature outlets will mostly score
 low there: part of Friday's thinness is the charter.
 
@@ -366,11 +365,12 @@ drop five days of each niche source's output, and the same feeds fill the reader
 feeds. Cost: at most 60 more pool entries a night, each one joint theme score plus a targeted
 rescore, about a cent or two a night on Haiku 5.5.
 
-Found on the way, not fixed: Tuesday's Western Producer, AgWeb, Civil Eats, Grainews and Country
-Guide and Wednesday's Old House Journal name feeds that are retired in `feeds.opml`. Where a
-`GN <name>` Google News stand-in replaced one, its articles take their source from the headline's
-" - Outlet" suffix and can still match (Friday's Wildfire Today, retired 2026-12-13, arrived as
-"Wildfire Today" in the pool), but only if Google spells the outlet the same way: none of
-Tuesday's five appeared in the 2026-12-02 or 2026-12-15 pool under any spelling. Old House Journal has no
-stand-in and matches nothing. `tests/test_podcast_intake.py` checks the Monday,
-Thursday and Friday names against live feeds or their stand-ins.
+Found on the way, not fixed: **a Google News stand-in never reaches the podcast pool.** Its articles
+keep their news.google.com links, and `_pool_eligible` rejects those (`_is_aggregator_url`); the
+pool held 0 such links of 2,153 on 2026-12-15. So when the feed health agent swaps a feed for a
+`GN <name>` stand-in, the outlet leaves the show even though the reader's feeds still carry it.
+Tuesday's Western Producer, AgWeb, Civil Eats, Grainews and Country Guide are all stand-ins now,
+and Wednesday's Old House Journal is retired with none; those six `rescore_sources` entries reserve
+nothing. Wildfire Today went the same way on 2026-12-13 and was dropped from Friday's list in
+review. `tests/test_podcast_intake.py` checks the Monday, Thursday and Friday names against live
+feeds that are not stand-ins.

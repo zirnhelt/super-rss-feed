@@ -55,6 +55,14 @@ def test_zero_reserve_is_the_old_quality_cap():
     assert [a.title for a in admitted] == ['b']
 
 
+def test_zero_reserve_keeps_the_old_tie_order():
+    articles = [_article('arts', 'CBC Arts', 50), _article('other', 'Big Newsroom', 50)]
+
+    admitted, _ = m.cap_podcast_intake(articles, {'cbc arts'}, cap=1, reserve_cap=0)
+
+    assert [a.title for a in admitted] == ['arts']
+
+
 def test_reserved_sources_union_every_day_case_insensitively():
     schedule = {'schedule': {
         'monday': {'rescore_sources': ['CBC Arts']},
@@ -69,13 +77,13 @@ def test_reserved_sources_union_every_day_case_insensitively():
 def test_light_days_name_live_feeds():
     """A misspelt or dead source name silently reserves nothing.
 
-    A feed the health agent retired for a `GN <name>` Google News stand-in still
-    counts: the stand-in's articles take their source from the " - Outlet" title
-    suffix (`Article.__init__`), so they arrive under the outlet's own name.
+    A `GN <name>` Google News stand-in does not count: its articles keep their
+    news.google.com links, which `_pool_eligible` rejects (`_is_aggregator_url`),
+    so they never reach the intake cap.
     """
     opml = (ROOT / 'feeds.opml').read_text(encoding='utf-8')
-    titles = set(re.findall(r'<outline type="rss"[^>]*\btitle="([^"]*)"', opml))
-    live = titles | {t.removeprefix('GN ') for t in titles if t.startswith('GN ')}
+    live = {t for t, url in re.findall(r'<outline type="rss"[^>]*\btitle="([^"]*)"[^>]*\bxmlUrl="([^"]*)"', opml)
+            if 'news.google.com' not in url}
     schedule = json.loads((ROOT / 'config' / 'podcast_schedule.json').read_text(encoding='utf-8'))
 
     for day in ('monday', 'thursday', 'friday'):

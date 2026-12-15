@@ -436,14 +436,15 @@ def cap_podcast_intake(candidates: List, reserved_sources: Set[str], cap: int,
     def _rank(a) -> Tuple[int, int]:
         return (_podcast_quality(a) or 0, getattr(a, 'local', 0))
 
-    reserved = [a for a in candidates if (getattr(a, 'source', '') or '').lower() in reserved_sources]
-    general = [a for a in candidates if (getattr(a, 'source', '') or '').lower() not in reserved_sources]
-    reserved.sort(key=_rank, reverse=True)
-    general.sort(key=_rank, reverse=True)
-    admitted_reserved = reserved[:reserve_cap]
-    # Reserve overflow competes for the general places like everything else.
-    general = sorted(general + reserved[reserve_cap:], key=_rank, reverse=True)[:cap]
-    return admitted_reserved + general, len(admitted_reserved)
+    reserved = sorted((a for a in candidates
+                       if (getattr(a, 'source', '') or '').lower() in reserved_sources),
+                      key=_rank, reverse=True)[:reserve_cap]
+    taken = {id(a) for a in reserved}
+    # Everything else, reserve overflow included, competes for the general places.
+    # Sorting in input order keeps ties where the old cap put them (stable sort),
+    # so a reserve of 0 is exactly the old behaviour.
+    general = sorted((a for a in candidates if id(a) not in taken), key=_rank, reverse=True)[:cap]
+    return reserved + general, len(reserved)
 
 
 def _build_us_policy_keywords() -> frozenset:
