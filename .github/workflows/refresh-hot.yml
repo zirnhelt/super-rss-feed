@@ -14,9 +14,9 @@ name: Hot Refresh
 # run every two hours and ran two or three times a day (Nov–Dec 2026).
 on:
   schedule:
-    # Backstop for the Worker being down, every six hours. It stands down when the
-    # Worker has dispatched a refresh in the last 90 minutes (preflight), so on a
-    # normal day it costs a few seconds and no Haiku.
+    # Backstop for the Worker being down, every six hours, reading a six-hour
+    # window. It stands down when the Worker has dispatched a refresh in the last
+    # 90 minutes (preflight), so on a normal day it costs a few seconds and no Haiku.
     - cron: '11 */6 * * *'
   workflow_dispatch:
 
@@ -27,15 +27,16 @@ permissions:
 jobs:
   # Outside the generate-feed concurrency group on purpose. GitHub keeps one
   # pending run per group and cancels the older one, so a refresh that queued
-  # while a nightly was waiting its turn would cancel the nightly. Standing down
-  # whenever the nightly is queued or running keeps the refresh from ever being
-  # that newer run.
+  # while a nightly or an editorial refresh was waiting its turn would cancel it.
+  # Standing down whenever either is queued or running keeps the hot refresh
+  # from ever being that newer run: it is the one job in the group whose loss
+  # costs only an hour.
   preflight:
     runs-on: ubuntu-latest
     outputs:
       should_run: ${{ steps.check.outputs.should_run }}
     steps:
-      - name: Stand down while the nightly is queued or running
+      - name: Stand down while the nightly or an editorial refresh is queued or running
         id: check
         env:
           GH_TOKEN: ${{ github.token }}
@@ -43,27 +44,33 @@ jobs:
           EVENT: ${{ github.event_name }}
         run: |
           set -euo pipefail
-          busy=$(curl -sS \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/$REPO/actions/workflows/generate-feed.yml/runs?per_page=10" \
-            | jq '[.workflow_runs[] | select(.status != "completed")] | length' 2>/dev/null || echo '')
-          # Fails open: a skipped refresh costs an hour's delay, nothing more,
-          # but an unreadable answer is no reason to skip one either.
-          if [ "${busy:-0}" != "0" ] && [ -n "$busy" ]; then
-            echo "generate-feed has $busy run(s) queued or running — standing down."
-            echo "should_run=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          # The cron backstop runs only when the Worker has gone quiet: each run
-          # re-gates the last lookback_hours of articles, so a duplicate costs Haiku.
-          if [ "$EVENT" = "schedule" ]; then
-            since=$(date -u -d '90 minutes ago' +%Y-%m-%dT%H:%M:%SZ)
-            recent=$(curl -sS \
+          runs() {
+            curl -sS \
               -H "Authorization: Bearer $GH_TOKEN" \
               -H "Accept: application/vnd.github+json" \
-              "https://api.github.com/repos/$REPO/actions/workflows/refresh-hot.yml/runs?event=workflow_dispatch&per_page=5" \
-              | jq --arg since "$since" '[.workflow_runs[] | select(.created_at >= $since)] | length' 2>/dev/null || echo '')
+              "https://api.github.com/repos/$REPO/actions/workflows/$1/runs?$2"
+          }
+          # Fails open: a skipped refresh costs an hour's delay, nothing more,
+          # but an unreadable answer is no reason to skip one either.
+          for wf in generate-feed.yml refresh-editorial.yml; do
+            busy=$(runs "$wf" 'per_page=10' \
+              | jq '[.workflow_runs[] | select(.status != "completed")] | length' 2>/dev/null || echo '')
+            if [ "${busy:-0}" != "0" ] && [ -n "$busy" ]; then
+              echo "$wf has $busy run(s) queued or running — standing down."
+              echo "should_run=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+          # The cron backstop runs only when the Worker has gone quiet: a dispatched
+          # refresh in the last 90 min that is still going or succeeded covered the
+          # window. One that failed or was cancelled did not, so it doesn't count.
+          if [ "$EVENT" = "schedule" ]; then
+            since=$(date -u -d '90 minutes ago' +%Y-%m-%dT%H:%M:%SZ)
+            recent=$(runs refresh-hot.yml 'event=workflow_dispatch&per_page=5' \
+              | jq --arg since "$since" '[.workflow_runs[]
+                  | select(.created_at >= $since)
+                  | select(.status != "completed" or .conclusion == "success")] | length' \
+                2>/dev/null || echo '')
             if [ "${recent:-0}" != "0" ] && [ -n "$recent" ]; then
               echo "The Worker dispatched a refresh since $since — backstop standing down."
               echo "should_run=false" >> "$GITHUB_OUTPUT"
@@ -120,6 +127,8 @@ jobs:
         id: splice
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # The cron backstop reads its six-hour gap (hot_refresh.backstop_lookback_hours).
+          HOT_REFRESH_BACKSTOP: ${{ github.event_name == 'schedule' }}
           # Signs the feed links (config/system.json -> clicks): the refresh rebuilds
           # retained items, and without the key would turn them back into plain links.
           CLICKS_KEY: ${{ secrets.CLICKS_KEY }}

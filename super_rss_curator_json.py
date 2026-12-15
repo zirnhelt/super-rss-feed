@@ -8721,7 +8721,11 @@ def refresh_hot_feeds(opml_path: str = 'feeds.opml', output_dir: str = 'output')
     max_new: Dict[str, int] = cfg.get('max_new_per_run', {})
     min_score = int(cfg.get('min_score', 65))
     gate_floor = LIMITS.get('quality_gate', {}).get('gate_floor', 25)
-    cutoff = datetime.now(timezone.utc) - timedelta(hours=cfg.get('lookback_hours', 6))
+    # The six-hourly GitHub backstop (Worker down) reads its whole gap; the hourly
+    # Worker runs read 3 h, since each run re-gates its window (scheduling-and-ci.md).
+    backstop = os.getenv('HOT_REFRESH_BACKSTOP', '').lower() == 'true'
+    lookback = cfg.get('backstop_lookback_hours', 6) if backstop else cfg.get('lookback_hours', 6)
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=lookback)
     local_signals = [s.lower() for s in FILTERS.get('local_signals', [])]
 
     global _apple_news_cache

@@ -129,7 +129,7 @@ not only its own, since the refresh's category is a keyword guess. A nightly rew
 clears the mark. The podcast pool is untouched: a story placed overnight reaches the
 show through the next nightly.
 
-It stands down while `generate-feed` is queued or running. GitHub keeps one pending
+It stands down while `generate-feed` or `refresh-editorial` is queued or running. GitHub keeps one pending
 run per concurrency group and cancels the older, so a refresh that queued behind a
 waiting nightly would cancel it.
 
@@ -142,8 +142,10 @@ the Worker for the same reason. The Worker's free plan allows five cron
 *expressions*, all spent on the two ladders, so the ladders were folded into one
 expression each (`0 6,7 * * *`, `5 8,9,10 * * *`; the Worker picks the rung by
 hour) and `41 * * * *` dispatches this workflow. Its own cron stays as a six-hourly
-backstop that stands down when the Worker dispatched a refresh in the last 90
-minutes.
+backstop that stands down when a dispatched refresh is running or succeeded in the
+last 90 minutes (a failed or cancelled one did not cover the window). It reads
+`backstop_lookback_hours` (6), set by `HOT_REFRESH_BACKSTOP` on schedule runs: with
+the Worker down, a 3 h window six hours apart would skip half the articles.
 
 Nothing records what a refresh already gated, so every run re-gates its whole
 window. At about $0.006 a run with a 6 h window, hourly would have gated each
@@ -151,8 +153,14 @@ article six times (~$4/month); `lookback_hours` went to 3, which keeps the spend
 of the two-hourly design (~$2/month list) and still leaves three runs' slack.
 What it gives up: an article whose feed shows it more than 3 h after its
 `pub_date` misses the refresh and waits for the nightly, as before.
-`kite_batch_max_age_hours` went from 2 to 1 so exactly one hourly run reads
-Kagi's daily batch.
+`kite_batch_max_age_hours` went from 2 to 1.5. The age is taken after the feed
+fetches, not at dispatch, so 1 h left the 12:41 run ~19 minutes of slack (Actions
+setup and fetching ran 13:35–13:56 on the old schedule). 1.5 h stops the 13:41 run
+re-reading a noon batch; a batch cut after ~12:15 is read twice, ~$0.002.
+
+The preflight also stands down while `refresh-editorial` is queued or running, not
+only the nightly: hourly dispatches make it likelier that a hot refresh lands
+behind a pending editorial splice in the shared group and cancels it.
 
 **Required secrets:** `ANTHROPIC_API_KEY`
 **Optional secrets:** `COHERE_API_KEY`, `BRAVE_API_KEY`, `KAGI_API_KEY`

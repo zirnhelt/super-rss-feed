@@ -231,7 +231,7 @@ def validate_config() -> Dict[str, List[str]]:
         if not (isinstance(hot.get('categories', []), list)
                 and all(isinstance(c, str) for c in hot.get('categories', []))):
             errors.setdefault('system.json', []).append("hot_refresh.categories must be a list of strings")
-        for key in ('lookback_hours', 'min_score'):
+        for key in ('lookback_hours', 'backstop_lookback_hours', 'min_score'):
             if not isinstance(hot.get(key, 0), (int, float)) or hot.get(key, 0) < 0:
                 errors.setdefault('system.json', []).append(f"hot_refresh.{key} must be a non-negative number")
         caps = hot.get('max_new_per_run', {})
