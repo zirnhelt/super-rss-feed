@@ -8685,7 +8685,7 @@ def refresh_hot_feeds(opml_path: str = 'feeds.opml', output_dir: str = 'output')
     The nightly fetched at 04:00 UTC (9 PM Pacific), so a story that breaks in the
     evening (2026-10-17's municipal election results) waited a whole day. It now
     starts at 06:00 UTC (11 PM); later news still waits. This pass
-    runs every couple of hours on the same feeds and reuses the nightly's own
+    runs hourly on the same feeds and reuses the nightly's own
     stages, but only on the delta and only the cheap ones:
 
     - **Fetch** every OPML feed and the local scrapes with plain GETs. No

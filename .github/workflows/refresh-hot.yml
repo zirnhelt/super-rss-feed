@@ -3,18 +3,21 @@ name: Hot Refresh
 # The nightly fetched at 04:00 UTC (9 PM Pacific), so evening news waited a day:
 # the 2026-10-17 municipal election results were out by 9 PM and missed the run.
 # The nightly now starts at 06:00 UTC (11 PM); news after that still waits.
-# Every two hours this splices clearly newsworthy new articles into the hot
+# Every hour this splices clearly newsworthy new articles into the hot
 # categories (system.json → hot_refresh) using the quality gate alone. It commits
 # nothing to main and writes no cache, so the next nightly still sees every
 # article as new and judges it with the full pipeline: see refresh_hot_feeds().
 # A run that admits nothing deploys nothing.
+#
+# Started hourly at :41 by the Cloudflare Worker in curated-podcast-generator
+# (cloudflare/scheduler, `41 * * * *`). On GitHub's cron alone this was meant to
+# run every two hours and ran two or three times a day (Nov–Dec 2026).
 on:
   schedule:
-    # GitHub cron, not the Cloudflare Worker: its five Cron Triggers are spent on
-    # the nightly ladders, and a refresh that lands late costs nothing. :41 keeps
-    # clear of the 06:00 / 07:00 / 10:00 rungs; 04:41 lands the evening's news
-    # before the nightly, and 06:41 / 08:41 pick up what breaks after 11 PM.
-    - cron: '41 */2 * * *'
+    # Backstop for the Worker being down, every six hours. It stands down when the
+    # Worker has dispatched a refresh in the last 90 minutes (preflight), so on a
+    # normal day it costs a few seconds and no Haiku.
+    - cron: '11 */6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -37,6 +40,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
         run: |
           set -euo pipefail
           busy=$(curl -sS \
@@ -44,14 +48,29 @@ jobs:
             -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/$REPO/actions/workflows/generate-feed.yml/runs?per_page=10" \
             | jq '[.workflow_runs[] | select(.status != "completed")] | length' 2>/dev/null || echo '')
-          # Fails open: a skipped refresh costs a two-hour delay, nothing more,
+          # Fails open: a skipped refresh costs an hour's delay, nothing more,
           # but an unreadable answer is no reason to skip one either.
           if [ "${busy:-0}" != "0" ] && [ -n "$busy" ]; then
             echo "generate-feed has $busy run(s) queued or running — standing down."
             echo "should_run=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+          # The cron backstop runs only when the Worker has gone quiet: each run
+          # re-gates the last lookback_hours of articles, so a duplicate costs Haiku.
+          if [ "$EVENT" = "schedule" ]; then
+            since=$(date -u -d '90 minutes ago' +%Y-%m-%dT%H:%M:%SZ)
+            recent=$(curl -sS \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/$REPO/actions/workflows/refresh-hot.yml/runs?event=workflow_dispatch&per_page=5" \
+              | jq --arg since "$since" '[.workflow_runs[] | select(.created_at >= $since)] | length' 2>/dev/null || echo '')
+            if [ "${recent:-0}" != "0" ] && [ -n "$recent" ]; then
+              echo "The Worker dispatched a refresh since $since — backstop standing down."
+              echo "should_run=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo "should_run=true" >> "$GITHUB_OUTPUT"
 
   refresh:
     needs: preflight
