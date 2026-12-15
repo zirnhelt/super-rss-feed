@@ -14,8 +14,8 @@ name: Hot Refresh
 # run every two hours and ran two or three times a day (Nov–Dec 2026).
 on:
   schedule:
-    # Backstop for the Worker being down, every six hours, reading a six-hour
-    # window. It stands down when the Worker has dispatched a refresh in the last
+    # Backstop for the Worker being down, every six hours, reading an eight-hour
+    # window (the six-hour gap plus the 90-minute stand-down below). It stands down when the Worker has dispatched a refresh in the last
     # 90 minutes (preflight), so on a normal day it costs a few seconds and no Haiku.
     - cron: '11 */6 * * *'
   workflow_dispatch:
@@ -62,16 +62,25 @@ jobs:
             fi
           done
           # The cron backstop runs only when the Worker has gone quiet: a dispatched
-          # refresh in the last 90 min that is still going or succeeded covered the
-          # window. One that failed or was cancelled did not, so it doesn't count.
+          # refresh in the last 90 min that is still going, or whose refresh job
+          # succeeded, covered the window. A failed, cancelled or stood-down one
+          # (its run still ends "success", with the refresh job skipped) did not.
           if [ "$EVENT" = "schedule" ]; then
             since=$(date -u -d '90 minutes ago' +%Y-%m-%dT%H:%M:%SZ)
-            recent=$(runs refresh-hot.yml 'event=workflow_dispatch&per_page=5' \
-              | jq --arg since "$since" '[.workflow_runs[]
-                  | select(.created_at >= $since)
-                  | select(.status != "completed" or .conclusion == "success")] | length' \
-                2>/dev/null || echo '')
-            if [ "${recent:-0}" != "0" ] && [ -n "$recent" ]; then
+            recent=0
+            for id in $(runs refresh-hot.yml 'event=workflow_dispatch&per_page=5' \
+                | jq -r --arg since "$since" '.workflow_runs[]
+                    | select(.created_at >= $since) | "\(.id):\(.status)"' 2>/dev/null || true); do
+              if [ "${id#*:}" != "completed" ]; then recent=1; break; fi
+              ran=$(curl -sS \
+                -H "Authorization: Bearer $GH_TOKEN" \
+                -H "Accept: application/vnd.github+json" \
+                "https://api.github.com/repos/$REPO/actions/runs/${id%%:*}/jobs" \
+                | jq '[.jobs[] | select(.name == "refresh" and .conclusion == "success")] | length' \
+                  2>/dev/null || echo 0)
+              if [ "${ran:-0}" != "0" ]; then recent=1; break; fi
+            done
+            if [ "$recent" = "1" ]; then
               echo "The Worker dispatched a refresh since $since — backstop standing down."
               echo "should_run=false" >> "$GITHUB_OUTPUT"
               exit 0
@@ -127,7 +136,7 @@ jobs:
         id: splice
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          # The cron backstop reads its six-hour gap (hot_refresh.backstop_lookback_hours).
+          # The cron backstop reads its gap plus the stand-down (hot_refresh.backstop_lookback_hours).
           HOT_REFRESH_BACKSTOP: ${{ github.event_name == 'schedule' }}
           # Signs the feed links (config/system.json -> clicks): the refresh rebuilds
           # retained items, and without the key would turn them back into plain links.

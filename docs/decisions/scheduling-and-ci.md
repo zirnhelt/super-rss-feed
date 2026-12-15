@@ -142,10 +142,14 @@ the Worker for the same reason. The Worker's free plan allows five cron
 *expressions*, all spent on the two ladders, so the ladders were folded into one
 expression each (`0 6,7 * * *`, `5 8,9,10 * * *`; the Worker picks the rung by
 hour) and `41 * * * *` dispatches this workflow. Its own cron stays as a six-hourly
-backstop that stands down when a dispatched refresh is running or succeeded in the
-last 90 minutes (a failed or cancelled one did not cover the window). It reads
-`backstop_lookback_hours` (6), set by `HOT_REFRESH_BACKSTOP` on schedule runs: with
-the Worker down, a 3 h window six hours apart would skip half the articles.
+backstop that stands down when a dispatched refresh is running or its `refresh`
+job succeeded in the last 90 minutes. A failed or cancelled run did not cover the
+window, and neither did one that stood down for the nightly or an editorial
+refresh: that run still ends `success`, with the job skipped, so the check reads
+the job. It reads `backstop_lookback_hours` (8), set by `HOT_REFRESH_BACKSTOP` on
+schedule runs: with the Worker down, a 3 h window six hours apart would skip half
+the articles, and 6 h would miss the 90 minutes the first backstop stood down for.
+A Kagi batch cut after a backstop's noon read waits for the nightly in an outage.
 
 Nothing records what a refresh already gated, so every run re-gates its whole
 window. At about $0.006 a run with a 6 h window, hourly would have gated each
