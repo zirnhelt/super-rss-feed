@@ -30,11 +30,12 @@ except ImportError:
 
 import api_usage
 from cache import atomic_write_json, atomic_write_text
+from config_loader import private_path
 from fetch_images import fetch_page_title
 
-FEEDBACK_DIR     = Path('feedback')
-EXAMPLES_FILE    = Path('config/feedback_examples.txt')
-LOG_FILE         = Path('FEEDBACK_TRAINING_LOG.md')
+FEEDBACK_DIR     = private_path('feedback')
+EXAMPLES_FILE    = private_path('config/feedback_examples.txt')
+LOG_FILE         = private_path('FEEDBACK_TRAINING_LOG.md')
 LOOKBACK_DAYS    = 30
 MIN_FILES        = 3
 MIN_RATINGS_PER  = 5

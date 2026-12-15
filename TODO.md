@@ -8,48 +8,60 @@ Add your own notes in the **Notes & Review** section — it is never overwritten
 
 | Date | Slot | Issue | Detail |
 |------|------|-------|--------|
-| 2026-12-01 | 🔧 Manual Run | ⚠️ **GN Gizmodo** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:gizmodo.com&hl=en-CA&gl=CA&ceid=C` |
-| 2026-12-01 | 🔧 Manual Run | ⚠️ **Civil Eats** failed | `520 Server Error: <none> for url: https://civileats.com/feed/` |
-| 2026-12-01 | 🔧 Manual Run | ⚠️ **GN Western Producer** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en&gl=CA&ceid=CA:` |
-| 2026-12-01 | 🔧 Manual Run | ⚠️ **GN Dwell** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en-CA&gl=CA&ceid=CA:` |
-| 2026-12-01 | 🔧 Manual Run | ⚠️ **GN Consumer Reports** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:consumerreports.org&hl=en-CA&gl=C` |
-| 2026-12-01 | 🔧 Manual Run | ⚠️ **GN Parents** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.com&hl=en&gl=CA&ceid=CA:e` |
-| 2026-12-01 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy. If you think you were in` |
-| 2026-12-01 | 🔧 Manual Run | ⚠️ **Neuroscience News** failed | `520 Server Error: <none> for url: https://neurosciencenews.com/feed/` |
-| 2026-12-01 | 🔧 Manual Run | ⚠️ **EEVblog** failed | `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/` |
-| 2026-11-30 | 🔧 Manual Run | ⚠️ **Civil Eats** failed | `520 Server Error: <none> for url: https://civileats.com/feed/` |
-| 2026-11-30 | 🔧 Manual Run | ⚠️ **GN Western Producer** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en&gl=CA&ceid=CA:` |
-| 2026-11-30 | 🔧 Manual Run | ⚠️ **GN AgWeb** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl=en-CA&gl=CA&ceid=CA:` |
-| 2026-11-30 | 🔧 Manual Run | ⚠️ **GN Dwell** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en&gl=CA&ceid=CA:en` |
-| 2026-11-30 | 🔧 Manual Run | ⚠️ **GN Parents** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.com&hl=en-CA&gl=CA&ceid=C` |
-| 2026-11-30 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy. If you think you were in` |
-| 2026-11-30 | 🔧 Manual Run | ⚠️ **Neuroscience News** failed | `520 Server Error: <none> for url: https://neurosciencenews.com/feed/` |
-| 2026-11-29 | 🔧 Manual Run | ⚠️ **GN Consumer Reports** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:consumerreports.org&hl=en&gl=CA&c` |
-| 2026-11-29 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy. If you think you were in` |
-| 2026-11-28 | 🔧 Manual Run | ⚠️ **Civil Eats** failed | `520 Server Error: <none> for url: https://civileats.com/feed/` |
-| 2026-11-28 | 🔧 Manual Run | ⚠️ **GN Consumer Reports** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:consumerreports.org&hl=en&gl=CA&c` |
-| 2026-11-28 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy. If you think you were in` |
-| 2026-11-28 | 🔧 Manual Run | ⚠️ **Neuroscience News** failed | `520 Server Error: <none> for url: https://neurosciencenews.com/feed/` |
-| 2026-11-27 | 🔧 Manual Run | ⚠️ **GN Wildfire Today** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:wildfiretoday.com&hl=en-CA&gl=CA&` |
-| 2026-11-27 | 🔧 Manual Run | ⚠️ **GN The Walrus** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:thewalrus.ca&hl=en&gl=CA&ceid=CA:` |
-| 2026-11-27 | 🔧 Manual Run | ⚠️ **GN Dwell** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en-CA&gl=CA&ceid=CA:` |
-| 2026-11-27 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy. If you think you were in` |
-| 2026-11-27 | 🔧 Manual Run | ⚠️ **GN Neuroscience News** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:neurosciencenews.com&hl=en-CA&gl=` |
-| 2026-11-27 | 🔧 Manual Run | ⚠️ **3D Printing Industry** failed | `415 Client Error: Unsupported Media Type for url: https://3dprintingindustry.com/feed/` |
-| 2026-11-27 | 🔧 Manual Run | ⚠️ **Automated Home** failed | `415 Client Error: Unsupported Media Type for url: https://automatedhome.com/feed/` |
-| 2026-11-27 | 🔧 Manual Run | ⚠️ **The Council of Canadians** failed | `415 Client Error: Unsupported Media Type for url: https://canadians.org/feed` |
-| 2026-11-26 | 🔧 Manual Run | ⚠️ **GN AgWeb** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl=en-CA&gl=CA&ceid=CA:` |
-| 2026-11-26 | 🔧 Manual Run | ⚠️ **FolkloreThursday** failed | `HTTPSConnectionPool(host='folklorethursday.com', port=443): Max retries exceeded with url: /feed/ (Caused by NameResolut` |
-| 2026-11-26 | 🔧 Manual Run | ⚠️ **GN Wildfire Today** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:wildfiretoday.com&hl=en&gl=CA&cei` |
-| 2026-11-26 | 🔧 Manual Run | ⚠️ **GN Consumer Reports** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:consumerreports.org&hl=en&gl=CA&c` |
-| 2026-11-26 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy. If you think you were in` |
-| 2026-11-26 | 🔧 Manual Run | ⚠️ **EEVblog** failed | `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/` |
-| 2026-11-25 | 🔧 Manual Run | ⚠️ **FolkloreThursday** failed | `HTTPSConnectionPool(host='folklorethursday.com', port=443): Max retries exceeded with url: /feed/ (Caused by NameResolut` |
-| 2026-11-25 | 🔧 Manual Run | ⚠️ **GN Wildfire Today** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:wildfiretoday.com&hl=en-CA&gl=CA&` |
-| 2026-11-25 | 🔧 Manual Run | ⚠️ **Canadian Architect** failed | `520 Server Error: <none> for url: https://canadianarchitect.com/feed/` |
-| 2026-11-25 | 🔧 Manual Run | ⚠️ **GN The Walrus** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:thewalrus.ca&hl=en&gl=CA&ceid=CA:` |
-| 2026-11-25 | 🔧 Manual Run | ⚠️ **GN Dwell** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en&gl=CA&ceid=CA:en` |
-| 2026-11-25 | 🔧 Manual Run | ⚠️ **EEVblog** failed | `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/` |
+| 2026-12-14 | 🔧 Manual Run | ⚠️ **GN Western Producer** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en-CA&gl=CA&ceid=` |
+| 2026-12-14 | 🔧 Manual Run | ⚠️ **GN AgWeb** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl=en&gl=CA&ceid=CA:en` |
+| 2026-12-14 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
+| 2026-12-14 | 🔧 Manual Run | ⚠️ **Two Minute Papers** failed | `503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nv` |
+| 2026-12-14 | 🔧 Manual Run | ⚠️ **EEVblog** failed | `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/` |
+| 2026-12-13 | 🌙 8:30 PM Pacific | ⚠️ **EEVblog** failed | `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/` |
+| 2026-12-13 | 🔧 Manual Run | ⚠️ **GN Western Producer** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en-CA&gl=CA&ceid=` |
+| 2026-12-13 | 🔧 Manual Run | ⚠️ **GN The Walrus** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:thewalrus.ca&hl=en-CA&gl=CA&ceid=` |
+| 2026-12-13 | 🔧 Manual Run | ⚠️ **GN Dwell** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en&gl=CA&ceid=CA:en` |
+| 2026-12-13 | 🔧 Manual Run | ⚠️ **GN Consumer Reports** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:consumerreports.org&hl=en&gl=CA&c` |
+| 2026-12-13 | 🔧 Manual Run | ⚠️ **GN Parents** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.com&hl=en-CA&gl=CA&ceid=C` |
+| 2026-12-13 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
+| 2026-12-13 | 🔧 Manual Run | ⚠️ **GN Neuroscience News** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:neurosciencenews.com&hl=en-CA&gl=` |
+| 2026-12-12 | 🌙 8:30 PM Pacific | ⚠️ **Civil Eats** failed | `520 Server Error: <none> for url: https://civileats.com/feed/` |
+| 2026-12-12 | 🌙 8:30 PM Pacific | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
+| 2026-12-12 | 🌙 8:30 PM Pacific | ⚠️ **Logging and Sawmilling Journal** failed | `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))` |
+| 2026-12-12 | 🌙 8:30 PM Pacific | ⚠️ **EEVblog** failed | `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/` |
+| 2026-12-12 | 🔧 Manual Run | ⚠️ **GN AgWeb** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl=en&gl=CA&ceid=CA:en` |
+| 2026-12-12 | 🔧 Manual Run | ⚠️ **GN Wildfire Today** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:wildfiretoday.com&hl=en-CA&gl=CA&` |
+| 2026-12-12 | 🔧 Manual Run | ⚠️ **GN Dwell** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en-CA&gl=CA&ceid=CA:` |
+| 2026-12-12 | 🔧 Manual Run | ⚠️ **GN Parents** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.com&hl=en-CA&gl=CA&ceid=C` |
+| 2026-12-12 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
+| 2026-12-12 | 🔧 Manual Run | ⚠️ **EEVblog** failed | `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/` |
+| 2026-12-11 | 🌙 8:30 PM Pacific | ⚠️ **Civil Eats** failed | `520 Server Error: <none> for url: https://civileats.com/feed/` |
+| 2026-12-11 | 🌙 8:30 PM Pacific | ⚠️ **GN Parents** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.com&hl=en-CA&gl=CA&ceid=C` |
+| 2026-12-11 | 🌙 8:30 PM Pacific | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
+| 2026-12-11 | 🌙 8:30 PM Pacific | ⚠️ **Neuroscience News** failed | `520 Server Error: <none> for url: https://neurosciencenews.com/feed/` |
+| 2026-12-11 | 🌙 8:30 PM Pacific | ⚠️ **GN Grainews** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:grainews.ca&hl=en&gl=CA&ceid=CA:e` |
+| 2026-12-11 | 🔧 Manual Run | ⚠️ **Civil Eats** failed | `520 Server Error: <none> for url: https://civileats.com/feed/` |
+| 2026-12-11 | 🔧 Manual Run | ⚠️ **GN Parents** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.com&hl=en-CA&gl=CA&ceid=C` |
+| 2026-12-11 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
+| 2026-12-11 | 🔧 Manual Run | ⚠️ **Neuroscience News** failed | `520 Server Error: <none> for url: https://neurosciencenews.com/feed/` |
+| 2026-12-11 | 🔧 Manual Run | ⚠️ **Two Minute Papers** failed | `503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nv` |
+| 2026-12-10 | 🌙 8:30 PM Pacific | ⚠️ **Civil Eats** failed | `520 Server Error: <none> for url: https://civileats.com/feed/` |
+| 2026-12-10 | 🌙 8:30 PM Pacific | ⚠️ **GN Dwell** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en-CA&gl=CA&ceid=CA:` |
+| 2026-12-10 | 🌙 8:30 PM Pacific | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
+| 2026-12-10 | 🌙 8:30 PM Pacific | ⚠️ **Neuroscience News** failed | `520 Server Error: <none> for url: https://neurosciencenews.com/feed/` |
+| 2026-12-10 | 🔧 Manual Run | ⚠️ **Civil Eats** failed | `520 Server Error: <none> for url: https://civileats.com/feed/` |
+| 2026-12-10 | 🔧 Manual Run | ⚠️ **GN AgWeb** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl=en&gl=CA&ceid=CA:en` |
+| 2026-12-10 | 🔧 Manual Run | ⚠️ **GN Dwell** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en&gl=CA&ceid=CA:en` |
+| 2026-12-10 | 🔧 Manual Run | ⚠️ **GN Consumer Reports** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:consumerreports.org&hl=en-CA&gl=C` |
+| 2026-12-10 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
+| 2026-12-10 | 🔧 Manual Run | ⚠️ **Neuroscience News** failed | `520 Server Error: <none> for url: https://neurosciencenews.com/feed/` |
+| 2026-12-09 | 🌙 8:30 PM Pacific | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
+| 2026-12-09 | 🌙 8:30 PM Pacific | ⚠️ **Automated Home** failed | `415 Client Error: Unsupported Media Type for url: https://automatedhome.com/feed/` |
+| 2026-12-09 | 🌙 8:30 PM Pacific | ⚠️ **The Council of Canadians** failed | `415 Client Error: Unsupported Media Type for url: https://canadians.org/feed` |
+| 2026-12-09 | 🔧 Manual Run | ⚠️ **GN Western Producer** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en&gl=CA&ceid=CA:` |
+| 2026-12-09 | 🔧 Manual Run | ⚠️ **GN AgWeb** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl=en&gl=CA&ceid=CA:en` |
+| 2026-12-09 | 🔧 Manual Run | ⚠️ **GN Parents** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.com&hl=en&gl=CA&ceid=CA:e` |
+| 2026-12-09 | 🔧 Manual Run | ⚠️ **alpennia.com** failed | `415 Client Error: Unsupported Media Type for url: http://alpennia.com/blog/feed/` |
+| 2026-12-09 | 🔧 Manual Run | ⚠️ **The Council of Canadians** failed | `415 Client Error: Unsupported Media Type for url: https://canadians.org/feed` |
+| 2026-12-08 | 🔧 Manual Run | ⚠️ **GN Dwell** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en-CA&gl=CA&ceid=CA:` |
+| 2026-12-08 | 🔧 Manual Run | ⚠️ **GN Consumer Reports** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:consumerreports.org&hl=en&gl=CA&c` |
+| 2026-12-08 | 🔧 Manual Run | ⚠️ **EEVblog** failed | `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/` |
 
 _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 
@@ -57,17 +69,40 @@ _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 
 | Date | Slot | Quality | Mix (top 3) |
 |------|------|---------|-------------|
-| 2026-12-01 | 🔧 manual | 93 | ai-tech:18(20%), news:15(17%), climate:12(13%) |
-| 2026-11-30 | 🔧 manual | 86 | ai-tech:18(22%), news:15(18%), climate:12(14%) |
-| 2026-11-29 | 🔧 manual | 77 | ai-tech:18(24%), news:15(20%), wellness:10(13%) |
-| 2026-11-28 | 🔧 manual | 84 | ai-tech:18(22%), news:15(19%), climate:12(15%) |
-| 2026-11-27 | 🔧 manual | 89 | ai-tech:18(21%), news:15(17%), climate:12(14%) |
-| 2026-11-26 | 🔧 manual | 92 | ai-tech:18(20%), news:15(17%), climate:12(13%) |
-| 2026-11-25 | 🔧 manual | 91 | ai-tech:18(20%), news:14(16%), climate:12(14%) |
+| 2026-12-14 | 🔧 manual | 91 | ai-tech:18(20%), news:14(16%), climate:12(14%) |
+| 2026-12-13 | 🌙 evening | 76 | ai-tech:18(24%), news:14(19%), climate:11(15%) |
+| 2026-12-13 | 🔧 manual | 48 | ai-tech:18(38%), news:14(30%), science:9(19%) |
+| 2026-12-12 | 🌙 evening | 84 | ai-tech:18(22%), news:15(19%), climate:12(15%) |
+| 2026-12-12 | 🔧 manual | 61 | ai-tech:18(30%), news:15(25%), science:8(13%) |
+| 2026-12-11 | 🌙 evening | 88 | ai-tech:18(21%), news:14(16%), climate:12(14%) |
+| 2026-12-11 | 🔧 manual | 65 | ai-tech:18(29%), news:14(23%), wellness:10(16%) |
+| 2026-12-10 | 🌙 evening | 91 | ai-tech:18(20%), news:14(16%), climate:12(14%) |
+| 2026-12-10 | 🔧 manual | 75 | ai-tech:19(26%), news:14(19%), climate:12(17%) |
+| 2026-12-09 | 🌙 evening | 95 | ai-tech:18(20%), news:15(16%), climate:12(13%) |
+| 2026-12-09 | 🔧 manual | 75 | ai-tech:18(25%), news:15(21%), climate:12(17%) |
+| 2026-12-08 | 🔧 manual | 92 | ai-tech:19(21%), news:14(16%), climate:12(13%) |
 
-_Last updated by log\_feed\_results.py · 2026-12-02 06:13 UTC_
+_Last updated by log\_feed\_results.py · 2026-12-15 06:14 UTC_
 
 <!-- AUTO:END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

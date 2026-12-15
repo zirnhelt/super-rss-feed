@@ -144,6 +144,19 @@ def test_cap_per_run(env, monkeypatch) -> None:
     assert _ids(tmp_path, 'news') == ['https://cbc.example/2', 'https://n.example/1']  # highest score wins
 
 
+
+@pytest.mark.parametrize('backstop, hours', [('', 3), ('true', 6)])
+def test_the_backstop_reads_its_whole_gap(env, monkeypatch, backstop, hours) -> None:
+    """Hourly Worker runs read lookback_hours; the six-hourly cron backstop reads its gap."""
+    monkeypatch.setitem(m.SYSTEM['hot_refresh'], 'lookback_hours', 3)
+    monkeypatch.setitem(m.SYSTEM['hot_refresh'], 'backstop_lookback_hours', 6)
+    monkeypatch.setenv('HOT_REFRESH_BACKSTOP', backstop)
+    cutoffs = []
+    monkeypatch.setattr(m, '_fetch_feed_plain', lambda feed, cutoff: cutoffs.append(cutoff) or [])
+    m.refresh_hot_feeds(output_dir='output')
+    age_h = (datetime.now(timezone.utc) - cutoffs[0]).total_seconds() / 3600
+    assert abs(age_h - hours) < 0.01
+
 # --- The nightly supersedes a hot-refresh copy ---------------------------------
 
 def test_hot_mark_survives_a_refresh_rewrite_but_not_a_nightly() -> None:

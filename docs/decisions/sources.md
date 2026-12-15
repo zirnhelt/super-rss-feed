@@ -314,3 +314,15 @@ An audit of the published feeds and `feedback/` found the same leak in daily new
 "conflict", "influence" and "sunflower" (122). `"nba"` showed up only in escaped-newline artifacts. Both lists now go through
 `_keyword_pattern`, the whole-word matcher the category keywords moved to after the same lesson
 ("nation" in "international"). No sports term in the corpus relied on a substring hit.
+
+## Discovery looks for the podcast's starved weeks (2026-12-03, the producer's calls)
+
+Two of the podcast's themed weeks had no source to draw on. Tuesday's Tourism & the Outdoor
+Economy week: `feeds.opml` carried no tourism or outdoor-economy outlet, and the 12-02 pool of
+1,544 stories held one tourism mention. Wednesday's Repair Culture: the pool was hobby
+electronics (Hackaday 28, 3D Printing Industry 15, Hackster 7), while the household repair outlets
+already subscribed, The Family Handyman and Popular Woodworking, had nothing in it. The Family
+Handyman's feed is mostly lifestyle (the reader rated two of its three stories bad), so it is
+scored out. Four `BRAVE_SEARCH_TOPICS` now look for tourism and outdoor-economy outlets, and for
+small-engine, farm-equipment and household repair how-tos; candidates go through the weekly PR
+like any other. Four more Brave calls a week, $0.02.

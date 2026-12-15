@@ -434,3 +434,27 @@ def test_playbook_covers_every_finding_the_audit_can_raise():
     import re
     raised = re.findall(r"add\(f?'([a-z-]+)", inspect.getsource(audit.blind_spots))
     assert raised and set(raised) <= set(audit.FINDING_PLAYBOOK)
+
+
+def test_followthrough_counts_only_changes_the_ledger_landed(tmp_path, monkeypatch):
+    # Feed audit 29a / review-fix7 M1: a shadow change, and a live one reverted since the
+    # file was last synced, never read as landed.
+    import json
+    import evolution_policy as ev
+    history = tmp_path / 'change_history.json'
+    history.write_text(json.dumps({'changes': [
+        {'run_date': '2026-12-12', 'knob': 'limits.floor', 'old_value': 23, 'new_value': 25, 'dry_run': False,
+         'applied': True, 'outcome': 'merged', 'ledger_branch': 'auto-tune/b'},
+        {'run_date': '2026-12-12', 'knob': 'limits.shadow', 'old_value': 1, 'new_value': 2, 'dry_run': False,
+         'applied': False, 'outcome': 'pending', 'ledger_branch': 'auto-tune/s'}]}))
+    monkeypatch.setattr(audit, 'CHANGE_HISTORY_FILE', history)
+    monkeypatch.setattr(ev, 'LEDGER_PATH', tmp_path / 'ledger.jsonl')
+    ev.append_entry({'id': 'x', 'branch': 'auto-tune/b', 'knob': 'limits.floor', 'new': 25, 'mode': 'live',
+                     'status': 'closed', 'outcome': 'reverted', 'merged_at': '2026-12-12'}, ev.LEDGER_PATH)
+    ev.append_entry({'id': 'y', 'branch': 'auto-tune/s', 'knob': 'limits.shadow', 'new': 2, 'mode': 'shadow',
+                     'status': 'measuring', 'outcome': 'would_merge', 'merged_at': '2026-12-12'}, ev.LEDGER_PATH)
+    monkeypatch.setattr(audit.config_loader, 'load_calibration_bounds', lambda: {'knobs': {
+        'limits.floor': {'file': 'config/limits.json', 'path': ['floor']},
+        'limits.shadow': {'file': 'config/limits.json', 'path': ['shadow']}}})
+    monkeypatch.setitem(audit._KNOB_LOADERS, 'config/limits.json', lambda: {'floor': 23, 'shadow': 1})
+    assert audit.calibration_followthrough([]) == []

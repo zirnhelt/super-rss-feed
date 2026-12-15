@@ -1,0 +1,42 @@
+language: "en-US"
+reviews:
+  profile: "chill"
+  # One walkthrough comment per PR is enough; no summary or poem on the small PRs.
+  high_level_summary: false
+  high_level_summary_in_walkthrough: false
+  collapse_walkthrough: true
+  poem: false
+  auto_review:
+    enabled: true
+    drafts: false
+    auto_incremental_review: true
+  # Nightly cache/log/report commits are generated; nothing to review.
+  path_filters:
+    - "!**/*_cache.json"
+    - "!reports/**"
+    - "!calibration_memory/**"
+    - "!FEED_*.md"
+    - "!*_LOG.md"
+    - "!feed_discovery_report.json"
+    - "!requirements-lock.txt"
+  tools:
+    ruff:
+      enabled: true
+  path_instructions:
+    - path: "**/*.py"
+      instructions: |
+        Review against this repo's invariants; ignore pathological inputs a single-reader pipeline never sees.
+        - Every JSON cache, state, config, OPML, markdown log or reports/ write goes through cache.atomic_write_json / atomic_write_text, never open(path, "w"/"a").
+        - Published feeds go out through write_feed() (sanitize, then atomic write), never json.dump.
+        - A fetch of a URL taken from feed content goes through sanitize.get_public(), never bare requests.get.
+        - Every Claude call is followed by api_usage.record_claude_usage(...); Haiku calls pass extra_body=api_usage.HAIKU_EXTRA_BODY and read replies with api_usage.response_text(), never content[0]. Brave calls go through _take_brave_call().
+        - Reader data (ratings, taste files, audit reports) is private (curator-data via config_loader.private_path). Flag any path that commits or publishes it.
+        - URLs go through canonicalize_url() before hashing. Flag any prompt or pipeline change that raises per-run token cost.
+    - path: "evolution_policy.py"
+      instructions: |
+        - This is the guardrail for auto-tuning: flag anything that loosens a check, widens the envelope, or lets a change merge without its evidence. Fail closed.
+    - path: ".github/workflows/*.yml"
+      instructions: |
+        - Commits use git commit, then push through .github/scripts/git_push_retry.sh; a failed checkout, test or rebase must fail the step.
+        - Flag anything that could commit conflict markers or a partial cache file, and any permission widening.
+        - Do not add a `paths:` filter to tests.yml's pull_request trigger or remove the 0 10 * * * backstop cron.

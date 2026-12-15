@@ -39,10 +39,11 @@ from typing import Dict, List, Optional
 
 import api_usage
 from cache import atomic_write_text
+from config_loader import private_path
 
 BASE_DIR = Path(__file__).parent
-FEEDBACK_DIR = BASE_DIR / "feedback"
-PREFERENCES_FILE = BASE_DIR / "config" / "standing_preferences.txt"
+FEEDBACK_DIR = private_path("feedback")
+PREFERENCES_FILE = private_path("config/standing_preferences.txt")
 LEDGER_FILE = FEEDBACK_DIR / "standing_proposals.json"
 PR_BODY_FILE = BASE_DIR / "standing_preferences_pr.md"
 
@@ -228,8 +229,7 @@ def main() -> int:
     proposals = select_proposals(parse_proposals(text), standing, declined)
 
     print(f"Proposals: {len(proposals)}")
-    for p in proposals:
-        print(f"  - {p['rule']} ({p['supporting_notes']} notes)")
+    # Counts only: Actions logs are public and the rules are the reader's (curator-data).
     if args.dry_run:
         return 0
 

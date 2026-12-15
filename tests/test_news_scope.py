@@ -22,26 +22,28 @@ from tests.test_gate_scrub_merge import _article, _install
 # --- the scope tag -----------------------------------------------------------
 
 def test_scope_tag_splits_the_file_and_is_stripped(tmp_path, monkeypatch):
-    (tmp_path / 'standing_preferences.txt').write_text(
+    (tmp_path / 'config').mkdir()
+    (tmp_path / 'config' / 'standing_preferences.txt').write_text(
         '# comment\nHoroscopes: astrology. KEEP astronomy.\n'
-        '[show] Warfare: wars anywhere.\n[SHOW]  US elections: races.\n', encoding='utf-8')
-    monkeypatch.setattr(config_loader, 'CONFIG_DIR', tmp_path)
+        '[show] Sports: match reports.\n[SHOW]  Celebrity: gossip.\n', encoding='utf-8')
+    monkeypatch.setenv('CURATOR_DATA_DIR', str(tmp_path))
     assert config_loader.load_standing_preferences('everywhere') == ['Horoscopes: astrology. KEEP astronomy.']
-    assert config_loader.load_standing_preferences('show') == ['Warfare: wars anywhere.', 'US elections: races.']
+    assert config_loader.load_standing_preferences('show') == ['Sports: match reports.', 'Celebrity: gossip.']
     assert len(config_loader.load_standing_preferences()) == 3
 
 
 def test_show_lines_get_their_own_section_and_flag():
-    rubric = m.build_gate_reject_rubric(['Horoscopes: astrology.'], ['Warfare: wars anywhere.'])
+    rubric = m.build_gate_reject_rubric(['Horoscopes: astrology.'], ['Sports: match reports.'])
     show_at = rubric.index('--- SHOW-ONLY SUBJECTS ---')
     assert rubric.index('- Horoscopes: astrology.') < rubric.index('Apply the fluff rule') < show_at
-    assert rubric.index('- Warfare: wars anywhere.') > show_at
+    assert rubric.index('- Sports: match reports.') > show_at
     assert 'never sets "x" by itself' in rubric
 
 
-def test_live_show_lines_sit_in_the_show_section_only():
+def test_loaded_show_lines_sit_in_the_show_section_only():
+    # Private file in CI runs, the example publicly; both carry [show] lines.
     show = config_loader.load_standing_preferences('show')
-    assert any(line.startswith('Warfare and military technology') for line in show)
+    assert show
     section = m.GATE_REJECT_RUBRIC[m.GATE_REJECT_RUBRIC.index('--- SHOW-ONLY SUBJECTS ---'):]
     head = m.GATE_REJECT_RUBRIC[:m.GATE_REJECT_RUBRIC.index('--- SHOW-ONLY SUBJECTS ---')]
     for line in show:

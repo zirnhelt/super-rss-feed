@@ -42,7 +42,7 @@ import config_loader
 from cache import atomic_write_text
 
 BASE_DIR = Path(__file__).parent
-FEEDBACK_DIR = BASE_DIR / 'feedback'
+FEEDBACK_DIR = config_loader.private_path('feedback')
 CLICKS_DIR = FEEDBACK_DIR / 'clicks'   # digest clicks, written by the nightly; not ratings
 FEED_CLICK_PREFIX = 'feed:'   # category of a click on a feed article; the digest's are Kite labels. A test pins it to the curator's
 ALSO_IN_NEWS_LANE = 'also_in_news'   # the exposure ledger's mark on an Also in the news item; a test pins it
@@ -50,7 +50,7 @@ FEED_LOG_FILE = BASE_DIR / 'FEED_LOG.md'
 CALIBRATION_STATS_FILE = BASE_DIR / 'calibration_stats_cache.json'
 CALIBRATION_LOG_FILE = BASE_DIR / 'CALIBRATION_LOG.md'
 THEME_HOLDOVER_FILE = BASE_DIR / 'theme_holdover_cache.json'
-METRICS_HISTORY_FILE = BASE_DIR / 'reports' / 'weekly_metrics.jsonl'
+METRICS_HISTORY_FILE = config_loader.private_path('reports/weekly_metrics.jsonl')
 CHANGE_HISTORY_FILE = BASE_DIR / 'calibration_memory' / 'change_history.json'
 POOL_CACHE_FILE = BASE_DIR / 'podcast_articles_cache.json'
 CLAUDE_MD_FILE = BASE_DIR / 'CLAUDE.md'
@@ -918,6 +918,15 @@ def _config_value(spec: Dict) -> Tuple[bool, Any]:
     return True, node
 
 
+def _landed_changes() -> List[Dict]:
+    """change_history.json's changes that landed on main, `applied` derived from the
+    evolution ledger on read: a shadow change, or one reverted since the file was last
+    synced, never reads as landed (feed audit 29a, review-fix7 M1)."""
+    import calibration_agent   # lazy: the audit needs it only here
+    changes = [c for c in _load_json(CHANGE_HISTORY_FILE, {}).get('changes', []) if isinstance(c, dict)]
+    return [c for c in calibration_agent.derive_applied(changes) if calibration_agent.change_landed(c)]
+
+
 def calibration_followthrough(ratings: List[Dict]) -> List[Dict[str, Any]]:
     """Every applied calibration change: is it in config now, and what moved around it?
 
@@ -927,8 +936,7 @@ def calibration_followthrough(ratings: List[Dict]) -> List[Dict[str, Any]]:
     against config. Before/after is the reweighted wanted rate of the shipped feed
     over BEFORE_AFTER_DAYS either side: a correlation, not an effect size.
     """
-    changes = [c for c in _load_json(CHANGE_HISTORY_FILE, {}).get('changes', [])
-               if isinstance(c, dict) and not c.get('dry_run') and c.get('knob')]
+    changes = [c for c in _landed_changes() if c.get('knob')]
     try:
         knobs = config_loader.load_calibration_bounds().get('knobs', {})
     except Exception:
@@ -1444,7 +1452,7 @@ def closed_findings(findings: List[Dict[str, Any]], history: List[Dict[str, Any]
     open_now = {f['id'] for f in findings}
     titles = previous.get('finding_titles') or {}
     earlier = [r for r in history if r.get('week') != _iso_week(today)]
-    changes = _load_json(CHANGE_HISTORY_FILE, {}).get('changes', [])
+    changes = _landed_changes()
     closed = []
     for finding_id in previous.get('findings') or []:
         if finding_id in open_now:
@@ -1456,7 +1464,7 @@ def closed_findings(findings: List[Dict[str, Any]], history: List[Dict[str, Any]
             weeks += 1
         opened = earlier[-weeks]['through']
         landed = [f"{c['knob']} {c['old_value']} → {c['new_value']}" for c in changes
-                  if not c.get('dry_run') and opened <= str(c.get('run_date', '')) <= today.isoformat()]
+                  if opened <= str(c.get('run_date', '')) <= today.isoformat()]
         closed.append({'id': finding_id, 'title': titles.get(finding_id, finding_id),
                        'opened': earlier[-weeks]['week'], 'weeks': weeks,
                        'calibration_changes': landed})
@@ -2117,7 +2125,7 @@ def build_summary(audit: Dict[str, Any]) -> Dict[str, Any]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description='Audit user review ratings vs. pipeline behaviour (offline).')
-    default_output = f"reports/ARTICLE_REVIEW_AUDIT_{datetime.now(timezone.utc).strftime('%Y-%m-%d')}.md"
+    default_output = f"{config_loader.private_path('reports')}/ARTICLE_REVIEW_AUDIT_{datetime.now(timezone.utc).strftime('%Y-%m-%d')}.md"
     parser.add_argument('--output', default=default_output, help='Markdown report path')
     parser.add_argument('--json-summary', default=None, help='Optional compact JSON summary path')
     parser.add_argument('--metrics-history', default=None,

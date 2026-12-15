@@ -19,11 +19,12 @@ def test_standing_lines_sit_in_the_gate_subject_list():
     assert rubric.index("UNWANTED SUBJECTS") < listed < rubric.index("Apply the fluff rule")
 
 
-def test_the_live_file_loads_and_skips_comments():
+def test_the_loaded_file_skips_comments_and_reaches_the_gate():
+    # The live file is private (curator-data); in a public checkout this loads the example.
+    # Its own lines are pinned in curator-data/tests/test_live_reader_config.py, run nightly.
     lines = config_loader.load_standing_preferences()
-    assert lines, "config/standing_preferences.txt is empty or missing"
+    assert lines, "standing preferences are empty or missing"
     assert not any(line.startswith("#") for line in lines)
-    assert any(line.startswith("US domestic politics") for line in lines)
     assert all(f"- {line}" in m.GATE_REJECT_RUBRIC for line in lines)
 
 
@@ -46,11 +47,11 @@ def test_only_notes_on_bad_ratings_in_the_window_count(tmp_path, monkeypatch):
 
 
 def test_proposals_need_support_and_novelty():
-    standing = ["US domestic politics: partisan politics. KEEP direct Canadian effects."]
+    standing = ["Celebrity gossip: tabloid coverage. KEEP local profiles."]
     declined = ["Horoscopes: astrology columns."]
     proposals = [
         {"rule": "Horoscopes: astrology columns", "supporting_notes": 4},     # declined before
-        {"rule": "US domestic politics: partisan politics.", "supporting_notes": 5},  # already standing
+        {"rule": "Celebrity gossip: tabloid coverage.", "supporting_notes": 5},  # already standing
         {"rule": "Lottery results: draw numbers.", "supporting_notes": 1},   # one note is not a pattern
         {"rule": "Outlet homepages: a site's front page.", "supporting_notes": 2,
          "examples": ["Macleans.ca", "The Walrus"]},
@@ -86,3 +87,19 @@ def test_unchanged_notes_make_no_api_call(tmp_path, monkeypatch):
     monkeypatch.setattr(sp, "call_haiku", _no_call)
     monkeypatch.setattr(sys, "argv", ["standing_preferences.py"])
     assert sp.main() == 0
+
+
+def test_proposed_rules_stay_out_of_the_public_log(tmp_path, monkeypatch, capsys):
+    # Actions logs are public; the rules are the reader's taste (curator-data only).
+    monkeypatch.setattr(sp, "FEEDBACK_DIR", tmp_path)
+    monkeypatch.setattr(sp, "LEDGER_FILE", tmp_path / "standing_proposals.json")
+    _write_ratings(tmp_path, datetime.now(timezone.utc).date().isoformat(), [
+        {"rating": "bad", "note": "Horoscope", "title": "Stars", "source": "X", "category": "news"},
+        {"rating": "bad", "note": "Horoscope", "title": "More stars", "source": "X", "category": "news"},
+    ])
+    monkeypatch.setattr(sp, "call_haiku", lambda prompt: json.dumps(
+        {"rules": [{"rule": "Zodiac columns: daily astrology.", "supporting_notes": 2}]}))
+    monkeypatch.setattr(sys, "argv", ["standing_preferences.py", "--dry-run"])
+    assert sp.main() == 0
+    out = capsys.readouterr().out
+    assert "Proposals: 1" in out and "Zodiac" not in out

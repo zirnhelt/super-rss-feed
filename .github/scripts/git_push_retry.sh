@@ -29,6 +29,8 @@ GENERATED_PATTERNS=(
   'calibration_memory/*'
   'article_review_audit_summary.json'
   'feedback/standing_proposals.json'
+  'feedback/clicks/*'
+  'config/feedback_examples.txt'
   'weekly-state-article.json'
   'FEED_LOG.md'
   'FEED_ERRORS.md'

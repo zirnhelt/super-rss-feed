@@ -143,3 +143,34 @@ No feed met the failure floor — nothing to heal.
 | ✅ Restored | Wildfire Today | retired source is reachable again | retired unknown |
 | ✅ Restored | Neuroscience News | retired source is reachable again | retired unknown |
 | ✅ Restored | Logging and Sawmilling Journal | retired source is reachable again | retired unknown |
+
+
+## 2026-12-05
+
+| Action | Feed | Detail | Evidence |
+|---|---|---|---|
+| ✓ Recovered on its own | Wikipedia  - Recent changes [en] | fetches normally again | 9 failures over 9d (http_429, via feed_http_cache.json+FEED_ERRORS.md) |
+| ✓ Recovered on its own | Civil Eats | fetches normally again | 6 failures over 6d (http_520, via feed_http_cache.json+FEED_ERRORS.md) |
+| ✓ Recovered on its own | Neuroscience News | fetches normally again | 6 failures over 6d (http_520, via feed_http_cache.json+FEED_ERRORS.md) |
+| ✓ Recovered on its own | GN Consumer Reports | fetches normally again | 5 failures over 6d (http_429, via feed_http_cache.json+FEED_ERRORS.md) |
+| ✓ Recovered on its own | Wildfire Today | fetches normally again | 5 failures over 5d (network, via feed_http_cache.json+FEED_ERRORS.md) |
+| ✓ Recovered on its own | Logging and Sawmilling Journal | fetches normally again | 5 failures over 5d (network, via feed_http_cache.json+FEED_ERRORS.md) |
+| 🗑 Retired | Engineering – The GitHub Blog | unrecoverable (http_404) | 4 failures over 4d (http_404, via feed_http_cache.json+FEED_ERRORS.md) |
+| ✓ Recovered on its own | EEVblog | fetches normally again | 4 failures over 4d (http_502, via feed_http_cache.json+FEED_ERRORS.md) |
+| ✓ Recovered on its own | GN Dwell | fetches normally again | 4 failures over 3d (http_429, via FEED_ERRORS.md) |
+| ✓ Recovered on its own | GN Parents | fetches normally again | 3 failures over 2d (http_429, via FEED_ERRORS.md) |
+| ✅ Restored | Gizmodo | retired source is reachable again | retired unknown |
+
+
+## 2026-12-13
+
+| Action | Feed | Detail | Evidence |
+|---|---|---|---|
+| ✓ Recovered on its own | Wikipedia  - Recent changes [en] | fetches normally again | 6 failures over 6d (http_429, via feed_http_cache.json+FEED_ERRORS.md) |
+| 🔁 Substituted | Civil Eats | outlet unreachable but still publishing → `https://news.google.com/rss/search?q=site:civileats.com&hl=en&gl=CA&ceid=CA:en` | 5 failures over 6d (http_520, via feed_http_cache.json+FEED_ERRORS.md) |
+| 🔁 Substituted | Logging and Sawmilling Journal | outlet unreachable but still publishing → `https://news.google.com/rss/search?q=site:forestnet.com&hl=en&gl=CA&ceid=CA:en` | 5 failures over 6d (network, via feed_http_cache.json+FEED_ERRORS.md) |
+| 🔁 Substituted | Wildfire Today | outlet unreachable but still publishing → `https://news.google.com/rss/search?q=site:wildfiretoday.com&hl=en&gl=CA&ceid=CA:en` | 5 failures over 2d (network, via feed_http_cache.json+FEED_ERRORS.md) |
+| 🔁 Substituted | Neuroscience News | outlet unreachable but still publishing → `https://news.google.com/rss/search?q=site:neurosciencenews.com&hl=en&gl=CA&ceid=CA:en` | 4 failures over 5d (http_520, via FEED_ERRORS.md) |
+| ✓ Recovered on its own | GN Dwell | fetches normally again | 3 failures over 4d (http_429, via FEED_ERRORS.md) |
+| ✓ Recovered on its own | GN Consumer Reports | fetches normally again | 3 failures over 3d (http_429, via FEED_ERRORS.md) |
+| ✅ Restored | Engineering – The GitHub Blog | retired source is reachable again | retired unknown |

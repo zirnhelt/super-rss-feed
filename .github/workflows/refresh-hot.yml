@@ -3,18 +3,21 @@ name: Hot Refresh
 # The nightly fetched at 04:00 UTC (9 PM Pacific), so evening news waited a day:
 # the 2026-10-17 municipal election results were out by 9 PM and missed the run.
 # The nightly now starts at 06:00 UTC (11 PM); news after that still waits.
-# Every two hours this splices clearly newsworthy new articles into the hot
+# Every hour this splices clearly newsworthy new articles into the hot
 # categories (system.json → hot_refresh) using the quality gate alone. It commits
 # nothing to main and writes no cache, so the next nightly still sees every
 # article as new and judges it with the full pipeline: see refresh_hot_feeds().
 # A run that admits nothing deploys nothing.
+#
+# Started hourly at :41 by the Cloudflare Worker in curated-podcast-generator
+# (cloudflare/scheduler, `41 * * * *`). On GitHub's cron alone this was meant to
+# run every two hours and ran two or three times a day (Nov–Dec 2026).
 on:
   schedule:
-    # GitHub cron, not the Cloudflare Worker: its five Cron Triggers are spent on
-    # the nightly ladders, and a refresh that lands late costs nothing. :41 keeps
-    # clear of the 06:00 / 07:00 / 10:00 rungs; 04:41 lands the evening's news
-    # before the nightly, and 06:41 / 08:41 pick up what breaks after 11 PM.
-    - cron: '41 */2 * * *'
+    # Backstop for the Worker being down, every six hours, reading an eight-hour
+    # window (the six-hour gap plus the 90-minute stand-down below). It stands down when the Worker has dispatched a refresh in the last
+    # 90 minutes (preflight), so on a normal day it costs a few seconds and no Haiku.
+    - cron: '11 */6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -24,34 +27,66 @@ permissions:
 jobs:
   # Outside the generate-feed concurrency group on purpose. GitHub keeps one
   # pending run per group and cancels the older one, so a refresh that queued
-  # while a nightly was waiting its turn would cancel the nightly. Standing down
-  # whenever the nightly is queued or running keeps the refresh from ever being
-  # that newer run.
+  # while a nightly or an editorial refresh was waiting its turn would cancel it.
+  # Standing down whenever either is queued or running keeps the hot refresh
+  # from ever being that newer run: it is the one job in the group whose loss
+  # costs only an hour.
   preflight:
     runs-on: ubuntu-latest
     outputs:
       should_run: ${{ steps.check.outputs.should_run }}
     steps:
-      - name: Stand down while the nightly is queued or running
+      - name: Stand down while the nightly or an editorial refresh is queued or running
         id: check
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
         run: |
           set -euo pipefail
-          busy=$(curl -sS \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/$REPO/actions/workflows/generate-feed.yml/runs?per_page=10" \
-            | jq '[.workflow_runs[] | select(.status != "completed")] | length' 2>/dev/null || echo '')
-          # Fails open: a skipped refresh costs a two-hour delay, nothing more,
+          runs() {
+            curl -sS \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/$REPO/actions/workflows/$1/runs?$2"
+          }
+          # Fails open: a skipped refresh costs an hour's delay, nothing more,
           # but an unreadable answer is no reason to skip one either.
-          if [ "${busy:-0}" != "0" ] && [ -n "$busy" ]; then
-            echo "generate-feed has $busy run(s) queued or running — standing down."
-            echo "should_run=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          for wf in generate-feed.yml refresh-editorial.yml; do
+            busy=$(runs "$wf" 'per_page=10' \
+              | jq '[.workflow_runs[] | select(.status != "completed")] | length' 2>/dev/null || echo '')
+            if [ "${busy:-0}" != "0" ] && [ -n "$busy" ]; then
+              echo "$wf has $busy run(s) queued or running — standing down."
+              echo "should_run=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+          # The cron backstop runs only when the Worker has gone quiet: a dispatched
+          # refresh in the last 90 min that is still going, or whose refresh job
+          # succeeded, covered the window. A failed, cancelled or stood-down one
+          # (its run still ends "success", with the refresh job skipped) did not.
+          if [ "$EVENT" = "schedule" ]; then
+            since=$(date -u -d '90 minutes ago' +%Y-%m-%dT%H:%M:%SZ)
+            recent=0
+            for id in $(runs refresh-hot.yml 'event=workflow_dispatch&per_page=5' \
+                | jq -r --arg since "$since" '.workflow_runs[]
+                    | select(.created_at >= $since) | "\(.id):\(.status)"' 2>/dev/null || true); do
+              if [ "${id#*:}" != "completed" ]; then recent=1; break; fi
+              ran=$(curl -sS \
+                -H "Authorization: Bearer $GH_TOKEN" \
+                -H "Accept: application/vnd.github+json" \
+                "https://api.github.com/repos/$REPO/actions/runs/${id%%:*}/jobs" \
+                | jq '[.jobs[] | select(.name == "refresh" and .conclusion == "success")] | length' \
+                  2>/dev/null || echo 0)
+              if [ "${ran:-0}" != "0" ]; then recent=1; break; fi
+            done
+            if [ "$recent" = "1" ]; then
+              echo "The Worker dispatched a refresh since $since — backstop standing down."
+              echo "should_run=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
           fi
+          echo "should_run=true" >> "$GITHUB_OUTPUT"
 
   refresh:
     needs: preflight
@@ -62,9 +97,19 @@ jobs:
     concurrency:
       group: generate-feed
       cancel-in-progress: false
+    env:
+      # The gate rubric is built from the standing preferences in curator-data.
+      CURATOR_DATA_DIR: ${{ github.workspace }}/_data
     steps:
       - name: Checkout repository
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - name: Check out private reader data
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          repository: zirnhelt/curator-data
+          token: ${{ secrets.CURATOR_DATA_TOKEN }}
+          path: _data
 
       - name: Set up Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
@@ -91,6 +136,8 @@ jobs:
         id: splice
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # The cron backstop reads its gap plus the stand-down (hot_refresh.backstop_lookback_hours).
+          HOT_REFRESH_BACKSTOP: ${{ github.event_name == 'schedule' }}
           # Signs the feed links (config/system.json -> clicks): the refresh rebuilds
           # retained items, and without the key would turn them back into plain links.
           CLICKS_KEY: ${{ secrets.CLICKS_KEY }}

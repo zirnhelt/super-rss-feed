@@ -18,8 +18,23 @@ PR descriptions auto-populate from `.github/pull_request_template.md`; `git conf
 - Edit `feedback/*.json` (the reader's ratings; denied in settings), `proposals/decisions.json` (the producer's calls on the roadmap fixer's proposals; denied) or `config/standing_preferences.txt` (the reader's rules; asks first).
 - Rename or drop a key in `PODCAST_FEED_CONTRACT`, the `generate-feed.yml` / `refresh-editorial.yml` file names, the `run_slot` input, or `_changes` / `date_published` in `weekly-state-article.json` without the matching change in `curated-podcast-generator` (see Cross-repo contracts).
 - Remove the `0 10 * * *` backstop cron, gate on `github.event.schedule`, or add a `paths:` filter to `tests.yml`'s `pull_request` trigger (see the CI rule).
-- Put scoring weights, the world lane or the podcast local lane into `calibration_bounds.json`; zero `w_local`.
+- Put scoring weights, the world lane or the podcast local lane into `calibration_bounds.json` (the weights live in `evolution/tunables.yaml`, with `w_local` pinned); zero `w_local`.
+- Edit `evolution/tunables.yaml`, `evolution_policy.py` or the evolution workflows as part of an auto-tune change, or flip `mode: live` without the producer's say-so (see Evolution policy).
 - Skip, disable or loosen a test to get green.
+
+## Evolution policy
+
+Tuning changes inside a defined envelope merge on their own, are measured, and revert themselves; everything else is a proposal for the producer. Design: [`docs/superpowers/specs/2026-12-04-evolution-policy-design.md`](docs/superpowers/specs/2026-12-04-evolution-policy-design.md); operations: [`docs/runbooks/evolution.md`](docs/runbooks/evolution.md). Every session follows it.
+
+- **The envelope is `evolution/tunables.yaml`.** It lists every knob the system may change on its own, with hard bounds, `max_step` per change and a `drift_budget` from the enable-time `baseline`. Anything not listed is out of bounds. `evolution_policy.py validate_change` reads the PR's diff, not the proposer's intent: one entry, in bounds, nothing else touched, or it is a proposal.
+- **One change at a time.** One live auto-tune change per repo, and one *grade-measured* change across **both** repos (the episode grade depends on both). Run-health-only podcast changes may run beside it. A failed revert leaves the change `stuck`, holding the lock and keeping `evolution.yml` red until the producer clears it.
+- **Auto-merge path:** the weekly calibration agent proposes at most one change → `auto-tune/*` branch → PR labelled `auto-tune` with hypothesis and metric → `tests.yml` dispatched on that branch → merge only when `pytest` is green on the current head.
+- **Evidence and rollback:** `evolution.yml` (daily) measures against a 7-day baseline on two signals only: the podcast's per-episode grade (`podcasts/grades.jsonl`, compared per weekday) and run health (failure rate, time to repair, cost per episode). Grade drop beyond `max(0.3, 2 × grader SD)` over 3 consecutive episodes, or a health regression, reverts and records why. A reverted knob+direction is blocked 14 days.
+- **Ledger:** every change, with hypothesis, diff, before/after metrics and outcome, goes to `evolution/ledger.jsonl` (public: aggregates only, never ratings, notes or verdict text). The podcast's episode review carries a weekly summary of both ledgers.
+- **Hard stops, always a proposal, never auto-merged:** (1) TRACE enforcement and attribution rules; (2) the show's mission, Casey and Riley's personas and voices, and any prompt text that shapes tone or editorial judgment; (3) new dependencies, new paid APIs, or projected spend above **$35/month**; (4) secrets, workflow permissions, and the evolution machinery itself, including `tunables.yaml` bounds; (5) anything that disables a check or loosens a guardrail. Moving a quality floor inside its bounds is not loosening (producer, 2026-12-04); changing a bound is.
+- **Cross-repo:** either repo may open a draft PR labelled `cross-repo-proposal` in the other. Cross-repo changes are never auto-merged.
+- **Approved exceptions:** the feedback trainer (writes `config/feedback_examples.txt`) and the roadmap fixer (opens and merges `claude/roadmap-*` PRs) keep working as before; their commits during a measurement window, and discovery's and feed health's, are recorded as confounders.
+- **Shadow first.** `mode: shadow` runs every step but records `would_merge` / `would_revert` instead of merging or reverting; calibration changes do not reach main that week. Only the producer sets `mode: live`.
 
 ## Running and testing
 
@@ -39,7 +54,7 @@ Locally: `python3.11 -m venv venv && venv/bin/pip install -r requirements-lock.t
 | `super_rss_curator_json.py feeds.opml` | Haiku, Cohere; Brave/Kagi when `USE_SEARCH_APIS` isn't `false` | Every root cache, `output/` |
 | `super_rss_curator_json.py --bootstrap-feeds` | Re-scores the pool (Haiku/Cohere) | Feed files |
 | `--refresh-hot` / `--refresh-editorial` | Gate only / nothing | Feed files |
-| `feed_discovery.py` | 23 Brave queries + Haiku | Discovery report and cache |
+| `feed_discovery.py` | 27 Brave queries + Haiku | Discovery report and cache |
 | `integrate_discoveries.py --heal` / `--auto-add-threshold` | — | `feeds.opml` (`--dry-run` doesn't) |
 | `calibration_agent.py` | A Claude call | `config/` only if `CALIBRATION_DRY_RUN=false` (default `true`); always its logs |
 | `feedback_archive.py` | Haiku distil (`--no-distil` skips) | `feedback/` (`--dry-run` doesn't) |
@@ -93,6 +108,8 @@ Cache reads are 0.1x input, except Sonnet 5.5 and Opus 5.5 (0.05x). Sonnet 5's $
 | `validate_podcast_feeds.py` | Quality **report** on the podcast feeds, its own job after deploy; never exits non-zero. |
 | `tools/review_filter_priority.py` | Cohere review of filter/priority logic → `tools/filter_priority_review.md`. |
 
+**Reader data is private.** Ratings (`feedback/`), the taste files (`config/news_interests.txt`, `standing_preferences.txt`, `feedback_examples.txt`), `FEEDBACK_TRAINING_LOG.md`, the rating audit (`reports/ARTICLE_REVIEW_AUDIT_*`, `article_review_audit_summary.json`, `reports/weekly_metrics.jsonl`) live in the private repo `zirnhelt/curator-data` at the same relative paths. CI checks it out into `_data/` and sets `CURATOR_DATA_DIR`; code reaches them only through `config_loader.private_path()` / `private_config_path()`. Unset, they resolve here (git-ignored), and the taste files fall back to `config/examples/`. Never commit them to this repo. Checks that name the reader's own lines live in `curator-data/tests/`, run nightly.
+
 **Config (`config/`)**, all via `config_loader.py`: `system.json` (cache paths/TTLs, URLs, `local_scrapes`, `lookback_hours`, `brave`, `hot_refresh`, `kagi_news` (incl. `digest`), `standing_preferences` (feeds that ignore `[show]` lines), `topic_queries`), `limits.json` and `podcast_schedule.json` (**tunable by calibration**), `filters.json`, `standing_preferences.txt` (the reader's; a `[show]` line keeps its subject off the podcast only), `categories.json`, `category_rules.json`, `news_interests.txt` (news head only; the biggest news-tuning lever), `quality_charter.txt` (interest-independent; never mention personal interests), `feeds.json` (`"rss": true` adds an RSS mirror), `source_preferences.json`, `feed_slots.json`, `calibration_bounds.json` (whitelist + `forbidden`), `scoring_weights.json` (fitted against ratings), `scoring_modifiers.json`, `topic_queries.json`, `feedback_examples.txt` (generated).
 
 Dated reports live in `reports/`; the root holds code, config, caches and running logs.
@@ -125,6 +142,7 @@ Dated reports live in `reports/`; the root holds code, config, caches and runnin
 | `feed-local.json` | The podcast's `daily-podcast.yml` | — |
 | `proposals/` on main: the fixer's `queue.json`, the producer's `decisions.json` (review.html's Proposals tab) | The podcast's roadmap fixer (a scheduled Claude task) writes the queue and acts on the decisions each morning | A call is never acted on, or the tab shows a stale queue |
 | The week's local stories in `feed-podcast-saturday.json`, aired or not (`local_lane_week`) | The podcast's Saturday recall (`recall_week_local`) | Saturday's roundup loses its week in the Cariboo |
+| `curator-data` (private): reader data above, plus the podcast's `podcasts/email_queue.json`; `CURATOR_DATA_TOKEN` (contents + pull requests write) in both repos | Both pipelines, `review.html`, the podcast's `review_scripts.py`, the roadmap fixer | A missing checkout fails the job at import; a token without access fails the review page's save |
 | The Brave Search key | Both repos' monthly cap | The podcast's research budget runs out |
 | Signed digest and feed-article links (`_click_signature`, `clicks.feeds`) and the `CLICKS_KEY` secret | The podcast repo's click Worker (`cloudflare/clicks`), which also serves `/clicks` to `fetch_digest_clicks` | Every digest link answers 400, or the clicks stop arriving |
 

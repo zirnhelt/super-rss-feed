@@ -44,13 +44,13 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import api_usage
 from cache import atomic_write_json, atomic_write_text
-from config_loader import load_limits_config
+from config_loader import load_limits_config, private_path
 
-FEEDBACK_DIR = Path('feedback')
+FEEDBACK_DIR = private_path('feedback')
 ARCHIVE_DIR = FEEDBACK_DIR / 'archive'
 ROLLUP_FILE = FEEDBACK_DIR / 'feedback_rollup.json'
 LEDGER_FILE = FEEDBACK_DIR / 'reviewed_urls.json'
-LOG_FILE = Path('FEEDBACK_TRAINING_LOG.md')
+LOG_FILE = private_path('FEEDBACK_TRAINING_LOG.md')
 
 ROLLUP_VERSION = 1
 LEDGER_VERSION = 1

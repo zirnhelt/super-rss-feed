@@ -299,7 +299,7 @@ posts, foreign takeovers bad; BC and Canadian policy, industry structure good), 
 that judgment moved into `config/standing_preferences.txt` as an explicit line with
 its own KEEP clause, instead of riding on a misapplied AI rule.
 
-The same night the US-politics line (PR #308) dropped "Carney Downplays Trump's
+The same night a reader line on a foreign country's politics (PR #308) dropped "Carney Downplays Trump's
 Threat", "Trump rejects AI regulation … in U.N. address" and a story on NIH
 funding. Its KEEP clause now names a Canadian principal actor, a US leader's
 AI-policy stance and US science agencies explicitly. The model does not generalise a
@@ -311,9 +311,9 @@ rubric edit reaches every article by the second night.
 **Follow-up, 2026-09-24.** The first run under that fix still dropped B.C. election
 coverage: "A fourth B.C. NDP cabinet minister says she won't seek re-election", "B.C.
 Greens Leader Lowan to run in Saanich North", and the night before "Key dates for the
-2026 B.C. provincial election". The US-politics line lists "elections and campaigns",
-and Haiku read that as elections anywhere. The line now opens "(the United States
-only, never Canada)", and the pipeline's own rubric carries a KEEP for Canadian
+2026 B.C. provincial election". That foreign-politics line listed elections,
+and Haiku read that as elections anywhere. The line now names its one country
+and excludes Canada, and the pipeline's own rubric carries a KEEP for Canadian
 politics at every level, which no reader line can override. These drops also reach
 the podcast pool, whose Saturday show covers the local election.
 
@@ -336,8 +336,8 @@ light on them. Four things had stacked up, none of them a "bad news" filter:
   landed at R 8-32: "What Israel Knew Before October 7" (Atlantic, Q73) composite 23,
   "The Hidden State Russia Is Building Inside Ukraine" (Q84) 33, a Guardian Gaza
   feature (Q77) 17. The news floor is 20.
-- **The ratings agreed.** 39 of 44 rated world-news items were "bad" (notes: "US
-  politics", "Warfare"), which fed `feedback_examples.txt` and the 25 → 10 news slot
+- **The ratings agreed.** 39 of 44 rated world-news items were "bad" (the notes named
+  two of the reader's reject subjects), which fed `feedback_examples.txt` and the 25 → 10 news slot
   cut on 2026-09-23.
 - **Ten slots against ~700 candidates a night**, 160-236 of them gate-rejected.
 - **The world news that did ship came in by accident.** An article outside the
@@ -523,9 +523,8 @@ and their weights valid. The weekly audit reports its positive rate with the oth
 
 The reader went back to Google News to catch up on the world. The 09-29 world lane had
 not held, because its own text said "the lane respects the reader's reject lines", and
-by November four of those lines covered most of what a world front page carries:
-"Warfare… with no exception", "US elections, with no exception", "US domestic politics"
-and "Bad news without local relevance". They rode in the gate's one reject flag (`x`),
+by November four of those lines covered most of what a world front page carries.
+They rode in the gate's one reject flag (`x`),
 which drops an article from every feed and the pool. On 2026-11-06, 49 of ~2,180 cached
 verdicts carried the world flag against 549 rejects, and a crude title match of the
 day's Kagi World and Canada clusters (24) against `feed-news.json` found 5. The
@@ -687,18 +686,17 @@ fixer's chat thread still works for anything urgent.
 ## The wildcard skips the reader's misses (2026-11-19)
 
 Of the 18 wildcards the reader rated in November, 1 was wanted in the feed, 5 for the show
-only and 12 were bad: 4 noted "US politics" (NYT Top Stories, NYT Business, Science-Based
+only and 12 were bad: 4 noted one foreign-politics subject (NYT Top Stories, NYT Business, Science-Based
 Medicine, NYT Well) and 3 "Bad news" (Kühne's death, Mexico's femicide squad, Deutsche Bank and
-Russian oligarchs). Offered retiring the slot, the reader kept it: "keep the wildcard but filter
-out bad news and US-politics outlets".
+Russian oligarchs). Offered retiring the slot, the reader kept it: keep the wildcard, but screen
+out bad news and the outlets behind those notes.
 
 `_wildcard_screened` passes over three kinds of story and the next-best candidate takes the slot:
 
 - **Anything the gate flagged under a reader line, `[show]` included.** The slot only checked
   `_feed_rejects`, which lets a `[show]` flag through in news; the reader's show lines already
-  name US politics and elections, warfare and non-local bad news. The same day added a line for
-  US federal health-agency politics (RFK Jr., the USPSTF), which the slot now honours.
-- **`wildcard_excluded_sources`:** outlets with a "US politics" note on at least 20% of their
+  cover most of those misses. The same day added one more line, which the slot now honours.
+- **`wildcard_excluded_sources`:** outlets with a note naming that subject on at least 20% of their
   rated stories (n >= 7) across the live ratings: Mother Jones 50%, NYT Top Stories 46%, KFF
   Health News 43%, STAT News 33%, The Atlantic 29%, The Atlantic Culture 23%, NYT Business 21%.
   WIRED (14%) and NYT Well (9%) stay eligible.
@@ -708,8 +706,7 @@ out bad news and US-politics outlets".
 
 Replayed on the 18 November wildcards (titles and outlets only; gate flags were not stored), the
 outlet and title screens skip 6 of the 12 bad ones and none of the 6 the reader liked. The
-reader-line check is what catches the other two US-politics ones, through the new health-agency
-line.
+reader-line check is what catches the other two, through the new line.
 
 ## Few ratings is not a finding (2026-11-19)
 
@@ -846,3 +843,8 @@ the last week. The audit playbook's "fix the rotation, not the quota" could not 
 producer chose among three options on the Proposals tab: (a) in_feed 3 and near_miss 6, (b) a
 coverage bar of 15, (c) leave it. They chose (a). The batch stays 12, the strata stay a partition
 and each item's stratum weight still reweights the sample; in_feed's lead (the canary) is unchanged.
+
+
+## Reader data moved to a private repo (2026-12-03)
+
+The repos were opened as a public showcase. Ratings, everything derived from them that reveals taste (the trainer's examples and log, the audit and its metrics, click history) and the reader's own config (`news_interests.txt`, `standing_preferences.txt`) moved to the private `zirnhelt/curator-data`, mirroring their old paths so the code change is one helper, `config_loader.private_path()`. Encrypting in place was rejected: crypto in every reader and in the browser, and a lost key loses the ratings. The public repo ships generic examples under `config/examples/`; `feedback_examples.txt` never falls back to its example, because it is pasted into the scoring prompt. Tests that named the reader's own preference lines moved verbatim to `curator-data/tests/` and run nightly; the public suite checks the same properties on the examples. Design: `docs/superpowers/specs/2026-12-03-private-reader-data-design.md`.

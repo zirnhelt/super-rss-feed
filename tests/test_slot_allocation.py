@@ -192,9 +192,9 @@ def test_no_wildcard_when_nothing_clears_the_quality_bar(monkeypatch):
 
 
 def test_the_wildcard_skips_the_readers_misses_and_takes_the_next(monkeypatch):
-    """Reader, 2026-11-19: keep the wildcard but filter out bad news and US-politics
-    outlets. 12 of 18 November wildcards were rated bad, 4 for US politics and 3 for
-    bad news; the 6 the reader liked would all still have run."""
+    """Reader, 2026-11-19: keep the wildcard but screen out bad news and the outlets the
+    reader keeps rejecting. 12 of 18 November wildcards were rated bad; the 6 the reader
+    liked would all still have run."""
     monkeypatch.setattr(m, 'FEED_SLOTS', {'news': {'min_slots': 1, 'max_slots': 1},
                                           'default': {'min_slots': 1, 'max_slots': 5}})
     monkeypatch.setattr(m, 'LIMITS', dict(m.LIMITS, min_claude_score=10,
@@ -214,7 +214,7 @@ def test_the_wildcard_skips_the_readers_misses_and_takes_the_next(monkeypatch):
 
     assert out == [in_feed, surprise] and surprise.wildcard
     assert [m._wildcard_screened(a) for a in (show_line, outlet, grim, surprise)] == [
-        'reader line', 'US-politics outlet', 'bad news', None]
+        'reader line', 'excluded outlet', 'bad news', None]
 
 
 def test_a_bad_news_term_is_a_whole_word():
