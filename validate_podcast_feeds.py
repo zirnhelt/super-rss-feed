@@ -21,7 +21,8 @@ Checks (per feed):
   - At least 3 articles with _keyword_matches > 0
   - Top-10 mean _theme_score_raw at or above the theme's own floor
 
-Also checks episode sizes *across* themes. A charter whose scoring_prompt drifts
+Also reports `rescore_sources` names with no live direct feed in feeds.opml
+(`check_rescore_sources`), and checks episode sizes *across* themes. A charter whose scoring_prompt drifts
 off-scale starves its own feed while the others stay healthy — that regression
 ran undetected for 16 consecutive runs (see CALIBRATION_LOG.md, 2026-07-26)
 because per-feed checks alone can't see the imbalance.
@@ -30,6 +31,7 @@ because per-feed checks alone can't see the imbalance.
 import json
 import os
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']
@@ -230,7 +232,34 @@ def check_theme_balance(sizes: dict[str, int]) -> list[str]:
     ]
 
 
-def write_summary(rows: list[tuple[str, dict, list[str]]], balance: list[str]) -> None:
+def check_rescore_sources(schedule: dict, opml_text: str) -> list[str]:
+    """Return findings for `rescore_sources` names that match no live direct feed.
+
+    A name only works while a direct feed by that title is live: a retired feed
+    supplies nothing, and a `GN <name>` Google News stand-in's articles keep
+    news.google.com links, which the pool rejects (`_is_aggregator_url`). The
+    feed health agent retires and swaps feeds weekly, so this is reported here
+    rather than asserted in pytest, which gates that agent's commit. Titles are
+    read the way the curator's `parse_opml` reads them (XML, `title` or `text`)
+    and matched case-insensitively, as `podcast_reserved_sources` matches.
+    """
+    live = {
+        (o.get('title') or o.get('text') or '').lower()
+        for o in ET.fromstring(opml_text).iter('outline')
+        if o.get('type') == 'rss' and 'news.google.com' not in (o.get('xmlUrl') or '')
+    }
+    findings = []
+    for day in DAYS:
+        names = (schedule.get('schedule', {}).get(day) or {}).get('rescore_sources') or []
+        dead = [n for n in names if n.lower() not in live]
+        if dead:
+            findings.append(f"{day}: {', '.join(dead)} — no live direct feed; "
+                            f"these rescore_sources reserve nothing")
+    return findings
+
+
+def write_summary(rows: list[tuple[str, dict, list[str]]], balance: list[str],
+                  sources: list[str] = ()) -> None:
     """Append the report table to $GITHUB_STEP_SUMMARY, if the runner set one.
 
     The table is the point of this script now that nothing gates on it: the
@@ -260,10 +289,11 @@ def write_summary(rows: list[tuple[str, dict, list[str]]], balance: list[str]) -
         )
 
     flagged = [(day, f) for day, _, fs in rows for f in fs]
-    if flagged or balance:
+    if flagged or balance or sources:
         lines += ['', '### Findings', '']
         lines += [f'- **{day}** — {f}' for day, f in flagged]
         lines += [f'- **theme balance** — {f}' for f in balance]
+        lines += [f'- **rescore sources** — {f}' for f in sources]
     else:
         lines += ['', 'All podcast feeds passed.']
 
@@ -305,7 +335,19 @@ def main() -> None:
         for msg in balance:
             print(f'   • {msg}')
 
-    write_summary(rows, balance)
+    sources: list[str] = []
+    try:
+        sources = check_rescore_sources(
+            json.loads(Path('config/podcast_schedule.json').read_text(encoding='utf-8')),
+            Path('feeds.opml').read_text(encoding='utf-8'))
+    except (OSError, ValueError, ET.ParseError) as e:
+        print(f'::warning::could not check rescore_sources: {e}')
+    if sources:
+        print('\n⚠️  Rescore sources with no live direct feed')
+        for msg in sources:
+            print(f'   • {msg}')
+
+    write_summary(rows, balance, sources)
 
     if not rows:
         # Not a pass. `build`'s gh-pages verifier is what fails on a bad
@@ -315,12 +357,13 @@ def main() -> None:
         sys.exit(0)
 
     flagged = sorted({day for day, _, fs in rows if fs})
-    if flagged or balance:
+    if flagged or balance or sources:
         # A GitHub annotation, not a failure: this runs after the deploy and
         # the feeds are already published. Recalibrating a charter is a human's
         # weekly job, not something to re-run the pipeline over.
         print(f'\n::warning::Podcast feed quality findings: '
-              f'{", ".join(flagged) or "theme balance"} — see the job summary.')
+              f'{", ".join(flagged) or ("theme balance" if balance else "rescore sources")}'
+              f' — see the job summary.')
     else:
         print('\n✅ All podcast feeds passed quality validation.')
 
