@@ -4,8 +4,6 @@ On 2026-12-01 the intake cap admitted 250 of 1,472 articles by quality alone, an
 Arts (20 stories that week), Atlas Obscura (16) and The Narwhal (7) reached the pool
 once each: Monday's targeted rescore had three candidates to work with.
 """
-import json
-import re
 import sys
 import types
 from pathlib import Path
@@ -13,8 +11,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import super_rss_curator_json as m
-
-ROOT = Path(__file__).resolve().parent.parent
 
 
 def _article(slug: str, source: str, q_gate: int, local: int = 0) -> types.SimpleNamespace:
@@ -74,19 +70,31 @@ def test_reserved_sources_union_every_day_case_insensitively():
     assert m.podcast_reserved_sources(None) == set()
 
 
-def test_light_days_name_live_feeds():
-    """A misspelt or dead source name silently reserves nothing.
+def test_report_flags_retired_and_stand_in_sources():
+    """Liveness is a nightly report, not an assertion here: pytest gates the weekly
+    feed health commit, and a retirement there must not block unrelated repairs."""
+    import validate_podcast_feeds as v
+    opml = (
+        '<outline type="rss" text="CBC Arts" title="CBC Arts" xmlUrl="https://cbc.ca/arts.xml" />\n'
+        '<outline type="retired" text="Hyperallergic" title="Hyperallergic" xmlUrl="https://h.com/feed" />\n'
+        '<outline type="rss" text="GN Wildfire Today" title="GN Wildfire Today" '
+        'xmlUrl="https://news.google.com/rss/search?q=site:wildfiretoday.com" />\n'
+    )
+    schedule = {'schedule': {
+        'monday': {'rescore_sources': ['CBC Arts', 'Hyperallergic']},
+        'friday': {'rescore_sources': ['Wildfire Today']},
+        'sunday': {},
+    }}
 
-    A `GN <name>` Google News stand-in does not count: its articles keep their
-    news.google.com links, which `_pool_eligible` rejects (`_is_aggregator_url`),
-    so they never reach the intake cap.
-    """
-    opml = (ROOT / 'feeds.opml').read_text(encoding='utf-8')
-    live = {t for t, url in re.findall(r'<outline type="rss"[^>]*\btitle="([^"]*)"[^>]*\bxmlUrl="([^"]*)"', opml)
-            if 'news.google.com' not in url}
-    schedule = json.loads((ROOT / 'config' / 'podcast_schedule.json').read_text(encoding='utf-8'))
+    findings = v.check_rescore_sources(schedule, opml)
 
-    for day in ('monday', 'thursday', 'friday'):
-        names = schedule['schedule'][day].get('rescore_sources') or []
-        assert names, f'{day} has no rescore_sources'
-        assert not set(names) - live, f'{day}: {sorted(set(names) - live)} not live in feeds.opml'
+    assert len(findings) == 2
+    assert findings[0].startswith('monday: Hyperallergic ')
+    assert findings[1].startswith('friday: Wildfire Today ')
+
+
+def test_report_is_quiet_when_every_source_is_live():
+    import validate_podcast_feeds as v
+    opml = '<outline type="rss" text="APTN News" title="APTN News" xmlUrl="https://aptn.ca/feed" />'
+
+    assert v.check_rescore_sources({'schedule': {'thursday': {'rescore_sources': ['APTN News']}}}, opml) == []

@@ -369,8 +369,12 @@ Found on the way, not fixed: **a Google News stand-in never reaches the podcast 
 keep their news.google.com links, and `_pool_eligible` rejects those (`_is_aggregator_url`); the
 pool held 0 such links of 2,153 on 2026-12-15. So when the feed health agent swaps a feed for a
 `GN <name>` stand-in, the outlet leaves the show even though the reader's feeds still carry it.
-Tuesday's Western Producer, AgWeb, Civil Eats, Grainews and Country Guide are all stand-ins now,
-and Wednesday's Old House Journal is retired with none; those six `rescore_sources` entries reserve
-nothing. Wildfire Today went the same way on 2026-12-13 and was dropped from Friday's list in
-review. `tests/test_podcast_intake.py` checks the Monday, Thursday and Friday names against live
-feeds that are not stand-ins.
+On 2026-12-15 Tuesday's Western Producer, AgWeb, Civil Eats, Logging and Sawmilling Journal,
+Grainews and Country Guide were stand-ins, and Wednesday's Old House Journal was retired with none;
+those seven `rescore_sources` entries reserve nothing. Wildfire Today went the same way on
+2026-12-13 and was dropped from Friday's list in review.
+
+**Source liveness is reported, not tested.** `validate_podcast_feeds.py` → `check_rescore_sources`
+lists every name with no live direct feed in the nightly `validate` job. A pytest assertion against
+`feeds.opml` was tried and dropped in review: the weekly feed-health job runs pytest before it
+commits, so a retirement there would have blocked the whole repair batch, unrelated fixes included.
