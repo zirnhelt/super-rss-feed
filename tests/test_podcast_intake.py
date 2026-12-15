@@ -67,9 +67,15 @@ def test_reserved_sources_union_every_day_case_insensitively():
 
 
 def test_light_days_name_live_feeds():
-    """A misspelt or retired source name silently reserves nothing."""
+    """A misspelt or dead source name silently reserves nothing.
+
+    A feed the health agent retired for a `GN <name>` Google News stand-in still
+    counts: the stand-in's articles take their source from the " - Outlet" title
+    suffix (`Article.__init__`), so they arrive under the outlet's own name.
+    """
     opml = (ROOT / 'feeds.opml').read_text(encoding='utf-8')
-    live = set(re.findall(r'<outline type="rss"[^>]*\btitle="([^"]*)"', opml))
+    titles = set(re.findall(r'<outline type="rss"[^>]*\btitle="([^"]*)"', opml))
+    live = titles | {t.removeprefix('GN ') for t in titles if t.startswith('GN ')}
     schedule = json.loads((ROOT / 'config' / 'podcast_schedule.json').read_text(encoding='utf-8'))
 
     for day in ('monday', 'thursday', 'friday'):

@@ -367,7 +367,10 @@ feeds. Cost: at most 60 more pool entries a night, each one joint theme score pl
 rescore, about a cent or two a night on Haiku 5.5.
 
 Found on the way, not fixed: Tuesday's Western Producer, AgWeb, Civil Eats, Grainews and Country
-Guide and Wednesday's Old House Journal name feeds that are retired in `feeds.opml` (most replaced
-by `GN …` Google News stand-ins, whose articles carry the outlet name from the title suffix), so
-those entries match nothing. `tests/test_podcast_intake.py` checks the Monday, Thursday and Friday
-names against live feeds.
+Guide and Wednesday's Old House Journal name feeds that are retired in `feeds.opml`. Where a
+`GN <name>` Google News stand-in replaced one, its articles take their source from the headline's
+" - Outlet" suffix and can still match (Friday's Wildfire Today, retired 2026-12-13, arrived as
+"Wildfire Today" in the pool), but only if Google spells the outlet the same way: none of
+Tuesday's five appeared in the 2026-12-02 or 2026-12-15 pool under any spelling. Old House Journal has no
+stand-in and matches nothing. `tests/test_podcast_intake.py` checks the Monday,
+Thursday and Friday names against live feeds or their stand-ins.
