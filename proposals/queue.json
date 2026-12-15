@@ -1,21 +1,16 @@
 {
-  "generated_at": "2026-12-14T19:31:45Z",
+  "generated_at": "2026-12-15T19:51:54Z",
   "items": [
     {
-      "id": "note:2026-12-12:cold-open-retry",
+      "id": "note:2026-12-15:cold-open-length",
       "kind": "proposal",
       "repo": "curated-podcast-generator",
-      "title": "The cold open's greeting retry keeps the length, and one detail",
-      "detail": "Episode 2026-12-12: the cold open ran 84 words and walked through three stories in detail before the deep-dive question. The first draft reopened with a greeting already used on 12-07, so the code asked once more; that retry asks for a greeting built on a detail from today's stories and does not restate the 45-70 word length, and the second draft came back longer and denser (about 60 words to 84). The same retry fired on 12-14. Needs your call: it is cold-open prompt wording.",
-      "fix": "The greeting retry note (COLD_OPEN_FRESH_GREETING) restates 45-70 words and asks for one detail from today's stories as the hook, not a list of them. One string and a test; no new calls.",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/actions/runs/48950363626",
-      "links": [
-        {
-          "label": "12-14 run, same retry",
-          "url": "https://github.com/zirnhelt/curated-podcast-generator/actions/runs/49240846737"
-        }
-      ],
-      "since": "2026-12-14",
+      "title": "A cold open over 75 words gets the shorter retry",
+      "detail": "Episode 2026-12-15: the cold open ran 83 words and named four stories plus the deep-dive question. It was the first draft, with no greeting retry, so the 12-15 fix to that retry does not reach it. The prompt asks for 45-70 words, but the code only asks again above 90 (COLD_OPEN_MAX_WORDS), so 81, 84 and 83 words aired on 12-09, 12-12 and 12-15 (3 of the last 8 mornings). Needs your call: it changes what airs and adds a small call on long days.",
+      "fix": "Ask once more, with the existing 'Write it again in 45-70 words' note, above 75 words, and air that retry if it comes back within 90; the 90-word drop stays. About one Haiku call (~$0.001) on 3 mornings in 8, about $0.01 a month.",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/actions/runs/49493957937",
+      "links": [],
+      "since": "2026-12-15",
       "draft": false,
       "ci": "none",
       "merge": "clean",
@@ -23,15 +18,47 @@
       "acted": {}
     },
     {
-      "id": "note:2026-12-13:starved-focus",
-      "kind": "proposal",
+      "id": "pr:curated-podcast-generator#662",
+      "kind": "pr",
       "repo": "curated-podcast-generator",
-      "title": "A starved Sunday focus looks in the wellness feed before the day moves",
-      "detail": "Episode 2026-12-13: Sunday's scheduled focus, Health, Wellness and Aging (its one week of five), matched no story in the Sunday science pool, and Cohere's check scored every candidate under 0.04 against a 0.30 cutoff, so the day moved to Discovery, Health and How Science Works. Working as designed, but upstream's wellness feed carried dementia, Alzheimer's and caregiving stories that week that never reached the Sunday pool, because Sunday ranks on the science charter. Needs your call: it changes what can lead a deep dive.",
-      "fix": "When a week's focus is starved, read the matching upstream category feed (feed-wellness for this focus; one free fetch) for focus-keyword matches at the charter floor before moving the day. Alternatives: fold this focus into its sibling, or have super-rss-feed reserve Sunday slots for the aging keywords.",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/actions/runs/49085187578",
+      "title": "Weekly anchor: dated status, local-first pick, refreshed sources",
+      "detail": "From another session, opened 2026-12-15. The weekly running case picks a local case before a far-off one, adds newer citations to the case each day, and says its status with a date (as of <date>, <outlet> reported) instead of as present fact; framings may name no place or person the sources don't. Prompt text changes, so it needs your call.",
+      "fix": "Approve to merge on green, or decline to close it.",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/662",
       "links": [],
-      "since": "2026-12-14",
+      "since": "2026-12-15",
+      "draft": false,
+      "ci": "green",
+      "merge": "clean",
+      "response": "",
+      "acted": {}
+    },
+    {
+      "id": "pr:super-rss-feed#437",
+      "kind": "pr",
+      "repo": "super-rss-feed",
+      "title": "Give each theme's own outlets a lane into the podcast pool",
+      "detail": "From another session, opened 2026-12-15. Outlets in any day's rescore_sources get up to 60 places in the nightly podcast intake on top of the general 250, and Monday, Thursday and Friday gain outlet lists (CBC Arts, Open Culture, APTN News, The Narwhal and others). Changes what the podcast pool admits and adds about 1-2 cents a night of Haiku scoring, so it needs your call.",
+      "fix": "Approve to merge on green, or decline to close it.",
+      "url": "https://github.com/zirnhelt/super-rss-feed/pull/437",
+      "links": [],
+      "since": "2026-12-15",
+      "draft": false,
+      "ci": "green",
+      "merge": "clean",
+      "response": "",
+      "acted": {}
+    },
+    {
+      "id": "branch:super-rss-feed:claude/kind-ptolemy-hqg6tt",
+      "kind": "branch",
+      "repo": "super-rss-feed",
+      "title": "Design note: reader signals in the weekly review",
+      "detail": "A branch from another session pushed 2026-12-15 with one commit and no pull request: a design document for adding the reader's signals to the weekly review. Docs only; nothing runs. Needs your call: open a PR for it, or delete it.",
+      "fix": "Approve to open a PR and merge it on green, or decline to delete the branch.",
+      "url": "https://github.com/zirnhelt/super-rss-feed/tree/claude/kind-ptolemy-hqg6tt",
+      "links": [],
+      "since": "2026-12-15",
       "draft": false,
       "ci": "none",
       "merge": "clean",
@@ -40,6 +67,18 @@
     }
   ],
   "done": [
+    {
+      "title": "The cold open's greeting retry keeps the length, and one detail",
+      "outcome": "Approved by you; the retry note now restates 45-70 words and asks for one detail, not a list. Merged on green.",
+      "at": "2026-12-15",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/663"
+    },
+    {
+      "title": "A starved Sunday focus looks in the wellness feed before the day moves",
+      "outcome": "Approved by you; a starved focus now reads the category feed it names (Health, Wellness and Aging reads the wellness feed) before the day moves, and keeps the focus when that brings it to four stories. Merged on green.",
+      "at": "2026-12-15",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/664"
+    },
     {
       "title": "Roundup order check: \"today\" places no story",
       "outcome": "Review 2026-12-14: the episode opened local, but the order check placed a headline with \"Today's\" in it at the opening frame line, chased four misorders that were not there with two paid repair passes, and degraded. The matcher now ignores \"today\". Merged on green.",
@@ -163,71 +202,6 @@
       "outcome": "Merged by you on 2026-12-08, with its other half, super-rss-feed #430.",
       "at": "2026-12-09",
       "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/634"
-    },
-    {
-      "title": "This week's standing-notes proposal (from correction and feedback mail)",
-      "outcome": "Merged by you on 2026-12-08: the proposed line is now in config/standing_notes.txt and reaches every episode's script and fact-check prompts from the next run.",
-      "at": "2026-12-08",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/620"
-    },
-    {
-      "title": "Evolution ledger integrity (another session's work, podcast half)",
-      "outcome": "Closed by the session that wrote it; its work continues in #634 and super-rss-feed #430.",
-      "at": "2026-12-08"
-    },
-    {
-      "title": "Kw'alaams aired with no respelling",
-      "outcome": "Built and merged: Lax Kw'alaams and Kw'alaams now have respellings from the 2018 BC guide.",
-      "at": "2026-12-08",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/639"
-    },
-    {
-      "title": "The weekly script review still quotes part of your notes in public",
-      "outcome": "Built: the weekly review now blanks any run of five words from a note, and the eight published weekly reports and about thirty leftover fragments in code and docs were cleaned. The past weekly-review issues still carry quotes: proposed below. Merged.",
-      "at": "2026-12-08",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/638"
-    },
-    {
-      "title": "A roundup story told its hook and skipped its point",
-      "outcome": "Drafted as promised: the storyboard's point and both script prompts put a question headline's answer before its hook. The draft PR is on this tab for your call.",
-      "at": "2026-12-08",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/643"
-    },
-    {
-      "title": "Saturday's deep dive drifted into abstract design talk in its last third",
-      "outcome": "Drafted as promised: a storyboard landing rule and one shared polish line keep the deep dive's last third on the stories. The draft PR is on this tab for your call.",
-      "at": "2026-12-08",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/642"
-    },
-    {
-      "title": "A letter to the editor aired without its writer's name",
-      "outcome": "Built (option a): a letter, opinion piece or column is tagged with its writer's byline in both script listings, read from the page's structured data when the meta tag says none, with no role the source doesn't give. Merged.",
-      "at": "2026-12-08",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/637"
-    },
-    {
-      "title": "A Brave question was copied from the prompt's own example on three nights",
-      "outcome": "Built and merged: the example query is gone from the question detector's prompt, and a question whose names and terms are not in the script is no longer looked up.",
-      "at": "2026-12-08",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/636"
-    },
-    {
-      "title": "Focus fit, phase 1: log Cohere similarity for every story beside tonight's decision",
-      "outcome": "Built and merged: one small Cohere call a night logs every on-charter story's similarity to every focus and each focus's nearest deep dive in the past 14 days, recorded in the citations. It decides nothing yet. Your answers are in the design: 14 days, the veto covers a high-impact move, the upstream half after a week of logs.",
-      "at": "2026-12-08",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/641"
-    },
-    {
-      "title": "Centre the deep dive on the week's focus with fewer than four matching stories",
-      "outcome": "Built and merged (option b): two focus stories at the charter floor centre the deep dive, and the theme ranking fills it to four. Borrowing a sibling focus is unchanged.",
-      "at": "2026-12-08",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/635"
-    },
-    {
-      "title": "The cold open repeated last week's greeting word for word (draft)",
-      "outcome": "Marked ready, main merged in, merged on green: the cold-open prompt now lists past openings and closings as words, not sentences.",
-      "at": "2026-12-08",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/622"
     }
   ]
 }
