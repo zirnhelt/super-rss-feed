@@ -23,12 +23,42 @@
     ],
     "theme_scoring_prompt": "Rate how well this article fits the theme 'Working Lands & Industry' — forestry, ranching, mining, and agriculture, the resource economy that defines the Cariboo and rural BC, and the tourism and outdoor economy that works the same land.\n\nOUT OF SCOPE — score 0-14: geopolitical and war news with no resource-economy connection; consumer tech and gadget reviews; wildlife content with no agricultural or working-lands relevance; crime and judicial news unrelated to resource industries; financial market and stock ticker stories.\n\nCALIBRATION — apply this ladder to everything else. Trade-press journalism counts fully: equipment, markets, and operations coverage is a real fit, not a near-zero. A BC tie raises a score but is NOT required to reach the top band.\n- 80-100: Excellent working-lands journalism. BC/Cariboo forestry, ranching, mining, and agriculture stories land here (mill closures, beetle kill, BCTS, Cariboo ranchers and water rights, local mine operations, Cariboo Cattlemen) — and so does outstanding national trade reporting with real operational or economic depth.\n- 55-79: Solid resource-economy journalism anywhere in Canada or beyond — Western Producer or Northern Miner-style coverage of farm machinery, harvest technology, livestock and commodity markets, mining operations and exploration, AgTech and precision agriculture, silviculture, sawmills, drone survey work, mine automation, and labour/workforce stories in these industries. Most genuine trade journalism belongs HERE, not below.\n- 30-54: Broader agriculture, forestry, or mining news with clear working-lands relevance but thin reporting — general farm economics, international resource-industry briefs, climate impacts on working lands.\n- Tourism and the outdoor economy count as working lands on the same ladder: guide outfitters, fishing and wilderness lodges, guest ranches, ski hills, and park and trail visitor economies. A Cariboo outfitter's season or a lodge closing lands in 80-100, tourism-industry trade coverage in 55-79, and a travel listicle or destination promotion in 15-29.\n- 15-29: Tangential mentions — a business, policy, or science story that touches forestry/agriculture/mining in passing, or Cariboo civic news unrelated to working lands.\n\nANCHORS: 'Williams Lake sawmill cuts second shift as beetle-kill supply dwindles' → 95. 'New John Deere baler cuts hay-drying time by a third' → 70. 'Cattle futures slip on weaker export demand' → 60. 'Global copper prices hit two-year high' → 40. 'Cariboo guide outfitters lose a season to wildfire closures' → 85.\n\nScore 0-100 where 100 is a perfect thematic match and 0 is completely unrelated.",
     "day": "tuesday",
-    "generated_at": "2026-12-14T06:05:36.327551+00:00",
-    "article_count": 100,
+    "generated_at": "2026-12-15T06:13:30.099809+00:00",
+    "article_count": 104,
     "bonus_count": 67,
     "scoring_method": "claude_theme_evaluation_weekly_cache"
   },
   "items": [
+    {
+      "id": "https://www.mycariboonow.com/318065/news/forestry/federal-government-responds-to-criticism-over-indefinite-curtailment-of-quesnel-river-pulp/",
+      "url": "https://www.mycariboonow.com/318065/news/forestry/federal-government-responds-to-criticism-over-indefinite-curtailment-of-quesnel-river-pulp/",
+      "title": "[My Cariboo Now] Federal Government responds to criticism over indefinite curtailment of Quesnel River Pulp",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.mycariboonow.com%2F318065%2Fnews%2Fforestry%2Ffederal-government-responds-to-criticism-over-indefinite-curtailment-of-quesnel-river-pulp%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"464\" src=\"https://mtn-cdn.vistareach.ca/mycariboonow/uploads/2025/05/Quesnel-River-Pulp-KCP_1831.jpg\" width=\"696\"/>The Minister of National Revenue of Canada says \"the indefinite closure of the Quesnel Pulp Mill is difficult news for workers, families and Quesnel's broader community.\"</p>",
+      "summary": "The Minister of National Revenue of Canada says \"the indefinite closure of the Quesnel Pulp Mill is difficult news for workers, families and Quesnel's broader community.\"",
+      "_excerpt": "The Minister of National Revenue of Canada says \"the indefinite closure of the Quesnel Pulp Mill is difficult news for workers, families and Quesnel's broader community.\" The post Federal Government responds to criticism over indefinite curtailment of Quesnel River Pulp appeared first on My Cariboo Now .",
+      "date_published": "2026-12-14T19:19:23+00:00",
+      "authors": [
+        {
+          "name": "My Cariboo Now",
+          "url": "https://www.mycariboonow.com"
+        }
+      ],
+      "ai_score": 78,
+      "_quality": 65,
+      "_relevance": 75,
+      "_local": 100,
+      "_theme_score": 100,
+      "_theme_score_raw": 92,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 91,
+      "_keyword_matches": 2,
+      "_category": "local",
+      "_source_category": "local",
+      "_is_bonus": false,
+      "_niche": false,
+      "image": null
+    },
     {
       "id": "https://cfjctoday.com/2026/12/11/contract-talks-between-usw-7619-teck-resources-to-continue-monday-after-fruitful-week/",
       "url": "https://cfjctoday.com/2026/12/11/contract-talks-between-usw-7619-teck-resources-to-continue-monday-after-fruitful-week/",
@@ -117,7 +147,7 @@
       "_quality": 55,
       "_relevance": 50,
       "_local": 0,
-      "_theme_score": 93,
+      "_theme_score": 92,
       "_theme_score_raw": 66,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -130,33 +160,34 @@
       "image": null
     },
     {
-      "id": "https://www.realagriculture.com/2026/12/short-season-yield-gains-nitrogen-losses-and-test-weight-mechanics-wheat-petes-word-dec-9/",
-      "url": "https://www.realagriculture.com/2026/12/short-season-yield-gains-nitrogen-losses-and-test-weight-mechanics-wheat-petes-word-dec-9/",
-      "title": "[RealAgriculture] Short-season yield gains, nitrogen losses, and test weight mechanics | Wheat Pete's Word, Dec 9",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.realagriculture.com%2F2026%2F12%2Fshort-season-yield-gains-nitrogen-losses-and-test-weight-mechanics-wheat-petes-word-dec-9%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nEven the most dedicated of agronomists need to take some time off, and so Peter \"Wheat Pete\" Johnson made sure to record a Wheat Pete's Word well ahead of a warm break, points south. In this podcast episode, he's tackling a topic that drives him nuts (Editor's note: it's a short trip, lol): low test... Read More",
-      "summary": "Even the most dedicated of agronomists need to take some time off, and so Peter \"Wheat Pete\" Johnson made sure to record a Wheat Pete's Word well ahead of a warm break, points south. In this podcast episode, he's tackling a topic that drives him nuts (Editor's note: it's a short trip, lol): low",
-      "_excerpt": "Even the most dedicated of agronomists need to take some time off, and so Peter \"Wheat Pete\" Johnson made sure to record a Wheat Pete's Word well ahead of a warm break, points south. In this podcast episode, he's tackling a topic that drives him nuts (Editor's note: it's a short trip, lol): low test... Read More",
-      "date_published": "2026-12-09T18:19:51+00:00",
+      "id": "https://quesnelobserver.com/2026/12/14/quesnel-council-approves-200k-firesmart-funding-application/",
+      "url": "https://quesnelobserver.com/2026/12/14/quesnel-council-approves-200k-firesmart-funding-application/",
+      "title": "[Quesnel Cariboo Observer] Quesnel council approves $200K FireSmart funding application",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fquesnelobserver.com%2F2026%2F12%2F14%2Fquesnel-council-approves-200k-firesmart-funding-application%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n",
+      "summary": "",
+      "_excerpt": "",
+      "date_published": "2026-12-15T06:04:23.748139+00:00",
       "authors": [
         {
-          "name": "RealAgriculture",
-          "url": "https://www.realagriculture.com"
+          "name": "Quesnel Cariboo Observer",
+          "url": "https://quesnelobserver.com"
         }
       ],
-      "ai_score": 45,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 99,
-      "_theme_score_raw": 80,
+      "ai_score": 66,
+      "_quality": 45,
+      "_relevance": 62,
+      "_local": 100,
+      "_theme_score": 94,
+      "_theme_score_raw": 12,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 81,
+      "_composite_podcast": 82,
       "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
+      "_category": "local",
+      "_source_category": "local",
       "_is_bonus": true,
       "_niche": false,
+      "_thin_body": true,
       "image": null
     },
     {
@@ -177,7 +208,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 94,
+      "_theme_score": 93,
       "_theme_score_raw": 68,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -212,12 +243,72 @@
       "_quality": 62,
       "_relevance": 65,
       "_local": 0,
-      "_theme_score": 88,
+      "_theme_score": 87,
       "_theme_score_raw": 60,
       "_kite_sources": 3,
       "_kite_context": "Perspective: Raul Montemayor, national manager for the Federation of Free Farmers Cooperatives in the Philippines, warned that reduced rainfall could leave too little dam water for irrigation after drinking water, other human needs and electricity generation take (BusinessWorld)\nPerspective: Raffy Herrera, president of the Philippine Rice Importers Association, urged traders to secure supplies before a shortage becomes apparent, describing rice as a daily necessity and a major household food expense (straitstimes.com, bworldonline.com). (BusinessWorld)\nQuote: \"Heat and water constraints can delay planting, reduce harvested area and disrupt crop management. These pressures interact with continuing high input costs, particularly where irrigation depends on diesel pumps.\" (Alisher Mirzabaev, senior scientist at the International Rice Research Institute, BusinessWorld)",
       "_composite_podcast": 80,
       "_keyword_matches": 4,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": false,
+      "_niche": false,
+      "image": null
+    },
+    {
+      "id": "https://www.realagriculture.com/2026/12/short-season-yield-gains-nitrogen-losses-and-test-weight-mechanics-wheat-petes-word-dec-9/",
+      "url": "https://www.realagriculture.com/2026/12/short-season-yield-gains-nitrogen-losses-and-test-weight-mechanics-wheat-petes-word-dec-9/",
+      "title": "[RealAgriculture] Short-season yield gains, nitrogen losses, and test weight mechanics | Wheat Pete's Word, Dec 9",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.realagriculture.com%2F2026%2F12%2Fshort-season-yield-gains-nitrogen-losses-and-test-weight-mechanics-wheat-petes-word-dec-9%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nEven the most dedicated of agronomists need to take some time off, and so Peter \"Wheat Pete\" Johnson made sure to record a Wheat Pete's Word well ahead of a warm break, points south. In this podcast episode, he's tackling a topic that drives him nuts (Editor's note: it's a short trip, lol): low test... Read More",
+      "summary": "Even the most dedicated of agronomists need to take some time off, and so Peter \"Wheat Pete\" Johnson made sure to record a Wheat Pete's Word well ahead of a warm break, points south. In this podcast episode, he's tackling a topic that drives him nuts (Editor's note: it's a short trip, lol): low",
+      "_excerpt": "Even the most dedicated of agronomists need to take some time off, and so Peter \"Wheat Pete\" Johnson made sure to record a Wheat Pete's Word well ahead of a warm break, points south. In this podcast episode, he's tackling a topic that drives him nuts (Editor's note: it's a short trip, lol): low test... Read More",
+      "date_published": "2026-12-09T18:19:51+00:00",
+      "authors": [
+        {
+          "name": "RealAgriculture",
+          "url": "https://www.realagriculture.com"
+        }
+      ],
+      "ai_score": 45,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 98,
+      "_theme_score_raw": 80,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 80,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null
+    },
+    {
+      "id": "https://www.woodbusiness.ca/from-guesswork-to-precision-how-telematics-is-reshaping-the-logging-block/",
+      "url": "https://www.woodbusiness.ca/from-guesswork-to-precision-how-telematics-is-reshaping-the-logging-block/",
+      "title": "[Canadian Forest Industries] From guesswork to precision: How telematics is reshaping the logging block",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.woodbusiness.ca%2Ffrom-guesswork-to-precision-how-telematics-is-reshaping-the-logging-block%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"\" class=\"attachment-full size-full wp-post-image\" height=\"2048\" src=\"https://www.woodbusiness.ca/wp-content/uploads/2026/12/1470H-Wheeled-Harvester_69031-scaled.jpg\" style=\"height:auto;\" width=\"2560\"/></p>For years, logging contractors operated with limited resources to verify their own production—relying on the mill’s quality control and their own best estimates to understand what they were actually producing. Telematics is changing that by giving contractors a real-time view of their entire operation, from the first cut to the final load. According to Allen...",
+      "summary": "For years, logging contractors operated with limited resources to verify their own production—relying on the mill’s quality control and their own best estimates to understand what they were actually producing. Telematics is changing that by giving contractors a real-time view of their entire",
+      "_excerpt": "For years, logging contractors operated with limited resources to verify their own production—relying on the mill’s quality control and their own best estimates to understand what they were actually producing. Telematics is changing that by giving contractors a real-time view of their entire operation, from the first cut to the final load. According to Allen...",
+      "date_published": "2026-12-14T22:26:51+00:00",
+      "authors": [
+        {
+          "name": "Canadian Forest Industries",
+          "url": "https://www.woodbusiness.ca"
+        }
+      ],
+      "ai_score": 55,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 99,
+      "_theme_score_raw": 88,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 79,
+      "_keyword_matches": 1,
       "_category": "news",
       "_source_category": "news",
       "_is_bonus": false,
@@ -242,7 +333,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 96,
+      "_theme_score": 95,
       "_theme_score_raw": 74,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -281,7 +372,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 96,
+      "_theme_score": 95,
       "_theme_score_raw": 72,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -294,13 +385,13 @@
       "image": null
     },
     {
-      "id": "https://www.realagriculture.com/2026/12/proposed-mcool-rule-is-different-from-2008-in-these-three-ways/",
-      "url": "https://www.realagriculture.com/2026/12/proposed-mcool-rule-is-different-from-2008-in-these-three-ways/",
-      "title": "[RealAgriculture] Proposed MCOOL rule is different from 2008 in these three ways",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.realagriculture.com%2F2026%2F12%2Fproposed-mcool-rule-is-different-from-2008-in-these-three-ways%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nU.S. lawmakers voted Sunday to move forward on a version of the Farm Bill that contains a return of mandatory country of origin labeling (MCOOL) of beef. This is not the first time the U.S. has written rules regarding MCOOL, but there are key differences in what is being proposed this time versus the last... Read More",
-      "summary": "U.S. lawmakers voted Sunday to move forward on a version of the Farm Bill that contains a return of mandatory country of origin labeling (MCOOL) of beef. This is not the first time the U.S. has written rules regarding MCOOL, but there are key differences in what is being proposed this time versus",
-      "_excerpt": "U.S. lawmakers voted Sunday to move forward on a version of the Farm Bill that contains a return of mandatory country of origin labeling (MCOOL) of beef. This is not the first time the U.S. has written rules regarding MCOOL, but there are key differences in what is being proposed this time versus the last... Read More",
-      "date_published": "2026-12-08T20:28:39+00:00",
+      "id": "https://www.realagriculture.com/2026/12/sheeptrace-begins-are-you-ready/",
+      "url": "https://www.realagriculture.com/2026/12/sheeptrace-begins-are-you-ready/",
+      "title": "[RealAgriculture] SheepTrace begins — are you ready?",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.realagriculture.com%2F2026%2F12%2Fsheeptrace-begins-are-you-ready%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nSheep producers in Canada are now required to use a new interface for sheep identification and traceability, as the Canadian Sheep Identification Program (CSIP) is now fully administered by the Canadian Sheep Federation (CSF). The organization was named the responsible administrator of reporting and traceability data earlier this year and have relaunched the sheep traceability... Read More",
+      "summary": "Sheep producers in Canada are now required to use a new interface for sheep identification and traceability, as the Canadian Sheep Identification Program (CSIP) is now fully administered by the Canadian Sheep Federation (CSF). The organization was named the responsible administrator of reporting",
+      "_excerpt": "Sheep producers in Canada are now required to use a new interface for sheep identification and traceability, as the Canadian Sheep Identification Program (CSIP) is now fully administered by the Canadian Sheep Federation (CSF). The organization was named the responsible administrator of reporting and traceability data earlier this year and have relaunched the sheep traceability... Read More",
+      "date_published": "2026-12-14T21:13:10+00:00",
       "authors": [
         {
           "name": "RealAgriculture",
@@ -311,8 +402,8 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 94,
-      "_theme_score_raw": 68,
+      "_theme_score": 95,
+      "_theme_score_raw": 74,
       "_kite_sources": 0,
       "_kite_context": "",
       "_composite_podcast": 79,
@@ -321,12 +412,38 @@
       "_source_category": "news",
       "_is_bonus": true,
       "_niche": false,
-      "image": null,
-      "_us_policy": true,
-      "_us_policy_scope": "out-of-jurisdiction",
-      "tags": [
-        "us-policy"
-      ]
+      "image": null
+    },
+    {
+      "id": "https://100milefreepress.net/2026/12/14/memo-identifies-properties-at-risk-after-pear-lake-fire/",
+      "url": "https://100milefreepress.net/2026/12/14/memo-identifies-properties-at-risk-after-pear-lake-fire/",
+      "title": "[100 Mile Free Press] Memo identifies properties at risk after Pear Lake fire",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2F100milefreepress.net%2F2026%2F12%2F14%2Fmemo-identifies-properties-at-risk-after-pear-lake-fire%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nInterim memo shows multiple properties at Moderate to Very High risk from post-wildfire debris flows and flooding",
+      "summary": "Interim memo shows multiple properties at Moderate to Very High risk from post-wildfire debris flows and flooding",
+      "_excerpt": "Interim memo shows multiple properties at Moderate to Very High risk from post-wildfire debris flows and flooding",
+      "date_published": "2026-12-15T06:04:23.748678+00:00",
+      "authors": [
+        {
+          "name": "100 Mile Free Press",
+          "url": "https://100milefreepress.net"
+        }
+      ],
+      "ai_score": 68,
+      "_quality": 60,
+      "_relevance": 65,
+      "_local": 85,
+      "_theme_score": 86,
+      "_theme_score_raw": 28,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 79,
+      "_keyword_matches": 0,
+      "_category": "local",
+      "_source_category": "local",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": null
     },
     {
       "id": "https://www.westernagreporter.com/articles/tight-supply-reshapes-beef-industry-outlook/",
@@ -346,7 +463,7 @@
       "_quality": 68,
       "_relevance": 78,
       "_local": 20,
-      "_theme_score": 100,
+      "_theme_score": 99,
       "_theme_score_raw": 88,
       "_kite_sources": 5,
       "_kite_context": "Perspective: Derrell Peel, an Oklahoma State University agricultural economist, said retaining replacement heifers would further tighten feeder-cattle supplies in the short term, potentially prolonging elevated prices as producers balance current returns against (Western Ag Reporter)\nPerspective: CoBank says strong calf prices, high input costs and poor pasture conditions make selling heifers for immediate cash more attractive than retaining them, delaying additions to the breeding herd. (RFD-TV)\nTimeline: November 2025: Animal scientists and industry leaders discussed limits to cattle growth in Texas (investigatemidwest.org)\nTimeline: January 2026: Replacement heifer inventories stood just 0.9% above the prior year (westernagreporter.com)\nTimeline: December 2026: Peel said cattle-market fundamentals remained tight after midyear volatility (westernagreporter.com)\nBackground: U.S. cattle numbers and ranch counts have declined since peaking in the 1970s, while carcass weights have risen; the weight trend accelerated in 2024 as more packers sought heavier cattle (investigatemidwest.org). The 2025 calf crop marked the eighth",
@@ -361,76 +478,6 @@
         "day": "sunday",
         "label": "Science, Wonder & the Natural World",
         "shown_at": "2026-12-13T01:54:05.905858+00:00"
-      }
-    },
-    {
-      "id": "https://www.northernminer.com/news/states-raise-the-price-of-mining-access/1003898754/",
-      "url": "https://www.northernminer.com/news/states-raise-the-price-of-mining-access/1003898754/",
-      "title": "[The Northern Miner] Africa forecast: States raise the price of mining access",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.northernminer.com%2Fnews%2Fstates-raise-the-price-of-mining-access%2F1003898754%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>African governments are heading into 2027 demanding larger mine stakes, more local processing and firmer control over mineral exports. Yet their ability to turn that...</p>",
-      "summary": "African governments are heading into 2027 demanding larger mine stakes, more local processing and firmer control over mineral exports. Yet their ability to turn that...",
-      "_excerpt": "African governments are heading into 2027 demanding larger mine stakes, more local processing and firmer control over mineral exports. Yet their ability to turn that... The post Africa forecast: States raise the price of mining access appeared first on The Northern Miner .",
-      "date_published": "2026-12-08T15:10:36+00:00",
-      "authors": [
-        {
-          "name": "The Northern Miner",
-          "url": "https://www.northernminer.com"
-        }
-      ],
-      "ai_score": 65,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 87,
-      "_theme_score_raw": 57,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 78,
-      "_keyword_matches": 1,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": false,
-      "_niche": false,
-      "image": null,
-      "_cross_theme": {
-        "day": "friday",
-        "label": "Wild Spaces & Outdoor Life",
-        "shown_at": "2026-12-11T03:14:41.389258+00:00"
-      }
-    },
-    {
-      "id": "https://www.northernminer.com/news/south-america-puts-mining-promises-to-the-test/1003898750/",
-      "url": "https://www.northernminer.com/news/south-america-puts-mining-promises-to-the-test/1003898750/",
-      "title": "[The Northern Miner] Forecast: S. America puts mining promises to the test",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.northernminer.com%2Fnews%2Fsouth-america-puts-mining-promises-to-the-test%2F1003898750%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>South American governments are offering miners faster permits and investment incentives for 2027, but strained regulators, processing bottlenecks and insecurity threaten to delay the promised...</p>",
-      "summary": "South American governments are offering miners faster permits and investment incentives for 2027, but strained regulators, processing bottlenecks and insecurity threaten to delay the promised...",
-      "_excerpt": "South American governments are offering miners faster permits and investment incentives for 2027, but strained regulators, processing bottlenecks and insecurity threaten to delay the promised... The post Forecast: S. America puts mining promises to the test appeared first on The Northern Miner .",
-      "date_published": "2026-12-08T13:00:44+00:00",
-      "authors": [
-        {
-          "name": "The Northern Miner",
-          "url": "https://www.northernminer.com"
-        }
-      ],
-      "ai_score": 63,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 87,
-      "_theme_score_raw": 58,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 78,
-      "_keyword_matches": 1,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": false,
-      "_niche": false,
-      "image": null,
-      "_cross_theme": {
-        "day": "sunday",
-        "label": "Science, Wonder & the Natural World",
-        "shown_at": "2026-12-13T06:07:44.574579+00:00"
       }
     },
     {
@@ -451,7 +498,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 90,
+      "_theme_score": 89,
       "_theme_score_raw": 62,
       "_kite_sources": 10,
       "_kite_context": "Perspective: Lantmännen: The Swedish farmers’ cooperative warned that delays in fertilizer purchases could lead to late deliveries for spring planting and said global conflicts can affect Swedish food production (dagenslantbruk.se). (Dagens lantbruk)\nPerspective: Lantbrukarnas Riksförbund (LRF), Sweden’s farmers’ association: LRF called for an emergency package to ease pressure on crop farms and argued that temporary aid alone would not provide the predictable conditions needed for investment (dagenslantbruk.se). (Dagens lantbruk)\nPerspective: Cecilia Melin, agricultural adviser at Ludvig & Co: Melin advised farmers to test how their operations would withstand changing prices and costs, and to check margins and liquidity before investing (ja.se). (Jordbruksaktuellt)\nTimeline: 2024: Sweden’s grain harvest reached an estimated 5.1 million tonnes (dagenslantbruk.se)\nTimeline: July 2025: Lantmännen forecast a 5.5-million-tonne Swedish grain harvest (dagenslantbruk.se)\nTimeline: April 2026: Crop advisers reported widespread winterkill damage ahead of spring planting (dagenslantbruk.se)\nTimeline: November 2026: Fertilizer purchases for spring were running below the usual pace (dagenslantbruk.se)\nBackground: Sweden’s 2024 grain harvest was estimated at 5.1 million tonnes, 6% below the previous five-year average after difficult crop establishment and early-summer drought (dagenslantbruk.se). Lantmännen forecast a 5.5-million-tonne harvest for 2025, in line with",
@@ -481,7 +528,7 @@
       "_quality": 60,
       "_relevance": 55,
       "_local": 0,
-      "_theme_score": 84,
+      "_theme_score": 82,
       "_theme_score_raw": 55,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -499,6 +546,36 @@
       }
     },
     {
+      "id": "https://www.mycariboonow.com/318067/news/politics/b-c-premier-and-federal-mp-urge-donations-to-family-of-tumbler-ridge-shooting-victim/",
+      "url": "https://www.mycariboonow.com/318067/news/politics/b-c-premier-and-federal-mp-urge-donations-to-family-of-tumbler-ridge-shooting-victim/",
+      "title": "[My Cariboo Now] B.C. premier and federal MP urge donations to family of Tumbler Ridge shooting victim",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.mycariboonow.com%2F318067%2Fnews%2Fpolitics%2Fb-c-premier-and-federal-mp-urge-donations-to-family-of-tumbler-ridge-shooting-victim%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"392\" src=\"https://i0.wp.com/www.mycariboonow.com/wp-content/uploads/2026/12/HZcAKR7aYAA8TQu.jpg?fit=696%2C392&amp;quality=89&amp;ssl=1\" width=\"696\"/>B.C. Premier Lorne Doerkson and Conservative MP Bob Zimmer are urging people to donate to the family of a girl who was seriously injured in February's mass shooting in Tumbler Ridge.</p>",
+      "summary": "B.C. Premier Lorne Doerkson and Conservative MP Bob Zimmer are urging people to donate to the family of a girl who was seriously injured in February's mass shooting in Tumbler Ridge.",
+      "_excerpt": "B.C. Premier Lorne Doerkson and Conservative MP Bob Zimmer are urging people to donate to the family of a girl who was seriously injured in February's mass shooting in Tumbler Ridge. The post B.C. premier and federal MP urge donations to family of Tumbler Ridge shooting victim appeared first on My Cariboo Now .",
+      "date_published": "2026-12-14T20:13:47+00:00",
+      "authors": [
+        {
+          "name": "My Cariboo Now",
+          "url": "https://www.mycariboonow.com"
+        }
+      ],
+      "ai_score": 37,
+      "_quality": 40,
+      "_relevance": 35,
+      "_local": 40,
+      "_theme_score": 96,
+      "_theme_score_raw": null,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 78,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null
+    },
+    {
       "id": "https://www.reussir.fr/articles/intelligence-artificielle-la-commission-europeenne-recommande-de-developper-des-assistants",
       "url": "https://www.reussir.fr/articles/intelligence-artificielle-la-commission-europeenne-recommande-de-developper-des-assistants",
       "title": "[reussir.fr] EU proposes AI pilot across 10,000 farms and 1,000 food companies",
@@ -514,9 +591,9 @@
       ],
       "ai_score": 57,
       "_quality": 60,
-      "_relevance": 75,
+      "_relevance": 0,
       "_local": 0,
-      "_theme_score": 84,
+      "_theme_score": 82,
       "_theme_score_raw": 55,
       "_kite_sources": 4,
       "_kite_context": "Perspective: Lantmännen: Per Arfvidsson said AI could reduce farmers’ administrative workload by automating reporting and reusing data (dagenslantbruk.se). (Dagens Lantbruk)",
@@ -529,34 +606,74 @@
       "image": null
     },
     {
-      "id": "https://www.woodbusiness.ca/rescon-the-costs-of-tariffs-and-counter-tariffs-on-the-homebuilding-sector/",
-      "url": "https://www.woodbusiness.ca/rescon-the-costs-of-tariffs-and-counter-tariffs-on-the-homebuilding-sector/",
-      "title": "[Canadian Forest Industries] RESCON: The costs of tariffs and counter-tariffs on the homebuilding sector",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.woodbusiness.ca%2Frescon-the-costs-of-tariffs-and-counter-tariffs-on-the-homebuilding-sector%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"\" class=\"attachment-full size-full wp-post-image\" height=\"1200\" src=\"https://www.woodbusiness.ca/wp-content/uploads/2026/02/Richard-Lyall.jpg\" style=\"height:auto;\" width=\"1800\"/></p>With an end to the tariff war nowhere in sight, 2027 could be another tough year for Canada’s forestry and residential construction industries. Both are being battered by a trade war that is inflicting serious economic damage on both sides of the border. At a time when Canada and the United States are grappling with...",
-      "summary": "With an end to the tariff war nowhere in sight, 2027 could be another tough year for Canada’s forestry and residential construction industries. Both are being battered by a trade war that is inflicting serious economic damage on both sides of the border. At a time when Canada and the United States",
-      "_excerpt": "With an end to the tariff war nowhere in sight, 2027 could be another tough year for Canada’s forestry and residential construction industries. Both are being battered by a trade war that is inflicting serious economic damage on both sides of the border. At a time when Canada and the United States are grappling with...",
-      "date_published": "2026-12-10T21:18:44+00:00",
+      "id": "https://www.northernminer.com/news/states-raise-the-price-of-mining-access/1003898754/",
+      "url": "https://www.northernminer.com/news/states-raise-the-price-of-mining-access/1003898754/",
+      "title": "[The Northern Miner] Africa forecast: States raise the price of mining access",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.northernminer.com%2Fnews%2Fstates-raise-the-price-of-mining-access%2F1003898754%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>African governments are heading into 2027 demanding larger mine stakes, more local processing and firmer control over mineral exports. Yet their ability to turn that...</p>",
+      "summary": "African governments are heading into 2027 demanding larger mine stakes, more local processing and firmer control over mineral exports. Yet their ability to turn that...",
+      "_excerpt": "African governments are heading into 2027 demanding larger mine stakes, more local processing and firmer control over mineral exports. Yet their ability to turn that... The post Africa forecast: States raise the price of mining access appeared first on The Northern Miner .",
+      "date_published": "2026-12-08T15:10:36+00:00",
       "authors": [
         {
-          "name": "Canadian Forest Industries",
-          "url": "https://www.woodbusiness.ca"
+          "name": "The Northern Miner",
+          "url": "https://www.northernminer.com"
         }
       ],
-      "ai_score": 46,
+      "ai_score": 65,
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 95,
-      "_theme_score_raw": 70,
+      "_theme_score": 85,
+      "_theme_score_raw": 57,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 76,
+      "_composite_podcast": 77,
       "_keyword_matches": 1,
       "_category": "news",
       "_source_category": "news",
       "_is_bonus": false,
       "_niche": false,
-      "image": null
+      "image": null,
+      "_cross_theme": {
+        "day": "friday",
+        "label": "Wild Spaces & Outdoor Life",
+        "shown_at": "2026-12-11T03:14:41.389258+00:00"
+      }
+    },
+    {
+      "id": "https://www.northernminer.com/news/u-s-permitting-overhaul-eases-mine-financing-risks/1003898767/",
+      "url": "https://www.northernminer.com/news/u-s-permitting-overhaul-eases-mine-financing-risks/1003898767/",
+      "title": "[The Northern Miner] U.S. permitting overhaul eases mine financing risks",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.northernminer.com%2Fnews%2Fu-s-permitting-overhaul-eases-mine-financing-risks%2F1003898767%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>New U.S. permitting legislation could make it easier to finance mines and build energy infrastructure, although significant regulatory obstacles remain, analysts say. President Donald Trump...</p>",
+      "summary": "New U.S. permitting legislation could make it easier to finance mines and build energy infrastructure, although significant regulatory obstacles remain, analysts say. President Donald Trump...",
+      "_excerpt": "New U.S. permitting legislation could make it easier to finance mines and build energy infrastructure, although significant regulatory obstacles remain, analysts say. President Donald Trump... The post U.S. permitting overhaul eases mine financing risks appeared first on The Northern Miner .",
+      "date_published": "2026-12-08T21:05:42+00:00",
+      "authors": [
+        {
+          "name": "The Northern Miner",
+          "url": "https://www.northernminer.com"
+        }
+      ],
+      "ai_score": 63,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 89,
+      "_theme_score_raw": 62,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 77,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null,
+      "_cross_theme": {
+        "day": "saturday",
+        "label": "Cariboo Local Affairs",
+        "shown_at": "2026-12-12T03:13:45.671774+00:00"
+      }
     },
     {
       "id": "https://www.dagenslantbruk.se/sta-rre-gajpyrdar-va-xlar-upp-mindre-mja-lkfa-retag-planerar-att-la-gga-ner",
@@ -606,7 +723,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 93,
+      "_theme_score": 92,
       "_theme_score_raw": 66,
       "_kite_sources": 3,
       "_kite_context": "Perspective: Stefan Magnusson, agricultural insurance expert at Dina Försäkringar: Magnusson said Sweden's near self-sufficiency in eggs has enabled domestic production to expand, while consumption has remained historically high even after a recent dip in output (Dagens Lantbruk)\nPerspective: Marjan van den Broek, Dutch farmer: Van den Broek said the dairy exit and poultry investment gave the family a profitable operating model and greater satisfaction with farm work (tygodnik-rolniczy.pl). (Tygodnik Rolniczy)",
@@ -636,7 +753,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 90,
+      "_theme_score": 89,
       "_theme_score_raw": 62,
       "_kite_sources": 11,
       "_kite_context": "Where: Brussels, Belgium\nPerspective: European Commission: Von der Leyen said EU policies and funding should build resilience and give member states more scope to combine existing funds and support measures (agro-tv.ro). (Agro-TV)\nPerspective: Agnieszka Maliszewska, Polish Chamber of Milk and Cogeca: She urged EU institutions to give particular support to farms and cooperatives on the bloc’s eastern flank, including Poland, and called for post-2027 funding for investment, innovation and farm risk (Tygodnik Poradnik Rolniczy)\nTimeline: 4 December 2026: Maliszewska raised feed-security concerns at an EU crisis-response meeting (agronews.com.pl)\nTimeline: 8 December 2026: EU Agri-Food Days opened in Brussels with resilience as its theme (ieu-monitoring.com)\nTimeline: 9 December 2026: The two-day EU Agri-Food Days concluded after policy and sector discussions (ieu-monitoring.com)",
@@ -647,6 +764,40 @@
       "_is_bonus": false,
       "_niche": false,
       "image": "https://kagiproxy.com/img/dO8DrPEowedYtCSpGLfjMlVUGbRXZ3Ope9Y7aONXpi8plvNL3qjyd3NDuWxhj1_5trOg_ot2B3ykCJfSmAANMf0GBjdxOrlfYHZOHkHBrJLS3jeRn2fhJLKfHlT09P5WCUGeGmN6zMxvRUHx3NJgRA"
+    },
+    {
+      "id": "https://wltribune.com/2026/12/14/williams-lake-seeks-permit-to-remove-a-beaver-lodge-at-scout-island/",
+      "url": "https://wltribune.com/2026/12/14/williams-lake-seeks-permit-to-remove-a-beaver-lodge-at-scout-island/",
+      "title": "[Williams Lake Tribune] Williams Lake seeks permit to remove a beaver lodge at Scout Island",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwltribune.com%2F2026%2F12%2F14%2Fwilliams-lake-seeks-permit-to-remove-a-beaver-lodge-at-scout-island%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nBeavers built a dam near a culvert at Scout Island in Williams Lake. The City of Williams Lake plans to apply for provincial permission in 2027 to remove a beaver lodge built over a culvert beneath the Scout Island causeway. The city says the lake is currently too low for water to pass through the pipe, but the lodge could restrict flow into the marsh when water levels rise. Rob Warnock, the city’s director of municipal services, said crews would dismantle the lodge and use a vacuum truck to clean out the culvert. The work would come out of the city’s maintenance budget. Warnock did not",
+      "summary": "Beavers built a dam near a culvert at Scout Island in Williams Lake. The City of Williams Lake plans to apply for provincial permission in 2027 to remove a beaver lodge built over a culvert beneath the Scout Island causeway. The city says the lake is currently too low for water to pass through the",
+      "_excerpt": "Beavers built a dam near a culvert at Scout Island in Williams Lake. The City of Williams Lake plans to apply for provincial permission in 2027 to remove a beaver lodge built over a culvert beneath the Scout Island causeway. The city says the lake is currently too low for water to pass through the pipe, but the lodge could restrict flow into the marsh when water levels rise. Rob Warnock, the city’s director of municipal services, said crews would dismantle the lodge and use a vacuum truck to clean out the culvert. The work would come out of the city’s maintenance budget. Warnock did not provide a cost estimate and said the city would know once the work was done. He identified July through September as the usual window for this type of work. The city is responsible for cleaning the culvert and he referred questions about the water to the province. Lara Roorda, manager of Scout Island Nature Centre, said the city was alerted after beavers built the lodge over an existing device meant to keep the culvert clear. She said the lodge could restrict water entering the marsh when lake levels rise. The lake’s main outlet runs beneath the RC Cotton Bridge into Williams Creek, she said. “To keep a marsh healthy, you should have some water flow, some oxygenation, some flushing of sediment, some bringing in of nutrients,” Roorda said. The culvert was originally installed to let some water from the lake flow through the marsh, according to Scout Island Nature Centre’s 2022 management plan. B.C.’s Ministry of Forests says beaver dams can obstruct drainage at road crossings and identified culvert screens and other devices as ways to preserve flow. Warnock said the city’s planned work is limited to removing the lodge and cleaning the pipe. He said the beavers could build there again. He also confirmed that a separate study of water flow under the causeway is underway. Roorda said options being explored include a larger culvert or a small bridge. The cost of the study remains",
+      "date_published": "2026-12-15T06:04:23.747436+00:00",
+      "authors": [
+        {
+          "name": "Williams Lake Tribune",
+          "url": "https://wltribune.com"
+        }
+      ],
+      "ai_score": 87,
+      "_quality": 70,
+      "_relevance": 88,
+      "_local": 100,
+      "_theme_score": 67,
+      "_theme_score_raw": 22,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 76,
+      "_keyword_matches": 0,
+      "_category": "local",
+      "_source_category": "local",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null,
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "Williams Lake Tribune"
     },
     {
       "id": "https://wltribune.com/2026/12/11/drones-could-help-b-c-s-avalanche-control-but-face-key-limits-against-howitzers/",
@@ -666,50 +817,11 @@
       "_quality": 82,
       "_relevance": 78,
       "_local": 70,
-      "_theme_score": 79,
+      "_theme_score": 77,
       "_theme_score_raw": 45,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 76,
-      "_keyword_matches": 0,
-      "_category": "local",
-      "_source_category": "local",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": null,
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "Williams Lake Tribune",
-      "_cross_theme": {
-        "day": "monday",
-        "label": "Arts, Culture & Digital Storytelling",
-        "shown_at": "2026-12-14T01:40:08.321032+00:00"
-      }
-    },
-    {
-      "id": "https://wltribune.com/2026/12/08/big-brothers-big-sisters-of-williams-lake-closing-dec-31/",
-      "url": "https://wltribune.com/2026/12/08/big-brothers-big-sisters-of-williams-lake-closing-dec-31/",
-      "title": "[Williams Lake Tribune] Big Brothers Big Sisters of Williams Lake closing Dec. 31",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwltribune.com%2F2026%2F12%2F08%2Fbig-brothers-big-sisters-of-williams-lake-closing-dec-31%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nBig Brothers Big Sisters of Williams Lake is closing their doors Dec. 31. Big Brothers Big Sisters of Williams Lake will be shuttering its doors by the end of the year. The non-profit offering youth mentoring in Williams Lake for more than four decades is dissolving after an extensive review determined it no longer had the resources necessary to continue. Big Brothers Big Sisters of Williams Lake board chair Clare Hauser confirmed the closure, effective Dec. 31, to the City of Williams Lake via letter. The letter was shared as a late item at last week’s regular council meeting as the group",
-      "summary": "Big Brothers Big Sisters of Williams Lake is closing their doors Dec. 31. Big Brothers Big Sisters of Williams Lake will be shuttering its doors by the end of the year. The non-profit offering youth mentoring in Williams Lake for more than four decades is dissolving after an extensive review",
-      "_excerpt": "Big Brothers Big Sisters of Williams Lake is closing their doors Dec. 31. Big Brothers Big Sisters of Williams Lake will be shuttering its doors by the end of the year. The non-profit offering youth mentoring in Williams Lake for more than four decades is dissolving after an extensive review determined it no longer had the resources necessary to continue. Big Brothers Big Sisters of Williams Lake board chair Clare Hauser confirmed the closure, effective Dec. 31, to the City of Williams Lake via letter. The letter was shared as a late item at last week’s regular council meeting as the group was initially seeking a fee-for-service agreement for continued funding, $15,000 annually, for 2027 and 2028. Hauser stated the difficult decision was made following extensive review of the organization’s financial position, operational capacity and long-term sustainability. “Despite our efforts to secure additional funding and explore alternative operating models, the board has determined that the organization no longer has the resources necessary to effectively and sustainably deliver quality mentoring programs,” she added. Earlier this year Big Brothers Big Sisters of Williams Lake launched a $40,000 fundraiser to fill the recent loss of an annual federal grant, noting this year they served more than three times the number of children and youth than in the previous year. Big Brothers Big Sisters of Williams Lake board director Trevor Bigg said while the non-profit has had other successful fundraisers in the past such as Bowl For Kids’ Sake it just wasn’t enough without any strong alternative revenue streams to help offset increasing operating costs. He noted Big Brothers Big Sisters have been largely dependent on government and private grants that have become fewer and more difficult to secure. Late last month Brothers Big Sisters of Northern BC announced it was temporarily suspending its mentorship programming due to financial pressures. In Williams Lake the non-profit will",
-      "date_published": "2026-12-09T06:03:05.437778+00:00",
-      "authors": [
-        {
-          "name": "Williams Lake Tribune",
-          "url": "https://wltribune.com"
-        }
-      ],
-      "ai_score": 80,
-      "_quality": 75,
-      "_relevance": 75,
-      "_local": 100,
-      "_theme_score": 65,
-      "_theme_score_raw": 18,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 76,
+      "_composite_podcast": 75,
       "_keyword_matches": 0,
       "_category": "local",
       "_source_category": "local",
@@ -744,11 +856,11 @@
       "_quality": 75,
       "_relevance": 88,
       "_local": 55,
-      "_theme_score": 78,
+      "_theme_score": 76,
       "_theme_score_raw": 42,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 76,
+      "_composite_podcast": 75,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -779,11 +891,11 @@
       "_quality": 65,
       "_relevance": 75,
       "_local": 60,
-      "_theme_score": 76,
+      "_theme_score": 75,
       "_theme_score_raw": 35,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 75,
+      "_composite_podcast": 74,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -814,7 +926,7 @@
       "_quality": 75,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 76,
+      "_theme_score": 75,
       "_theme_score_raw": 38,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -829,106 +941,6 @@
         "day": "saturday",
         "label": "Cariboo Local Affairs",
         "shown_at": "2026-12-12T03:13:45.671774+00:00"
-      }
-    },
-    {
-      "id": "https://www.mycariboonow.com/318036/news/court/quesnel-gas-station-gets-large-fine-for-breaking-environmental-laws/",
-      "url": "https://www.mycariboonow.com/318036/news/court/quesnel-gas-station-gets-large-fine-for-breaking-environmental-laws/",
-      "title": "[My Cariboo Now] Quesnel gas station gets large fine for breaking environmental laws",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.mycariboonow.com%2F318036%2Fnews%2Fcourt%2Fquesnel-gas-station-gets-large-fine-for-breaking-environmental-laws%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"464\" src=\"https://mtn-cdn.vistareach.ca/mycariboonow/uploads/2026/05/quesnel-court-2.jpg\" width=\"696\"/>Lhtako Gas and Convenience Store has been issued a hefty fine in provincial court.</p>",
-      "summary": "Lhtako Gas and Convenience Store has been issued a hefty fine in provincial court.",
-      "_excerpt": "Lhtako Gas and Convenience Store has been issued a hefty fine in provincial court. The post Quesnel gas station gets large fine for breaking environmental laws appeared first on My Cariboo Now .",
-      "date_published": "2026-12-11T23:40:33+00:00",
-      "authors": [
-        {
-          "name": "My Cariboo Now",
-          "url": "https://www.mycariboonow.com"
-        }
-      ],
-      "ai_score": 81,
-      "_quality": 65,
-      "_relevance": 80,
-      "_local": 100,
-      "_theme_score": 65,
-      "_theme_score_raw": 18,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 73,
-      "_keyword_matches": 0,
-      "_category": "local",
-      "_source_category": "local",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": null,
-      "_cross_theme": {
-        "day": "monday",
-        "label": "Arts, Culture & Digital Storytelling",
-        "shown_at": "2026-12-14T01:40:08.321032+00:00"
-      }
-    },
-    {
-      "id": "https://thewalrus.ca/canada-india-trade-lentils/",
-      "url": "https://thewalrus.ca/canada-india-trade-lentils/",
-      "title": "[thewalrus.ca] Modi's Toronto rally sharpens Canadian debate over trade and Sikh safety",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fthewalrus.ca%2Fcanada-india-trade-lentils%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nCanadian pulse exporters face uncertainty over access to India’s market as Prime Minister Mark Carney and Indian Prime Minister Narendra Modi seek to conclude trade negotiations. India has frequently changed import tariffs. Pulses accounted for about 97% of Canada’s agri-food exports to India from 2021 to 2025, and a proposed quota allowing a set volume at lower duties remains under discussion. Modi held a rally at Toronto’s Rogers Centre on Friday, Dec. 11, while Sikh activists protested outside over allegations of Indian government involvement in violence against Sikh Canadians—allegations India denies.\n\nCanadian farmers exported about 2.4 million tonnes of lentils in 2025. Lentils were Canada’s largest export category to India in 2024, worth $1.4 billion. India’s high commissioner said earlier this year that about 95% of the proposed agreement had been settled, with pulses potentially among the unresolved issues.\n\nCarney and Modi are due to meet in Ottawa on Saturday, Dec. 12. Canadian officials say negotiations are in their final stages; India’s high commissioner has said the sides aim to announce a conclusion this week and formally sign the agreement next year.",
-      "summary": "Canadian pulse exporters face uncertainty over access to India’s market as Prime Minister Mark Carney and Indian Prime Minister Narendra Modi seek to conclude trade negotiations. India has frequently changed import tariffs. Pulses accounted for about 97% of Canada’s agri-food exports to India from",
-      "_excerpt": "Canadian pulse exporters face uncertainty over access to India’s market as Prime Minister Mark Carney and Indian Prime Minister Narendra Modi seek to conclude trade negotiations. India has frequently changed import tariffs. Pulses accounted for about 97% of Canada’s agri-food exports to India from 2021 to 2025, and a proposed quota allowing a set volume at lower duties remains under discussion (thewalrus.ca). Modi held a rally at Toronto’s Rogers Centre on Friday, Dec. 11, while Sikh activists protested outside over allegations of Indian government involvement in violence against Sikh Canadians—allegations India denies (theglobeandmail.com, cbc.ca). Canadian farmers exported about 2.4 million tonnes of lentils in 2025. Lentils were Canada’s largest export category to India in 2024, worth $1.4 billion (thewalrus.ca). India’s high commissioner said earlier this year that about 95% of the proposed agreement had been settled, with pulses potentially among the unresolved issues (thewalrus.ca). Carney and Modi are due to meet in Ottawa on Saturday, Dec. 12. Canadian officials say negotiations are in their final stages; India’s high commissioner has said the sides aim to announce a conclusion this week and formally sign the agreement next year (straitstimes.com, lethbridgeherald.com). Farm output: Canadian farmers harvested 3.9 million tonnes of dry peas and a record 3.4 million tonnes of lentils in 2025; Canada exported about 2.7 million tonnes of peas (thewalrus.ca). Saskatchewan trade: Saskatchewan shipped $480 million worth of peas to India in 2024, while India ranked as Canada’s 11th-largest export market (thewalrus.ca, straitstimes.com). Public opinion: A November survey found that 61% of Canadians supported a comprehensive trade agreement with India, while 65% said they distrusted the country (angusreid.org). Safety concerns: More than 60 civil-society organizations wrote to Carney opposing the normalization of relations without accountability; police coordinated",
-      "date_published": "2026-12-11T11:30:41+00:00",
-      "authors": [
-        {
-          "name": "thewalrus.ca",
-          "url": "https://thewalrus.ca"
-        }
-      ],
-      "ai_score": 61,
-      "_quality": 70,
-      "_relevance": 72,
-      "_local": 20,
-      "_theme_score": 76,
-      "_theme_score_raw": 38,
-      "_kite_sources": 41,
-      "_kite_context": "Where: Toronto, Canada\nPerspective: Pulse Canada: The national association of pulse growers, traders and processors supports tariff reductions and clear import policies, saying predictable trade is essential for the sector (thewalrus.ca). (The Walrus)\nPerspective: World Sikh Organization of Canada: Legal counsel Balpreet Singh urged Carney to press Modi for India’s full cooperation with Canadian investigations and argued that business ties should not require politicians to endorse the Indian leader (newsday.com, (Newsday, National Observer)\nPerspective: Canadian government: Carney said discussions with India included frank conversations about avoiding foreign interference; he characterized the Toronto rally as Modi’s personal event and did not attend (geo.tv, straitstimes.com). (Geo News)\nQuote: \"They want us to bow our heads down. They want us to be quiet. But we won’t.\" (Deep Singh Dhillon, The Globe and Mail)\nTimeline: 2010: Canada and India opened negotiations on a comprehensive trade agreement (lethbridgeherald.com)\nTimeline: September 2023: Canada suspended trade talks after allegations tied Indian agents to Nijjar’s killing (lethbridgeherald.com)\nTimeline: October 2024: Canada and India expelled six diplomats amid accusations of violence and intimidation (newsday.com)\nTimeline: 11 December 2026: Modi addressed supporters as Sikh activists protested outside Toronto’s Rogers Centre (theglobeandmail.com, cbc.ca)",
-      "_composite_podcast": 72,
-      "_keyword_matches": 1,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": false,
-      "_niche": false,
-      "image": "https://kagiproxy.com/img/Duh5nyVzoZAG7v5zau2Z1FGD3sL3AtAhOieIdF3srmX_i4lx14cFBO-FyARl5bZuDBcNna3h4KjmpH1WuSmRlrhQgCdR7eJ6zNer_OWUJcIe"
-    },
-    {
-      "id": "https://quesnelobserver.com/2026/12/10/significant-progress-made-on-johnston-bridge-rehabilitation-project-in-quesnel/",
-      "url": "https://quesnelobserver.com/2026/12/10/significant-progress-made-on-johnston-bridge-rehabilitation-project-in-quesnel/",
-      "title": "[Quesnel Cariboo Observer] Significant progress made on Johnston Bridge Rehabilitation Project in Quesnel",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fquesnelobserver.com%2F2026%2F12%2F10%2Fsignificant-progress-made-on-johnston-bridge-rehabilitation-project-in-quesnel%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nWork on the Johnston Bridge Rehabilitation Project began in mid-May and has now been underway for approximately 28 weeks. The Johnston Bridge Rehabilitation Project in Quesnel remains on schedule, with the crossing expected to reopen as early as February 2027. Chris Coben, director of capital works and infrastructure with the City of Quesnel, said crews are currently focused on completing the bridge’s sandblasting, coating and painting, which is expected to be finished by late next week. “Once that’s done, we’ll finish up the water maintenance installation and the sidewalk panels, and the",
-      "summary": "Work on the Johnston Bridge Rehabilitation Project began in mid-May and has now been underway for approximately 28 weeks. The Johnston Bridge Rehabilitation Project in Quesnel remains on schedule, with the crossing expected to reopen as early as February 2027. Chris Coben, director of capital works",
-      "_excerpt": "Work on the Johnston Bridge Rehabilitation Project began in mid-May and has now been underway for approximately 28 weeks. The Johnston Bridge Rehabilitation Project in Quesnel remains on schedule, with the crossing expected to reopen as early as February 2027. Chris Coben, director of capital works and infrastructure with the City of Quesnel, said crews are currently focused on completing the bridge’s sandblasting, coating and painting, which is expected to be finished by late next week. “Once that’s done, we’ll finish up the water maintenance installation and the sidewalk panels, and the street lighting,” he said. According to the city’s website, the project has now been underway for approximately 28 weeks, with significant progress made across multiple components of the project, including major bridge repairs, coating work, concrete rehabilitation and water main installations nearing completion. Coben said structural engineers and civil engineers will then conduct an inspection of the bridge to determine if any further work is required. “We’re on track to have the bridge completed in early January, minus the deficiencies,” he explained. “So, the earliest, I think, we would see it open would be the end of January, early February.” Coben said the project experienced a delayed start, with construction not getting underway until the end of May due to material availability and scheduling considerations. He added that the city had anticipated the project would extend into the winter months, although the exact timeline was uncertain. Coben also said the rehabilitation has gone well overall, but working on an older steel bridge has presented some challenges. “We’re dealing with an old bridge, an older steel bridge that’s wide open and the bridge piers are old. They are original piers, so there was lots of concrete work completed on those,” he explained. “There was some additional work needed on the steel because, of course, it was impossible to inspect all the underside",
-      "date_published": "2026-12-11T03:03:01.294621+00:00",
-      "authors": [
-        {
-          "name": "Quesnel Cariboo Observer",
-          "url": "https://quesnelobserver.com"
-        }
-      ],
-      "ai_score": 76,
-      "_quality": 55,
-      "_relevance": 75,
-      "_local": 100,
-      "_theme_score": 65,
-      "_theme_score_raw": 18,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 71,
-      "_keyword_matches": 0,
-      "_category": "local",
-      "_source_category": "local",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": null,
-      "_cross_theme": {
-        "day": "monday",
-        "label": "Arts, Culture & Digital Storytelling",
-        "shown_at": "2026-12-14T01:40:08.321032+00:00"
       }
     },
     {
@@ -949,7 +961,7 @@
       "_quality": 72,
       "_relevance": 80,
       "_local": 60,
-      "_theme_score": 73,
+      "_theme_score": 72,
       "_theme_score_raw": 25,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -967,34 +979,39 @@
       }
     },
     {
-      "id": "https://www.mycariboonow.com/317720/news/traffic-closures/major-project-in-quesnel-is-getting-closer-to-completion/",
-      "url": "https://www.mycariboonow.com/317720/news/traffic-closures/major-project-in-quesnel-is-getting-closer-to-completion/",
-      "title": "[My Cariboo Now] Major project in Quesnel is getting closer to completion",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.mycariboonow.com%2F317720%2Fnews%2Ftraffic-closures%2Fmajor-project-in-quesnel-is-getting-closer-to-completion%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"464\" src=\"https://i0.wp.com/www.mycariboonow.com/wp-content/uploads/2026/11/JOHNSTON-BRIDGE-UPDATE-3.jpg?fit=696%2C464&amp;quality=89&amp;ssl=1\" width=\"696\"/>When will the Johnston Bridge in Quesnel re-open ?</p>",
-      "summary": "When will the Johnston Bridge in Quesnel re-open ?",
-      "_excerpt": "When will the Johnston Bridge in Quesnel re-open ? The post Major project in Quesnel is getting closer to completion appeared first on My Cariboo Now .",
-      "date_published": "2026-12-01T13:00:46+00:00",
+      "id": "https://quesnelobserver.com/2026/12/10/significant-progress-made-on-johnston-bridge-rehabilitation-project-in-quesnel/",
+      "url": "https://quesnelobserver.com/2026/12/10/significant-progress-made-on-johnston-bridge-rehabilitation-project-in-quesnel/",
+      "title": "[Quesnel Cariboo Observer] Significant progress made on Johnston Bridge Rehabilitation Project in Quesnel",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fquesnelobserver.com%2F2026%2F12%2F10%2Fsignificant-progress-made-on-johnston-bridge-rehabilitation-project-in-quesnel%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nWork on the Johnston Bridge Rehabilitation Project began in mid-May and has now been underway for approximately 28 weeks. The Johnston Bridge Rehabilitation Project in Quesnel remains on schedule, with the crossing expected to reopen as early as February 2027. Chris Coben, director of capital works and infrastructure with the City of Quesnel, said crews are currently focused on completing the bridge’s sandblasting, coating and painting, which is expected to be finished by late next week. “Once that’s done, we’ll finish up the water maintenance installation and the sidewalk panels, and the",
+      "summary": "Work on the Johnston Bridge Rehabilitation Project began in mid-May and has now been underway for approximately 28 weeks. The Johnston Bridge Rehabilitation Project in Quesnel remains on schedule, with the crossing expected to reopen as early as February 2027. Chris Coben, director of capital works",
+      "_excerpt": "Work on the Johnston Bridge Rehabilitation Project began in mid-May and has now been underway for approximately 28 weeks. The Johnston Bridge Rehabilitation Project in Quesnel remains on schedule, with the crossing expected to reopen as early as February 2027. Chris Coben, director of capital works and infrastructure with the City of Quesnel, said crews are currently focused on completing the bridge’s sandblasting, coating and painting, which is expected to be finished by late next week. “Once that’s done, we’ll finish up the water maintenance installation and the sidewalk panels, and the street lighting,” he said. According to the city’s website, the project has now been underway for approximately 28 weeks, with significant progress made across multiple components of the project, including major bridge repairs, coating work, concrete rehabilitation and water main installations nearing completion. Coben said structural engineers and civil engineers will then conduct an inspection of the bridge to determine if any further work is required. “We’re on track to have the bridge completed in early January, minus the deficiencies,” he explained. “So, the earliest, I think, we would see it open would be the end of January, early February.” Coben said the project experienced a delayed start, with construction not getting underway until the end of May due to material availability and scheduling considerations. He added that the city had anticipated the project would extend into the winter months, although the exact timeline was uncertain. Coben also said the rehabilitation has gone well overall, but working on an older steel bridge has presented some challenges. “We’re dealing with an old bridge, an older steel bridge that’s wide open and the bridge piers are old. They are original piers, so there was lots of concrete work completed on those,” he explained. “There was some additional work needed on the steel because, of course, it was impossible to inspect all the underside",
+      "date_published": "2026-12-11T03:03:01.294621+00:00",
       "authors": [
         {
-          "name": "My Cariboo Now",
-          "url": "https://www.mycariboonow.com"
+          "name": "Quesnel Cariboo Observer",
+          "url": "https://quesnelobserver.com"
         }
       ],
-      "ai_score": 58,
+      "ai_score": 76,
       "_quality": 55,
-      "_relevance": 0,
-      "_local": 70,
-      "_theme_score": 68,
-      "_theme_score_raw": 20,
+      "_relevance": 75,
+      "_local": 100,
+      "_theme_score": 62,
+      "_theme_score_raw": 18,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 70,
+      "_composite_podcast": 69,
       "_keyword_matches": 0,
       "_category": "local",
       "_source_category": "local",
       "_is_bonus": true,
       "_niche": false,
-      "image": null
+      "image": null,
+      "_cross_theme": {
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-14T01:40:08.321032+00:00"
+      }
     },
     {
       "id": "https://www.thenews.com.pk/latest/1426546-ecuador-floods-and-landslides-worsen-as-el-nio-peaks",
@@ -1014,11 +1031,11 @@
       "_quality": 70,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 73,
+      "_theme_score": 72,
       "_theme_score_raw": 25,
       "_kite_sources": 12,
       "_kite_context": "Perspective: Shubha Singh, coral reef officer at the Secretariat of the Pacific Regional Environment Programme: Singh said marine heatwaves cannot be stopped once they begin, but reef resilience can be strengthened by reducing land-based pollution, managing fishing (Te Ao Māori News)\nPerspective: Kilisimasi Latu, University of Auckland engineering lecturer: Latu said Tonga should prioritize drinking water and consider importing water, while building drought forecasting, rainwater storage and better accounting of industrial water use (teaonews.co.nz). (Te Ao Māori News)\nPerspective: Oregon Department of Fish and Wildlife: The department advised people not to approach, feed or attempt to treat sick or dead pelicans, saying rehabilitation options are limited and disturbance can further stress the birds (kgw.com). (KGW)\nQuote: \"The inherent predictability of El Niño is useful: it gives communities time for early warning systems to be activated and response plans actioned. But ultimately, the impacts are still very real for communities on the ground, and some of these impacts will be\" (Dr Luke Harrington, senior climate change lecturer at the University of Waikato, Te Ao Māori News)\nTimeline: 29 August 2026: Ecuador declared a nationwide red alert as heavy rains and disasters intensified (eltiempo.com).\nTimeline: 19 November 2026: Tonga declared a state of emergency over drought (teaonews.co.nz).",
-      "_composite_podcast": 69,
+      "_composite_podcast": 68,
       "_keyword_matches": 0,
       "_category": "climate",
       "_source_category": "climate",
@@ -1049,23 +1066,18 @@
       "_quality": 77,
       "_relevance": 0,
       "_local": 15,
-      "_theme_score": 88,
+      "_theme_score": 87,
       "_theme_score_raw": 60,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 67,
+      "_composite_podcast": 66,
       "_keyword_matches": 0,
       "_category": "climate",
       "_source_category": "climate",
       "_is_bonus": true,
       "_niche": false,
       "_thin_body": true,
-      "image": "https://thenarwhal.ca/wp-content/uploads/2026/11/AP-Kulluk-Drill-Ship-1983-Paulin-WEB-1400x968.jpg",
-      "_cross_theme": {
-        "day": "monday",
-        "label": "Arts, Culture & Digital Storytelling",
-        "shown_at": "2026-12-07T06:07:35.975078+00:00"
-      }
+      "image": "https://thenarwhal.ca/wp-content/uploads/2026/11/AP-Kulluk-Drill-Ship-1983-Paulin-WEB-1400x968.jpg"
     },
     {
       "id": "https://hackaday.com/2026/11/30/track-the-cargo-ships-riding-the-wind/",
@@ -1085,17 +1097,47 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 74,
+      "_theme_score": 72,
       "_theme_score_raw": 28,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 67,
+      "_composite_podcast": 66,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
       "_is_bonus": true,
       "_niche": false,
       "image": "https://hackaday.com/wp-content/uploads/2026/11/Screenshot-2026-11-30-at-11.06.31-AM.png"
+    },
+    {
+      "id": "https://www.cbc.ca/news/politics/inuit-first-ministers-meeting-9.7450402",
+      "url": "https://www.cbc.ca/news/politics/inuit-first-ministers-meeting-9.7450402",
+      "title": "[cbc.ca] Carney meets Inuit leaders as Quebec challenges federal project law",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.cbc.ca%2Fnews%2Fpolitics%2Finuit-first-ministers-meeting-9.7450402\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nPrime Minister Mark Carney met Inuit leaders and provincial and territorial premiers in Mississauga on Dec. 7 for their first joint talks. Inuit leaders pressed for involvement from the outset in Arctic development and national decisions. Inuit Tapiriit Kanatami president Natan Obed said Arctic infrastructure and defence plans affect Inuit communities and rights. Carney said Ottawa would publish an Inuit engagement plan on Dec. 8.\n\nFour premiers—Alberta’s Danielle Smith, Saskatchewan’s Scott Moe, Quebec’s Paul St-Pierre Plamondon and Nova Scotia’s Tim Houston—were absent, drawing criticism from Inuit representatives. Quebec sent a minister and says St-Pierre Plamondon plans to meet Inuit leaders in Nunavik in January. Quebec’s premier also wants other provinces to challenge federal Bill C-39, which the Senate is considering.",
+      "summary": "Prime Minister Mark Carney met Inuit leaders and provincial and territorial premiers in Mississauga on Dec. 7 for their first joint talks. Inuit leaders pressed for involvement from the outset in Arctic development and national decisions. Inuit Tapiriit Kanatami president Natan Obed said Arctic",
+      "_excerpt": "Prime Minister Mark Carney met Inuit leaders and provincial and territorial premiers in Mississauga on Dec. 7 for their first joint talks. Inuit leaders pressed for involvement from the outset in Arctic development and national decisions (cbc.ca, theglobeandmail.com). Inuit Tapiriit Kanatami president Natan Obed said Arctic infrastructure and defence plans affect Inuit communities and rights. Carney said Ottawa would publish an Inuit engagement plan on Dec. 8 (aptnnews.ca, theglobeandmail.com). Four premiers—Alberta’s Danielle Smith, Saskatchewan’s Scott Moe, Quebec’s Paul St-Pierre Plamondon and Nova Scotia’s Tim Houston—were absent, drawing criticism from Inuit representatives (thestar.com). Quebec sent a minister and says St-Pierre Plamondon plans to meet Inuit leaders in Nunavik in January. Quebec’s premier also wants other provinces to challenge federal Bill C-39, which the Senate is considering (thestar.com, lapresse.ca, cbc.ca). Project safeguards: Bill C-39 passed the House of Commons the previous week and would set a one-year timeline for reviews while giving Ottawa power to exempt designated projects from some environmental and endangered-species laws (thestar.com, cbc.ca). Inuit priorities: Makivvik president Pita Aatami said Nunavik would consider lifting its mining moratorium only if Inuit secured early roles in decision-making, priority for jobs, community upgrades and opportunities for 50 per cent equity (cbc.ca). Education plan: Carney said participants discussed developing Canada’s first Inuit-led university; Ottawa pledged $50 million toward its development in February (theglobeandmail.com, sootoday.com). Arctic services: Obed said Inuit often travel south for health care and education because northern infrastructure is lacking, and called for services that accommodate Inuit language and cultural practices (cbc.ca).",
+      "date_published": "2026-12-07T09:00:00+00:00",
+      "authors": [
+        {
+          "name": "cbc.ca",
+          "url": "https://www.cbc.ca"
+        }
+      ],
+      "ai_score": 60,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 67,
+      "_theme_score_raw": 22,
+      "_kite_sources": 8,
+      "_kite_context": "Where: Mississauga, Canada\nPerspective: Government of Quebec: Premier Paul St-Pierre Plamondon called Bill C-39 hazardous for environmental and civil rights protections, raising legal and constitutional concerns about federal discretionary powers (lapresse.ca). (La Presse)\nQuote: \"We don't want to be bystanders anymore.\" (Pita Aatami, president of Makivvik, CBC News)\nTimeline: October 2026: Carney held a first ministers’ meeting with First Nations leaders in Ottawa (cbc.ca).\nTimeline: 7 December 2026: Inuit leaders and premiers met with Carney in Mississauga (cbc.ca, theglobeandmail.com).\nTimeline: 8 December 2026: Carney’s government planned to release its Inuit engagement plan (theglobeandmail.com).\nTimeline: January 2027: Quebec Premier St-Pierre Plamondon plans to meet Inuit leaders in Nunavik (thestar.com).",
+      "_composite_podcast": 65,
+      "_keyword_matches": 1,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": false,
+      "_niche": false,
+      "image": "https://kagiproxy.com/img/t_ao8Dis5X7Ene5ifaTpL8VGV42nDAGiLEji2VNk2ixmyTIbTeYp0M6JTpQhSp2eJS9WpshGB_3VdufDhObQyJDpdS-0x2-RgV2Y8-Wx9h6mtU-eDhinPtIhwTNCdjqcTSbmvI7_fxA3xUMY-jc0uhVeCO7nkpZRE_tuocwuF52iHIdHfe-qy7uPMvDlT_V_59pgr3RqNFhYPPkLnGWdBwu9uQg0voMH9IVjKxg_zaMLywlu6qGF-G99MhNLwQtD2f_yGWAoZC2HJ_FCUQ"
     },
     {
       "id": "https://www.mining.com/congo-closes-in-on-chiles-long-held-copper-crown/",
@@ -1115,11 +1157,11 @@
       "_quality": 58,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 94,
+      "_theme_score": 93,
       "_theme_score_raw": 68,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 66,
+      "_composite_podcast": 65,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -1146,11 +1188,11 @@
       "_quality": 70,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 69,
+      "_theme_score": 67,
       "_theme_score_raw": 22,
       "_kite_sources": 12,
       "_kite_context": "Perspective: Aditya Sengupta, study lead author: Sengupta said the findings show a human influence on the event, while emphasizing that the analysis measures how warming shifts the odds and does not explain the physical mechanism making El Niño more likely (Carbon Brief)\nPerspective: Wenju Cai, chief research scientist at CSIRO: Cai called the study’s methodology “sound and simple” and said it is now reasonably accepted that El Niño events are more likely and stronger under current greenhouse warming than in preindustrial conditions (Carbon Brief)\nPerspective: Nicholas Leach, University of Oxford postdoctoral researcher: Leach described the statistical approach as seemingly robust but cautioned that model simulations of El Niño differ from historical observations (gizmodo.com). (Gizmodo)\nQuote: \"In a preindustrial climate, an El Niño this strong would have been extremely rare, roughly a one-in-2,000-year event.\" (Aditya Sengupta, University of Melbourne PhD candidate and study lead author, The Guardian)\nTimeline: 24 November 2026: High tides and flooding affected Mill Valley, California (fastcompany.com)\nTimeline: 26 November 2026: Heavy rain began before flooding in Peru’s Piura region (fastcompany.com)\nTimeline: 1 December 2026: Study on climate influence over El Niño was published (carbonbrief.org, theguardian.com)",
-      "_composite_podcast": 66,
+      "_composite_podcast": 65,
       "_keyword_matches": 0,
       "_category": "climate",
       "_source_category": "climate",
@@ -1161,41 +1203,6 @@
         "day": "friday",
         "label": "Wild Spaces & Outdoor Life",
         "shown_at": "2026-12-11T03:14:41.389258+00:00"
-      }
-    },
-    {
-      "id": "https://www.castanet.net/news/Canada/640507/Strong-El-Nino-will-mean-warmer-Canadian-winter-but-cold-snaps-still-expected",
-      "url": "https://www.castanet.net/news/Canada/640507/Strong-El-Nino-will-mean-warmer-Canadian-winter-but-cold-snaps-still-expected",
-      "title": "[Castanet.net - Canada] Strong El Nino will mean warmer Canadian winter, but cold snaps still expected",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.castanet.net%2Fnews%2FCanada%2F640507%2FStrong-El-Nino-will-mean-warmer-Canadian-winter-but-cold-snaps-still-expected\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nAn exceptionally strong El Nino means the warmer fall weather will continue into the winter, but Environment and Climate Change Canada says Canadians shouldn't expect higher than normal temperatures every day.\n\nJennifer Smith, a meteorologist at the federal department, said while the weather is mo...",
-      "summary": "An exceptionally strong El Nino means the warmer fall weather will continue into the winter, but Environment and Climate Change Canada says Canadians shouldn't expect higher than normal temperatures every day. Jennifer Smith, a meteorologist at the federal department, said while the weather is mo...",
-      "_excerpt": "An exceptionally strong El Nino means the warmer fall weather will continue into the winter, but Environment and Climate Change Canada says Canadians shouldn't expect higher than normal temperatures every day. Jennifer Smith, a meteorologist at the federal department, said while the weather is mo...",
-      "date_published": "2026-12-09T00:22:00+00:00",
-      "authors": [
-        {
-          "name": "Castanet.net - Canada",
-          "url": "https://castanet.net"
-        }
-      ],
-      "ai_score": 68,
-      "_quality": 55,
-      "_relevance": 75,
-      "_local": 60,
-      "_theme_score": 65,
-      "_theme_score_raw": 18,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 66,
-      "_keyword_matches": 0,
-      "_category": "climate",
-      "_source_category": "climate",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://www.castanet.net/content/2026/12/cda5bdcdff4a395fade4a97e0b5aedcc44886add3761424edcf5e7cb5f2a4552.jpg",
-      "_cross_theme": {
-        "day": "sunday",
-        "label": "Science, Wonder & the Natural World",
-        "shown_at": "2026-12-13T01:54:05.905858+00:00"
       }
     },
     {
@@ -1216,11 +1223,11 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 69,
+      "_theme_score": 67,
       "_theme_score_raw": 22,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 65,
+      "_composite_podcast": 64,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -1251,11 +1258,11 @@
       "_quality": 65,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 69,
+      "_theme_score": 67,
       "_theme_score_raw": 22,
       "_kite_sources": 61,
       "_kite_context": "Perspective: United Nations human rights office: U.N. High Commissioner for Human Rights Volker Türk urged Israel’s next government to engage with his office and examine the findings. He also called for accountability and reparations for victims (scmp.com). (South China Morning Post)\nPerspective: Israeli government: Israel’s Foreign Ministry rejected the report as biased, saying it unfairly condemns states defending themselves while giving Hezbollah a “free pass.” Israeli officials say strikes targeted Hezbollah fighters and evacuation orders were (RTÉ)\nPerspective: Lebanese government: Deputy Prime Minister Tarek Mitri said Lebanon had asked the U.N. high commissioner to send an assessment team and appreciated its work (pbs.org). (PBS NewsHour)\nQuote: \"The sheer scale of violations speaks to us all. There must be justice for them.\" (Volker Türk, U.N. High Commissioner for Human Rights, The Guardian)\nTimeline: 15 June 2026: The U.N. assessment’s principal review period ended (france24.com, theguardian.com).\nTimeline: June 2026: Israel and Lebanon agreed to a ceasefire (npr.org, ft.com).\nTimeline: 1 December 2026: The U.N. human rights office released its Lebanon assessment (france24.com, middleeastmonitor.com).\nTimeline: 2 December 2026: Lebanon’s deputy prime minister was expected at the Geneva presentation (pbs.org).",
-      "_composite_podcast": 65,
+      "_composite_podcast": 64,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -1266,6 +1273,41 @@
         "day": "monday",
         "label": "Arts, Culture & Digital Storytelling",
         "shown_at": "2026-12-14T01:40:08.321032+00:00"
+      }
+    },
+    {
+      "id": "https://www.castanet.net/news/Canada/640507/Strong-El-Nino-will-mean-warmer-Canadian-winter-but-cold-snaps-still-expected",
+      "url": "https://www.castanet.net/news/Canada/640507/Strong-El-Nino-will-mean-warmer-Canadian-winter-but-cold-snaps-still-expected",
+      "title": "[Castanet.net - Canada] Strong El Nino will mean warmer Canadian winter, but cold snaps still expected",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.castanet.net%2Fnews%2FCanada%2F640507%2FStrong-El-Nino-will-mean-warmer-Canadian-winter-but-cold-snaps-still-expected\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nAn exceptionally strong El Nino means the warmer fall weather will continue into the winter, but Environment and Climate Change Canada says Canadians shouldn't expect higher than normal temperatures every day.\n\nJennifer Smith, a meteorologist at the federal department, said while the weather is mo...",
+      "summary": "An exceptionally strong El Nino means the warmer fall weather will continue into the winter, but Environment and Climate Change Canada says Canadians shouldn't expect higher than normal temperatures every day. Jennifer Smith, a meteorologist at the federal department, said while the weather is mo...",
+      "_excerpt": "An exceptionally strong El Nino means the warmer fall weather will continue into the winter, but Environment and Climate Change Canada says Canadians shouldn't expect higher than normal temperatures every day. Jennifer Smith, a meteorologist at the federal department, said while the weather is mo...",
+      "date_published": "2026-12-09T00:22:00+00:00",
+      "authors": [
+        {
+          "name": "Castanet.net - Canada",
+          "url": "https://castanet.net"
+        }
+      ],
+      "ai_score": 68,
+      "_quality": 55,
+      "_relevance": 75,
+      "_local": 60,
+      "_theme_score": 62,
+      "_theme_score_raw": 18,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 64,
+      "_keyword_matches": 0,
+      "_category": "climate",
+      "_source_category": "climate",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://www.castanet.net/content/2026/12/cda5bdcdff4a395fade4a97e0b5aedcc44886add3761424edcf5e7cb5f2a4552.jpg",
+      "_cross_theme": {
+        "day": "sunday",
+        "label": "Science, Wonder & the Natural World",
+        "shown_at": "2026-12-13T01:54:05.905858+00:00"
       }
     },
     {
@@ -1286,7 +1328,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 97,
+      "_theme_score": 96,
       "_theme_score_raw": 75,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -1298,6 +1340,75 @@
       "_niche": false,
       "_thin_body": true,
       "image": null
+    },
+    {
+      "id": "https://www.wired.com/story/mexican-cattle-ranchers-are-using-kalshi-to-hedge-against-screwworms/",
+      "url": "https://www.wired.com/story/mexican-cattle-ranchers-are-using-kalshi-to-hedge-against-screwworms/",
+      "title": "[WIRED] Mexican Cattle Ranchers Are Using Kalshi to Hedge Against Screwworms",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.wired.com%2Fstory%2Fmexican-cattle-ranchers-are-using-kalshi-to-hedge-against-screwworms%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nA flesh-eating parasite has disrupted the cross-border cattle trade. Now, ranchers are wagering on when they could sell their livestock to the US.",
+      "summary": "A flesh-eating parasite has disrupted the cross-border cattle trade. Now, ranchers are wagering on when they could sell their livestock to the US.",
+      "_excerpt": "A flesh-eating parasite has disrupted the cross-border cattle trade. Now, ranchers are wagering on when they could sell their livestock to the US.",
+      "date_published": "2026-12-14T17:03:51+00:00",
+      "authors": [
+        {
+          "name": "WIRED",
+          "url": "https://www.wired.com"
+        }
+      ],
+      "ai_score": 55,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 87,
+      "_theme_score_raw": 60,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 63,
+      "_keyword_matches": 3,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": false,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://media.wired.com/photos/6b1c97f2faf9889495c55ee0/master/pass/Mexican-Cattle-Ranchers-Are-Using-Kalshi-Business-2285594543.jpg",
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "Apple News+"
+    },
+    {
+      "id": "https://www.theverge.com/transportation/1055949/kodiak-ai-driverless-trucks-ikea-freight-texas",
+      "url": "https://www.theverge.com/transportation/1055949/kodiak-ai-driverless-trucks-ikea-freight-texas",
+      "title": "[The Verge] Kodiak launches daily driverless freight runs in Texas",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.theverge.com%2Ftransportation%2F1055949%2Fkodiak-ai-driverless-trucks-ikea-freight-texas\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nKodiak AI has officially pulled the human safety driver out of its long-haul semitrucks on public highways, launching daily driverless freight operations for Ikea between Dallas and Houston. The inaugural run took place December 5th, capping four years of supervised testing across 800,000 miles and nearly 1,400 loads between the two companies. With this milestone, […]",
+      "summary": "Kodiak AI has officially pulled the human safety driver out of its long-haul semitrucks on public highways, launching daily driverless freight operations for Ikea between Dallas and Houston. The inaugural run took place December 5th, capping four years of supervised testing across 800,000 miles and",
+      "_excerpt": "Kodiak AI has officially pulled the human safety driver out of its long-haul semitrucks on public highways, launching daily driverless freight operations for Ikea between Dallas and Houston. The inaugural run took place December 5th, capping four years of supervised testing across 800,000 miles and nearly 1,400 loads between the two companies. With this milestone, […]",
+      "date_published": "2026-12-14T22:00:00+00:00",
+      "authors": [
+        {
+          "name": "The Verge",
+          "url": "https://www.theverge.com"
+        }
+      ],
+      "ai_score": 63,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 67,
+      "_theme_score_raw": 22,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 63,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null,
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "Apple News"
     },
     {
       "id": "https://wltribune.com/2026/12/04/okeefe-ranch-to-be-transferred-from-city-of-vernon-to-okanagan-indian-band/",
@@ -1317,11 +1428,11 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 68,
+      "_theme_score": 66,
       "_theme_score_raw": 20,
       "_kite_sources": 4,
       "_kite_context": "Where: Vernon, British Columbia, Canada\nPerspective: Okanagan Indian Band: Chief Dan Wilson said the band will work with current tenants and businesses on future arrangements as it takes over the site (cbc.ca, castanet.net). (CBC News)\nPerspective: Historic O’Keefe Ranch and Interior Heritage Society: President Douglas MacGregor objected to the closed-door process and said the society could probably avoid selling artifacts if the city forgave the portion of its debt tied to insurance premiums (The Morning Star)\nPerspective: City of Vernon: Mayor Kari Gares said land decisions are typically handled in camera and said council had considered the ranch’s long-term sustainability, historical significance and reconciliation opportunities over two council terms (castanet.net). (Castanet)\nQuote: \"The history of these lands did not begin with the arrival of Cornelius O’Keefe. Our people have a connection to these lands that goes back thousands of years.\" (Okanagan Indian Band Chief Dan Wilson, Williams Lake Tribune)\nBackground: Cornelius O’Keefe established the ranch in 1867. In 1977, the O’Keefe family sold it to the Devonian Group, which then sold it to Vernon for $1 so it could be operated as a historical site in perpetuity. The city says it is reviewing the legal obligations",
-      "_composite_podcast": 62,
+      "_composite_podcast": 61,
       "_keyword_matches": 1,
       "_category": "news",
       "_source_category": "news",
@@ -1352,7 +1463,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 96,
+      "_theme_score": 95,
       "_theme_score_raw": 72,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -1366,182 +1477,35 @@
       "image": null
     },
     {
-      "id": "https://www.ft.com/content/738aaed8-7d4a-4321-aead-0f2bf71e286f",
-      "url": "https://www.ft.com/content/738aaed8-7d4a-4321-aead-0f2bf71e286f",
-      "title": "[ft.com] Global temperatures exceed 2°C above preindustrial levels for a week as El Niño strengthens",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.ft.com%2Fcontent%2F738aaed8-7d4a-4321-aead-0f2bf71e286f\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nGlobal surface temperatures stayed more than 2°C above the preindustrial average for seven consecutive days beginning Nov. 20, reaching 2.25°C above that average on Nov. 23, according to preliminary Copernicus data. The episode coincides with a strong El Niño, but climate scientists say human-caused greenhouse gas emissions are adding to the warming.\n\nThe daily readings alone do not mean the Paris Agreement’s 1.5°C limit has been breached: that target is assessed over a much longer period, not a single week. In California, unusually warm Pacific water has compounded the effects of high tides and storms, contributing to coastal flooding and damage.\n\nEl Niño is expected to continue at least into March 2027, and forecasters warn of an unusually warm Australian summer. The latest record temperatures coincided with the end of COP31 climate talks in Türkiye, where participants failed to agree on a statement about moving away from fossil fuels.",
-      "summary": "Global surface temperatures stayed more than 2°C above the preindustrial average for seven consecutive days beginning Nov. 20, reaching 2.25°C above that average on Nov. 23, according to preliminary Copernicus data. The episode coincides with a strong El Niño, but climate scientists say",
-      "_excerpt": "Global surface temperatures stayed more than 2°C above the preindustrial average for seven consecutive days beginning Nov. 20, reaching 2.25°C above that average on Nov. 23, according to preliminary Copernicus data. The episode coincides with a strong El Niño, but climate scientists say human-caused greenhouse gas emissions are adding to the warming (ft.com, phys.org, commondreams.org). The daily readings alone do not mean the Paris Agreement’s 1.5°C limit has been breached: that target is assessed over a much longer period, not a single week (ft.com, phys.org). In California, unusually warm Pacific water has compounded the effects of high tides and storms, contributing to coastal flooding and damage (latimes.com, ft.com). El Niño is expected to continue at least into March 2027, and forecasters warn of an unusually warm Australian summer. The latest record temperatures coincided with the end of COP31 climate talks in Türkiye, where participants failed to agree on a statement about moving away from fossil fuels (ft.com, sbs.com.au). California readings: All eight coastal stations monitored by the Scripps Institution of Oceanography set sea-temperature records for the calendar day; La Jolla reached 73.2°F on Nov. 27, 12°F above normal (latimes.com) Coastal flooding: Warm seawater has raised sea levels by more than a foot through thermal expansion, adding to a temporary El Niño-related rise of roughly half a foot to nearly 2 feet (latimes.com) Australian heat: Australia’s Bureau of Meteorology says temperatures have risen 1.59°C since 1910; Sydney has a 70% chance of unusually warm nights, three to four times the usual likelihood (sbs.com.au) Carbon outlook: The UK Met Office forecast an unusually large rise in atmospheric carbon dioxide in 2027, as El Niño weakens natural carbon sinks such as plants, soils and oceans (ft.com)",
-      "date_published": "2026-11-27T12:13:22+00:00",
-      "authors": [
-        {
-          "name": "ft.com",
-          "url": "https://www.ft.com"
-        }
-      ],
-      "ai_score": 42,
-      "_quality": 75,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 60,
-      "_theme_score_raw": 12,
-      "_kite_sources": 7,
-      "_kite_context": "Perspective: Akshay Deoras, a senior research scientist at the University of Reading: El Niño alone could not account for the scale of the temperature rise without the added influence of human-produced greenhouse gases, Deoras said. He called repeated records a danger (Financial Times)\nPerspective: Daniel Swain, a climate scientist at the University of California Agriculture and Natural Resources: Exceptionally warm ocean water likely contributed to recent San Francisco Bay waterspouts, Swain said. He described the coastal marine heat wave as more than\nQuote: \"El Niño will come and go; the underlying warming from greenhouse gas emissions will not, unless we bring those emissions down.\" (Samantha Burgess, strategic lead for Climate at the European Centre for Medium-Range Weather Forecasts, Financial Times)\nTimeline: June 2026: The current global warming cycle began, according to the Financial Times (ft.com)\nTimeline: 20 November 2026: A seven-day run above 2°C relative to preindustrial levels began (ft.com)\nTimeline: 23 November 2026: Daily global temperature anomaly reached a record 2.25°C above preindustrial levels (ft.com)\nTimeline: March 2027: El Niño is expected to continue at least until this month (ft.com)",
-      "_composite_podcast": 61,
-      "_keyword_matches": 0,
-      "_category": "climate",
-      "_source_category": "climate",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://kagiproxy.com/img/rquX4477c0ggc_LUY33OXUFOPl1uh0NYzH92LwJaxdPZYEF8iOKj1ouoQAovVTSnjrb-grvOgWzOfezw6HJ_xqcb40UK3UtgOtbAQILBa7uRwYg--QXdo_iGPU4Q2vfl_r2uGciB4fhYCEkTQgF66avJqhlMOAffmHuiCJoQuaF2VdmQIsTQaglBucnU5nrhgJfvpcV55drkt3ewnADVkm10nLip3wDgM9a5RPcC4D_9DoFyStoqjYf0AnEf2jbMhxFq81l498WgFx-bD_VstSlYWRHdFGMW8XkwUysMtb7NShu906cmUnl_j_A2YPz4BPGWnYZZ7r6HnteIGzgRZnSBUxXx7w",
-      "_cross_theme": {
-        "day": "monday",
-        "label": "Arts, Culture & Digital Storytelling",
-        "shown_at": "2026-12-14T01:40:08.321032+00:00"
-      }
-    },
-    {
-      "id": "https://www.mining.com/turkeys-copler-gold-mine-restarts-after-2024-fatal-landslide/",
-      "url": "https://www.mining.com/turkeys-copler-gold-mine-restarts-after-2024-fatal-landslide/",
-      "title": "[Mining.com] Turkey’s Çöpler gold mine restarts after 2024 fatal landslide",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.mining.com%2Fturkeys-copler-gold-mine-restarts-after-2024-fatal-landslide%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nAnagold targets 1.3 tonnes of gold by year-end as Ankara pushes to boost domestic production.",
-      "summary": "Anagold targets 1.3 tonnes of gold by year-end as Ankara pushes to boost domestic production.",
-      "_excerpt": "Anagold targets 1.3 tonnes of gold by year-end as Ankara pushes to boost domestic production.",
-      "date_published": "2026-11-26T15:40:00+00:00",
+      "id": "https://www.mining.com/op-ed-minings-biggest-risks-lie-above-the-ground/",
+      "url": "https://www.mining.com/op-ed-minings-biggest-risks-lie-above-the-ground/",
+      "title": "[Mining.com] Op-Ed: Mining’s biggest risks lie above the ground",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.mining.com%2Fop-ed-minings-biggest-risks-lie-above-the-ground%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nSecuring capital for critical minerals will require miners to rethink stakeholder relationships and traditional financing.",
+      "summary": "Securing capital for critical minerals will require miners to rethink stakeholder relationships and traditional financing.",
+      "_excerpt": "Securing capital for critical minerals will require miners to rethink stakeholder relationships and traditional financing.",
+      "date_published": "2026-12-08T23:04:04+00:00",
       "authors": [
         {
           "name": "Mining.com",
           "url": "https://www.mining.com"
         }
       ],
-      "ai_score": 45,
+      "ai_score": 56,
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 90,
-      "_theme_score_raw": 62,
+      "_theme_score": 77,
+      "_theme_score_raw": 45,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 60,
-      "_keyword_matches": 0,
+      "_composite_podcast": 56,
+      "_keyword_matches": 1,
       "_category": "news",
       "_source_category": "news",
-      "_is_bonus": true,
+      "_is_bonus": false,
       "_niche": false,
       "_thin_body": true,
       "image": null
-    },
-    {
-      "id": "https://www.nytimes.com/2026/12/11/business/energy-environment/energy-demand-permits-data-centers.html",
-      "url": "https://www.nytimes.com/2026/12/11/business/energy-environment/energy-demand-permits-data-centers.html",
-      "title": "[NYT Business] New Permitting Law Will Lead to More Power Lines and Pipelines",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.nytimes.com%2F2026%2F12%2F11%2Fbusiness%2Fenergy-environment%2Fenergy-demand-permits-data-centers.html\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nA law signed by President Trump streamlines federal approvals for infrastructure projects that energy companies had long sought.",
-      "summary": "A law signed by President Trump streamlines federal approvals for infrastructure projects that energy companies had long sought.",
-      "_excerpt": "A law signed by President Trump streamlines federal approvals for infrastructure projects that energy companies had long sought.",
-      "date_published": "2026-12-12T01:42:15+00:00",
-      "authors": [
-        {
-          "name": "NYT Business",
-          "url": "https://www.nytimes.com/section/business"
-        }
-      ],
-      "ai_score": 60,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 87,
-      "_theme_score_raw": 58,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 60,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://static01.nyt.com/images/2026/12/11/multimedia/11biz-energy-permits-vjpb/11biz-energy-permits-vjpb-mediumSquareAt3X.jpg",
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "New York Times",
-      "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-12T06:07:08.163311+00:00"
-      }
-    },
-    {
-      "id": "https://quesnelobserver.com/2026/12/08/rcmp-illegally-kept-tabs-lacked-training-in-b-c-logging-pipeline-protests-report/",
-      "url": "https://quesnelobserver.com/2026/12/08/rcmp-illegally-kept-tabs-lacked-training-in-b-c-logging-pipeline-protests-report/",
-      "title": "[Quesnel Cariboo Observer] RCMP illegally kept tabs, lacked training in B.C. logging, pipeline protests: Report",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fquesnelobserver.com%2F2026%2F12%2F08%2Frcmp-illegally-kept-tabs-lacked-training-in-b-c-logging-pipeline-protests-report%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nCommission releases report into RCMP's response to Coastal Gaslink, Fairy Creek, Argenta protests",
-      "summary": "Commission releases report into RCMP's response to Coastal Gaslink, Fairy Creek, Argenta protests",
-      "_excerpt": "Commission releases report into RCMP's response to Coastal Gaslink, Fairy Creek, Argenta protests",
-      "date_published": "2026-12-08T20:14:59+00:00",
-      "authors": [
-        {
-          "name": "Quesnel Cariboo Observer",
-          "url": "https://quesnelobserver.com"
-        }
-      ],
-      "ai_score": 77,
-      "_quality": 85,
-      "_relevance": 80,
-      "_local": 60,
-      "_theme_score": 74,
-      "_theme_score_raw": 28,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 60,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": null,
-      "_cross_theme": {
-        "day": "monday",
-        "label": "Arts, Culture & Digital Storytelling",
-        "shown_at": "2026-12-14T01:40:08.321032+00:00"
-      }
-    },
-    {
-      "id": "https://thetyee.ca/News/2026/12/11/I-Remember-Times-Rivers-Fire/",
-      "url": "https://thetyee.ca/News/2026/12/11/I-Remember-Times-Rivers-Fire/",
-      "title": "[The Tyee] ‘I Remember Times When Rivers Were on Fire’",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fthetyee.ca%2FNews%2F2026%2F12%2F11%2FI-Remember-Times-Rivers-Fire%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nScientists are sounding the alarm about environmental deregulation under Carney’s resource-focused government.",
-      "summary": "Scientists are sounding the alarm about environmental deregulation under Carney’s resource-focused government.",
-      "_excerpt": "Scientists are sounding the alarm about environmental deregulation under Carney’s resource-focused government.",
-      "date_published": "2026-12-11T08:10:00+00:00",
-      "authors": [
-        {
-          "name": "The Tyee",
-          "url": "https://thetyee.ca"
-        }
-      ],
-      "ai_score": 66,
-      "_quality": 75,
-      "_relevance": 75,
-      "_local": 30,
-      "_theme_score": 76,
-      "_theme_score_raw": 38,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 60,
-      "_keyword_matches": 0,
-      "_category": "climate",
-      "_source_category": "climate",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://thetyee.ca/News/2026/12/10/SnowGeese.jpg",
-      "_cross_theme": {
-        "day": "monday",
-        "label": "Arts, Culture & Digital Storytelling",
-        "shown_at": "2026-12-14T06:05:24.404214+00:00"
-      }
     },
     {
       "id": "https://newsriver.animikii.com/archive/exploring-alternative-and-appropriate-technologies/",
@@ -1561,11 +1525,11 @@
       "_quality": 55,
       "_relevance": 0,
       "_local": 30,
-      "_theme_score": 43,
+      "_theme_score": 41,
       "_theme_score_raw": 6,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 55,
+      "_composite_podcast": 54,
       "_keyword_matches": 2,
       "_category": "news",
       "_source_category": "news",
@@ -1591,11 +1555,11 @@
       "_quality": 70,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 49,
+      "_theme_score": 47,
       "_theme_score_raw": 8,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 51,
+      "_composite_podcast": 49,
       "_keyword_matches": 0,
       "_category": "science",
       "_source_category": "science",
@@ -1626,87 +1590,17 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 54,
+      "_theme_score": 51,
       "_theme_score_raw": 10,
       "_kite_sources": 7,
       "_kite_context": "Where: Cairo, Egypt\nTimeline: 11 December 2026: Chapo began a three-day official visit to Cairo (ahram.org.eg)\nTimeline: 12 December 2026: The presidents held talks and witnessed the signing of memorandums of understanding (dailynewsegypt.com, ahram.org.eg)\nTimeline: 13 December 2026: Chapo’s three-day official visit to Egypt was scheduled to conclude (ahram.org.eg)\nBackground: El-Sisi recalled that Egypt supported Mozambique’s independence struggle, was among the first countries to recognize the republic and opened an embassy in Maputo immediately after independence (ahram.org.eg).",
-      "_composite_podcast": 49,
+      "_composite_podcast": 47,
       "_keyword_matches": 1,
       "_category": "news",
       "_source_category": "news",
       "_is_bonus": false,
       "_niche": false,
       "image": null
-    },
-    {
-      "id": "https://www.sciencedaily.com/releases/2026/12/261207182504.htm",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261207182504.htm",
-      "title": "[ScienceDaily] Scientists discover how to destroy nearly indestructible “forever chemicals”",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F12%2F261207182504.htm\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nScientists have developed an innovative technology that uses hydrogen and palladium nanoparticles to break apart notoriously persistent forever chemicals. The system removed more than 90% of six tested PFAS compounds while chemically dismantling much of their extraordinarily durable structure.",
-      "summary": "Scientists have developed an innovative technology that uses hydrogen and palladium nanoparticles to break apart notoriously persistent forever chemicals. The system removed more than 90% of six tested PFAS compounds while chemically dismantling much of their extraordinarily durable structure.",
-      "_excerpt": "Scientists have developed an innovative technology that uses hydrogen and palladium nanoparticles to break apart notoriously persistent forever chemicals. The system removed more than 90% of six tested PFAS compounds while chemically dismantling much of their extraordinarily durable structure.",
-      "date_published": "2026-12-08T03:20:21+00:00",
-      "authors": [
-        {
-          "name": "ScienceDaily",
-          "url": "https://www.sciencedaily.com"
-        }
-      ],
-      "ai_score": 65,
-      "_quality": 70,
-      "_relevance": 85,
-      "_local": 0,
-      "_theme_score": 36,
-      "_theme_score_raw": 5,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 44,
-      "_keyword_matches": 0,
-      "_category": "science",
-      "_source_category": "science",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": null,
-      "_cross_theme": {
-        "day": "sunday",
-        "label": "Science, Wonder & the Natural World",
-        "shown_at": "2026-12-13T01:54:05.905858+00:00"
-      }
-    },
-    {
-      "id": "https://www.sciencedaily.com/releases/2026/12/261209060225.htm",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261209060225.htm",
-      "title": "[ScienceDaily] Astronomers discover the first known “disappearing planet”",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F12%2F261209060225.htm\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nAstronomers have discovered the first known “disappearing planet,” a giant, scorching world whose orbit is being dramatically tilted by the gravity of an unseen neighbor. The planet will likely remain hidden from transit observations for decades, offering surprising clues about how giant planets form and migrate.",
-      "summary": "Astronomers have discovered the first known “disappearing planet,” a giant, scorching world whose orbit is being dramatically tilted by the gravity of an unseen neighbor. The planet will likely remain hidden from transit observations for decades, offering surprising clues about how giant planets",
-      "_excerpt": "Astronomers have discovered the first known “disappearing planet,” a giant, scorching world whose orbit is being dramatically tilted by the gravity of an unseen neighbor. The planet will likely remain hidden from transit observations for decades, offering surprising clues about how giant planets form and migrate.",
-      "date_published": "2026-12-10T12:52:44+00:00",
-      "authors": [
-        {
-          "name": "ScienceDaily",
-          "url": "https://www.sciencedaily.com"
-        }
-      ],
-      "ai_score": 61,
-      "_quality": 80,
-      "_relevance": 75,
-      "_local": 0,
-      "_theme_score": 36,
-      "_theme_score_raw": 5,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 43,
-      "_keyword_matches": 0,
-      "_category": "science",
-      "_source_category": "science",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": null,
-      "_cross_theme": {
-        "day": "sunday",
-        "label": "Science, Wonder & the Natural World",
-        "shown_at": "2026-12-13T01:54:05.905858+00:00"
-      }
     },
     {
       "id": "https://100milefreepress.net/2026/12/03/greenbelt-commissioner-pickleball-president-recognized-as-108-mile-ranch-citizen-of-the-year/",
@@ -1726,58 +1620,119 @@
       "_quality": 45,
       "_relevance": 0,
       "_local": 85,
-      "_theme_score": 43,
+      "_theme_score": 41,
       "_theme_score_raw": 6,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 39,
+      "_composite_podcast": 38,
       "_keyword_matches": 1,
       "_category": "local",
       "_source_category": "local",
       "_is_bonus": false,
       "_niche": false,
       "_thin_body": true,
-      "image": null,
-      "_cross_theme": {
-        "day": "monday",
-        "label": "Arts, Culture & Digital Storytelling",
-        "shown_at": "2026-12-07T06:07:35.975078+00:00"
-      }
+      "image": null
     },
     {
-      "id": "https://www.fightaging.org/archives/2026/11/reviewing-efforts-to-bring-klotho-therapies-to-the-clinic/",
-      "url": "https://www.fightaging.org/archives/2026/11/reviewing-efforts-to-bring-klotho-therapies-to-the-clinic/",
-      "title": "[Reason] Reviewing Efforts to Bring Klotho Therapies to the Clinic",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.fightaging.org%2Farchives%2F2026%2F11%2Freviewing-efforts-to-bring-klotho-therapies-to-the-clinic%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nKlotho is one of the more compelling longevity-associated genes; it is well demonstrated in animal models that reduced levels of klotho reduce life span, while increased levels increase life span. When people discuss klotho, they usually mean α-klotho, and are further usually focused on the circulating fragment of α-klotho that interacts with cells throughout the body, but is thought to primarily produce effects in the kidney, liver, and brain where it is most expressed. Producing increased levels of a circulating protein is a task well suited to present approaches to gene therapy, and various groups are working on therapies that increase α-klotho using adeno-associated viral vectors, lipid nanoparticle encapsulated messenger RNA, and other delivery systems. The authors of this paper may err on the side […]",
-      "summary": "Klotho is one of the more compelling longevity-associated genes; it is well demonstrated in animal models that reduced levels of klotho reduce life span, while increased levels increase life span. When people discuss klotho, they usually mean α-klotho, and are further usually focused on the",
-      "_excerpt": "Klotho is one of the more compelling longevity-associated genes; it is well demonstrated in animal models that reduced levels of klotho reduce life span, while increased levels increase life span. When people discuss klotho, they usually mean α-klotho, and are further usually focused on the circulating fragment of α-klotho that interacts with cells throughout the body, but is thought to primarily produce effects in the kidney, liver, and brain where it is most expressed. Producing increased levels of a circulating protein is a task well suited to present approaches to gene therapy, and",
-      "date_published": "2026-11-25T11:11:30+00:00",
+      "id": "https://www.universediscovery.com/james-webb-exomoons-orion-storm-58/",
+      "url": "https://www.universediscovery.com/james-webb-exomoons-orion-storm-58/",
+      "title": "[Universe Discovery] James Webb May Have Found the First Exomoons: 3 Possible Moons in the Orion Nebula",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.universediscovery.com%2Fjames-webb-exomoons-orion-storm-58%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>The James Webb Space Telescope may have spotted three moons around a young world called STORM 58. If confirmed, they would be the first moons ever found beyond our solar system.</p>\nThe post <a href=\"https://www.universediscovery.com/james-webb-exomoons-orion-storm-58/\">James Webb May Have Found the First Exomoons: 3 Possible Moons in the Orion Nebula</a> first appeared on <a href=\"https://www.universediscovery.com\">Universe Discovery</a>.",
+      "summary": "The James Webb Space Telescope may have spotted three moons around a young world called STORM 58. If confirmed, they would be the first moons ever found beyond our solar system. The post James Webb May Have Found the First Exomoons: 3 Possible Moons in the Orion Nebula first appeared on Universe",
+      "_excerpt": "The James Webb Space Telescope may have spotted three moons around a young world called STORM 58. If confirmed, they would be the first moons ever found beyond our solar system. The post James Webb May Have Found the First Exomoons: 3 Possible Moons in the Orion Nebula first appeared on Universe Discovery .",
+      "date_published": "2026-12-11T05:53:42+00:00",
       "authors": [
         {
-          "name": "Reason",
-          "url": "https://www.fightaging.org"
+          "name": "Universe Discovery",
+          "url": "https://www.universediscovery.com/10-innovative-small-prefab-house-ideas-for-affordable-sustainable-living-in-the-usa-2026-trends/"
         }
       ],
-      "ai_score": 38,
-      "_quality": 72,
-      "_relevance": 0,
+      "ai_score": 62,
+      "_quality": 70,
+      "_relevance": 80,
       "_local": 0,
-      "_theme_score": 27,
-      "_theme_score_raw": 4,
+      "_theme_score": 16,
+      "_theme_score_raw": 3,
       "_kite_sources": 0,
       "_kite_context": "",
       "_composite_podcast": 31,
       "_keyword_matches": 0,
-      "_category": "wellness",
-      "_source_category": "wellness",
+      "_category": "science",
+      "_source_category": "science",
       "_is_bonus": true,
       "_niche": false,
       "image": null,
       "_cross_theme": {
-        "day": "wednesday",
-        "label": "Repair Culture & Practical Tech",
-        "shown_at": "2026-12-09T06:11:29.842626+00:00"
+        "day": "sunday",
+        "label": "Science, Wonder & the Natural World",
+        "shown_at": "2026-12-13T01:54:05.905858+00:00"
       }
+    },
+    {
+      "id": "https://www.sciencedaily.com/releases/2026/11/261124055849.htm",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261124055849.htm",
+      "title": "[ScienceDaily] Physicists trap antimatter in a breakthrough that could explain why the universe exists",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261124055849.htm\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nPositrons are the antimatter counterpart of an electron. Physicists trapped a positron and cooled it to temperatures near absolute zero. Positron is suspended in a wall-free trap, safely separated from ordinary matter. Team will conduct most precise comparison yet between matter and antimatter. Any difference between the electron and positron could expose cracks in the Standard Model of particle physics.",
+      "summary": "Positrons are the antimatter counterpart of an electron. Physicists trapped a positron and cooled it to temperatures near absolute zero. Positron is suspended in a wall-free trap, safely separated from ordinary matter. Team will conduct most precise comparison yet between matter and antimatter. Any",
+      "_excerpt": "Positrons are the antimatter counterpart of an electron. Physicists trapped a positron and cooled it to temperatures near absolute zero. Positron is suspended in a wall-free trap, safely separated from ordinary matter. Team will conduct most precise comparison yet between matter and antimatter. Any difference between the electron and positron could expose cracks in the Standard Model of particle physics.",
+      "date_published": "2026-11-25T10:06:22+00:00",
+      "authors": [
+        {
+          "name": "ScienceDaily",
+          "url": "https://www.sciencedaily.com"
+        }
+      ],
+      "ai_score": 46,
+      "_quality": 65,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 16,
+      "_theme_score_raw": 3,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 29,
+      "_keyword_matches": 0,
+      "_category": "science",
+      "_source_category": "science",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null,
+      "_cross_theme": {
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-14T06:05:24.404214+00:00"
+      }
+    },
+    {
+      "id": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/?utm_campaign=rss",
+      "url": "https://www.statnews.com/2026/12/14/deploying-ai-tools-safety-net-hospitals-lessons-parkland-health/?utm_campaign=rss",
+      "title": "[STAT News] AI could make the biggest impact at safety-net hospitals. Can they implement it safely?",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.statnews.com%2F2026%2F12%2F14%2Fdeploying-ai-tools-safety-net-hospitals-lessons-parkland-health%2F%3Futm_campaign%3Drss\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nAI could be a boon to safety-net hospitals. But with fewer resources, can they implement it safely?",
+      "summary": "AI could be a boon to safety-net hospitals. But with fewer resources, can they implement it safely?",
+      "_excerpt": "AI could be a boon to safety-net hospitals. But with fewer resources, can they implement it safely?",
+      "date_published": "2026-12-14T09:30:00+00:00",
+      "authors": [
+        {
+          "name": "STAT News",
+          "url": "https://www.statnews.com"
+        }
+      ],
+      "ai_score": 63,
+      "_quality": 75,
+      "_relevance": 80,
+      "_local": 0,
+      "_theme_score": 35,
+      "_theme_score_raw": 5,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 23,
+      "_keyword_matches": 0,
+      "_category": "ai-tech",
+      "_source_category": "ai-tech",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://www.statnews.com/wp-content/uploads/2026/12/IMG_2209-645x645.jpg"
     },
     {
       "id": "https://www.npr.org/2026/11/17/nx-s1-6037556/medicine-ai-doctor-notetaker-scribe",
@@ -1797,11 +1752,11 @@
       "_quality": 55,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 36,
+      "_theme_score": 35,
       "_theme_score_raw": 5,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 22,
+      "_composite_podcast": 21,
       "_keyword_matches": 0,
       "_category": "wellness",
       "_source_category": "wellness",
@@ -1887,34 +1842,39 @@
       }
     },
     {
-      "id": "https://forum.bambulab.com/t/mw-models-missing-info-about-the-categories-under-which-they-are-published/264082#post_2",
-      "url": "https://forum.bambulab.com/t/mw-models-missing-info-about-the-categories-under-which-they-are-published/264082#post_2",
-      "title": "[Bambu Lab Community Forum - Latest posts] MW Models missing info about the categories under which they are published",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fforum.bambulab.com%2Ft%2Fmw-models-missing-info-about-the-categories-under-which-they-are-published%2F264082%23post_2\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><a class=\"mention\" href=\"https://forum.bambulab.com/u/makerworld\">@MakerWorld</a>  : Can the category info be put back on the model page? The info is useful for two reasons:</p>\n<ol>\n<li>When a creator is not sure which category to use for a model, they can browse MW and see the category under which similar models have been published.</li>\n<li>When an AI generated model is published under a category that is not Generative 3D Model, other users can clearly see that it is against the rule and can report it, thus help to keep AI model generators honest.</li>\n</ol>",
-      "summary": "@MakerWorld : Can the category info be put back on the model page? The info is useful for two reasons: When a creator is not sure which category to use for a model, they can browse MW and see the category under which similar models have been published. When an AI generated model is published under",
-      "_excerpt": "@MakerWorld : Can the category info be put back on the model page? The info is useful for two reasons: When a creator is not sure which category to use for a model, they can browse MW and see the category under which similar models have been published. When an AI generated model is published under a category that is not Generative 3D Model, other users can clearly see that it is against the rule and can report it, thus help to keep AI model generators honest.",
-      "date_published": "2026-12-14T01:19:02+00:00",
+      "id": "https://www.nytimes.com/2026/12/06/magazine/embryos-ivf-pregnancy-cryobanks.html",
+      "url": "https://www.nytimes.com/2026/12/06/magazine/embryos-ivf-pregnancy-cryobanks.html",
+      "title": "[NYT Well] Millions of Embryos Sit Unused in Cryobanks. What Should Happen to Them?",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.nytimes.com%2F2026%2F12%2F06%2Fmagazine%2Fembryos-ivf-pregnancy-cryobanks.html\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nLike many women, I faced a decision about what to do with my leftover embryos. It was much harder than I thought.",
+      "summary": "Like many women, I faced a decision about what to do with my leftover embryos. It was much harder than I thought.",
+      "_excerpt": "Like many women, I faced a decision about what to do with my leftover embryos. It was much harder than I thought.",
+      "date_published": "2026-12-06T12:24:59+00:00",
       "authors": [
         {
-          "name": "Bambu Lab Community Forum - Latest posts",
-          "url": "https://forum.bambulab.com/latest"
+          "name": "NYT Well",
+          "url": "https://well.blogs.nytimes.com"
         }
       ],
-      "ai_score": 22,
-      "_quality": 0,
+      "ai_score": 39,
+      "_quality": 77,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 4,
-      "_theme_score_raw": 2,
+      "_theme_score": 16,
+      "_theme_score_raw": 3,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 8,
+      "_composite_podcast": 9,
       "_keyword_matches": 0,
-      "_category": "ai-tech",
-      "_source_category": "ai-tech",
+      "_category": "wellness",
+      "_source_category": "wellness",
       "_is_bonus": true,
       "_niche": false,
-      "image": null
+      "_thin_body": true,
+      "image": null,
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "New York Times"
     }
   ]
 }
