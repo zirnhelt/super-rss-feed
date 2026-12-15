@@ -75,10 +75,12 @@ def test_report_flags_retired_and_stand_in_sources():
     feed health commit, and a retirement there must not block unrelated repairs."""
     import validate_podcast_feeds as v
     opml = (
-        '<outline type="rss" text="CBC Arts" title="CBC Arts" xmlUrl="https://cbc.ca/arts.xml" />\n'
-        '<outline type="retired" text="Hyperallergic" title="Hyperallergic" xmlUrl="https://h.com/feed" />\n'
+        '<opml><body>'
+        '<outline type="rss" text="CBC Arts" title="CBC Arts" xmlUrl="https://cbc.ca/arts.xml" />'
+        '<outline type="retired" text="Hyperallergic" title="Hyperallergic" xmlUrl="https://h.com/feed" />'
         '<outline type="rss" text="GN Wildfire Today" title="GN Wildfire Today" '
-        'xmlUrl="https://news.google.com/rss/search?q=site:wildfiretoday.com" />\n'
+        'xmlUrl="https://news.google.com/rss/search?q=site:wildfiretoday.com&amp;hl=en" />'
+        '</body></opml>'
     )
     schedule = {'schedule': {
         'monday': {'rescore_sources': ['CBC Arts', 'Hyperallergic']},
@@ -95,6 +97,13 @@ def test_report_flags_retired_and_stand_in_sources():
 
 def test_report_is_quiet_when_every_source_is_live():
     import validate_podcast_feeds as v
-    opml = '<outline type="rss" text="APTN News" title="APTN News" xmlUrl="https://aptn.ca/feed" />'
+    # Attribute order and case vary in feeds.opml; the curator parses XML and
+    # matches sources case-insensitively, so the report must too.
+    opml = ('<opml><body>'
+            '<outline text="APTN News" title="APTN News" type="rss" xmlUrl="https://aptn.ca/feed" />'
+            '<outline type="rss" text="Arts &amp; Letters" xmlUrl="https://al.ca/feed" />'
+            '</body></opml>')
+    schedule = {'schedule': {'thursday': {'rescore_sources': ['aptn news']},
+                             'monday': {'rescore_sources': ['Arts & Letters']}}}
 
-    assert v.check_rescore_sources({'schedule': {'thursday': {'rescore_sources': ['APTN News']}}}, opml) == []
+    assert v.check_rescore_sources(schedule, opml) == []

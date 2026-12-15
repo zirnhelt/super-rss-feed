@@ -30,8 +30,8 @@ because per-feed checks alone can't see the imbalance.
 
 import json
 import os
-import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']
@@ -239,18 +239,19 @@ def check_rescore_sources(schedule: dict, opml_text: str) -> list[str]:
     supplies nothing, and a `GN <name>` Google News stand-in's articles keep
     news.google.com links, which the pool rejects (`_is_aggregator_url`). The
     feed health agent retires and swaps feeds weekly, so this is reported here
-    rather than asserted in pytest, which gates that agent's commit.
+    rather than asserted in pytest, which gates that agent's commit. Titles are
+    read the way the curator's `parse_opml` reads them (XML, `title` or `text`)
+    and matched case-insensitively, as `podcast_reserved_sources` matches.
     """
     live = {
-        title
-        for title, url in re.findall(
-            r'<outline type="rss"[^>]*\btitle="([^"]*)"[^>]*\bxmlUrl="([^"]*)"', opml_text)
-        if 'news.google.com' not in url
+        (o.get('title') or o.get('text') or '').lower()
+        for o in ET.fromstring(opml_text).iter('outline')
+        if o.get('type') == 'rss' and 'news.google.com' not in (o.get('xmlUrl') or '')
     }
     findings = []
     for day in DAYS:
         names = (schedule.get('schedule', {}).get(day) or {}).get('rescore_sources') or []
-        dead = [n for n in names if n not in live]
+        dead = [n for n in names if n.lower() not in live]
         if dead:
             findings.append(f"{day}: {', '.join(dead)} — no live direct feed; "
                             f"these rescore_sources reserve nothing")
@@ -339,7 +340,7 @@ def main() -> None:
         sources = check_rescore_sources(
             json.loads(Path('config/podcast_schedule.json').read_text(encoding='utf-8')),
             Path('feeds.opml').read_text(encoding='utf-8'))
-    except (OSError, ValueError) as e:
+    except (OSError, ValueError, ET.ParseError) as e:
         print(f'::warning::could not check rescore_sources: {e}')
     if sources:
         print('\n⚠️  Rescore sources with no live direct feed')

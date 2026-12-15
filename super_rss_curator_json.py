@@ -7388,8 +7388,8 @@ def main():
         podcast_candidates, _reserved = cap_podcast_intake(
             podcast_candidates,
             podcast_reserved_sources(schedule_config),
-            LIMITS.get('podcast_candidate_max_per_run', 250),
-            LIMITS.get('podcast_source_reserve_per_run', 60),
+            int(LIMITS.get('podcast_candidate_max_per_run', 250)),
+            int(LIMITS.get('podcast_source_reserve_per_run', 60)),
         )
 
         print(f"🎙️  Podcast candidate branch: {len(podcast_candidates)} articles "
