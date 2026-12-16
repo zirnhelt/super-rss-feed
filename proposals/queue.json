@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-16T21:27:27Z",
+  "generated_at": "2026-12-16T21:28:50Z",
   "items": [
     {
       "id": "pr:super-rss-feed#439",
       "kind": "pr",
       "repo": "super-rss-feed",
       "title": "Reader signals in the weekly review: design, plan and audit code",
-      "detail": "Opened 2026-12-16 from the design branch you approved, held as a draft. The design's author session has since pushed its plan and the audit code (article_review_audit.py, tests, rule and decision record). You decided on 2026-12-16 that publisher-level reading findings stay private; the author session has been told, and the code still has to route them to curator-data instead of the public _actions. Needs your call once that lands: merge the code, or keep only the design.",
-      "fix": "The author routes reader-owned findings to a private curator-data file and answers the plan's open Major findings; then approve to merge on green, or decline to close it.",
+      "detail": "Opened 2026-12-16 from the design branch you approved. The design's author session has since pushed its plan and the audit code (article_review_audit.py, generate_weekly_report.py, tests, rule and decision record). You decided on 2026-12-16 that publisher-level reading findings stay private; the author's latest commit collapses the publisher rows into one unnamed row and keeps reading engagement out of public output. The PR was marked ready for review again at 20:30 from your account. Needs your call: merge the code, or keep only the design.",
+      "fix": "Approve to merge on green once CodeRabbit's open findings are answered, or decline to close it.",
       "url": "https://github.com/zirnhelt/super-rss-feed/pull/439",
       "links": [],
       "since": "2026-12-16",
-      "draft": true,
+      "draft": false,
       "ci": "green",
       "merge": "clean",
-      "response": "Recorded your call from the fixer thread: reading findings stay private. The PR stays a draft until the code routes them privately.",
+      "response": "Recorded your call: publisher names from reading behaviour stay out of public output. The author's latest commit does that; aggregate findings without a publisher were not part of the question.",
       "acted": {}
     }
   ],
