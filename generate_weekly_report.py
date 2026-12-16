@@ -340,18 +340,16 @@ def redact_reader_sources(audit: dict) -> dict:
 
     The reader's own opens are private (producer, 2026-12-16): an ignored-source
     finding names an outlet the reader skips, so every public surface (the article,
-    `_actions`, `_verdict`, the closed list) gets one unnamed row instead. The named
+    `_actions`, `_verdict`, the closed list) gets one row with no names and no count. The named
     rows stay in the private audit report and summary in curator-data.
     """
     def is_private(f: object) -> bool:
         return isinstance(f, dict) and str(f.get("id") or "").startswith(READER_SOURCE_PREFIX)
 
     def merged(rows: list[dict], closed: bool) -> dict:
-        n = len(rows)
-        noun = "outlet" if n == 1 else "outlets"
         row = {**rows[0], "id": READER_SOURCE_PREFIX,
                "title": (f"The reader {'now opens' if closed else 'rarely opens'} "
-                         f"{n} {noun}' well-scored stories"),
+                         "some outlets' well-scored stories"),
                "weeks": max(int(r.get("weeks") or 1) for r in rows),
                "escalate": any(r.get("escalate") for r in rows)}
         if not closed:

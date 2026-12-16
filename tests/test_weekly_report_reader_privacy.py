@@ -37,7 +37,7 @@ def test_public_audit_names_no_outlet():
     assert 'Other Times' not in json.dumps(public)
     assert 'reader_engagement' not in public
     ignored = [a for a in actions if a['id'] == 'reader-ignored-source']
-    assert len(ignored) == 1 and '2 outlets' in ignored[0]['title']
+    assert len(ignored) == 1 and not any(ch.isdigit() for ch in ignored[0]['title'])
     assert ignored[0]['weeks_open'] == 3
     assert [a['id'] for a in actions] == ['gate-miss', 'reader-ignored-source']
     assert public['closed_findings'][0]['id'] == 'reader-ignored-source'
