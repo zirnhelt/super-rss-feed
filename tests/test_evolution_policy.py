@@ -813,7 +813,7 @@ def test_revert_dispatches_tests_on_the_branch_it_pushed(world, monkeypatch):
 def test_envelope_names_its_signal_sources(env):
     raw = ev.yaml.safe_load(ev.ENVELOPE_PATH.read_text())
     assert raw["health_workflow"] == "generate-feed.yml"
-    assert raw["cost_source"] == "calibration_stats"
+    assert raw["cost_source"] == "billed" and raw["estimate_source"] == "calibration_stats"
     assert raw["grades_source"].endswith("/podcasts/grades.jsonl")
 
 
@@ -924,7 +924,7 @@ def test_current_values_read_from_files(env, tmp_path, monkeypatch):
 
 
 # Bump together with curated-podcast-generator's copy; a mismatch means the copies diverged.
-SHARED_MODULE_VERSION = "1.0.4"
+SHARED_MODULE_VERSION = "1.0.5"
 
 
 def test_module_copy_version():
@@ -937,7 +937,7 @@ def test_real_envelope_keeps_its_signal_sources():
     real = ev.load_envelope(ev.ENVELOPE_PATH)
     assert real["health_workflow"] == "generate-feed.yml"
     assert (ev.ROOT / ".github" / "workflows" / real["health_workflow"]).exists()
-    assert real["cost_source"] == "calibration_stats"
+    assert real["cost_source"] == "billed" and real["estimate_source"] == "calibration_stats"
     assert real["grades_source"].startswith("https://") and real["grades_source"].endswith("grades.jsonl")
 
 
@@ -1465,3 +1465,22 @@ def test_a_carriage_return_in_a_json_filename_is_kept_not_folded(tmp_path, monke
     (work / "x\r.json").write_text("{}")
     v = _push_branch(work)
     assert not v["auto_ok"] and "JSON file added or removed outside the envelope: x\r.json" in v["reasons"], v["reasons"]
+
+
+def test_curator_day_cost_is_billed_first(monkeypatch, tmp_path):
+    """Policy 1.0.5: curator-data costs/ first, then the run cache's estimate x the 'all' ratio."""
+    root, data = tmp_path / "repo", tmp_path / "data"
+    root.mkdir()
+    (data / "costs").mkdir(parents=True)
+    monkeypatch.setattr(ev, "ROOT", root)
+    monkeypatch.setenv("CURATOR_DATA_DIR", str(data))
+    (root / "calibration_stats_cache.json").write_text(json.dumps([
+        {"timestamp": "2026-12-12T06:00:00+00:00", "api_usage": {"est_cost_usd": 0.20}}]))
+    (data / "costs/billed_daily.json").write_text(json.dumps([
+        {"date": "2026-12-10", "repo": "curator", "provider": "anthropic", "billed_usd": 0.08, "estimated_usd": 0.1},
+        {"date": "2026-12-10", "repo": "podcast", "provider": "openai", "billed_usd": 0.3, "estimated_usd": None}]))
+    (data / "costs/calibration.json").write_text(json.dumps({"as_of": "2026-12-10", "providers": {
+        "curator": {"all": {"ratio": 0.5, "applied": True}}}}))
+    env = {"repo": "zirnhelt/super-rss-feed", "cost_source": "billed", "estimate_source": "calibration_stats"}
+    assert ev.day_cost_basis(env, date(2026, 12, 10)) == (pytest.approx(0.08), "billed")
+    assert ev.day_cost_basis(env, date(2026, 12, 12)) == (pytest.approx(0.10), "calibrated")

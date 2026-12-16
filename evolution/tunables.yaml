@@ -14,7 +14,8 @@ spend_cap_usd: 35          # hard stop 3: both Anthropic keys, per month
 measurement_days: 7
 # Where the evaluator reads its two signals (spec §5).
 health_workflow: generate-feed.yml       # run health: the nightly
-cost_source: calibration_stats           # list-price spend per day
+cost_source: billed                       # billed (curator-data costs/), else estimate x ratio, else estimate
+estimate_source: calibration_stats       # list-price spend per day
 grades_source: https://raw.githubusercontent.com/zirnhelt/curated-podcast-generator/main/podcasts/grades.jsonl
 retry_block_days: 14
 
