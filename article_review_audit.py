@@ -1028,8 +1028,8 @@ FINDING_PLAYBOOK: Dict[str, Dict[str, str]] = {
     'reader-ignored-source': {
         'owner': 'reader',
         'action': 'Decide whether to demote the source or leave it (it may be read elsewhere).',
-        'done_when': f'its open rate reaches {READER_IGNORED_SOURCE_PCT}% or the producer\'s call '
-                     'is recorded',
+        'done_when': f'its open rate reaches {READER_IGNORED_SOURCE_PCT}% or it is demoted; a call '
+                     'to keep it does not silence the question while it still qualifies',
     },
     'unused-verdict': {
         'owner': 'reader',
