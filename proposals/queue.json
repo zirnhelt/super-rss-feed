@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-16T20:17:10Z",
+  "generated_at": "2026-12-16T21:27:27Z",
   "items": [
     {
       "id": "pr:super-rss-feed#439",
       "kind": "pr",
       "repo": "super-rss-feed",
       "title": "Reader signals in the weekly review: design, plan and audit code",
-      "detail": "Opened 2026-12-16 from the design branch you approved, then held as a draft. Since then the design's author session has pushed its plan and the audit code itself (article_review_audit.py, tests, rule and decision record), so the PR is no longer the docs-only change you approved. The code sends a reader-owned finding that names a publisher the reader opens rarely into the public weekly-state-article.json, while the design says no reader data goes in public reports; today's public rows already name publishers from your ratings as aggregates. The plan also has three Major correctness findings its author has not answered. Needs your call: may publisher-level reading findings be public, and do you want this code merged at all once that is settled?",
-      "fix": "Decide the privacy question. Public: approve and, once the author fixes the plan findings and CI is green, it merges. Private: comment, and the reader-owned findings move to curator-data instead of _actions before anything merges.",
+      "detail": "Opened 2026-12-16 from the design branch you approved, held as a draft. The design's author session has since pushed its plan and the audit code (article_review_audit.py, tests, rule and decision record). You decided on 2026-12-16 that publisher-level reading findings stay private; the author session has been told, and the code still has to route them to curator-data instead of the public _actions. Needs your call once that lands: merge the code, or keep only the design.",
+      "fix": "The author routes reader-owned findings to a private curator-data file and answers the plan's open Major findings; then approve to merge on green, or decline to close it.",
       "url": "https://github.com/zirnhelt/super-rss-feed/pull/439",
       "links": [],
       "since": "2026-12-16",
       "draft": true,
       "ci": "green",
       "merge": "clean",
-      "response": "",
+      "response": "Recorded your call from the fixer thread: reading findings stay private. The PR stays a draft until the code routes them privately.",
       "acted": {}
     }
   ],
