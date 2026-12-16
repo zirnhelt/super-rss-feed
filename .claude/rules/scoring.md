@@ -70,3 +70,4 @@ Ratings from `review.html` land in `feedback/YYYY-MM-DD.json`. They are the read
 ## Calibration agent
 
 Only whitelisted knobs in `calibration_bounds.json`, clamped to bounds and `global_caps`, with a flip-flop guard. **The workflow commits all of `config/`** (after `config_loader.py` + pytest pass in the job). Changes go to `CALIBRATION_LOG.md` and `calibration_memory/change_history.json`. A fresh `article_review_audit_summary.json` is treated as ground truth. Skip reasons are logged verbatim.
+- **Billed beats estimated** (2026-12-16): `evolution_policy.day_cost` prices a day from `curator-data/costs/billed_daily.json` (API-cost-manager, from the providers' exports) before the `calibration_stats` estimate, scaled by the repo's "all" ratio when fresh. Drift on `HAIKU_PRICING` / `FLAT_COST_PER_CALL` shows in the podcast's Sunday review. Story: the podcast repo's `docs/decisions/operations.md`, "Billed cost beats the estimate".
