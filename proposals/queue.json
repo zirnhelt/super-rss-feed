@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-16T20:06:57Z",
+  "generated_at": "2026-12-16T20:14:07Z",
   "items": [
     {
       "id": "pr:super-rss-feed#439",
       "kind": "pr",
       "repo": "super-rss-feed",
       "title": "Design and plan: reader signals in the weekly review",
-      "detail": "The reader-signals design you approved, opened 2026-12-16 and held, not merged; its author added the implementation plan to the same PR the same evening. Its review raised a privacy question: the design adds a reader-owned finding that names a publisher the reader opens rarely, and every audit finding is copied into the public weekly-state-article.json, and the plan keeps that route, while the design itself says no reader data goes in public reports. Today's public rows already name publishers from your ratings as aggregates. Needs your call: may publisher-level reading findings be public like the rating rows, or must they go through a private channel?",
-      "fix": "Public is fine: approve and it merges as is. Private: decline, or comment, and the design gets a line routing reader-owned findings to curator-data instead of _actions before it merges.",
+      "detail": "The reader-signals design you approved, opened 2026-12-16 and held, not merged; its author added the implementation plan to the same PR the same evening. Its review raised a privacy question: the design adds a reader-owned finding that names a publisher the reader opens rarely, and every audit finding is copied into the public weekly-state-article.json, and the plan keeps that route, while the design itself says no reader data goes in public reports. Today's public rows already name publishers from your ratings as aggregates. Needs your call: may publisher-level reading findings be public like the rating rows, or must they go through a private channel? The plan also drew three Major correctness findings of its own (retries across monthly files, the data the ignored-source threshold needs, the Monday task's document id) that its author has not answered yet.",
+      "fix": "Decide the privacy question first. Either way the plan's three correctness findings need its author's fixes before it merges; public is fine means it then merges as is, private means the design also routes reader-owned findings to curator-data instead of _actions.",
       "url": "https://github.com/zirnhelt/super-rss-feed/pull/439",
       "links": [],
       "since": "2026-12-16",
