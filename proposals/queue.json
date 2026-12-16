@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-16T20:14:07Z",
+  "generated_at": "2026-12-16T20:17:10Z",
   "items": [
     {
       "id": "pr:super-rss-feed#439",
       "kind": "pr",
       "repo": "super-rss-feed",
-      "title": "Design and plan: reader signals in the weekly review",
-      "detail": "The reader-signals design you approved, opened 2026-12-16 and held, not merged; its author added the implementation plan to the same PR the same evening. Its review raised a privacy question: the design adds a reader-owned finding that names a publisher the reader opens rarely, and every audit finding is copied into the public weekly-state-article.json, and the plan keeps that route, while the design itself says no reader data goes in public reports. Today's public rows already name publishers from your ratings as aggregates. Needs your call: may publisher-level reading findings be public like the rating rows, or must they go through a private channel? The plan also drew three Major correctness findings of its own (retries across monthly files, the data the ignored-source threshold needs, the Monday task's document id) that its author has not answered yet.",
-      "fix": "Decide the privacy question first. Either way the plan's three correctness findings need its author's fixes before it merges; public is fine means it then merges as is, private means the design also routes reader-owned findings to curator-data instead of _actions.",
+      "title": "Reader signals in the weekly review: design, plan and audit code",
+      "detail": "Opened 2026-12-16 from the design branch you approved, then held as a draft. Since then the design's author session has pushed its plan and the audit code itself (article_review_audit.py, tests, rule and decision record), so the PR is no longer the docs-only change you approved. The code sends a reader-owned finding that names a publisher the reader opens rarely into the public weekly-state-article.json, while the design says no reader data goes in public reports; today's public rows already name publishers from your ratings as aggregates. The plan also has three Major correctness findings its author has not answered. Needs your call: may publisher-level reading findings be public, and do you want this code merged at all once that is settled?",
+      "fix": "Decide the privacy question. Public: approve and, once the author fixes the plan findings and CI is green, it merges. Private: comment, and the reader-owned findings move to curator-data instead of _actions before anything merges.",
       "url": "https://github.com/zirnhelt/super-rss-feed/pull/439",
       "links": [],
       "since": "2026-12-16",
-      "draft": false,
+      "draft": true,
       "ci": "green",
       "merge": "clean",
       "response": "",
