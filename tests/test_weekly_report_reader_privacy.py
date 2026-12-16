@@ -25,7 +25,9 @@ def _audit() -> dict:
         'closed_findings': [{'id': f'reader-ignored-source:{OUTLET}', 'weeks': 2,
                              'title': f"The reader rarely opens {OUTLET}'s stories",
                              'opened': '2026-11-01'}],
-        'verdict': {'state': 'flat', 'headline': f'and reader-ignored-source:{OUTLET} got worse'},
+        'verdict': {'state': 'flat', 'stuck': 2, 'fixer_actions': 1, 'reader_actions': 2,
+                    'headline': f' 2 finding(s) have been open 3+ weeks, and '
+                                f'reader-ignored-source:{OUTLET} got worse'},
         'reader_engagement': {'by_source': [{'source': OUTLET}]},
     }
 
@@ -49,3 +51,13 @@ def test_quality_review_loads_the_redacted_audit(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(report, 'private_path', lambda name: tmp_path / name)
     assert OUTLET not in json.dumps(report.get_quality_review())
+
+
+def test_public_verdict_counts_one_reader_row():
+    audit = _audit()
+    audit['blind_spots'][1]['escalate'] = True
+    verdict = report.redact_reader_sources(audit)['verdict']
+    assert (verdict['reader_actions'], verdict['fixer_actions'], verdict['stuck']) == (1, 1, 1)
+    assert verdict['headline'].startswith(' 1 finding(s) have been open')
+    html = report.build_verdict_html(report.redact_reader_sources(_audit()))
+    assert OUTLET not in html and 'Other Times' not in html

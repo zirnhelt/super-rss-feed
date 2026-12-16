@@ -363,10 +363,19 @@ def redact_reader_sources(audit: dict) -> dict:
         if private:
             out[key] = [r for r in rows if not is_private(r)] + [merged(private, closed)]
     verdict = audit.get("verdict")
-    if isinstance(verdict, dict) and verdict.get("headline"):
-        out["verdict"] = {**verdict, "headline": re.sub(
-            re.escape(READER_SOURCE_PREFIX) + r":[^,:]+", READER_SOURCE_PREFIX,
-            str(verdict["headline"]))}
+    if isinstance(verdict, dict):
+        # Counts are taken again from the merged rows, so they can't tell how many outlets.
+        findings = [f for f in out.get("blind_spots") or [] if isinstance(f, dict)]
+        verdict = {**verdict,
+                   "stuck": sum(1 for f in findings if f.get("escalate")),
+                   "fixer_actions": sum(1 for f in findings if f.get("owner") == "fixer"),
+                   "reader_actions": sum(1 for f in findings if f.get("owner") == "reader")}
+        if verdict.get("headline"):
+            headline = re.sub(re.escape(READER_SOURCE_PREFIX) + r":[^,:]+",
+                              READER_SOURCE_PREFIX, str(verdict["headline"]))
+            verdict["headline"] = re.sub(r"\b\d+ finding\(s\) have been open",
+                                         f"{verdict['stuck']} finding(s) have been open", headline)
+        out["verdict"] = verdict
     return out
 
 
