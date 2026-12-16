@@ -474,6 +474,14 @@ def _ev(article_id: str, event: str = 'seen', days_ago: int = 0, score: float = 
             'cluster_id': cluster_id, 'published_at': at}
 
 
+def test_reader_stories_ignore_a_resent_line():
+    a = _ev('a', publisher='Tribune', cluster_id='c1')
+    b = _ev('b', publisher='Herald', cluster_id='c1')
+    once = audit._reader_stories([a, b], READER_TODAY, READER_TODAY)
+    resent = audit._reader_stories([a, b, dict(a)], READER_TODAY, READER_TODAY)
+    assert [s['source'] for s in resent] == [s['source'] for s in once] == ['Tribune']
+
+
 def test_load_reader_events_skips_bad_lines(tmp_path):
     (tmp_path / '2026-12-12.jsonl').write_text(
         json.dumps(_ev('a')) + '\n{not json\n\n', encoding='utf-8')

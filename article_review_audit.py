@@ -1388,7 +1388,9 @@ def _reader_stories(events: List[Dict], start: date, today: date) -> List[Dict]:
     """One row per story shown in [start, today]: a cluster counts once.
 
     Its score, source and feed come from the member that got the furthest (click, then
-    snippet, then seen), so a story is credited to the version actually opened.
+    snippet, then seen), so a story is credited to the version actually opened. On a tie
+    the first member keeps it, so a line the reader re-sends after a failed save can't
+    move a story to another source, feed or band.
     """
     rank = {'seen': 0, 'snippet': 1, 'click_through': 2}
     stories: Dict[str, Dict] = {}
@@ -1403,7 +1405,7 @@ def _reader_stories(events: List[Dict], start: date, today: date) -> List[Dict]:
         level = rank.get(e.get('event'), 0)
         story = stories.setdefault(key, {'level': -1, 'members': set()})
         story['members'].add(e['article_id'])
-        if level >= story['level']:
+        if level > story['level']:
             story.update(level=level, score=e.get('score'), source=e.get('publisher') or '?',
                          feed=e.get('feed') or '?')
     return [{**s, 'opened': s['level'] >= 1, 'clicked': s['level'] >= 2} for s in stories.values()]
