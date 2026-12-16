@@ -715,6 +715,9 @@ READER_IGNORED_SOURCE_PCT = 10       # ... and an open rate under this
 READER_INVERSION_MIN_SHOWN = 30      # each band needs this many shown before it is compared
 READER_INVERSION_WEEKS = 3           # audits in a row the inversion must hold
 READER_OPEN_EVENTS = ('snippet', 'click_through')
+# The local feed's scraped stories are pinned at limits.local_priority_score (100), so their
+# open rate says nothing about how well the score ranks: they stay out of the ranking checks.
+READER_UNRANKED_FEEDS = ('local',)
 BEFORE_AFTER_DAYS = 14
 PRICE_TABLE_MAX_AGE_DAYS = 30
 VERDICT_COMPARE_WEEKS = 4       # the headline rate is a 28-day window: compare non-overlapping ones
@@ -1020,7 +1023,7 @@ FINDING_PLAYBOOK: Dict[str, Dict[str, str]] = {
                   'scoring weights and the per-source scores of the two bands, and check the '
                   'reader\'s feed mix before blaming either. Clicks never move a weight directly.',
         'done_when': 'the 80-100 open rate is at or above the 60-79 rate for one audit',
-        'metric': 'reader_open_pct_7d',
+        'metric': 'reader_band_gap_28d',
     },
     'reader-ignored-source': {
         'owner': 'reader',
@@ -1351,9 +1354,9 @@ def digest_clicks(runs: List[Dict], clicks: List[Dict], today: date, days: int =
 def load_reader_events(events_dir: Path = READER_EVENTS_DIR) -> List[Dict]:
     """Every exported reader event, oldest month first. A bad line is skipped, never fatal."""
     events: List[Dict] = []
-    for path in sorted(events_dir.glob('????-??.jsonl')):
-        try:
-            text = path.read_text(encoding='utf-8')
+    for path in sorted(events_dir.glob('????-??-??.jsonl')):
+        try:  # a file cut mid-character decodes with a replacement and its last line is skipped
+            text = path.read_text(encoding='utf-8', errors='replace')
         except OSError:
             continue
         for line in text.splitlines():
@@ -1417,11 +1420,12 @@ def reader_engagement(events: List[Dict], ratings: List[Dict], today: date) -> D
     sources = Counter(s['source'] for s in month)
     by_source = [_engagement_row([s for s in month if s['source'] == src], source=src)
                  for src, n in sources.most_common() if n >= READER_MIN_SHOWN_PER_SOURCE]
-    by_band = [_engagement_row([s for s in month if _scored(s) is not None and lo <= s['score'] <= hi],
+    ranked = [s for s in month if s['feed'] not in READER_UNRANKED_FEEDS]
+    by_band = [_engagement_row([s for s in ranked if _scored(s) is not None and lo <= s['score'] <= hi],
                                band=f'{lo}-{hi}') for lo, hi in SCORE_BANDS]
-    ignored = [s for s in month if (_scored(s) or 0) >= READER_HIGH_SCORE and not s['opened']]
-    low = [s for s in month if _scored(s) is not None and s['score'] < READER_LOW_SCORE and s['opened']]
-    good = [s for s in month if (_scored(s) or 0) >= READER_IGNORED_SOURCE_SCORE]
+    ignored = [s for s in ranked if (_scored(s) or 0) >= READER_HIGH_SCORE and not s['opened']]
+    low = [s for s in ranked if _scored(s) is not None and s['score'] < READER_LOW_SCORE and s['opened']]
+    good = [s for s in ranked if (_scored(s) or 0) >= READER_IGNORED_SOURCE_SCORE]
     ignored_sources = []
     for src, n in Counter(s['source'] for s in good).most_common():
         row = _engagement_row([s for s in good if s['source'] == src], source=src)
@@ -1455,14 +1459,21 @@ def _band(engagement: Dict[str, Any], band: str) -> Dict[str, Any]:
     return next((b for b in engagement.get('by_band') or [] if b['band'] == band), {})
 
 
-def reader_inverted(engagement: Dict[str, Any]) -> bool:
-    """This audit's 28 days: the top score band is opened less than the next one down."""
+def reader_band_gap(engagement: Dict[str, Any]) -> Optional[float]:
+    """60-79 open rate minus 80-100 open rate over 28 days (lower is better); None until both
+    bands have READER_INVERSION_MIN_SHOWN stories."""
     if not engagement.get('recorded'):
-        return False
+        return None
     top, mid = _band(engagement, '80-100'), _band(engagement, '60-79')
     if min(top.get('shown', 0), mid.get('shown', 0)) < READER_INVERSION_MIN_SHOWN:
-        return False
-    return (top.get('open_pct') or 0) < (mid.get('open_pct') or 0)
+        return None
+    return round((mid.get('open_pct') or 0) - (top.get('open_pct') or 0), 1)
+
+
+def reader_inverted(engagement: Dict[str, Any]) -> bool:
+    """This audit's 28 days: the top score band is opened less than the next one down."""
+    gap = reader_band_gap(engagement)
+    return gap is not None and gap > 0
 
 
 def reader_findings(engagement: Dict[str, Any], history: List[Dict[str, Any]], today: date,
@@ -2265,6 +2276,7 @@ def run_audit(today: Optional[date] = None,
         'reader_open_pct_7d': engagement.get('open_pct_7d'),
         'reader_click_pct_7d': engagement.get('click_pct_7d'),
         'reader_inverted': inverted,
+        'reader_band_gap_28d': reader_band_gap(engagement),
     }
     trend = merge_metrics_history(history, record, ratings)
     backfill_filler(trend, filler_by_week())

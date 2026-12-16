@@ -58,7 +58,7 @@ what was shown and ignored, which is the missing half of "is the score ranking w
 - Disabled unless `CURATOR_DATA_TOKEN` is set (env, in `docker-compose.yml`'s env file, never
   committed). Settings: `CURATOR_DATA_REPO` (default `zirnhelt/curator-data`),
   `EXPORT_HOUR` (default 3).
-- Writes `feedback/reader/YYYY-MM.jsonl`: read the file (contents API, keep its `sha`), append
+- Writes `feedback/reader/YYYY-MM-DD.jsonl`: read the file (contents API, keep its `sha`), append
   every event with `id > last_exported_id`, PUT it back. Commit message
   `reader: events <date> [skip ci]`. On a 409/422 sha conflict, re-read and retry up to 3 times.
 - Progress is kept in a new table `export_state(key TEXT PRIMARY KEY, value TEXT)`
@@ -95,7 +95,7 @@ documenting the shape.
   `reader_click_pct_7d`, `reader_shown_7d`) so `weekly_metrics.jsonl` carries a trend.
 - Two findings via `blind_spots`, each in `FINDING_PLAYBOOK`:
   - `reader-score-inversion` (owner `fixer`): over 28 days, with ≥ 30 shown in each band, the
-    80+ band's open rate is below the 60-69 band's, three audits running. The score ranks
+    80-100 band's open rate is below the 60-79 band's, three audits running. The score ranks
     against what gets read: a defect to root-cause, not a taste call.
   - `reader-ignored-source:<publisher>` (owner `reader`): ≥ 10 shown at score ≥ 75 in 28 days
     and an open rate under 10%. A question for the producer ("demote or keep?"), never built.

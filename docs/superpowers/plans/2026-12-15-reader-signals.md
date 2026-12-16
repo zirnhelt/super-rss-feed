@@ -4,7 +4,7 @@
 
 **Goal:** The reader's `seen` / `snippet` / `click_through` events reach `curator-data` nightly, the Saturday audit reports on them and raises findings that become `_actions` rows, and a Monday task writes a plain-text summary to Google Drive.
 
-**Architecture:** The reader (FastAPI + SQLite, Mint box) pushes new events to `curator-data/feedback/reader/YYYY-MM.jsonl` through the GitHub contents API from its existing poll loop. `article_review_audit.py` reads those files through `config_loader.private_path`, computes engagement, and adds two finding types that flow through the existing `assign_actions` → `get_week_actions` path. A scheduled Claude task reads the audit output on Mondays and rewrites one Drive doc.
+**Architecture:** The reader (FastAPI + SQLite, Mint box) pushes new events to `curator-data/feedback/reader/YYYY-MM-DD.jsonl` through the GitHub contents API from its existing poll loop. `article_review_audit.py` reads those files through `config_loader.private_path`, computes engagement, and adds two finding types that flow through the existing `assign_actions` → `get_week_actions` path. A scheduled Claude task reads the audit output on Mondays and rewrites one Drive doc.
 
 **Tech Stack:** Python 3.12 (reader: FastAPI, httpx, sqlite3, pytest); Python 3.11 (super-rss-feed, stdlib only in the audit); scheduled Claude task with GitHub + Google Drive connectors.
 
@@ -16,7 +16,7 @@
 - No new dependency in either repo (the reader already has `httpx`; the audit stays stdlib).
 - No new paid API call. No Google credential in GitHub Actions.
 - Export is off unless `CURATOR_DATA_TOKEN` is set. Defaults: `CURATOR_DATA_REPO=zirnhelt/curator-data`, `EXPORT_HOUR=3` (`America/Vancouver`).
-- Export path `feedback/reader/YYYY-MM.jsonl`; commit message `reader: events <YYYY-MM-DD> [skip ci]`; sha-conflict retries: 3.
+- Export path `feedback/reader/YYYY-MM-DD.jsonl`; commit message `reader: events <YYYY-MM-DD> [skip ci]`; sha-conflict retries: 3.
 - Event line keys, exactly: `at, article_id, event, feed, publisher, score, local_score, content_type, cluster_id, published_at`.
 - Audit reads private files only via `config_loader.private_path()`; no reader data in this repo, `proposals/`, PR text or public reports.
 - A story cluster counts once (by `cluster_id` when set, else `article_id`).

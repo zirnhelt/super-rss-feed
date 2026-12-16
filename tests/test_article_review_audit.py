@@ -467,7 +467,7 @@ READER_TODAY = date(2026, 12, 12)
 
 
 def _ev(article_id: str, event: str = 'seen', days_ago: int = 0, score: float = 70.0,
-        publisher: str = 'Tribune', cluster_id: Optional[str] = None, feed: str = 'local') -> Dict:
+        publisher: str = 'Tribune', cluster_id: Optional[str] = None, feed: str = 'ai-tech') -> Dict:
     at = f'{(READER_TODAY - timedelta(days=days_ago)).isoformat()}T12:00:00+00:00'
     return {'at': at, 'article_id': article_id, 'event': event, 'feed': feed,
             'publisher': publisher, 'score': score, 'local_score': None, 'content_type': 'news',
@@ -475,7 +475,7 @@ def _ev(article_id: str, event: str = 'seen', days_ago: int = 0, score: float = 
 
 
 def test_load_reader_events_skips_bad_lines(tmp_path):
-    (tmp_path / '2026-12.jsonl').write_text(
+    (tmp_path / '2026-12-12.jsonl').write_text(
         json.dumps(_ev('a')) + '\n{not json\n\n', encoding='utf-8')
     assert [e['article_id'] for e in audit.load_reader_events(tmp_path)] == ['a']
     assert audit.load_reader_events(tmp_path / 'missing') == []
@@ -581,7 +581,7 @@ def test_run_audit_carries_reader_keys(tmp_path, monkeypatch):
     events_dir = tmp_path / 'reader'
     events_dir.mkdir()
     today = date.today()
-    (events_dir / f'{today:%Y-%m}.jsonl').write_text(
+    (events_dir / f'{today:%Y-%m-%d}.jsonl').write_text(
         json.dumps({**_ev('a', 'snippet'), 'at': f'{today.isoformat()}T12:00:00+00:00'}) + '\n',
         encoding='utf-8')
     monkeypatch.setattr(audit, 'READER_EVENTS_DIR', events_dir)
@@ -592,3 +592,30 @@ def test_run_audit_carries_reader_keys(tmp_path, monkeypatch):
         assert key in record
     assert audit.build_summary(result)['reader_engagement']['recorded'] is True
     assert 'Reader engagement' in audit.build_report(result)
+
+
+def test_load_reader_events_reads_day_files_and_survives_cut_utf8(tmp_path):
+    good = json.dumps(_ev('a', publisher='Montréal')).encode('utf-8')
+    (tmp_path / '2026-12-11.jsonl').write_bytes(good + b'\n')
+    (tmp_path / '2026-12-12.jsonl').write_bytes(good[:-3] + b'\xc3')  # cut mid-character
+    events = audit.load_reader_events(tmp_path)
+    assert [e['article_id'] for e in events] == ['a']
+
+
+def test_local_pins_stay_out_of_ranking_checks():
+    """Scraped local stories are pinned at 100: their open rate says nothing about the score."""
+    pins = [_ev(f'l{i}', score=100, publisher='Williams Lake Tribune', feed='local')
+            for i in range(12)]
+    eng = audit.reader_engagement(pins, [], READER_TODAY)
+    assert eng['shown_7d'] == 12
+    assert next(b for b in eng['by_band'] if b['band'] == '80-100')['shown'] == 0
+    assert eng['ignored_high']['count'] == 0
+    assert audit.reader_findings(eng, [], READER_TODAY, False) == []
+
+
+def test_inversion_metric_is_the_band_gap():
+    assert audit.FINDING_PLAYBOOK['reader-score-inversion']['metric'] == 'reader_band_gap_28d'
+    eng = _inverted_engagement()
+    assert audit.reader_band_gap(eng) == 40.0   # 60-79 opened 50%, 80-100 opened 10%
+    assert audit.reader_band_gap({'recorded': False}) is None
+    assert audit._movement(40.0, 20.0) == 'better'
