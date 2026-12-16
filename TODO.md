@@ -8,6 +8,10 @@ Add your own notes in the **Notes & Review** section — it is never overwritten
 
 | Date | Slot | Issue | Detail |
 |------|------|-------|--------|
+| 2026-12-15 | 🌙 8:30 PM Pacific | ⚠️ **Adventure Journal** failed | `503 Server Error: Service Unavailable for url: https://www.adventure-journal.com/feed/` |
+| 2026-12-15 | 🌙 8:30 PM Pacific | ⚠️ **blog.hmvh.net** failed | `415 Client Error: Unsupported Media Type for url: http://blog.hmvh.net/feed/` |
+| 2026-12-15 | 🌙 8:30 PM Pacific | ⚠️ **The Council of Canadians** failed | `415 Client Error: Unsupported Media Type for url: https://canadians.org/feed` |
+| 2026-12-15 | 🌙 8:30 PM Pacific | ⚠️ **American Solar Energy Society** failed | `415 Client Error: Unsupported Media Type for url: https://ases.org/feed/` |
 | 2026-12-14 | 🔧 Manual Run | ⚠️ **GN Western Producer** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en-CA&gl=CA&ceid=` |
 | 2026-12-14 | 🔧 Manual Run | ⚠️ **GN AgWeb** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl=en&gl=CA&ceid=CA:en` |
 | 2026-12-14 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
@@ -59,9 +63,6 @@ Add your own notes in the **Notes & Review** section — it is never overwritten
 | 2026-12-09 | 🔧 Manual Run | ⚠️ **GN Parents** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.com&hl=en&gl=CA&ceid=CA:e` |
 | 2026-12-09 | 🔧 Manual Run | ⚠️ **alpennia.com** failed | `415 Client Error: Unsupported Media Type for url: http://alpennia.com/blog/feed/` |
 | 2026-12-09 | 🔧 Manual Run | ⚠️ **The Council of Canadians** failed | `415 Client Error: Unsupported Media Type for url: https://canadians.org/feed` |
-| 2026-12-08 | 🔧 Manual Run | ⚠️ **GN Dwell** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en-CA&gl=CA&ceid=CA:` |
-| 2026-12-08 | 🔧 Manual Run | ⚠️ **GN Consumer Reports** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:consumerreports.org&hl=en&gl=CA&c` |
-| 2026-12-08 | 🔧 Manual Run | ⚠️ **EEVblog** failed | `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/` |
 
 _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 
@@ -69,6 +70,7 @@ _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 
 | Date | Slot | Quality | Mix (top 3) |
 |------|------|---------|-------------|
+| 2026-12-15 | 🌙 evening | 95 | ai-tech:18(20%), news:14(15%), climate:12(13%) |
 | 2026-12-14 | 🔧 manual | 91 | ai-tech:18(20%), news:14(16%), climate:12(14%) |
 | 2026-12-13 | 🌙 evening | 76 | ai-tech:18(24%), news:14(19%), climate:11(15%) |
 | 2026-12-13 | 🔧 manual | 48 | ai-tech:18(38%), news:14(30%), science:9(19%) |
@@ -80,11 +82,11 @@ _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 | 2026-12-10 | 🔧 manual | 75 | ai-tech:19(26%), news:14(19%), climate:12(17%) |
 | 2026-12-09 | 🌙 evening | 95 | ai-tech:18(20%), news:15(16%), climate:12(13%) |
 | 2026-12-09 | 🔧 manual | 75 | ai-tech:18(25%), news:15(21%), climate:12(17%) |
-| 2026-12-08 | 🔧 manual | 92 | ai-tech:19(21%), news:14(16%), climate:12(13%) |
 
-_Last updated by log\_feed\_results.py · 2026-12-15 06:14 UTC_
+_Last updated by log\_feed\_results.py · 2026-12-16 04:52 UTC_
 
 <!-- AUTO:END -->
+
 
 
 
