@@ -660,3 +660,10 @@ def test_load_reader_events_drops_rows_with_wrong_types(tmp_path):
     events = audit.load_reader_events(tmp_path)
     assert [e['article_id'] for e in events] == ['ok']
     audit.reader_engagement(events, [], READER_TODAY)  # never raises on what it loaded
+
+
+def test_load_reader_events_drops_text_that_cannot_be_written(tmp_path):
+    bad = json.dumps(_ev('bad')).replace('"ai-tech"', '"\\ud800"')
+    (tmp_path / '2026-12-12.jsonl').write_text(json.dumps(_ev('ok')) + '\n' + bad + '\n',
+                                               encoding='utf-8')
+    assert [e['article_id'] for e in audit.load_reader_events(tmp_path)] == ['ok']

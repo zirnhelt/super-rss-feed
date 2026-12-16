@@ -1028,8 +1028,10 @@ FINDING_PLAYBOOK: Dict[str, Dict[str, str]] = {
     'reader-ignored-source': {
         'owner': 'reader',
         'action': 'Decide whether to demote the source or leave it (it may be read elsewhere).',
-        'done_when': f'its open rate reaches {READER_IGNORED_SOURCE_PCT}% or it is demoted; a call '
-                     'to keep it does not silence the question while it still qualifies',
+        'done_when': f'its open rate reaches {READER_IGNORED_SOURCE_PCT}% or fewer than '
+                     f'{READER_IGNORED_SOURCE_MIN} of its stories scored {READER_IGNORED_SOURCE_SCORE}+ '
+                     'in the last 28 days (a demotion closes it once older ones age out); a call to '
+                     'keep it does not silence the question while it still qualifies',
     },
     'unused-verdict': {
         'owner': 'reader',
@@ -1361,6 +1363,12 @@ def _valid_reader_event(row: Any) -> bool:
         return False
     text_or_none = ('cluster_id', 'publisher', 'feed')
     if any(row.get(k) is not None and not isinstance(row[k], str) for k in text_or_none):
+        return False
+    try:  # a JSON-escaped lone surrogate would fail the report's UTF-8 write
+        for k in ('article_id', 'at', *text_or_none):
+            if row.get(k) is not None:
+                row[k].encode('utf-8')
+    except UnicodeEncodeError:
         return False
     score = row.get('score')
     return score is None or (isinstance(score, (int, float)) and not isinstance(score, bool))
