@@ -43,6 +43,7 @@ from cache import atomic_write_text
 
 BASE_DIR = Path(__file__).parent
 FEEDBACK_DIR = config_loader.private_path('feedback')
+READER_EVENTS_DIR = config_loader.private_path('feedback/reader')  # the reader's nightly export
 CLICKS_DIR = FEEDBACK_DIR / 'clicks'   # digest clicks, written by the nightly; not ratings
 FEED_CLICK_PREFIX = 'feed:'   # category of a click on a feed article; the digest's are Kite labels. A test pins it to the curator's
 ALSO_IN_NEWS_LANE = 'also_in_news'   # the exposure ledger's mark on an Also in the news item; a test pins it
@@ -704,6 +705,16 @@ PLACE_ALIASES: Dict[str, Tuple[str, ...]] = {'100 mile house': ('100 mile',)}
 SCORECARD_TEST_WEEKS = 4
 AUC_MIN_CLASS = 10
 REPEAT_ESCALATE_WEEKS = 3
+# Reader engagement (cariboo-signals-reader events). First guesses, not tunables.
+READER_MIN_SHOWN_PER_SOURCE = 5      # a source needs this many stories shown for a row
+READER_HIGH_SCORE = 80               # "ignored high scorer": at or above, shown, never opened
+READER_LOW_SCORE = 60                # "opened low scorer": below, and opened
+READER_IGNORED_SOURCE_SCORE = 75     # the ignored-source finding looks at stories this good
+READER_IGNORED_SOURCE_MIN = 10       # ... at least this many shown in TREND_WINDOW_DAYS
+READER_IGNORED_SOURCE_PCT = 10       # ... and an open rate under this
+READER_INVERSION_MIN_SHOWN = 30      # each band needs this many shown before it is compared
+READER_INVERSION_WEEKS = 3           # audits in a row the inversion must hold
+READER_OPEN_EVENTS = ('snippet', 'click_through')
 BEFORE_AFTER_DAYS = 14
 PRICE_TABLE_MAX_AGE_DAYS = 30
 VERDICT_COMPARE_WEEKS = 4       # the headline rate is a 28-day window: compare non-overlapping ones
@@ -1321,6 +1332,102 @@ def digest_clicks(runs: List[Dict], clicks: List[Dict], today: date, days: int =
 
     return {'recorded': bool(clicks), 'listed': sum(listed_cat.values()), 'opened': len(opened),
             'by_category': rows(listed_cat, opened_cat), 'by_host': rows(listed_host, opened_host)}
+
+
+def load_reader_events(events_dir: Path = READER_EVENTS_DIR) -> List[Dict]:
+    """Every exported reader event, oldest month first. A bad line is skipped, never fatal."""
+    events: List[Dict] = []
+    for path in sorted(events_dir.glob('????-??.jsonl')):
+        try:
+            text = path.read_text(encoding='utf-8')
+        except OSError:
+            continue
+        for line in text.splitlines():
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(row, dict) and row.get('article_id') and row.get('event'):
+                events.append(row)
+    return events
+
+
+def _reader_stories(events: List[Dict], start: date, today: date) -> List[Dict]:
+    """One row per story shown in [start, today]: a cluster counts once.
+
+    Its score, source and feed come from the member that got the furthest (click, then
+    snippet, then seen), so a story is credited to the version actually opened.
+    """
+    rank = {'seen': 0, 'snippet': 1, 'click_through': 2}
+    stories: Dict[str, Dict] = {}
+    for e in events:
+        try:
+            day = date.fromisoformat(str(e.get('at'))[:10])
+        except ValueError:
+            continue
+        if not start <= day <= today:
+            continue
+        key = e.get('cluster_id') or e['article_id']
+        level = rank.get(e.get('event'), 0)
+        story = stories.setdefault(key, {'level': -1, 'members': set()})
+        story['members'].add(e['article_id'])
+        if level >= story['level']:
+            story.update(level=level, score=e.get('score'), source=e.get('publisher') or '?',
+                         feed=e.get('feed') or '?')
+    return [{**s, 'opened': s['level'] >= 1, 'clicked': s['level'] >= 2} for s in stories.values()]
+
+
+def _engagement_row(rows: List[Dict], **label: Any) -> Dict[str, Any]:
+    shown, opened = len(rows), sum(r['opened'] for r in rows)
+    clicked = sum(r['clicked'] for r in rows)
+    return {**label, 'shown': shown, 'opened': opened, 'clicked': clicked,
+            'open_pct': _pct(opened, shown), 'click_pct': _pct(clicked, shown)}
+
+
+def _scored(story: Dict) -> Optional[float]:
+    return story['score'] if isinstance(story.get('score'), (int, float)) else None
+
+
+def reader_engagement(events: List[Dict], ratings: List[Dict], today: date) -> Dict[str, Any]:
+    """What the reader opened of what the reader app showed: counts for 7 days, rates for 28.
+
+    Nothing until an event exists in the window (no events is not a signal).
+    """
+    week = _reader_stories(events, today - timedelta(days=6), today)
+    month = _reader_stories(events, today - timedelta(days=TREND_WINDOW_DAYS - 1), today)
+    if not month:
+        return {'recorded': False}
+    w, m = _engagement_row(week), _engagement_row(month)
+    by_feed = [_engagement_row([s for s in month if s['feed'] == f], feed=f)
+               for f in sorted({s['feed'] for s in month})]
+    sources = Counter(s['source'] for s in month)
+    by_source = [_engagement_row([s for s in month if s['source'] == src], source=src)
+                 for src, n in sources.most_common() if n >= READER_MIN_SHOWN_PER_SOURCE]
+    by_band = [_engagement_row([s for s in month if _scored(s) is not None and lo <= s['score'] <= hi],
+                               band=f'{lo}-{hi}') for lo, hi in SCORE_BANDS]
+    ignored = [s for s in month if (_scored(s) or 0) >= READER_HIGH_SCORE and not s['opened']]
+    low = [s for s in month if _scored(s) is not None and s['score'] < READER_LOW_SCORE and s['opened']]
+    opened_ids = {a for s in month if s['opened'] for a in s['members']}
+    shown_ids = {a for s in month for a in s['members']}
+    agreement = {}
+    for verdict in ('good', 'bad'):
+        urls = [r['url'] for r in ratings if r.get('rating') == verdict and r.get('url') in shown_ids]
+        agreement[verdict] = {'n': len(urls),
+                              'open_pct': _pct(sum(u in opened_ids for u in urls), len(urls))}
+    return {
+        'recorded': True,
+        'shown_7d': w['shown'], 'opened_7d': w['opened'], 'clicked_7d': w['clicked'],
+        'open_pct_7d': w['open_pct'], 'click_pct_7d': w['click_pct'],
+        'shown_28d': m['shown'], 'open_pct_28d': m['open_pct'], 'click_pct_28d': m['click_pct'],
+        'by_feed': by_feed,
+        'by_source': by_source,
+        'by_band': by_band,
+        'ignored_high': {'count': len(ignored),
+                         'top_sources': Counter(s['source'] for s in ignored).most_common(5)},
+        'opened_low': {'count': len(low),
+                       'top_sources': Counter(s['source'] for s in low).most_common(5)},
+        'rating_agreement': agreement,
+    }
 
 
 def _consecutive_weeks(finding_id: str, history: List[Dict[str, Any]], today: date) -> int:

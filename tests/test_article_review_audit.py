@@ -1,5 +1,6 @@
 """The audit counts 'interesting' as wanted everywhere except day fit."""
 import itertools
+import json
 import sys
 from pathlib import Path
 from typing import Dict, List, Optional
@@ -458,3 +459,65 @@ def test_followthrough_counts_only_changes_the_ledger_landed(tmp_path, monkeypat
         'limits.shadow': {'file': 'config/limits.json', 'path': ['shadow']}}})
     monkeypatch.setitem(audit._KNOB_LOADERS, 'config/limits.json', lambda: {'floor': 23, 'shadow': 1})
     assert audit.calibration_followthrough([]) == []
+
+
+# ---------------------------------------------------------------- reader engagement
+
+READER_TODAY = date(2026, 12, 12)
+
+
+def _ev(article_id: str, event: str = 'seen', days_ago: int = 0, score: float = 70.0,
+        publisher: str = 'Tribune', cluster_id: Optional[str] = None, feed: str = 'local') -> Dict:
+    at = f'{(READER_TODAY - timedelta(days=days_ago)).isoformat()}T12:00:00+00:00'
+    return {'at': at, 'article_id': article_id, 'event': event, 'feed': feed,
+            'publisher': publisher, 'score': score, 'local_score': None, 'content_type': 'news',
+            'cluster_id': cluster_id, 'published_at': at}
+
+
+def test_load_reader_events_skips_bad_lines(tmp_path):
+    (tmp_path / '2026-12.jsonl').write_text(
+        json.dumps(_ev('a')) + '\n{not json\n\n', encoding='utf-8')
+    assert [e['article_id'] for e in audit.load_reader_events(tmp_path)] == ['a']
+    assert audit.load_reader_events(tmp_path / 'missing') == []
+
+
+def test_reader_engagement_counts_each_story_once():
+    events = [_ev('A'), _ev('A'), _ev('A', 'snippet'),
+              _ev('B', cluster_id='c1'), _ev('C', 'snippet', cluster_id='c1'),
+              _ev('C', 'click_through', cluster_id='c1')]
+    eng = audit.reader_engagement(events, [], READER_TODAY)
+    assert eng['recorded'] is True
+    assert (eng['shown_7d'], eng['opened_7d'], eng['clicked_7d']) == (2, 2, 1)
+
+
+def test_reader_engagement_windows():
+    eng = audit.reader_engagement([_ev('old', 'snippet', days_ago=10), _ev('new')], [], READER_TODAY)
+    assert eng['shown_7d'] == 1 and eng['opened_7d'] == 0
+    assert eng['open_pct_28d'] == 50.0
+
+
+def test_reader_engagement_bands_and_extremes():
+    eng = audit.reader_engagement([_ev('hi', score=90), _ev('lo', 'snippet', score=50)],
+                                  [], READER_TODAY)
+    assert eng['ignored_high']['count'] == 1
+    assert eng['opened_low']['count'] == 1
+    band = next(b for b in eng['by_band'] if b['band'] == '80-100')
+    assert band['shown'] == 1 and band['open_pct'] == 0.0
+
+
+def test_reader_engagement_source_minimum():
+    four = [_ev(f'x{i}', publisher='Small') for i in range(4)]
+    five = [_ev(f'y{i}', publisher='Big') for i in range(5)]
+    sources = [r['source'] for r in audit.reader_engagement(four + five, [], READER_TODAY)['by_source']]
+    assert sources == ['Big']
+
+
+def test_reader_engagement_rating_agreement():
+    ratings = [{'url': 'u1', 'rating': 'good'}, {'url': 'u2', 'rating': 'bad'}]
+    eng = audit.reader_engagement([_ev('u1', 'snippet'), _ev('u2')], ratings, READER_TODAY)
+    assert eng['rating_agreement']['good'] == {'n': 1, 'open_pct': 100.0}
+    assert eng['rating_agreement']['bad'] == {'n': 1, 'open_pct': 0.0}
+
+
+def test_reader_engagement_empty():
+    assert audit.reader_engagement([], [], READER_TODAY)['recorded'] is False
