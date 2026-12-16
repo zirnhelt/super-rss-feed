@@ -1,72 +1,48 @@
 {
-  "generated_at": "2026-12-15T19:51:54Z",
+  "generated_at": "2026-12-16T19:37:56Z",
   "items": [
     {
-      "id": "note:2026-12-15:cold-open-length",
-      "kind": "proposal",
-      "repo": "curated-podcast-generator",
-      "title": "A cold open over 75 words gets the shorter retry",
-      "detail": "Episode 2026-12-15: the cold open ran 83 words and named four stories plus the deep-dive question. It was the first draft, with no greeting retry, so the 12-15 fix to that retry does not reach it. The prompt asks for 45-70 words, but the code only asks again above 90 (COLD_OPEN_MAX_WORDS), so 81, 84 and 83 words aired on 12-09, 12-12 and 12-15 (3 of the last 8 mornings). Needs your call: it changes what airs and adds a small call on long days.",
-      "fix": "Ask once more, with the existing 'Write it again in 45-70 words' note, above 75 words, and air that retry if it comes back within 90; the 90-word drop stays. About one Haiku call (~$0.001) on 3 mornings in 8, about $0.01 a month.",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/actions/runs/49493957937",
-      "links": [],
-      "since": "2026-12-15",
-      "draft": false,
-      "ci": "none",
-      "merge": "clean",
-      "response": "",
-      "acted": {}
-    },
-    {
-      "id": "pr:curated-podcast-generator#662",
-      "kind": "pr",
-      "repo": "curated-podcast-generator",
-      "title": "Weekly anchor: dated status, local-first pick, refreshed sources",
-      "detail": "From another session, opened 2026-12-15. The weekly running case picks a local case before a far-off one, adds newer citations to the case each day, and says its status with a date (as of <date>, <outlet> reported) instead of as present fact; framings may name no place or person the sources don't. Prompt text changes, so it needs your call.",
-      "fix": "Approve to merge on green, or decline to close it.",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/662",
-      "links": [],
-      "since": "2026-12-15",
-      "draft": false,
-      "ci": "green",
-      "merge": "clean",
-      "response": "",
-      "acted": {}
-    },
-    {
-      "id": "pr:super-rss-feed#437",
+      "id": "pr:super-rss-feed#439",
       "kind": "pr",
       "repo": "super-rss-feed",
-      "title": "Give each theme's own outlets a lane into the podcast pool",
-      "detail": "From another session, opened 2026-12-15. Outlets in any day's rescore_sources get up to 60 places in the nightly podcast intake on top of the general 250, and Monday, Thursday and Friday gain outlet lists (CBC Arts, Open Culture, APTN News, The Narwhal and others). Changes what the podcast pool admits and adds about 1-2 cents a night of Haiku scoring, so it needs your call.",
-      "fix": "Approve to merge on green, or decline to close it.",
-      "url": "https://github.com/zirnhelt/super-rss-feed/pull/437",
+      "title": "Design: reader signals in the weekly review",
+      "detail": "The reader-signals design document you approved, opened 2026-12-16 and held, not merged. Its review raised a privacy question: the design adds a reader-owned finding that names a publisher the reader opens rarely, and every audit finding is copied into the public weekly-state-article.json, while the design itself says no reader data goes in public reports. Today's public rows already name publishers from your ratings as aggregates. Needs your call: may publisher-level reading findings be public like the rating rows, or must they go through a private channel?",
+      "fix": "Public is fine: approve and it merges as is. Private: decline, or comment, and the design gets a line routing reader-owned findings to curator-data instead of _actions before it merges.",
+      "url": "https://github.com/zirnhelt/super-rss-feed/pull/439",
       "links": [],
-      "since": "2026-12-15",
+      "since": "2026-12-16",
       "draft": false,
       "ci": "green",
-      "merge": "clean",
-      "response": "",
-      "acted": {}
-    },
-    {
-      "id": "branch:super-rss-feed:claude/kind-ptolemy-hqg6tt",
-      "kind": "branch",
-      "repo": "super-rss-feed",
-      "title": "Design note: reader signals in the weekly review",
-      "detail": "A branch from another session pushed 2026-12-15 with one commit and no pull request: a design document for adding the reader's signals to the weekly review. Docs only; nothing runs. Needs your call: open a PR for it, or delete it.",
-      "fix": "Approve to open a PR and merge it on green, or decline to delete the branch.",
-      "url": "https://github.com/zirnhelt/super-rss-feed/tree/claude/kind-ptolemy-hqg6tt",
-      "links": [],
-      "since": "2026-12-15",
-      "draft": false,
-      "ci": "none",
       "merge": "clean",
       "response": "",
       "acted": {}
     }
   ],
   "done": [
+    {
+      "title": "A cold open over 75 words gets the shorter retry",
+      "outcome": "Approved by you; a first draft over 75 words now gets the shorter retry once, and the retry airs only if it fits and is no longer, else the first draft airs. Merged on green.",
+      "at": "2026-12-16",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/667"
+    },
+    {
+      "title": "Weekly anchor: dated status, local-first pick, refreshed sources",
+      "outcome": "Approved by you and already merged by you on 2026-12-15.",
+      "at": "2026-12-16",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/662"
+    },
+    {
+      "title": "Give each theme's own outlets a lane into the podcast pool",
+      "outcome": "Approved by you and already merged by you on 2026-12-15.",
+      "at": "2026-12-16",
+      "url": "https://github.com/zirnhelt/super-rss-feed/pull/437"
+    },
+    {
+      "title": "Design note: reader signals in the weekly review (branch)",
+      "outcome": "Approved by you; the nightly branch cleanup had deleted it (no PR), so it was restored from its commit and opened as a PR. Not merged: see the PR item for the privacy question it raised.",
+      "at": "2026-12-16",
+      "url": "https://github.com/zirnhelt/super-rss-feed/pull/439"
+    },
     {
       "title": "The cold open's greeting retry keeps the length, and one detail",
       "outcome": "Approved by you; the retry note now restates 45-70 words and asks for one detail, not a list. Merged on green.",
@@ -161,47 +137,6 @@
       "outcome": "Merged by you on 2026-12-10: both script prompts credit the outlet inside the story, and the fixed sign-off phrases are rewritten when they appear.",
       "at": "2026-12-10",
       "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/646"
-    },
-    {
-      "title": "The 12-08 review read the wrong run",
-      "outcome": "Declined and dropped: the 12-08 review page stays as it was. The review now picks the right run (#633); 12-09's review covered it.",
-      "at": "2026-12-09"
-    },
-    {
-      "title": "Roundup stories signed off with their outlet on 12-08",
-      "outcome": "Drafted as promised: both script prompts say to credit the outlet inside the telling, the fixed sign-off phrases are burned and scrubbed, and a bare outlet sign-off is counted. The draft PR is on this tab for your call.",
-      "at": "2026-12-09",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/646"
-    },
-    {
-      "title": "A roundup story gives its point before its hook (draft)",
-      "outcome": "Approved in chat on 2026-12-09; main merged in and merged on green: a question headline's answer now comes before its hook.",
-      "at": "2026-12-09",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/643"
-    },
-    {
-      "title": "The deep dive stays concrete to its landing (draft)",
-      "outcome": "Merged by you on 2026-12-08: the deep dive's last third stays on the stories and lands on something from them.",
-      "at": "2026-12-09",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/642"
-    },
-    {
-      "title": "Mi'kmaw aired with no respelling (draft)",
-      "outcome": "Merged by you on 2026-12-08: Mi'kmaw and Mi'kmaq now have respellings from Nova Scotia's Treaty Education guide.",
-      "at": "2026-12-09",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/640"
-    },
-    {
-      "title": "Evolution: shadow tunes stay off air and out of calibration memory (another session's work)",
-      "outcome": "Merged by you on 2026-12-08.",
-      "at": "2026-12-09",
-      "url": "https://github.com/zirnhelt/super-rss-feed/pull/429"
-    },
-    {
-      "title": "Evolution ledger integrity, second try (another session's work)",
-      "outcome": "Merged by you on 2026-12-08, with its other half, super-rss-feed #430.",
-      "at": "2026-12-09",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/634"
     }
   ]
 }
