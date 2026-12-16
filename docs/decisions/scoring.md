@@ -880,6 +880,11 @@ clicks what was opened, and only `seen` says what was shown and left.
   against what gets read. `reader-ignored-source:<source>` (owner `reader`) asks whether to demote
   a source with 10+ stories scored 75+ in 28 days and an open rate under 10%. The thresholds are
   first guesses in module constants, not tunables.
+- **Outlet names stay private** (producer, 2026-12-16). An ignored-source finding names an
+  outlet the reader skips, and `_actions`, `_verdict` and the article are public.
+  `generate_weekly_report.redact_reader_sources()` runs where the audit summary is loaded, so
+  every public surface gets one unnamed `reader-ignored-source` row (open and closed alike) and no
+  `reader_engagement` block. The named rows stay in the private report and summary.
 - **What it never does.** Change weights, the trainer, the reader's interests or the gate. A
   change there stays a proposal (evolution policy, hard stop 2). Reader ratings, when the app gets
   them, go into `feedback/<date>.json` in `review.html`'s schema with `source: "reader"` and `url`

@@ -101,6 +101,9 @@ documenting the shape.
     and an open rate under 10%. A question for the producer ("demote or keep?"), never built.
 - These flow into `_actions` through the existing `get_week_actions`; no change to the
   fixer's prompt is needed, since it already takes `fixer` rows and lists `reader` rows.
+- Outlet names stay private (producer, 2026-12-16): the weekly report loads the summary through
+  `redact_reader_sources()`, so `_actions`, `_verdict` and the article carry one unnamed
+  `reader-ignored-source` row and no `reader_engagement` block.
 
 ### 4. Monday Drive summary
 A new scheduled Claude task, "Reader week summary", Mondays 07:40 `America/Vancouver`, with the

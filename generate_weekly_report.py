@@ -332,6 +332,46 @@ def get_week_changes(discovery_actions: list, health_actions: list,
 ACTION_TEXT_MAX = 400
 
 
+READER_SOURCE_PREFIX = "reader-ignored-source"
+
+
+def redact_reader_sources(audit: dict) -> dict:
+    """The audit summary with reader-app outlet names taken out, for public output.
+
+    The reader's own opens are private (producer, 2026-12-16): an ignored-source
+    finding names an outlet the reader skips, so every public surface (the article,
+    `_actions`, `_verdict`, the closed list) gets one unnamed row instead. The named
+    rows stay in the private audit report and summary in curator-data.
+    """
+    def is_private(f: object) -> bool:
+        return isinstance(f, dict) and str(f.get("id") or "").startswith(READER_SOURCE_PREFIX)
+
+    def merged(rows: list[dict], closed: bool) -> dict:
+        n = len(rows)
+        noun = "outlet" if n == 1 else "outlets"
+        row = {**rows[0], "id": READER_SOURCE_PREFIX,
+               "title": (f"The reader {'now opens' if closed else 'rarely opens'} "
+                         f"{n} {noun}' well-scored stories"),
+               "weeks": max(int(r.get("weeks") or 1) for r in rows),
+               "escalate": any(r.get("escalate") for r in rows)}
+        if not closed:
+            row["detail"] = "Names and counts are in the private audit report."
+        return row
+
+    out = {k: v for k, v in audit.items() if k != "reader_engagement"}
+    for key, closed in (("blind_spots", False), ("closed_findings", True)):
+        rows = audit.get(key) or []
+        private = [r for r in rows if is_private(r)]
+        if private:
+            out[key] = [r for r in rows if not is_private(r)] + [merged(private, closed)]
+    verdict = audit.get("verdict")
+    if isinstance(verdict, dict) and verdict.get("headline"):
+        out["verdict"] = {**verdict, "headline": re.sub(
+            re.escape(READER_SOURCE_PREFIX) + r":[^,:]+", READER_SOURCE_PREFIX,
+            str(verdict["headline"]))}
+    return out
+
+
 def get_week_actions(feedback_audit: dict) -> list[dict]:
     """The audit's open findings as owned actions, in the audit's order (fixer first).
 
@@ -478,7 +518,8 @@ def get_quality_review() -> dict:
     audit_path = private_path("article_review_audit_summary.json")
     if audit_path.exists():
         try:
-            review["feedback_audit"] = json.loads(audit_path.read_text("utf-8"))
+            review["feedback_audit"] = redact_reader_sources(
+                json.loads(audit_path.read_text("utf-8")))
         except Exception as exc:
             print(f"  ⚠️  Could not read article_review_audit_summary.json: {exc}")
 
