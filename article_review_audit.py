@@ -1014,6 +1014,20 @@ FINDING_PLAYBOOK: Dict[str, Dict[str, str]] = {
         'done_when': f'wanted share of rated rejects under {GATE_MISS_FLAG_PCT:g}%',
         'metric': 'gate_miss_pct_28d',
     },
+    'reader-score-inversion': {
+        'owner': 'fixer',
+        'action': 'Find why the reader opens 80-100 stories less than 60-79 ones: compare the '
+                  'scoring weights and the per-source scores of the two bands, and check the '
+                  'reader\'s feed mix before blaming either. Clicks never move a weight directly.',
+        'done_when': 'the 80-100 open rate is at or above the 60-79 rate for one audit',
+        'metric': 'reader_open_pct_7d',
+    },
+    'reader-ignored-source': {
+        'owner': 'reader',
+        'action': 'Decide whether to demote the source or leave it (it may be read elsewhere).',
+        'done_when': f'its open rate reaches {READER_IGNORED_SOURCE_PCT}% or the producer\'s call '
+                     'is recorded',
+    },
     'unused-verdict': {
         'owner': 'reader',
         'action': 'Use the verdict when it fits, or say it should go.',
@@ -1407,6 +1421,12 @@ def reader_engagement(events: List[Dict], ratings: List[Dict], today: date) -> D
                                band=f'{lo}-{hi}') for lo, hi in SCORE_BANDS]
     ignored = [s for s in month if (_scored(s) or 0) >= READER_HIGH_SCORE and not s['opened']]
     low = [s for s in month if _scored(s) is not None and s['score'] < READER_LOW_SCORE and s['opened']]
+    good = [s for s in month if (_scored(s) or 0) >= READER_IGNORED_SOURCE_SCORE]
+    ignored_sources = []
+    for src, n in Counter(s['source'] for s in good).most_common():
+        row = _engagement_row([s for s in good if s['source'] == src], source=src)
+        if n >= READER_IGNORED_SOURCE_MIN and (row['open_pct'] or 0) < READER_IGNORED_SOURCE_PCT:
+            ignored_sources.append(row)
     opened_ids = {a for s in month if s['opened'] for a in s['members']}
     shown_ids = {a for s in month for a in s['members']}
     agreement = {}
@@ -1426,8 +1446,59 @@ def reader_engagement(events: List[Dict], ratings: List[Dict], today: date) -> D
                          'top_sources': Counter(s['source'] for s in ignored).most_common(5)},
         'opened_low': {'count': len(low),
                        'top_sources': Counter(s['source'] for s in low).most_common(5)},
+        'ignored_sources': ignored_sources,
         'rating_agreement': agreement,
     }
+
+
+def _band(engagement: Dict[str, Any], band: str) -> Dict[str, Any]:
+    return next((b for b in engagement.get('by_band') or [] if b['band'] == band), {})
+
+
+def reader_inverted(engagement: Dict[str, Any]) -> bool:
+    """This audit's 28 days: the top score band is opened less than the next one down."""
+    if not engagement.get('recorded'):
+        return False
+    top, mid = _band(engagement, '80-100'), _band(engagement, '60-79')
+    if min(top.get('shown', 0), mid.get('shown', 0)) < READER_INVERSION_MIN_SHOWN:
+        return False
+    return (top.get('open_pct') or 0) < (mid.get('open_pct') or 0)
+
+
+def reader_findings(engagement: Dict[str, Any], history: List[Dict[str, Any]], today: date,
+                    inverted_now: bool) -> List[Dict[str, Any]]:
+    """Findings from the reader's events, shaped like blind_spots(): never a weight change.
+
+    The inversion is a ranking defect only once it has held READER_INVERSION_WEEKS audits
+    running; an ignored source is a question for the reader, raised every week it holds.
+    """
+    findings: List[Dict[str, Any]] = []
+    if not engagement.get('recorded'):
+        return findings
+    this_week = _iso_week(today)
+    earlier = [r for r in history if r.get('week') != this_week][-(READER_INVERSION_WEEKS - 1):]
+    if (inverted_now and len(earlier) == READER_INVERSION_WEEKS - 1
+            and all(r.get('reader_inverted') for r in earlier)):
+        top, mid = _band(engagement, '80-100'), _band(engagement, '60-79')
+        findings.append({
+            'id': 'reader-score-inversion',
+            'title': 'Top-scored stories are opened less than mid-scored ones in the reader',
+            'detail': f"Over {TREND_WINDOW_DAYS} days the reader opened {top.get('open_pct')}% of "
+                      f"{top.get('shown')} stories scored 80-100 and {mid.get('open_pct')}% of "
+                      f"{mid.get('shown')} scored 60-79, {READER_INVERSION_WEEKS} audits running.",
+        })
+    for row in engagement.get('ignored_sources') or []:
+        findings.append({
+            'id': f"reader-ignored-source:{row['source']}",
+            'title': f"The reader rarely opens {row['source']}'s well-scored stories",
+            'detail': f"{row['opened']} of {row['shown']} stories scored "
+                      f"{READER_IGNORED_SOURCE_SCORE}+ opened in {TREND_WINDOW_DAYS} days "
+                      f"({row['open_pct']}%).",
+        })
+    for finding in findings:
+        finding['weeks'] = 1 + _consecutive_weeks(finding['id'], history, today)
+        finding['escalate'] = finding['weeks'] >= REPEAT_ESCALATE_WEEKS
+    return findings
 
 
 def _consecutive_weeks(finding_id: str, history: List[Dict[str, Any]], today: date) -> int:
@@ -1799,6 +1870,7 @@ def build_report(audit: Dict[str, Any]) -> str:
     ]
     lines += _headline_lines(audit.get('headline_coverage') or {})
     lines += _digest_click_lines(audit.get('digest_clicks') or {})
+    lines += _reader_engagement_lines(audit.get('reader_engagement') or {})
     lines += [
         '## 5. Process Health',
         '',
@@ -1855,6 +1927,48 @@ def _digest_click_lines(clicks: Dict[str, Any]) -> List[str]:
     ] + ([_md_table(['Outlet', 'Listed', 'Opened'], [[r['name'], r['listed'], r['opened']]
                                                      for r in opened_hosts[:10]]), '']
          if opened_hosts else [])
+
+
+def _reader_engagement_lines(engagement: Dict[str, Any]) -> List[str]:
+    """The reader app's events; nothing until one is recorded (no events is not a signal)."""
+    if not engagement.get('recorded'):
+        return []
+
+    def rows(items: List[Dict], key: str) -> List[List[Any]]:
+        return [[r[key], r['shown'], r['opened'], r['clicked'],
+                 '—' if r['open_pct'] is None else r['open_pct']] for r in items]
+
+    def tops(pairs: List[Any]) -> str:
+        return ', '.join(f'{src} {n}' for src, n in pairs) or 'none'
+
+    headers = ['Shown', 'Opened', 'Clicked', 'Open %']
+    agree = engagement['rating_agreement']
+    lines = [
+        f'### Reader engagement (last 7 days, rates over {TREND_WINDOW_DAYS})',
+        '',
+        f"_The reader app showed {engagement['shown_7d']} stories this week; you opened "
+        f"{engagement['opened_7d']} and went to the original for {engagement['clicked_7d']}. "
+        f"Over {TREND_WINDOW_DAYS} days: {engagement['open_pct_28d']}% opened, "
+        f"{engagement['click_pct_28d']}% clicked through, of {engagement['shown_28d']}. "
+        'A story counts once however many outlets covered it. Evidence, never a rating._',
+        '',
+        _md_table(['Feed'] + headers, rows(engagement['by_feed'], 'feed')),
+        '',
+        _md_table(['Score band'] + headers, rows(engagement['by_band'], 'band')),
+        '',
+    ]
+    if engagement['by_source']:
+        lines += [_md_table(['Source'] + headers, rows(engagement['by_source'][:10], 'source')), '']
+    lines += [
+        f"- Scored {READER_HIGH_SCORE}+ and never opened: {engagement['ignored_high']['count']} "
+        f"({tops(engagement['ignored_high']['top_sources'])})",
+        f"- Scored under {READER_LOW_SCORE} and opened: {engagement['opened_low']['count']} "
+        f"({tops(engagement['opened_low']['top_sources'])})",
+        f"- Rated good and shown: {agree['good']['n']}, opened {agree['good']['open_pct']}%. "
+        f"Rated bad and shown: {agree['bad']['n']}, opened {agree['bad']['open_pct']}%.",
+        '',
+    ]
+    return lines
 
 
 def _quarter_label(quarter: str, rows: List[Dict]) -> str:
@@ -2129,6 +2243,9 @@ def run_audit(today: Optional[date] = None,
     category_retag = category_retag_audit(recent)
     headlines = headline_coverage(runs, today)
     clicks = digest_clicks(runs, load_digest_clicks(), today)
+    engagement = reader_engagement(load_reader_events(READER_EVENTS_DIR), ratings, today)
+    inverted = reader_inverted(engagement)
+    findings += reader_findings(engagement, history, today, inverted)
     latest_wins = next((run['theme_argmax']['wins'] for run in reversed(runs)
                         if (run.get('theme_argmax') or {}).get('wins')), {})
     record = {
@@ -2144,6 +2261,10 @@ def run_audit(today: Optional[date] = None,
         'retag_pct': category_retag['correction_pct'],
         'headline_miss_pct_7d': headlines['miss_pct'],
         'headlines_7d': headlines['headlines'],
+        'reader_shown_7d': engagement.get('shown_7d', 0),
+        'reader_open_pct_7d': engagement.get('open_pct_7d'),
+        'reader_click_pct_7d': engagement.get('click_pct_7d'),
+        'reader_inverted': inverted,
     }
     trend = merge_metrics_history(history, record, ratings)
     backfill_filler(trend, filler_by_week())
@@ -2176,6 +2297,7 @@ def run_audit(today: Optional[date] = None,
         'feed_counts': feed_item_counts(),
         'headline_coverage': headlines,
         'digest_clicks': clicks,
+        'reader_engagement': engagement,
         'process_health': process_health(runs),
         'blind_spots': findings,
         'verdict': week_verdict(findings, trend),
@@ -2227,6 +2349,8 @@ def build_summary(audit: Dict[str, Any]) -> Dict[str, Any]:
         'calibration_followthrough': audit['followthrough'],
         'trend_recent': audit['trend'][-REPORT_RECENT_WEEKS:],
         'closed_findings': audit['trend'][-1].get('closed', []) if audit['trend'] else [],
+        'reader_engagement': {k: (v[:10] if k == 'by_source' else v)
+                              for k, v in (audit.get('reader_engagement') or {}).items()},
     }
 
 

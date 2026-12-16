@@ -521,3 +521,74 @@ def test_reader_engagement_rating_agreement():
 
 def test_reader_engagement_empty():
     assert audit.reader_engagement([], [], READER_TODAY)['recorded'] is False
+
+
+def _band_events(prefix: str, score: float, shown: int, opened: int) -> List[Dict]:
+    return [_ev(f'{prefix}{i}', 'snippet' if i < opened else 'seen', score=score,
+                publisher=f'P{i % 7}') for i in range(shown)]
+
+
+def _inverted_engagement(shown: int = 30) -> Dict:
+    events = _band_events('hi', 90, shown, 3) + _band_events('mid', 70, shown, 15)
+    return audit.reader_engagement(events, [], READER_TODAY)
+
+
+def _reader_week(days_ago: int, **kw) -> Dict:
+    return {'week': audit._iso_week(READER_TODAY - timedelta(days=days_ago)), **kw}
+
+
+def test_inversion_needs_volume():
+    assert audit.reader_inverted(_inverted_engagement(30)) is True
+    assert audit.reader_inverted(_inverted_engagement(29)) is False
+    assert audit.reader_inverted({'recorded': False}) is False
+
+
+def test_inversion_needs_three_audits():
+    eng = _inverted_engagement()
+    once = [_reader_week(7, reader_inverted=True)]
+    assert not [f for f in audit.reader_findings(eng, once, READER_TODAY, True)
+                if f['id'] == 'reader-score-inversion']
+    twice = [_reader_week(14, reader_inverted=True), _reader_week(7, reader_inverted=True)]
+    found = [f for f in audit.reader_findings(eng, twice, READER_TODAY, True)
+             if f['id'] == 'reader-score-inversion']
+    assert len(found) == 1
+    audit.assign_actions(found, twice, READER_TODAY)
+    assert found[0]['owner'] == 'fixer'
+    assert not [f for f in audit.reader_findings(eng, twice, READER_TODAY, False)
+                if f['id'] == 'reader-score-inversion']
+
+
+def test_ignored_source_finding():
+    ten = audit.reader_engagement([_ev(f'x{i}', score=80, publisher='Outlet X') for i in range(10)],
+                                  [], READER_TODAY)
+    found = audit.reader_findings(ten, [], READER_TODAY, False)
+    assert [f['id'] for f in found] == ['reader-ignored-source:Outlet X']
+    audit.assign_actions(found, [], READER_TODAY)
+    assert found[0]['owner'] == 'reader'
+    nine = audit.reader_engagement([_ev(f'x{i}', score=80, publisher='Outlet X') for i in range(9)],
+                                   [], READER_TODAY)
+    assert audit.reader_findings(nine, [], READER_TODAY, False) == []
+
+
+def test_reader_section_absent_without_events():
+    assert audit._reader_engagement_lines({'recorded': False}) == []
+    eng = audit.reader_engagement([_ev('a', 'snippet', score=85)], [], READER_TODAY)
+    text = '\n'.join(audit._reader_engagement_lines(eng))
+    assert 'Reader engagement' in text and '80-100' in text
+
+
+def test_run_audit_carries_reader_keys(tmp_path, monkeypatch):
+    events_dir = tmp_path / 'reader'
+    events_dir.mkdir()
+    today = date.today()
+    (events_dir / f'{today:%Y-%m}.jsonl').write_text(
+        json.dumps({**_ev('a', 'snippet'), 'at': f'{today.isoformat()}T12:00:00+00:00'}) + '\n',
+        encoding='utf-8')
+    monkeypatch.setattr(audit, 'READER_EVENTS_DIR', events_dir)
+    result = audit.run_audit(today, history_path=tmp_path / 'weekly_metrics.jsonl')
+    assert result['reader_engagement']['recorded'] is True
+    record = result['trend'][-1]
+    for key in ('reader_shown_7d', 'reader_open_pct_7d', 'reader_click_pct_7d', 'reader_inverted'):
+        assert key in record
+    assert audit.build_summary(result)['reader_engagement']['recorded'] is True
+    assert 'Reader engagement' in audit.build_report(result)
