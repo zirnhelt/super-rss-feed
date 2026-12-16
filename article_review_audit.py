@@ -1351,6 +1351,21 @@ def digest_clicks(runs: List[Dict], clicks: List[Dict], today: date, days: int =
             'by_category': rows(listed_cat, opened_cat), 'by_host': rows(listed_host, opened_host)}
 
 
+def _valid_reader_event(row: Any) -> bool:
+    """A row the aggregation can't trip on: a bad one is skipped so the ratings audit still runs."""
+    if not isinstance(row, dict):
+        return False
+    if not (isinstance(row.get('article_id'), str) and row['article_id']
+            and row.get('event') in ('seen', 'snippet', 'click_through')
+            and isinstance(row.get('at'), str)):
+        return False
+    text_or_none = ('cluster_id', 'publisher', 'feed')
+    if any(row.get(k) is not None and not isinstance(row[k], str) for k in text_or_none):
+        return False
+    score = row.get('score')
+    return score is None or (isinstance(score, (int, float)) and not isinstance(score, bool))
+
+
 def load_reader_events(events_dir: Path = READER_EVENTS_DIR) -> List[Dict]:
     """Every exported reader event, oldest month first. A bad line is skipped, never fatal."""
     events: List[Dict] = []
@@ -1364,7 +1379,7 @@ def load_reader_events(events_dir: Path = READER_EVENTS_DIR) -> List[Dict]:
                 row = json.loads(line)
             except ValueError:
                 continue
-            if isinstance(row, dict) and row.get('article_id') and row.get('event'):
+            if _valid_reader_event(row):
                 events.append(row)
     return events
 

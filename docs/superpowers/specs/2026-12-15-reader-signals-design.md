@@ -63,7 +63,7 @@ what was shown and ignored, which is the missing half of "is the score ranking w
   `reader: events <date> [skip ci]`. On a 409/422 sha conflict, re-read and retry up to 3 times.
 - Progress is kept in a new table `export_state(key TEXT PRIMARY KEY, value TEXT)`
   (`last_event_id`, `last_run_at`, `last_error`), so a failed night is caught up the next night
-  and nothing is sent twice. A month boundary splits events by their own `at`.
+  and nothing is sent twice. A day boundary (UTC) splits events by their own `at`.
 - One line per event:
   `{"at", "article_id", "event", "feed", "publisher", "score", "local_score", "content_type",
   "cluster_id", "published_at"}`. `score` is the stored score at export time. `article_id` is
@@ -79,7 +79,7 @@ documenting the shape.
 
 ### 3. Audit (super-rss-feed, `article_review_audit.py`)
 - `READER_EVENTS_DIR = config_loader.private_path('feedback/reader')`;
-  `load_reader_events()` reads every `????-??.jsonl`, skipping bad lines.
+  `load_reader_events()` reads every `????-??-??.jsonl`, skipping bad lines.
 - `reader_engagement(events, today)` over the last 7 days, with 28-day rates beside them:
   - per article: shown = any event; opened = `snippet` or `click_through`; clicked =
     `click_through`. A story cluster counts once (by `cluster_id` when set).

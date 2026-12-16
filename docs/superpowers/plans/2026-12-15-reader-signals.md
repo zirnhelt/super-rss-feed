@@ -27,8 +27,8 @@
 
 ## Review Focus
 
-- A sha conflict on the monthly file (another writer, or a retry after a timeout) must re-read and retry, never overwrite lines → test in Task 1.
-- Events that straddle a month boundary go to two files, each by its own `at` → test in Task 1.
+- A sha conflict on a day file (another writer, or a retry after a timeout) must re-read and retry, never overwrite lines → test in Task 1.
+- Events that straddle a day boundary (UTC) go to two files, each by its own `at` → test in Task 1.
 - A failed push must not advance `last_event_id`, so the next night resends → test in Task 1.
 - A malformed or partially written `.jsonl` line must be skipped, not crash the Saturday audit → test in Task 2.
 - An article shown in several events (seen twice, then opened) counts once as shown and once as opened; a cluster counts once → test in Task 2.
@@ -47,12 +47,12 @@
   - `config.CURATOR_DATA_TOKEN: str` (env, default `""`), `config.CURATOR_DATA_REPO: str`, `config.EXPORT_HOUR: int`
   - table `export_state(key TEXT PRIMARY KEY, value TEXT)`; `db.get_export_state(conn) -> dict[str, str]`, `db.set_export_state(conn, **values: str) -> None`
   - `db.events_after(conn, last_id: int, limit: int = 5000) -> list[dict]` — joined rows with `id` plus the ten event-line keys, ordered by `id`
-  - `export.event_lines(rows: list[dict]) -> dict[str, list[str]]` — `"YYYY-MM"` → JSON lines (keys in the order above, `id` dropped)
+  - `export.event_lines(rows: list[dict]) -> dict[str, list[str]]` — `"YYYY-MM-DD"` → JSON lines (keys in the order above, `id` dropped)
   - `async export.export_events(conn, client: httpx.AsyncClient, today: str) -> dict` — returns `{"exported": int, "files": list[str], "error": str | None}`
   - `export.due(state: dict, now: datetime) -> bool` — true when local hour ≥ `EXPORT_HOUR` and `last_run_at` is not today (local date)
 
 - [ ] **Step 1: Write the failing tests** in `tests/test_export.py`, using an in-memory db (`db.init_db(":memory:")`-style fixture as in `tests/test_reading.py`) and `httpx.MockTransport` for GitHub:
-  - `test_event_lines_split_by_month`: events at `2026-11-30T23:59:00+00:00` and `2026-12-01T00:01:00+00:00` → keys `{"2026-11", "2026-12"}`, each one line, `json.loads(line).keys()` equals the ten keys in order.
+  - `test_event_lines_split_by_day`: events at `2026-11-30T23:59:00+00:00` and `2026-12-01T00:01:00+00:00` → keys `{"2026-11-30", "2026-12-01"}`, each one line, `json.loads(line).keys()` equals the ten keys in order.
   - `test_export_appends_to_existing_file`: mock GET returns base64 content `'{"a":1}\n'` with `sha "s1"`; after export, the PUT body decodes to the old line plus 2 new lines, carries `"sha": "s1"`, message `reader: events 2026-12-16 [skip ci]`; result `exported == 2`.
   - `test_export_creates_missing_file`: GET 404 → PUT without `sha`.
   - `test_export_retries_on_sha_conflict`: first PUT 409, second GET returns new content + `sha "s2"`, second PUT 201 → final body contains the other writer's line and ours; exactly 2 PUTs.
@@ -64,7 +64,7 @@
 
 - [ ] **Step 2: Run** `.venv/bin/python -m pytest tests/test_export.py -q` — expect failures (module missing).
 
-- [ ] **Step 3: Implement.** Contents API: `GET/PUT https://api.github.com/repos/{repo}/contents/{path}` with `Authorization: Bearer <token>`, `Accept: application/vnd.github+json`; content base64. Per month file: read → append → PUT; on 409/422 re-read and retry, max 3. Advance `last_event_id` only after every file for the batch succeeded; always set `last_run_at` (local date) and `last_error`. Never log the token. In `poll_forever`, after `ingest_all()`, `if export.due(...)` run `export_events` inside its own try/except. `/api/status` gains `"export": {"last_run_at", "last_event_id", "last_error"}`. Add the README section: create a fine-grained token, repository access `zirnhelt/curator-data` only, permission Contents read and write, put it in a `.env` next to `docker-compose.yml` (git-ignored) as `CURATOR_DATA_TOKEN=...`, rebuild.
+- [ ] **Step 3: Implement.** Contents API: `GET/PUT https://api.github.com/repos/{repo}/contents/{path}` with `Authorization: Bearer <token>`, `Accept: application/vnd.github+json`; content base64. Per day file (day files because the contents API returns no content above 1 MB): read → append → PUT; on 409/422 re-read and retry, max 3. Advance `last_event_id` only after every file for the batch succeeded; always set `last_run_at` (local date) and `last_error`. Never log the token. In `poll_forever`, after `ingest_all()`, `if export.due(...)` run `export_events` inside its own try/except. `/api/status` gains `"export": {"last_run_at", "last_event_id", "last_error"}`. Add the README section: create a fine-grained token, repository access `zirnhelt/curator-data` only, permission Contents read and write, put it in a `.env` next to `docker-compose.yml` (git-ignored) as `CURATOR_DATA_TOKEN=...`, rebuild.
 
 - [ ] **Step 4: Run** the full reader suite `.venv/bin/python -m pytest -q` — all pass.
 

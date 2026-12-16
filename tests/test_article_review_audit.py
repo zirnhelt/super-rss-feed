@@ -642,3 +642,13 @@ def test_main_still_skips_an_empty_week(tmp_path, monkeypatch):
     monkeypatch.setattr(sys, 'argv', ['x', '--output', str(out)])
     audit.main()
     assert not out.exists()
+
+
+def test_load_reader_events_drops_rows_with_wrong_types(tmp_path):
+    rows = [_ev('ok'), {**_ev('bad'), 'cluster_id': ['x']}, {**_ev('bad2'), 'article_id': 5},
+            {**_ev('bad3'), 'event': 'scrolled'}, {**_ev('bad4'), 'publisher': {'n': 1}}]
+    (tmp_path / '2026-12-12.jsonl').write_text('\n'.join(json.dumps(r) for r in rows) + '\n',
+                                               encoding='utf-8')
+    events = audit.load_reader_events(tmp_path)
+    assert [e['article_id'] for e in events] == ['ok']
+    audit.reader_engagement(events, [], READER_TODAY)  # never raises on what it loaded
