@@ -2381,8 +2381,8 @@ def main() -> None:
 
     history_path = Path(args.metrics_history) if args.metrics_history else METRICS_HISTORY_FILE
     audit = run_audit(history_path=history_path)
-    if not audit['distribution']['total']:
-        print('⚠️ No feedback ratings found — nothing to audit.')
+    if not audit['distribution']['total'] and not (audit.get('reader_engagement') or {}).get('recorded'):
+        print('⚠️ No feedback ratings or reader events found — nothing to audit.')
         return
 
     report = build_report(audit)

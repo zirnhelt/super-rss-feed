@@ -619,3 +619,26 @@ def test_inversion_metric_is_the_band_gap():
     assert audit.reader_band_gap(eng) == 40.0   # 60-79 opened 50%, 80-100 opened 10%
     assert audit.reader_band_gap({'recorded': False}) is None
     assert audit._movement(40.0, 20.0) == 'better'
+
+
+def test_main_writes_the_report_for_reader_events_without_ratings(tmp_path, monkeypatch):
+    """A week with reader events and no ratings still reaches the report and summary."""
+    monkeypatch.setattr(audit, 'run_audit', lambda history_path=None: {
+        'distribution': {'total': 0}, 'reader_engagement': {'recorded': True},
+        'theme_routing': {'corrections': 0}, 'category_retag': {'corrections': 0}, 'blind_spots': []})
+    monkeypatch.setattr(audit, 'build_report', lambda a: 'report\n')
+    monkeypatch.setattr(audit, 'build_summary', lambda a: {'reader_engagement': {'recorded': True}})
+    out, summary = tmp_path / 'r.md', tmp_path / 's.json'
+    monkeypatch.setattr(sys, 'argv', ['x', '--output', str(out), '--json-summary', str(summary)])
+    audit.main()
+    assert out.read_text() == 'report\n'
+    assert json.loads(summary.read_text())['reader_engagement']['recorded'] is True
+
+
+def test_main_still_skips_an_empty_week(tmp_path, monkeypatch):
+    monkeypatch.setattr(audit, 'run_audit', lambda history_path=None: {
+        'distribution': {'total': 0}, 'reader_engagement': {'recorded': False}})
+    out = tmp_path / 'r.md'
+    monkeypatch.setattr(sys, 'argv', ['x', '--output', str(out)])
+    audit.main()
+    assert not out.exists()
