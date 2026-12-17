@@ -6,13 +6,69 @@
 <atom:link href="https://zirnhelt.github.io/super-rss-feed/feed-local.xml" rel="self" type="application/rss+xml" />
 <description>AI-curated local news articles</description>
 <language>en</language>
-<lastBuildDate>Thu, 17 Dec 2026 06:43:04 +0000</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 10:11:43 +0000</lastBuildDate>
 <generator>Super RSS Feed Curator</generator>
 <image>
 <url>https://zirnhelt.github.io/super-rss-feed/favicon.ico</url>
 <title>🏔️ Williams Lake Local</title>
 <link>https://zirnhelt.github.io/super-rss-feed</link>
 </image>
+<item>
+<title>[Cariboo Signals Reviews] Episode Review — Indigenous Lands &amp; Innovation, December 17, 2026</title>
+<link>https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fzirnhelt.github.io%2Fcurated-podcast-generator%2Fpodcasts%2Freviews%2Fepisode-review-2026-12-17.html&amp;c=feed%3Alocal&amp;d=2026-12-17&amp;s=69797d9fddcf7faec3ae7f9378f198b2</link>
+<guid isPermaLink="false">https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-17.html</guid>
+<pubDate>Thu, 17 Dec 2026 10:06:11 +0000</pubDate>
+<dc:creator>Cariboo Signals Reviews</dc:creator>
+<category>local-priority</category>
+<description>&lt;p class=&quot;meta&quot;&gt;Theme: Indigenous Lands &amp;amp; Innovation. Focus: Language &amp;amp; Culture (week 2 of 4). Run &lt;a href=&quot;https://github.com/zirnhelt/curated-podcast-generator/actions/runs/50006608232&quot;&gt;50006608232&lt;/a&gt;.&lt;/p&gt;
+&lt;div class=&quot;verdict lvl-warn&quot;&gt;&lt;span class=&quot;icon&quot;&gt;▲&lt;/span&gt;&lt;div&gt;&lt;strong&gt;Shipped, needs a look&lt;/strong&gt;3 things to look at before tomorrow&#x27;s run.&lt;/div&gt;&lt;/div&gt;
+&lt;h2&gt;What to do&lt;/h2&gt;
+&lt;ol class=&quot;actions&quot;&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;script/roundup-echo&lt;/code&gt; fell back. Search the run log for &lt;code&gt;Degraded &#x27;script/roundup-echo&#x27;&lt;/code&gt; and decide whether the fallback is acceptable or the cause needs fixing.&lt;/strong&gt;&lt;br/&gt;&lt;span class=&quot;evidence&quot;&gt;degrade() row: 3 deep dive line(s) still retell the roundup after polish, e.g. &quot;Phillips says nobody consulted provincial First Nations leaders first.&quot;&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;script/roundup-order&lt;/code&gt; fell back. Search the run log for &lt;code&gt;Degraded &#x27;script/roundup-order&#x27;&lt;/code&gt; and decide whether the fallback is acceptable or the cause needs fixing.&lt;/strong&gt;&lt;br/&gt;&lt;span class=&quot;evidence&quot;&gt;degrade() row: 9 story(ies) still aired after a later block after 2 repair passes&lt;/span&gt; &lt;span class=&quot;recur&quot;&gt;Recurring: on the roadmap, seen 8 nights.&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Investigate.&lt;/strong&gt;&lt;br/&gt;&lt;span class=&quot;evidence&quot;&gt;one subject aired in separate places: c-39, major projects, projects bill&lt;/span&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2&gt;What happened&lt;/h2&gt;
+&lt;h3&gt;Focus fallback routed no stories and held three&lt;/h3&gt;
+&lt;p&gt;The focus schedule asked for &lt;code&gt;Language &amp;amp; Culture&lt;/code&gt; this week, but only 1 article matched that focus, below the minimum of 2. The pipeline dropped the focus and used the base theme selection, so the episode ran on &lt;code&gt;Indigenous Lands &amp;amp; Innovation&lt;/code&gt; as configured. Focus routing released 0 articles and held 3, all for other focuses: 1 for &lt;code&gt;Mining &amp;amp; Energy&lt;/code&gt; and 2 for &lt;code&gt;Sky &amp;amp; Cosmos&lt;/code&gt;. Those three held stories are queued against future release dates, so the listener loses nothing tonight, but the Language &amp;amp; Culture week produced no focused episode content.&lt;/p&gt;
+&lt;p&gt;Consider lowering the minimum match threshold for this focus, or sourcing more articles for it before its cycle week, if a focus week is meant to change the episode.&lt;/p&gt;
+&lt;h3&gt;Roundup and deep dive repeat each other and run out of order&lt;/h3&gt;
+&lt;p&gt;The roundup pool kept 18 stories and the airtime budget cut 27 from the pool. The roundup opened on local stories, aired 10 locals against 9 available, and its three subjects were &lt;code&gt;c-39&lt;/code&gt;, major projects and the projects bill. The deep dive covered the Cariboo, and its four sources are the same Bill C-39 coverage the roundup had just aired.&lt;/p&gt;
+&lt;p&gt;Two checks failed after two repair passes. Three deep dive lines still retell the roundup, for example &quot;Phillips says nobody consulted provincial First Nations leaders first.&quot; Nine stories also still aired after a later block. The listener heard the same Bill C-39 facts twice, and the roundup&#x27;s order did not match the storyboard&#x27;s flow. Only 1 of 13 bridges between segments was named, and 14 roundup pairs were placed in plan order out of 17.&lt;/p&gt;
+&lt;p&gt;The roundup and deep dive should draw on different subjects, or the deep dive prompt should be told which facts the roundup already covered, so it skips them. The roundup reorder step should also be retried or its output checked when it hits the token limit.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Script vs. storyboard: loosely kept.&lt;/strong&gt; The roundup and deep dive follow the plan closely, but the Cariboo beat&#x27;s timing is muddled and the script adds the Quesnel pulp mill and Okanagan points the plan set aside or did not plan. The biggest gap is that the Tŝilhqot&#x27;in protocol beat is argued with a heavier counterweight than planned, shifting its weight.&lt;/p&gt;
+&lt;h3&gt;The day&#x27;s triggers&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Trigger&lt;/th&gt;&lt;th&gt;Created&lt;/th&gt;&lt;th&gt;Drift&lt;/th&gt;&lt;th&gt;Outcome&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Primary (1:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;1:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;2:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3&gt;What shipped&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Measure&lt;/th&gt;&lt;th&gt;Value&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Articles loaded&lt;/td&gt;&lt;td&gt;63&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Kept after dedup&lt;/td&gt;&lt;td&gt;52&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Held / released&lt;/td&gt;&lt;td&gt;0 released, 3 held&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Roundup pool&lt;/td&gt;&lt;td&gt;18 stories — theme:9, local:7, standalone:2&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Deep dive&lt;/td&gt;&lt;td&gt;4 articles&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Script&lt;/td&gt;&lt;td&gt;0 pattern hit(s), voice ratio 0.87, 3372 words&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Deep dive split&lt;/td&gt;&lt;td&gt;Casey 46% of the words&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Audio&lt;/td&gt;&lt;td&gt;21.4 min&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Audio size&lt;/td&gt;&lt;td&gt;19.6 MB&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Citations matched&lt;/td&gt;&lt;td&gt;13/18 roundup, 2/4 deep dive&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Feed&lt;/td&gt;&lt;td&gt;323 episodes&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;YouTube&lt;/td&gt;&lt;td&gt;ok — processed, public&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Anthropic input tokens&lt;/td&gt;&lt;td&gt;90,948&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;API calls&lt;/td&gt;&lt;td&gt;134 total: openai-tts 96 · claude 15 · cohere 7 · brave-search 6 · kagi-extract 6 · brave-answers 4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Anthropic cost&lt;/td&gt;&lt;td&gt;$0.23 at list price (estimate)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Total cost&lt;/td&gt;&lt;td&gt;$0.75 at list price: OpenAI TTS $0.305 · Anthropic $0.226 · Brave Answers $0.164 · Brave Search $0.030 · Kagi Extract $0.024 · Cohere $0.005&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;OpenAI balance (est.)&lt;/td&gt;&lt;td&gt;$8.26 left, about 28 episodes&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;</description>
+</item>
 <item>
 <title>[Quesnel Cariboo Observer] Quesnel Christmas Bird Count searching for new birders</title>
 <link>https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fquesnelobserver.com%2F2026%2F12%2F08%2Fquesnel-christmas-bird-count-searching-for-new-birders%2F&amp;c=feed%3Alocal&amp;d=2026-12-17&amp;s=9329c0edbf3d053164c369475020b19b</link>
