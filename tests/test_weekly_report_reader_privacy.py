@@ -59,5 +59,6 @@ def test_public_verdict_counts_one_reader_row():
     verdict = report.redact_reader_sources(audit)['verdict']
     assert (verdict['reader_actions'], verdict['fixer_actions'], verdict['stuck']) == (1, 1, 1)
     assert verdict['headline'].startswith(' 1 finding(s) have been open')
-    html = report.build_verdict_html(report.redact_reader_sources(_audit()))
+    html = report.build_verdict_html(report.redact_reader_sources(audit))
     assert OUTLET not in html and 'Other Times' not in html
+    assert '1 finding(s) have been open' in html and '2 finding(s)' not in html
