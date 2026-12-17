@@ -43,6 +43,7 @@ from cache import atomic_write_text
 
 BASE_DIR = Path(__file__).parent
 FEEDBACK_DIR = config_loader.private_path('feedback')
+READER_EVENTS_DIR = config_loader.private_path('feedback/reader')  # the reader's nightly export
 CLICKS_DIR = FEEDBACK_DIR / 'clicks'   # digest clicks, written by the nightly; not ratings
 FEED_CLICK_PREFIX = 'feed:'   # category of a click on a feed article; the digest's are Kite labels. A test pins it to the curator's
 ALSO_IN_NEWS_LANE = 'also_in_news'   # the exposure ledger's mark on an Also in the news item; a test pins it
@@ -704,6 +705,19 @@ PLACE_ALIASES: Dict[str, Tuple[str, ...]] = {'100 mile house': ('100 mile',)}
 SCORECARD_TEST_WEEKS = 4
 AUC_MIN_CLASS = 10
 REPEAT_ESCALATE_WEEKS = 3
+# Reader engagement (cariboo-signals-reader events). First guesses, not tunables.
+READER_MIN_SHOWN_PER_SOURCE = 5      # a source needs this many stories shown for a row
+READER_HIGH_SCORE = 80               # "ignored high scorer": at or above, shown, never opened
+READER_LOW_SCORE = 60                # "opened low scorer": below, and opened
+READER_IGNORED_SOURCE_SCORE = 75     # the ignored-source finding looks at stories this good
+READER_IGNORED_SOURCE_MIN = 10       # ... at least this many shown in TREND_WINDOW_DAYS
+READER_IGNORED_SOURCE_PCT = 10       # ... and an open rate under this
+READER_INVERSION_MIN_SHOWN = 30      # each band needs this many shown before it is compared
+READER_INVERSION_WEEKS = 3           # audits in a row the inversion must hold
+READER_OPEN_EVENTS = ('snippet', 'click_through')
+# The local feed's scraped stories are pinned at limits.local_priority_score (100), so their
+# open rate says nothing about how well the score ranks: they stay out of the ranking checks.
+READER_UNRANKED_FEEDS = ('local',)
 BEFORE_AFTER_DAYS = 14
 PRICE_TABLE_MAX_AGE_DAYS = 30
 VERDICT_COMPARE_WEEKS = 4       # the headline rate is a 28-day window: compare non-overlapping ones
@@ -1002,6 +1016,22 @@ FINDING_PLAYBOOK: Dict[str, Dict[str, str]] = {
                   'quality_charter.txt or the gate prompt rejects them, and fix that one cause.',
         'done_when': f'wanted share of rated rejects under {GATE_MISS_FLAG_PCT:g}%',
         'metric': 'gate_miss_pct_28d',
+    },
+    'reader-score-inversion': {
+        'owner': 'fixer',
+        'action': 'Find why the reader opens 80-100 stories less than 60-79 ones: compare the '
+                  'scoring weights and the per-source scores of the two bands, and check the '
+                  'reader\'s feed mix before blaming either. Clicks never move a weight directly.',
+        'done_when': 'the 80-100 open rate is at or above the 60-79 rate for one audit',
+        'metric': 'reader_band_gap_28d',
+    },
+    'reader-ignored-source': {
+        'owner': 'reader',
+        'action': 'Decide whether to demote the source or leave it (it may be read elsewhere).',
+        'done_when': f'its open rate reaches {READER_IGNORED_SOURCE_PCT}% or fewer than '
+                     f'{READER_IGNORED_SOURCE_MIN} of its stories scored {READER_IGNORED_SOURCE_SCORE}+ '
+                     'in the last 28 days (a demotion closes it once older ones age out); a call to '
+                     'keep it does not silence the question while it still qualifies',
     },
     'unused-verdict': {
         'owner': 'reader',
@@ -1321,6 +1351,190 @@ def digest_clicks(runs: List[Dict], clicks: List[Dict], today: date, days: int =
 
     return {'recorded': bool(clicks), 'listed': sum(listed_cat.values()), 'opened': len(opened),
             'by_category': rows(listed_cat, opened_cat), 'by_host': rows(listed_host, opened_host)}
+
+
+def _valid_reader_event(row: Any) -> bool:
+    """A row the aggregation can't trip on: a bad one is skipped so the ratings audit still runs."""
+    if not isinstance(row, dict):
+        return False
+    if not (isinstance(row.get('article_id'), str) and row['article_id']
+            and row.get('event') in ('seen', 'snippet', 'click_through')
+            and isinstance(row.get('at'), str)):
+        return False
+    text_or_none = ('cluster_id', 'publisher', 'feed')
+    if any(row.get(k) is not None and not isinstance(row[k], str) for k in text_or_none):
+        return False
+    try:  # a JSON-escaped lone surrogate would fail the report's UTF-8 write
+        for k in ('article_id', 'at', *text_or_none):
+            if row.get(k) is not None:
+                row[k].encode('utf-8')
+    except UnicodeEncodeError:
+        return False
+    score = row.get('score')
+    return score is None or (isinstance(score, (int, float)) and not isinstance(score, bool))
+
+
+def load_reader_events(events_dir: Path = READER_EVENTS_DIR) -> List[Dict]:
+    """Every exported reader event, oldest month first. A bad line is skipped, never fatal."""
+    events: List[Dict] = []
+    for path in sorted(events_dir.glob('????-??-??.jsonl')):
+        try:  # a file cut mid-character decodes with a replacement and its last line is skipped
+            text = path.read_text(encoding='utf-8', errors='replace')
+        except OSError:
+            continue
+        for line in text.splitlines():
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            if _valid_reader_event(row):
+                events.append(row)
+    return events
+
+
+def _reader_stories(events: List[Dict], start: date, today: date) -> List[Dict]:
+    """One row per story shown in [start, today]: a cluster counts once.
+
+    Its score, source and feed come from the member that got the furthest (click, then
+    snippet, then seen), so a story is credited to the version actually opened. On a tie
+    the first member keeps it, so a line the reader re-sends after a failed save can't
+    move a story to another source, feed or band.
+    """
+    rank = {'seen': 0, 'snippet': 1, 'click_through': 2}
+    stories: Dict[str, Dict] = {}
+    for e in events:
+        try:
+            day = date.fromisoformat(str(e.get('at'))[:10])
+        except ValueError:
+            continue
+        if not start <= day <= today:
+            continue
+        key = e.get('cluster_id') or e['article_id']
+        level = rank.get(e.get('event'), 0)
+        story = stories.setdefault(key, {'level': -1, 'members': set()})
+        story['members'].add(e['article_id'])
+        if level > story['level']:
+            story.update(level=level, score=e.get('score'), source=e.get('publisher') or '?',
+                         feed=e.get('feed') or '?')
+    return [{**s, 'opened': s['level'] >= 1, 'clicked': s['level'] >= 2} for s in stories.values()]
+
+
+def _engagement_row(rows: List[Dict], **label: Any) -> Dict[str, Any]:
+    shown, opened = len(rows), sum(r['opened'] for r in rows)
+    clicked = sum(r['clicked'] for r in rows)
+    return {**label, 'shown': shown, 'opened': opened, 'clicked': clicked,
+            'open_pct': _pct(opened, shown), 'click_pct': _pct(clicked, shown)}
+
+
+def _scored(story: Dict) -> Optional[float]:
+    return story['score'] if isinstance(story.get('score'), (int, float)) else None
+
+
+def reader_engagement(events: List[Dict], ratings: List[Dict], today: date) -> Dict[str, Any]:
+    """What the reader opened of what the reader app showed: counts for 7 days, rates for 28.
+
+    Nothing until an event exists in the window (no events is not a signal).
+    """
+    week = _reader_stories(events, today - timedelta(days=6), today)
+    month = _reader_stories(events, today - timedelta(days=TREND_WINDOW_DAYS - 1), today)
+    if not month:
+        return {'recorded': False}
+    w, m = _engagement_row(week), _engagement_row(month)
+    by_feed = [_engagement_row([s for s in month if s['feed'] == f], feed=f)
+               for f in sorted({s['feed'] for s in month})]
+    sources = Counter(s['source'] for s in month)
+    by_source = [_engagement_row([s for s in month if s['source'] == src], source=src)
+                 for src, n in sources.most_common() if n >= READER_MIN_SHOWN_PER_SOURCE]
+    ranked = [s for s in month if s['feed'] not in READER_UNRANKED_FEEDS]
+    by_band = [_engagement_row([s for s in ranked if _scored(s) is not None and lo <= s['score'] <= hi],
+                               band=f'{lo}-{hi}') for lo, hi in SCORE_BANDS]
+    ignored = [s for s in ranked if (_scored(s) or 0) >= READER_HIGH_SCORE and not s['opened']]
+    low = [s for s in ranked if _scored(s) is not None and s['score'] < READER_LOW_SCORE and s['opened']]
+    good = [s for s in ranked if (_scored(s) or 0) >= READER_IGNORED_SOURCE_SCORE]
+    ignored_sources = []
+    for src, n in Counter(s['source'] for s in good).most_common():
+        row = _engagement_row([s for s in good if s['source'] == src], source=src)
+        if n >= READER_IGNORED_SOURCE_MIN and (row['open_pct'] or 0) < READER_IGNORED_SOURCE_PCT:
+            ignored_sources.append(row)
+    opened_ids = {a for s in month if s['opened'] for a in s['members']}
+    shown_ids = {a for s in month for a in s['members']}
+    agreement = {}
+    for verdict in ('good', 'bad'):
+        urls = [r['url'] for r in ratings if r.get('rating') == verdict and r.get('url') in shown_ids]
+        agreement[verdict] = {'n': len(urls),
+                              'open_pct': _pct(sum(u in opened_ids for u in urls), len(urls))}
+    return {
+        'recorded': True,
+        'shown_7d': w['shown'], 'opened_7d': w['opened'], 'clicked_7d': w['clicked'],
+        'open_pct_7d': w['open_pct'], 'click_pct_7d': w['click_pct'],
+        'shown_28d': m['shown'], 'open_pct_28d': m['open_pct'], 'click_pct_28d': m['click_pct'],
+        'by_feed': by_feed,
+        'by_source': by_source,
+        'by_band': by_band,
+        'ignored_high': {'count': len(ignored),
+                         'top_sources': Counter(s['source'] for s in ignored).most_common(5)},
+        'opened_low': {'count': len(low),
+                       'top_sources': Counter(s['source'] for s in low).most_common(5)},
+        'ignored_sources': ignored_sources,
+        'rating_agreement': agreement,
+    }
+
+
+def _band(engagement: Dict[str, Any], band: str) -> Dict[str, Any]:
+    return next((b for b in engagement.get('by_band') or [] if b['band'] == band), {})
+
+
+def reader_band_gap(engagement: Dict[str, Any]) -> Optional[float]:
+    """60-79 open rate minus 80-100 open rate over 28 days (lower is better); None until both
+    bands have READER_INVERSION_MIN_SHOWN stories."""
+    if not engagement.get('recorded'):
+        return None
+    top, mid = _band(engagement, '80-100'), _band(engagement, '60-79')
+    if min(top.get('shown', 0), mid.get('shown', 0)) < READER_INVERSION_MIN_SHOWN:
+        return None
+    return round((mid.get('open_pct') or 0) - (top.get('open_pct') or 0), 1)
+
+
+def reader_inverted(engagement: Dict[str, Any]) -> bool:
+    """This audit's 28 days: the top score band is opened less than the next one down."""
+    gap = reader_band_gap(engagement)
+    return gap is not None and gap > 0
+
+
+def reader_findings(engagement: Dict[str, Any], history: List[Dict[str, Any]], today: date,
+                    inverted_now: bool) -> List[Dict[str, Any]]:
+    """Findings from the reader's events, shaped like blind_spots(): never a weight change.
+
+    The inversion is a ranking defect only once it has held READER_INVERSION_WEEKS audits
+    running; an ignored source is a question for the reader, raised every week it holds.
+    """
+    findings: List[Dict[str, Any]] = []
+    if not engagement.get('recorded'):
+        return findings
+    this_week = _iso_week(today)
+    earlier = [r for r in history if r.get('week') != this_week][-(READER_INVERSION_WEEKS - 1):]
+    if (inverted_now and len(earlier) == READER_INVERSION_WEEKS - 1
+            and all(r.get('reader_inverted') for r in earlier)):
+        top, mid = _band(engagement, '80-100'), _band(engagement, '60-79')
+        findings.append({
+            'id': 'reader-score-inversion',
+            'title': 'Top-scored stories are opened less than mid-scored ones in the reader',
+            'detail': f"Over {TREND_WINDOW_DAYS} days the reader opened {top.get('open_pct')}% of "
+                      f"{top.get('shown')} stories scored 80-100 and {mid.get('open_pct')}% of "
+                      f"{mid.get('shown')} scored 60-79, {READER_INVERSION_WEEKS} audits running.",
+        })
+    for row in engagement.get('ignored_sources') or []:
+        findings.append({
+            'id': f"reader-ignored-source:{row['source']}",
+            'title': f"The reader rarely opens {row['source']}'s well-scored stories",
+            'detail': f"{row['opened']} of {row['shown']} stories scored "
+                      f"{READER_IGNORED_SOURCE_SCORE}+ opened in {TREND_WINDOW_DAYS} days "
+                      f"({row['open_pct']}%).",
+        })
+    for finding in findings:
+        finding['weeks'] = 1 + _consecutive_weeks(finding['id'], history, today)
+        finding['escalate'] = finding['weeks'] >= REPEAT_ESCALATE_WEEKS
+    return findings
 
 
 def _consecutive_weeks(finding_id: str, history: List[Dict[str, Any]], today: date) -> int:
@@ -1692,6 +1906,7 @@ def build_report(audit: Dict[str, Any]) -> str:
     ]
     lines += _headline_lines(audit.get('headline_coverage') or {})
     lines += _digest_click_lines(audit.get('digest_clicks') or {})
+    lines += _reader_engagement_lines(audit.get('reader_engagement') or {})
     lines += [
         '## 5. Process Health',
         '',
@@ -1748,6 +1963,48 @@ def _digest_click_lines(clicks: Dict[str, Any]) -> List[str]:
     ] + ([_md_table(['Outlet', 'Listed', 'Opened'], [[r['name'], r['listed'], r['opened']]
                                                      for r in opened_hosts[:10]]), '']
          if opened_hosts else [])
+
+
+def _reader_engagement_lines(engagement: Dict[str, Any]) -> List[str]:
+    """The reader app's events; nothing until one is recorded (no events is not a signal)."""
+    if not engagement.get('recorded'):
+        return []
+
+    def rows(items: List[Dict], key: str) -> List[List[Any]]:
+        return [[r[key], r['shown'], r['opened'], r['clicked'],
+                 '—' if r['open_pct'] is None else r['open_pct']] for r in items]
+
+    def tops(pairs: List[Any]) -> str:
+        return ', '.join(f'{src} {n}' for src, n in pairs) or 'none'
+
+    headers = ['Shown', 'Opened', 'Clicked', 'Open %']
+    agree = engagement['rating_agreement']
+    lines = [
+        f'### Reader engagement (last 7 days, rates over {TREND_WINDOW_DAYS})',
+        '',
+        f"_The reader app showed {engagement['shown_7d']} stories this week; you opened "
+        f"{engagement['opened_7d']} and went to the original for {engagement['clicked_7d']}. "
+        f"Over {TREND_WINDOW_DAYS} days: {engagement['open_pct_28d']}% opened, "
+        f"{engagement['click_pct_28d']}% clicked through, of {engagement['shown_28d']}. "
+        'A story counts once however many outlets covered it. Evidence, never a rating._',
+        '',
+        _md_table(['Feed'] + headers, rows(engagement['by_feed'], 'feed')),
+        '',
+        _md_table(['Score band'] + headers, rows(engagement['by_band'], 'band')),
+        '',
+    ]
+    if engagement['by_source']:
+        lines += [_md_table(['Source'] + headers, rows(engagement['by_source'][:10], 'source')), '']
+    lines += [
+        f"- Scored {READER_HIGH_SCORE}+ and never opened: {engagement['ignored_high']['count']} "
+        f"({tops(engagement['ignored_high']['top_sources'])})",
+        f"- Scored under {READER_LOW_SCORE} and opened: {engagement['opened_low']['count']} "
+        f"({tops(engagement['opened_low']['top_sources'])})",
+        f"- Rated good and shown: {agree['good']['n']}, opened {agree['good']['open_pct']}%. "
+        f"Rated bad and shown: {agree['bad']['n']}, opened {agree['bad']['open_pct']}%.",
+        '',
+    ]
+    return lines
 
 
 def _quarter_label(quarter: str, rows: List[Dict]) -> str:
@@ -2022,6 +2279,9 @@ def run_audit(today: Optional[date] = None,
     category_retag = category_retag_audit(recent)
     headlines = headline_coverage(runs, today)
     clicks = digest_clicks(runs, load_digest_clicks(), today)
+    engagement = reader_engagement(load_reader_events(READER_EVENTS_DIR), ratings, today)
+    inverted = reader_inverted(engagement)
+    findings += reader_findings(engagement, history, today, inverted)
     latest_wins = next((run['theme_argmax']['wins'] for run in reversed(runs)
                         if (run.get('theme_argmax') or {}).get('wins')), {})
     record = {
@@ -2037,6 +2297,11 @@ def run_audit(today: Optional[date] = None,
         'retag_pct': category_retag['correction_pct'],
         'headline_miss_pct_7d': headlines['miss_pct'],
         'headlines_7d': headlines['headlines'],
+        'reader_shown_7d': engagement.get('shown_7d', 0),
+        'reader_open_pct_7d': engagement.get('open_pct_7d'),
+        'reader_click_pct_7d': engagement.get('click_pct_7d'),
+        'reader_inverted': inverted,
+        'reader_band_gap_28d': reader_band_gap(engagement),
     }
     trend = merge_metrics_history(history, record, ratings)
     backfill_filler(trend, filler_by_week())
@@ -2069,6 +2334,7 @@ def run_audit(today: Optional[date] = None,
         'feed_counts': feed_item_counts(),
         'headline_coverage': headlines,
         'digest_clicks': clicks,
+        'reader_engagement': engagement,
         'process_health': process_health(runs),
         'blind_spots': findings,
         'verdict': week_verdict(findings, trend),
@@ -2120,6 +2386,8 @@ def build_summary(audit: Dict[str, Any]) -> Dict[str, Any]:
         'calibration_followthrough': audit['followthrough'],
         'trend_recent': audit['trend'][-REPORT_RECENT_WEEKS:],
         'closed_findings': audit['trend'][-1].get('closed', []) if audit['trend'] else [],
+        'reader_engagement': {k: (v[:10] if k == 'by_source' else v)
+                              for k, v in (audit.get('reader_engagement') or {}).items()},
     }
 
 
@@ -2138,8 +2406,8 @@ def main() -> None:
 
     history_path = Path(args.metrics_history) if args.metrics_history else METRICS_HISTORY_FILE
     audit = run_audit(history_path=history_path)
-    if not audit['distribution']['total']:
-        print('⚠️ No feedback ratings found — nothing to audit.')
+    if not audit['distribution']['total'] and not (audit.get('reader_engagement') or {}).get('recorded'):
+        print('⚠️ No feedback ratings or reader events found — nothing to audit.')
         return
 
     report = build_report(audit)

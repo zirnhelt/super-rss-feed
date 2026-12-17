@@ -1,5 +1,6 @@
 """The audit counts 'interesting' as wanted everywhere except day fit."""
 import itertools
+import json
 import sys
 from pathlib import Path
 from typing import Dict, List, Optional
@@ -458,3 +459,211 @@ def test_followthrough_counts_only_changes_the_ledger_landed(tmp_path, monkeypat
         'limits.shadow': {'file': 'config/limits.json', 'path': ['shadow']}}})
     monkeypatch.setitem(audit._KNOB_LOADERS, 'config/limits.json', lambda: {'floor': 23, 'shadow': 1})
     assert audit.calibration_followthrough([]) == []
+
+
+# ---------------------------------------------------------------- reader engagement
+
+READER_TODAY = date(2026, 12, 12)
+
+
+def _ev(article_id: str, event: str = 'seen', days_ago: int = 0, score: float = 70.0,
+        publisher: str = 'Tribune', cluster_id: Optional[str] = None, feed: str = 'ai-tech') -> Dict:
+    at = f'{(READER_TODAY - timedelta(days=days_ago)).isoformat()}T12:00:00+00:00'
+    return {'at': at, 'article_id': article_id, 'event': event, 'feed': feed,
+            'publisher': publisher, 'score': score, 'local_score': None, 'content_type': 'news',
+            'cluster_id': cluster_id, 'published_at': at}
+
+
+def test_reader_stories_ignore_a_resent_line():
+    a = _ev('a', publisher='Tribune', cluster_id='c1')
+    b = _ev('b', publisher='Herald', cluster_id='c1')
+    once = audit._reader_stories([a, b], READER_TODAY, READER_TODAY)
+    resent = audit._reader_stories([a, b, dict(a)], READER_TODAY, READER_TODAY)
+    assert [s['source'] for s in resent] == [s['source'] for s in once] == ['Tribune']
+
+
+def test_load_reader_events_skips_bad_lines(tmp_path):
+    (tmp_path / '2026-12-12.jsonl').write_text(
+        json.dumps(_ev('a')) + '\n{not json\n\n', encoding='utf-8')
+    assert [e['article_id'] for e in audit.load_reader_events(tmp_path)] == ['a']
+    assert audit.load_reader_events(tmp_path / 'missing') == []
+
+
+def test_reader_engagement_counts_each_story_once():
+    events = [_ev('A'), _ev('A'), _ev('A', 'snippet'),
+              _ev('B', cluster_id='c1'), _ev('C', 'snippet', cluster_id='c1'),
+              _ev('C', 'click_through', cluster_id='c1')]
+    eng = audit.reader_engagement(events, [], READER_TODAY)
+    assert eng['recorded'] is True
+    assert (eng['shown_7d'], eng['opened_7d'], eng['clicked_7d']) == (2, 2, 1)
+
+
+def test_reader_engagement_windows():
+    eng = audit.reader_engagement([_ev('old', 'snippet', days_ago=10), _ev('new')], [], READER_TODAY)
+    assert eng['shown_7d'] == 1 and eng['opened_7d'] == 0
+    assert eng['open_pct_28d'] == 50.0
+
+
+def test_reader_engagement_bands_and_extremes():
+    eng = audit.reader_engagement([_ev('hi', score=90), _ev('lo', 'snippet', score=50)],
+                                  [], READER_TODAY)
+    assert eng['ignored_high']['count'] == 1
+    assert eng['opened_low']['count'] == 1
+    band = next(b for b in eng['by_band'] if b['band'] == '80-100')
+    assert band['shown'] == 1 and band['open_pct'] == 0.0
+
+
+def test_reader_engagement_source_minimum():
+    four = [_ev(f'x{i}', publisher='Small') for i in range(4)]
+    five = [_ev(f'y{i}', publisher='Big') for i in range(5)]
+    sources = [r['source'] for r in audit.reader_engagement(four + five, [], READER_TODAY)['by_source']]
+    assert sources == ['Big']
+
+
+def test_reader_engagement_rating_agreement():
+    ratings = [{'url': 'u1', 'rating': 'good'}, {'url': 'u2', 'rating': 'bad'}]
+    eng = audit.reader_engagement([_ev('u1', 'snippet'), _ev('u2')], ratings, READER_TODAY)
+    assert eng['rating_agreement']['good'] == {'n': 1, 'open_pct': 100.0}
+    assert eng['rating_agreement']['bad'] == {'n': 1, 'open_pct': 0.0}
+
+
+def test_reader_engagement_empty():
+    assert audit.reader_engagement([], [], READER_TODAY)['recorded'] is False
+
+
+def _band_events(prefix: str, score: float, shown: int, opened: int) -> List[Dict]:
+    return [_ev(f'{prefix}{i}', 'snippet' if i < opened else 'seen', score=score,
+                publisher=f'P{i % 7}') for i in range(shown)]
+
+
+def _inverted_engagement(shown: int = 30) -> Dict:
+    events = _band_events('hi', 90, shown, 3) + _band_events('mid', 70, shown, 15)
+    return audit.reader_engagement(events, [], READER_TODAY)
+
+
+def _reader_week(days_ago: int, **kw) -> Dict:
+    return {'week': audit._iso_week(READER_TODAY - timedelta(days=days_ago)), **kw}
+
+
+def test_inversion_needs_volume():
+    assert audit.reader_inverted(_inverted_engagement(30)) is True
+    assert audit.reader_inverted(_inverted_engagement(29)) is False
+    assert audit.reader_inverted({'recorded': False}) is False
+
+
+def test_inversion_needs_three_audits():
+    eng = _inverted_engagement()
+    once = [_reader_week(7, reader_inverted=True)]
+    assert not [f for f in audit.reader_findings(eng, once, READER_TODAY, True)
+                if f['id'] == 'reader-score-inversion']
+    twice = [_reader_week(14, reader_inverted=True), _reader_week(7, reader_inverted=True)]
+    found = [f for f in audit.reader_findings(eng, twice, READER_TODAY, True)
+             if f['id'] == 'reader-score-inversion']
+    assert len(found) == 1
+    audit.assign_actions(found, twice, READER_TODAY)
+    assert found[0]['owner'] == 'fixer'
+    assert not [f for f in audit.reader_findings(eng, twice, READER_TODAY, False)
+                if f['id'] == 'reader-score-inversion']
+
+
+def test_ignored_source_finding():
+    ten = audit.reader_engagement([_ev(f'x{i}', score=80, publisher='Outlet X') for i in range(10)],
+                                  [], READER_TODAY)
+    found = audit.reader_findings(ten, [], READER_TODAY, False)
+    assert [f['id'] for f in found] == ['reader-ignored-source:Outlet X']
+    audit.assign_actions(found, [], READER_TODAY)
+    assert found[0]['owner'] == 'reader'
+    nine = audit.reader_engagement([_ev(f'x{i}', score=80, publisher='Outlet X') for i in range(9)],
+                                   [], READER_TODAY)
+    assert audit.reader_findings(nine, [], READER_TODAY, False) == []
+
+
+def test_reader_section_absent_without_events():
+    assert audit._reader_engagement_lines({'recorded': False}) == []
+    eng = audit.reader_engagement([_ev('a', 'snippet', score=85)], [], READER_TODAY)
+    text = '\n'.join(audit._reader_engagement_lines(eng))
+    assert 'Reader engagement' in text and '80-100' in text
+
+
+def test_run_audit_carries_reader_keys(tmp_path, monkeypatch):
+    events_dir = tmp_path / 'reader'
+    events_dir.mkdir()
+    today = date.today()
+    (events_dir / f'{today:%Y-%m-%d}.jsonl').write_text(
+        json.dumps({**_ev('a', 'snippet'), 'at': f'{today.isoformat()}T12:00:00+00:00'}) + '\n',
+        encoding='utf-8')
+    monkeypatch.setattr(audit, 'READER_EVENTS_DIR', events_dir)
+    result = audit.run_audit(today, history_path=tmp_path / 'weekly_metrics.jsonl')
+    assert result['reader_engagement']['recorded'] is True
+    record = result['trend'][-1]
+    for key in ('reader_shown_7d', 'reader_open_pct_7d', 'reader_click_pct_7d', 'reader_inverted'):
+        assert key in record
+    assert audit.build_summary(result)['reader_engagement']['recorded'] is True
+    assert 'Reader engagement' in audit.build_report(result)
+
+
+def test_load_reader_events_reads_day_files_and_survives_cut_utf8(tmp_path):
+    good = json.dumps(_ev('a', publisher='Montréal')).encode('utf-8')
+    (tmp_path / '2026-12-11.jsonl').write_bytes(good + b'\n')
+    (tmp_path / '2026-12-12.jsonl').write_bytes(good[:-3] + b'\xc3')  # cut mid-character
+    events = audit.load_reader_events(tmp_path)
+    assert [e['article_id'] for e in events] == ['a']
+
+
+def test_local_pins_stay_out_of_ranking_checks():
+    """Scraped local stories are pinned at 100: their open rate says nothing about the score."""
+    pins = [_ev(f'l{i}', score=100, publisher='Williams Lake Tribune', feed='local')
+            for i in range(12)]
+    eng = audit.reader_engagement(pins, [], READER_TODAY)
+    assert eng['shown_7d'] == 12
+    assert next(b for b in eng['by_band'] if b['band'] == '80-100')['shown'] == 0
+    assert eng['ignored_high']['count'] == 0
+    assert audit.reader_findings(eng, [], READER_TODAY, False) == []
+
+
+def test_inversion_metric_is_the_band_gap():
+    assert audit.FINDING_PLAYBOOK['reader-score-inversion']['metric'] == 'reader_band_gap_28d'
+    eng = _inverted_engagement()
+    assert audit.reader_band_gap(eng) == 40.0   # 60-79 opened 50%, 80-100 opened 10%
+    assert audit.reader_band_gap({'recorded': False}) is None
+    assert audit._movement(40.0, 20.0) == 'better'
+
+
+def test_main_writes_the_report_for_reader_events_without_ratings(tmp_path, monkeypatch):
+    """A week with reader events and no ratings still reaches the report and summary."""
+    monkeypatch.setattr(audit, 'run_audit', lambda history_path=None: {
+        'distribution': {'total': 0}, 'reader_engagement': {'recorded': True},
+        'theme_routing': {'corrections': 0}, 'category_retag': {'corrections': 0}, 'blind_spots': []})
+    monkeypatch.setattr(audit, 'build_report', lambda a: 'report\n')
+    monkeypatch.setattr(audit, 'build_summary', lambda a: {'reader_engagement': {'recorded': True}})
+    out, summary = tmp_path / 'r.md', tmp_path / 's.json'
+    monkeypatch.setattr(sys, 'argv', ['x', '--output', str(out), '--json-summary', str(summary)])
+    audit.main()
+    assert out.read_text() == 'report\n'
+    assert json.loads(summary.read_text())['reader_engagement']['recorded'] is True
+
+
+def test_main_still_skips_an_empty_week(tmp_path, monkeypatch):
+    monkeypatch.setattr(audit, 'run_audit', lambda history_path=None: {
+        'distribution': {'total': 0}, 'reader_engagement': {'recorded': False}})
+    out = tmp_path / 'r.md'
+    monkeypatch.setattr(sys, 'argv', ['x', '--output', str(out)])
+    audit.main()
+    assert not out.exists()
+
+
+def test_load_reader_events_drops_rows_with_wrong_types(tmp_path):
+    rows = [_ev('ok'), {**_ev('bad'), 'cluster_id': ['x']}, {**_ev('bad2'), 'article_id': 5},
+            {**_ev('bad3'), 'event': 'scrolled'}, {**_ev('bad4'), 'publisher': {'n': 1}}]
+    (tmp_path / '2026-12-12.jsonl').write_text('\n'.join(json.dumps(r) for r in rows) + '\n',
+                                               encoding='utf-8')
+    events = audit.load_reader_events(tmp_path)
+    assert [e['article_id'] for e in events] == ['ok']
+    audit.reader_engagement(events, [], READER_TODAY)  # never raises on what it loaded
+
+
+def test_load_reader_events_drops_text_that_cannot_be_written(tmp_path):
+    bad = json.dumps(_ev('bad')).replace('"ai-tech"', '"\\ud800"')
+    (tmp_path / '2026-12-12.jsonl').write_text(json.dumps(_ev('ok')) + '\n' + bad + '\n',
+                                               encoding='utf-8')
+    assert [e['article_id'] for e in audit.load_reader_events(tmp_path)] == ['ok']

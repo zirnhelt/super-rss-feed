@@ -848,3 +848,50 @@ and each item's stratum weight still reweights the sample; in_feed's lead (the c
 ## Reader data moved to a private repo (2026-12-03)
 
 The repos were opened as a public showcase. Ratings, everything derived from them that reveals taste (the trainer's examples and log, the audit and its metrics, click history) and the reader's own config (`news_interests.txt`, `standing_preferences.txt`) moved to the private `zirnhelt/curator-data`, mirroring their old paths so the code change is one helper, `config_loader.private_path()`. Encrypting in place was rejected: crypto in every reader and in the browser, and a lost key loses the ratings. The public repo ships generic examples under `config/examples/`; `feedback_examples.txt` never falls back to its example, because it is pasted into the scoring prompt. Tests that named the reader's own preference lines moved verbatim to `curator-data/tests/` and run nightly; the public suite checks the same properties on the examples. Design: `docs/superpowers/specs/2026-12-03-private-reader-data-design.md`.
+
+## Reader-app signals (2026-12-16)
+
+The producer reads the local and category feeds in a self-hosted reader
+(`cariboo-signals-reader`, on the home network behind Tailscale). It records three events per
+article: `seen` (scrolled past), `snippet` (opened the headline) and `click_through` (went to the
+original). `seen` is the first denominator the audit has had: ratings say what the reader judged,
+clicks what was opened, and only `seen` says what was shown and left.
+
+- **Transport.** GitHub Actions can't reach the reader, so it pushes: nightly, through the contents
+  API, to `curator-data/feedback/reader/YYYY-MM-DD.jsonl` with a token limited to that repo. Google
+  Drive was considered as the store and rejected: the audit would need a Google credential and a
+  client library in Actions, and the fixer and triage can't read Drive. A Monday scheduled task
+  copies a plain-text summary to Drive for the producer instead.
+- **Join.** The feed item id is the article link, the reader stores it as `article_id`, and ratings
+  dedupe by the same URL, so events and ratings join on `article_id == url`.
+- **One file per day.** The contents API returns no content for a file over 1 MB, and a write
+  after that read would replace the file; a month of `seen` events passes 1 MB, a day doesn't.
+  The reader also refuses to write when a read comes back without content.
+- **Local pins stay out of the ranking checks.** Scraped local stories carry
+  `limits.local_priority_score` (100), so the bands, the extremes, the ignored-source question
+  and the inversion use the other feeds only (`READER_UNRANKED_FEEDS`); the local feed keeps its
+  own row in the feed table. Otherwise the audit would ask whether to demote a local paper.
+- **Counting.** A story cluster counts once; its score and source come from the version opened.
+  The feed clicks the Worker records (`feed:` categories, above) stay out of this section, so the
+  two are never added together.
+- **Findings.** `reader-score-inversion` (owner `fixer`, metric `reader_band_gap_28d`, the 60-79
+  open rate minus the 80-100 one, lower is better) needs 30 stories shown in each of the
+  80-100 and 60-79 bands and the top band opened less, three audits running: the score is ranking
+  against what gets read. `reader-ignored-source:<source>` (owner `reader`) asks whether to demote
+  a source with 10+ stories scored 75+ in 28 days and an open rate under 10%. The thresholds are
+  first guesses in module constants, not tunables.
+- **Outlet names stay private** (producer, 2026-12-16). An ignored-source finding names an
+  outlet the reader skips, and `_actions`, `_verdict` and the article are public.
+  `generate_weekly_report.redact_reader_sources()` runs where the audit summary is loaded, so
+  every public surface gets one unnamed `reader-ignored-source` row (open and closed alike) and no
+  `reader_engagement` block. The named rows stay in the private report and summary.
+- **Reader events stay in curator-data** (producer, 2026-12-17). The reader box's token can
+  write all of curator-data, tests included, not only `feedback/reader/`. A separate events repo
+  with its own token would close that; the producer kept one repo, since the box sits behind
+  Tailscale on the home network. Revisit if the reader is ever exposed beyond it.
+- **What it never does.** Change weights, the trainer, the reader's interests or the gate. A
+  change there stays a proposal (evolution policy, hard stop 2). Reader ratings, when the app gets
+  them, go into `feedback/<date>.json` in `review.html`'s schema with `source: "reader"` and `url`
+  set to the article id, so every existing consumer reads them unchanged.
+
+Design: [docs/superpowers/specs/2026-12-15-reader-signals-design.md](../superpowers/specs/2026-12-15-reader-signals-design.md).
