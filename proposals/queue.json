@@ -1,24 +1,13 @@
 {
-  "generated_at": "2026-12-17T19:31:47Z",
-  "items": [
-    {
-      "id": "pr:curated-podcast-generator#668",
-      "kind": "pr",
-      "repo": "curated-podcast-generator",
-      "title": "Episode cuts: a story whose topic aired is not a cut",
-      "detail": "Opened 2026-12-17 by another session, not the roadmap fixer. The Episode tab's skipped list stops listing a story as cut when another outlet's copy of the same topic aired. It also adds three generic word pairs (million year, billion year, year old) to the subject matcher, which the roundup sequencer uses too. Tests green, mergeable.",
-      "fix": "Approve and merge it, or comment with changes.",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/668",
-      "links": [],
-      "since": "2026-12-17",
-      "draft": false,
-      "ci": "green",
-      "merge": "clean",
-      "response": "",
-      "acted": {}
-    }
-  ],
+  "generated_at": "2026-12-17T21:16:54Z",
+  "items": [],
   "done": [
+    {
+      "title": "Episode cuts: a story whose topic aired is not a cut",
+      "outcome": "Approved by you in chat; green and mergeable with every review thread resolved. Merged.",
+      "at": "2026-12-17",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/668"
+    },
     {
       "title": "Roundup order: the theme's own name places no story",
       "outcome": "Tonight's review degraded script/roundup-order (third sighting). A headline that never aired matched the first local turn on a first name and the theme word, so the order check saw eight misorders that weren't there and a repair pass rewrote the roundup. The check now ignores the theme name's words; replayed over 303 episodes it moves 9 placements, 7 of them wrong. Merged on green.",
