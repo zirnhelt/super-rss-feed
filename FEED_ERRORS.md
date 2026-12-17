@@ -3,6 +3,19 @@
 _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds, errors, or warnings appear here. Full detail kept for the last 7 days; older entries are compressed to weekly summaries._
 
 
+## 2026-12-16 (Wednesday)
+
+#### 🔧 Manual Run (10:19 PM Pacific)
+- ⚠️ **GN Western Producer** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en&gl=CA&ceid=CA:`
+- ⚠️ **GN Dwell** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en&gl=CA&ceid=CA:en`
+- ⚠️ **Wikipedia  - Recent changes [en]** failed — `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If`
+- ⚠️ Kite News: not in this batch: cloud computing
+
+
+---
+
+
+
 ## 2026-12-15 (Tuesday)
 
 #### 🌙 8:30 PM Pacific
@@ -175,19 +188,6 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds
 - ⚠️ **GN Parents** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.com&hl=en&gl=CA&ceid=CA:e`
 - ⚠️ **alpennia.com** failed — `415 Client Error: Unsupported Media Type for url: http://alpennia.com/blog/feed/`
 - ⚠️ **The Council of Canadians** failed — `415 Client Error: Unsupported Media Type for url: https://canadians.org/feed`
-
-
----
-
-
-
-## 2026-12-08 (Tuesday)
-
-#### 🔧 Manual Run (10:12 PM Pacific)
-- ⚠️ **GN Dwell** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en-CA&gl=CA&ceid=CA:`
-- ⚠️ **GN Consumer Reports** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:consumerreports.org&hl=en&gl=CA&c`
-- ⚠️ **EEVblog** failed — `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/`
-- ⚠️ Kite News: not in this batch: diplomacy
 
 
 ---
@@ -2307,6 +2307,18 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds
 - ⚠️ Neuroscience News failed — 520 Server Error: <none> for url: https://neurosciencenews.com/feed/
 - ⚠️ Logging and Sawmilling Journal failed — ('Connection aborted.', RemoteDisconnected('Remote end closed connection with
 - ⚠️ Kite News: not in this batch: 3d printing, climate change, cloud computing, diplomacy, privacy
+
+
+---
+
+
+
+## Week of 2026-12-08–2026-12-08
+- 4 issues recorded
+- ⚠️ GN Dwell failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl
+- ⚠️ GN Consumer Reports failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:c
+- ⚠️ EEVblog failed — 502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/
+- ⚠️ Kite News: not in this batch: diplomacy
 
 
 ---

@@ -8,6 +8,9 @@ Add your own notes in the **Notes & Review** section — it is never overwritten
 
 | Date | Slot | Issue | Detail |
 |------|------|-------|--------|
+| 2026-12-16 | 🔧 Manual Run | ⚠️ **GN Western Producer** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en&gl=CA&ceid=CA:` |
+| 2026-12-16 | 🔧 Manual Run | ⚠️ **GN Dwell** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en&gl=CA&ceid=CA:en` |
+| 2026-12-16 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
 | 2026-12-15 | 🌙 8:30 PM Pacific | ⚠️ **Adventure Journal** failed | `503 Server Error: Service Unavailable for url: https://www.adventure-journal.com/feed/` |
 | 2026-12-15 | 🌙 8:30 PM Pacific | ⚠️ **blog.hmvh.net** failed | `415 Client Error: Unsupported Media Type for url: http://blog.hmvh.net/feed/` |
 | 2026-12-15 | 🌙 8:30 PM Pacific | ⚠️ **The Council of Canadians** failed | `415 Client Error: Unsupported Media Type for url: https://canadians.org/feed` |
@@ -62,14 +65,6 @@ Add your own notes in the **Notes & Review** section — it is never overwritten
 | 2026-12-10 | 🔧 Manual Run | ⚠️ **GN Consumer Reports** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:consumerreports.org&hl=en-CA&gl=C` |
 | 2026-12-10 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
 | 2026-12-10 | 🔧 Manual Run | ⚠️ **Neuroscience News** failed | `520 Server Error: <none> for url: https://neurosciencenews.com/feed/` |
-| 2026-12-09 | 🌙 8:30 PM Pacific | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
-| 2026-12-09 | 🌙 8:30 PM Pacific | ⚠️ **Automated Home** failed | `415 Client Error: Unsupported Media Type for url: https://automatedhome.com/feed/` |
-| 2026-12-09 | 🌙 8:30 PM Pacific | ⚠️ **The Council of Canadians** failed | `415 Client Error: Unsupported Media Type for url: https://canadians.org/feed` |
-| 2026-12-09 | 🔧 Manual Run | ⚠️ **GN Western Producer** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en&gl=CA&ceid=CA:` |
-| 2026-12-09 | 🔧 Manual Run | ⚠️ **GN AgWeb** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl=en&gl=CA&ceid=CA:en` |
-| 2026-12-09 | 🔧 Manual Run | ⚠️ **GN Parents** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.com&hl=en&gl=CA&ceid=CA:e` |
-| 2026-12-09 | 🔧 Manual Run | ⚠️ **alpennia.com** failed | `415 Client Error: Unsupported Media Type for url: http://alpennia.com/blog/feed/` |
-| 2026-12-09 | 🔧 Manual Run | ⚠️ **The Council of Canadians** failed | `415 Client Error: Unsupported Media Type for url: https://canadians.org/feed` |
 
 _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 
@@ -77,6 +72,7 @@ _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 
 | Date | Slot | Quality | Mix (top 3) |
 |------|------|---------|-------------|
+| 2026-12-16 | 🔧 manual | 92 | ai-tech:18(20%), news:15(17%), climate:12(13%) |
 | 2026-12-15 | 🌙 evening | 95 | ai-tech:18(20%), news:14(15%), climate:12(13%) |
 | 2026-12-15 | 🔧 manual | 80 | ai-tech:19(25%), news:14(18%), climate:12(16%) |
 | 2026-12-14 | 🔧 manual | 91 | ai-tech:18(20%), news:14(16%), climate:12(14%) |
@@ -88,12 +84,11 @@ _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 | 2026-12-11 | 🔧 manual | 65 | ai-tech:18(29%), news:14(23%), wellness:10(16%) |
 | 2026-12-10 | 🌙 evening | 91 | ai-tech:18(20%), news:14(16%), climate:12(14%) |
 | 2026-12-10 | 🔧 manual | 75 | ai-tech:19(26%), news:14(19%), climate:12(17%) |
-| 2026-12-09 | 🌙 evening | 95 | ai-tech:18(20%), news:15(16%), climate:12(13%) |
-| 2026-12-09 | 🔧 manual | 75 | ai-tech:18(25%), news:15(21%), climate:12(17%) |
 
-_Last updated by log\_feed\_results.py · 2026-12-16 06:09 UTC_
+_Last updated by log\_feed\_results.py · 2026-12-17 06:19 UTC_
 
 <!-- AUTO:END -->
+
 
 
 
