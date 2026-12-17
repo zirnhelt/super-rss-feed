@@ -1,24 +1,13 @@
 {
-  "generated_at": "2026-12-16T21:28:50Z",
-  "items": [
-    {
-      "id": "pr:super-rss-feed#439",
-      "kind": "pr",
-      "repo": "super-rss-feed",
-      "title": "Reader signals in the weekly review: design, plan and audit code",
-      "detail": "Opened 2026-12-16 from the design branch you approved. The design's author session has since pushed its plan and the audit code (article_review_audit.py, generate_weekly_report.py, tests, rule and decision record). You decided on 2026-12-16 that publisher-level reading findings stay private; the author's latest commit collapses the publisher rows into one unnamed row and keeps reading engagement out of public output. The PR was marked ready for review again at 20:30 from your account. Needs your call: merge the code, or keep only the design.",
-      "fix": "Approve to merge on green once CodeRabbit's open findings are answered, or decline to close it.",
-      "url": "https://github.com/zirnhelt/super-rss-feed/pull/439",
-      "links": [],
-      "since": "2026-12-16",
-      "draft": false,
-      "ci": "green",
-      "merge": "clean",
-      "response": "Recorded your call: publisher names from reading behaviour stay out of public output. The author's latest commit does that; aggregate findings without a publisher were not part of the question.",
-      "acted": {}
-    }
-  ],
+  "generated_at": "2026-12-17T14:23:46Z",
+  "items": [],
   "done": [
+    {
+      "title": "Reader signals in the weekly review: design, plan and audit code",
+      "outcome": "Approved by you on 2026-12-17 after your privacy call; outlet names from reading stay out of every public surface (one unnamed row), all review threads resolved, merged on green.",
+      "at": "2026-12-17",
+      "url": "https://github.com/zirnhelt/super-rss-feed/pull/439"
+    },
     {
       "title": "A cold open over 75 words gets the shorter retry",
       "outcome": "Approved by you; a first draft over 75 words now gets the shorter retry once, and the retry airs only if it fits and is no longer, else the first draft airs. Merged on green.",
@@ -120,23 +109,6 @@
       "outcome": "The overnight cleanup had deleted the branch; restored at the same commit, opened as #432 and merged on green.",
       "at": "2026-12-11",
       "url": "https://github.com/zirnhelt/super-rss-feed/pull/432"
-    },
-    {
-      "title": "Past weekly script-review issues still quote your notes",
-      "outcome": "Declined and dropped: the past Script Review issues stay as they are.",
-      "at": "2026-12-10"
-    },
-    {
-      "title": "The cold open repeated a recent greeting again",
-      "outcome": "Merged by you on 2026-12-10: the cold open lists only the past week's closing words, and its retry names only what the teaser said.",
-      "at": "2026-12-10",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/645"
-    },
-    {
-      "title": "Credit a story's outlet inside the telling, never as a sign-off",
-      "outcome": "Merged by you on 2026-12-10: both script prompts credit the outlet inside the story, and the fixed sign-off phrases are rewritten when they appear.",
-      "at": "2026-12-10",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/646"
     }
   ]
 }
