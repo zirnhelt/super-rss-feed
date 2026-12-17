@@ -885,6 +885,10 @@ clicks what was opened, and only `seen` says what was shown and left.
   `generate_weekly_report.redact_reader_sources()` runs where the audit summary is loaded, so
   every public surface gets one unnamed `reader-ignored-source` row (open and closed alike) and no
   `reader_engagement` block. The named rows stay in the private report and summary.
+- **Reader events stay in curator-data** (producer, 2026-12-17). The reader box's token can
+  write all of curator-data, tests included, not only `feedback/reader/`. A separate events repo
+  with its own token would close that; the producer kept one repo, since the box sits behind
+  Tailscale on the home network. Revisit if the reader is ever exposed beyond it.
 - **What it never does.** Change weights, the trainer, the reader's interests or the gate. A
   change there stays a proposal (evolution policy, hard stop 2). Reader ratings, when the app gets
   them, go into `feedback/<date>.json` in `review.html`'s schema with `source: "reader"` and `url`
