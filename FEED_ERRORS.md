@@ -3,6 +3,19 @@
 _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds, errors, or warnings appear here. Full detail kept for the last 7 days; older entries are compressed to weekly summaries._
 
 
+## 2026-12-17 (Thursday)
+
+#### 🔧 Manual Run (10:16 PM Pacific)
+- ⚠️ **GN Civil Eats** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:civileats.com&hl=en&gl=CA&ceid=CA`
+- ⚠️ **GN Wildfire Today** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:wildfiretoday.com&hl=en-CA&gl=CA&`
+- ⚠️ **Wikipedia  - Recent changes [en]** failed — `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If`
+- ⚠️ **EEVblog** failed — `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/`
+
+
+---
+
+
+
 ## 2026-12-16 (Wednesday)
 
 #### 🔧 Manual Run (10:19 PM Pacific)
@@ -163,31 +176,6 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds
 - ⚠️ **GN Consumer Reports** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:consumerreports.org&hl=en-CA&gl=C`
 - ⚠️ **Wikipedia  - Recent changes [en]** failed — `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If`
 - ⚠️ **Neuroscience News** failed — `520 Server Error: <none> for url: https://neurosciencenews.com/feed/`
-
-
----
-
-
-
-## 2026-12-09 (Wednesday)
-
-#### 🌙 8:30 PM Pacific
-- ⚠️ **Wikipedia  - Recent changes [en]** failed — `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If`
-- ⚠️ **Automated Home** failed — `415 Client Error: Unsupported Media Type for url: https://automatedhome.com/feed/`
-- ⚠️ **The Council of Canadians** failed — `415 Client Error: Unsupported Media Type for url: https://canadians.org/feed`
-
-
----
-
-
-
-
-#### 🔧 Manual Run (10:10 PM Pacific)
-- ⚠️ **GN Western Producer** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en&gl=CA&ceid=CA:`
-- ⚠️ **GN AgWeb** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl=en&gl=CA&ceid=CA:en`
-- ⚠️ **GN Parents** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.com&hl=en&gl=CA&ceid=CA:e`
-- ⚠️ **alpennia.com** failed — `415 Client Error: Unsupported Media Type for url: http://alpennia.com/blog/feed/`
-- ⚠️ **The Council of Canadians** failed — `415 Client Error: Unsupported Media Type for url: https://canadians.org/feed`
 
 
 ---
@@ -2319,6 +2307,21 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds
 - ⚠️ GN Consumer Reports failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:c
 - ⚠️ EEVblog failed — 502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/
 - ⚠️ Kite News: not in this batch: diplomacy
+
+
+---
+
+
+
+## Week of 2026-12-09–2026-12-09
+- 8 issues recorded
+- ⚠️ Wikipedia  - Recent changes [en] failed — 429 Client Error: We suspect this request is automated: if so, please respe
+- ⚠️ Automated Home failed — 415 Client Error: Unsupported Media Type for url: https://automatedhome.com/feed/
+- ⚠️ The Council of Canadians failed — 415 Client Error: Unsupported Media Type for url: https://canadians.org/feed
+- ⚠️ GN Western Producer failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:p
+- ⚠️ GN AgWeb failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl
+- ⚠️ GN Parents failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.co
+- ⚠️ alpennia.com failed — 415 Client Error: Unsupported Media Type for url: http://alpennia.com/blog/feed/
 
 
 ---
