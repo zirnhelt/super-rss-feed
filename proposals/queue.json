@@ -1,6 +1,23 @@
 {
-  "generated_at": "2026-12-17T21:16:54Z",
-  "items": [],
+  "generated_at": "2026-12-18T19:22:07Z",
+  "items": [
+    {
+      "id": "pr:curated-podcast-generator#670",
+      "kind": "pr",
+      "repo": "curated-podcast-generator",
+      "title": "Cold open: a repeated greeting takes the retry at any length",
+      "detail": "Tonight's cold open aired a greeting whose opening words repeated Monday's, and the run degraded. The first draft ran 98 words, so its one retry went to the plain shorter-length note, which says nothing about the greeting, and the shorter draft kept the repeat. This sends the greeting note (which already asks for 45-70 words) whenever a draft repeats a greeting, at any length. It changes what the cold open says, so it is a draft until you approve it.",
+      "fix": "Approve and it merges on green; decline and the length retry keeps priority for drafts over 90 words.",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/670",
+      "links": [],
+      "since": "2026-12-18",
+      "draft": true,
+      "ci": "green",
+      "merge": "clean",
+      "response": "",
+      "acted": {}
+    }
+  ],
   "done": [
     {
       "title": "Episode cuts: a story whose topic aired is not a cut",
