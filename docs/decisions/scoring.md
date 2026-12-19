@@ -845,6 +845,25 @@ coverage bar of 15, (c) leave it. They chose (a). The batch stays 12, the strata
 and each item's stratum weight still reweights the sample; in_feed's lead (the canary) is unchanged.
 
 
+## The rotation aims above the audit's floor (2026-12-19)
+
+The Saturday audits of 12-13 and 12-19 both listed `unmeasured-categories` with the same
+counts: homelab 19, homestead 19, scifi 19 and outdoors 18 ratings in 28 days (the audit's
+own loader over curator-data agrees; W48 had read 13, 11, 15 and 9). Option A (above) had
+done its job: the four climbed until 12-10, then stopped. `REVIEW_COVERAGE_MIN` was the
+audit's floor itself, 20, so a category lost its place in the rotation the night it
+reached 20. Rebuilt from the feedback files, the rotation saw the four at 19-22 every
+night from 12-10 and at 20 or more on 12-14..12-17, when they got 1-3 of the 12 slots a
+day; the audit's window, which ends on the Saturday and counts by rating time, then read
+them a rating or two lower. The rotation aimed at the pass mark and hovered on it.
+`REVIEW_COVERAGE_MIN` is now 25, so the thin categories keep their place until they are
+clear of the audit's 20, and a test keeps it above `COVERAGE_MIN_RATINGS`. Quotas, pool
+sizes and stratum weights are unchanged. With six categories under 25 (climate and design
+are at 20-22), they share the slots after each lead, fewest first, and news (50 ratings)
+gives up the most. Their slot supply is still capped by what each stratum holds: small
+feeds have almost no near misses, so if the four settle under 20 again the next lever is a
+quota, which is the producer's call.
+
 ## Reader data moved to a private repo (2026-12-03)
 
 The repos were opened as a public showcase. Ratings, everything derived from them that reveals taste (the trainer's examples and log, the audit and its metrics, click history) and the reader's own config (`news_interests.txt`, `standing_preferences.txt`) moved to the private `zirnhelt/curator-data`, mirroring their old paths so the code change is one helper, `config_loader.private_path()`. Encrypting in place was rejected: crypto in every reader and in the browser, and a lost key loses the ratings. The public repo ships generic examples under `config/examples/`; `feedback_examples.txt` never falls back to its example, because it is pasted into the scoring prompt. Tests that named the reader's own preference lines moved verbatim to `curator-data/tests/` and run nightly; the public suite checks the same properties on the examples. Design: `docs/superpowers/specs/2026-12-03-private-reader-data-design.md`.
