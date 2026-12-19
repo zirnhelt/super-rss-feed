@@ -174,3 +174,20 @@ No feed met the failure floor — nothing to heal.
 | ✓ Recovered on its own | GN Dwell | fetches normally again | 3 failures over 4d (http_429, via FEED_ERRORS.md) |
 | ✓ Recovered on its own | GN Consumer Reports | fetches normally again | 3 failures over 3d (http_429, via FEED_ERRORS.md) |
 | ✅ Restored | Engineering – The GitHub Blog | retired source is reachable again | retired unknown |
+
+
+## 2026-12-19
+
+| Action | Feed | Detail | Evidence |
+|---|---|---|---|
+| ✓ Recovered on its own | Wikipedia  - Recent changes [en] | fetches normally again | 6 failures over 5d (http_429, via FEED_ERRORS.md) |
+| ✓ Recovered on its own | EEVblog | fetches normally again | 5 failures over 5d (http_502, via FEED_ERRORS.md) |
+| ✓ Recovered on its own | GN Western Producer | fetches normally again | 4 failures over 5d (http_429, via feed_http_cache.json+FEED_ERRORS.md) |
+| ✓ Recovered on its own | GN Dwell | fetches normally again | 4 failures over 4d (http_429, via FEED_ERRORS.md) |
+| ✓ Recovered on its own | GN AgWeb | fetches normally again | 3 failures over 6d (http_429, via feed_http_cache.json+FEED_ERRORS.md) |
+| ✓ Recovered on its own | GN Wildfire Today | fetches normally again | 3 failures over 5d (http_429, via FEED_ERRORS.md) |
+| ✓ Recovered on its own | GN Parents | fetches normally again | 3 failures over 3d (http_429, via FEED_ERRORS.md) |
+| ✅ Restored | Civil Eats | retired source is reachable again | retired unknown |
+| ✅ Restored | Wildfire Today | retired source is reachable again | retired unknown |
+| ✅ Restored | Neuroscience News | retired source is reachable again | retired unknown |
+| ✅ Restored | Logging and Sawmilling Journal | retired source is reachable again | retired unknown |
