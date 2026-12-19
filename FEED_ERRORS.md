@@ -3,6 +3,23 @@
 _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds, errors, or warnings appear here. Full detail kept for the last 7 days; older entries are compressed to weekly summaries._
 
 
+## 2026-12-18 (Friday)
+
+#### 🔧 Manual Run (10:14 PM Pacific)
+- ⚠️ **GN Western Producer** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en-CA&gl=CA&ceid=`
+- ⚠️ **GN AgWeb** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl=en-CA&gl=CA&ceid=CA:`
+- ⚠️ **alpennia.com** failed — `415 Client Error: Unsupported Media Type for url: http://alpennia.com/blog/feed/`
+- ⚠️ **blog.hmvh.net** failed — `415 Client Error: Unsupported Media Type for url: http://blog.hmvh.net/feed/`
+- ⚠️ **The Council of Canadians** failed — `415 Client Error: Unsupported Media Type for url: https://canadians.org/feed`
+- ⚠️ **American Solar Energy Society** failed — `415 Client Error: Unsupported Media Type for url: https://ases.org/feed/`
+- ⚠️ **GN Logging and Sawmilling Journal** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:forestnet.com&hl=en-CA&gl=CA&ceid`
+- ⚠️ Kite News: not in this batch: cloud computing
+
+
+---
+
+
+
 ## 2026-12-17 (Thursday)
 
 #### 🔧 Manual Run (10:16 PM Pacific)
@@ -149,33 +166,6 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds
 - ⚠️ **Wikipedia  - Recent changes [en]** failed — `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If`
 - ⚠️ **Neuroscience News** failed — `520 Server Error: <none> for url: https://neurosciencenews.com/feed/`
 - ⚠️ **Two Minute Papers** failed — `503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nv`
-
-
----
-
-
-
-## 2026-12-10 (Thursday)
-
-#### 🌙 8:30 PM Pacific
-- ⚠️ **Civil Eats** failed — `520 Server Error: <none> for url: https://civileats.com/feed/`
-- ⚠️ **GN Dwell** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en-CA&gl=CA&ceid=CA:`
-- ⚠️ **Wikipedia  - Recent changes [en]** failed — `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If`
-- ⚠️ **Neuroscience News** failed — `520 Server Error: <none> for url: https://neurosciencenews.com/feed/`
-
-
----
-
-
-
-
-#### 🔧 Manual Run (10:09 PM Pacific)
-- ⚠️ **Civil Eats** failed — `520 Server Error: <none> for url: https://civileats.com/feed/`
-- ⚠️ **GN AgWeb** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl=en&gl=CA&ceid=CA:en`
-- ⚠️ **GN Dwell** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en&gl=CA&ceid=CA:en`
-- ⚠️ **GN Consumer Reports** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:consumerreports.org&hl=en-CA&gl=C`
-- ⚠️ **Wikipedia  - Recent changes [en]** failed — `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If`
-- ⚠️ **Neuroscience News** failed — `520 Server Error: <none> for url: https://neurosciencenews.com/feed/`
 
 
 ---
@@ -2322,6 +2312,20 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds
 - ⚠️ GN AgWeb failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl
 - ⚠️ GN Parents failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.co
 - ⚠️ alpennia.com failed — 415 Client Error: Unsupported Media Type for url: http://alpennia.com/blog/feed/
+
+
+---
+
+
+
+## Week of 2026-12-10–2026-12-10
+- 10 issues recorded
+- ⚠️ Civil Eats failed — 520 Server Error: <none> for url: https://civileats.com/feed/
+- ⚠️ GN Dwell failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl
+- ⚠️ Wikipedia  - Recent changes [en] failed — 429 Client Error: We suspect this request is automated: if so, please respe
+- ⚠️ Neuroscience News failed — 520 Server Error: <none> for url: https://neurosciencenews.com/feed/
+- ⚠️ GN AgWeb failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl
+- ⚠️ GN Consumer Reports failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:c
 
 
 ---

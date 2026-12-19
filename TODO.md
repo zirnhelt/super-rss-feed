@@ -8,6 +8,13 @@ Add your own notes in the **Notes & Review** section — it is never overwritten
 
 | Date | Slot | Issue | Detail |
 |------|------|-------|--------|
+| 2026-12-18 | 🔧 Manual Run | ⚠️ **GN Western Producer** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en-CA&gl=CA&ceid=` |
+| 2026-12-18 | 🔧 Manual Run | ⚠️ **GN AgWeb** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl=en-CA&gl=CA&ceid=CA:` |
+| 2026-12-18 | 🔧 Manual Run | ⚠️ **alpennia.com** failed | `415 Client Error: Unsupported Media Type for url: http://alpennia.com/blog/feed/` |
+| 2026-12-18 | 🔧 Manual Run | ⚠️ **blog.hmvh.net** failed | `415 Client Error: Unsupported Media Type for url: http://blog.hmvh.net/feed/` |
+| 2026-12-18 | 🔧 Manual Run | ⚠️ **The Council of Canadians** failed | `415 Client Error: Unsupported Media Type for url: https://canadians.org/feed` |
+| 2026-12-18 | 🔧 Manual Run | ⚠️ **American Solar Energy Society** failed | `415 Client Error: Unsupported Media Type for url: https://ases.org/feed/` |
+| 2026-12-18 | 🔧 Manual Run | ⚠️ **GN Logging and Sawmilling Journal** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:forestnet.com&hl=en-CA&gl=CA&ceid` |
 | 2026-12-17 | 🔧 Manual Run | ⚠️ **GN Civil Eats** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:civileats.com&hl=en&gl=CA&ceid=CA` |
 | 2026-12-17 | 🔧 Manual Run | ⚠️ **GN Wildfire Today** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:wildfiretoday.com&hl=en-CA&gl=CA&` |
 | 2026-12-17 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
@@ -49,16 +56,6 @@ Add your own notes in the **Notes & Review** section — it is never overwritten
 | 2026-12-12 | 🔧 Manual Run | ⚠️ **GN Parents** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.com&hl=en-CA&gl=CA&ceid=C` |
 | 2026-12-12 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
 | 2026-12-12 | 🔧 Manual Run | ⚠️ **EEVblog** failed | `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/` |
-| 2026-12-11 | 🌙 8:30 PM Pacific | ⚠️ **Civil Eats** failed | `520 Server Error: <none> for url: https://civileats.com/feed/` |
-| 2026-12-11 | 🌙 8:30 PM Pacific | ⚠️ **GN Parents** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.com&hl=en-CA&gl=CA&ceid=C` |
-| 2026-12-11 | 🌙 8:30 PM Pacific | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
-| 2026-12-11 | 🌙 8:30 PM Pacific | ⚠️ **Neuroscience News** failed | `520 Server Error: <none> for url: https://neurosciencenews.com/feed/` |
-| 2026-12-11 | 🌙 8:30 PM Pacific | ⚠️ **GN Grainews** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:grainews.ca&hl=en&gl=CA&ceid=CA:e` |
-| 2026-12-11 | 🔧 Manual Run | ⚠️ **Civil Eats** failed | `520 Server Error: <none> for url: https://civileats.com/feed/` |
-| 2026-12-11 | 🔧 Manual Run | ⚠️ **GN Parents** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.com&hl=en-CA&gl=CA&ceid=C` |
-| 2026-12-11 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
-| 2026-12-11 | 🔧 Manual Run | ⚠️ **Neuroscience News** failed | `520 Server Error: <none> for url: https://neurosciencenews.com/feed/` |
-| 2026-12-11 | 🔧 Manual Run | ⚠️ **Two Minute Papers** failed | `503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nv` |
 
 _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 
@@ -66,6 +63,7 @@ _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 
 | Date | Slot | Quality | Mix (top 3) |
 |------|------|---------|-------------|
+| 2026-12-18 | 🔧 manual | 103 | ai-tech:19(19%), news:14(14%), local:12(12%) |
 | 2026-12-17 | 🔧 manual | 96 | ai-tech:18(19%), news:15(16%), climate:12(13%) |
 | 2026-12-16 | 🔧 manual | 92 | ai-tech:18(20%), news:15(17%), climate:12(13%) |
 | 2026-12-15 | 🌙 evening | 95 | ai-tech:18(20%), news:14(15%), climate:12(13%) |
@@ -75,12 +73,11 @@ _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 | 2026-12-13 | 🔧 manual | 48 | ai-tech:18(38%), news:14(30%), science:9(19%) |
 | 2026-12-12 | 🌙 evening | 84 | ai-tech:18(22%), news:15(19%), climate:12(15%) |
 | 2026-12-12 | 🔧 manual | 61 | ai-tech:18(30%), news:15(25%), science:8(13%) |
-| 2026-12-11 | 🌙 evening | 88 | ai-tech:18(21%), news:14(16%), climate:12(14%) |
-| 2026-12-11 | 🔧 manual | 65 | ai-tech:18(29%), news:14(23%), wellness:10(16%) |
 
-_Last updated by log\_feed\_results.py · 2026-12-18 06:16 UTC_
+_Last updated by log\_feed\_results.py · 2026-12-19 06:14 UTC_
 
 <!-- AUTO:END -->
+
 
 
 
