@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T19:27:23Z",
+  "generated_at": "2026-12-20T19:18:28Z",
   "items": [
     {
       "id": "pr:super-rss-feed#441",
@@ -38,10 +38,15 @@
       "kind": "proposal",
       "repo": "curated-podcast-generator",
       "title": "Float next week's running case for approval on Fridays",
-      "detail": "2026-12-18: the week's running case (the Quesnel pulp mill) got its required one-line status in a wildfire and water deep dive and sounded forced. You asked to approve next week's topic yourself: floated on Friday, with Saturday as the backup.",
-      "fix": "weekly_anchor.py proposes next week's top candidates as a Proposals item every Friday (again Saturday if unanswered); Monday pins the approved one, otherwise today's automatic pick stands.",
+      "detail": "2026-12-18: the week's running case (the Quesnel pulp mill) got its required one-line status in a wildfire and water deep dive and sounded forced. Since then #676 moved the case out of the deep dive into its own status beat and added a weekly lens, so the forced line is handled. Still open: your ask to approve next week's topic yourself, floated on Friday with Saturday as the backup.",
+      "fix": "Every Friday, post next week's lens and running-case candidates as a Proposals item (again Saturday if unanswered); Monday uses the approved ones, otherwise the automatic picks stand.",
       "url": null,
-      "links": [],
+      "links": [
+        {
+          "label": "#676",
+          "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/676"
+        }
+      ],
       "since": "2026-12-19",
       "draft": false,
       "ci": "none",
@@ -75,6 +80,38 @@
       "url": null,
       "links": [],
       "since": "2026-12-19",
+      "draft": false,
+      "ci": "none",
+      "merge": "clean",
+      "response": "",
+      "acted": {}
+    },
+    {
+      "id": "pr:curated-podcast-generator#673",
+      "kind": "pr",
+      "repo": "curated-podcast-generator",
+      "title": "Standing notes: current titles for officials",
+      "detail": "The weekly standing-notes bot proposes one line from this week's correction email: use an official's present title, not the one an older article gave. Merging adds it to every script and fact-check prompt from the next run; closing declines it for good. Bot PRs show no checks.",
+      "fix": "Merge to adopt, close to decline, or edit the wording first.",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/673",
+      "links": [],
+      "since": "2026-12-20",
+      "draft": false,
+      "ci": "none",
+      "merge": "clean",
+      "response": "",
+      "acted": {}
+    },
+    {
+      "id": "note:2026-12-20:meta-moment-placement",
+      "kind": "proposal",
+      "repo": "curated-podcast-generator",
+      "title": "The Sunday Meta Moment breaks the roundup's handoff to the deep dive",
+      "detail": "2026-12-20: the roundup's last line set up the deep dive, then the Meta Moment cut in, then the spotlight, then the deep dive. The Meta Moment is spliced in after the script is written, ahead of the community spotlight, so the storyboard never knows it airs. The segment also told listeners the cold-open retry uses the same OpenAI model as the script; the cold open is written by Claude, and OpenAI only appears in the week's text-to-speech change.",
+      "fix": "Splice the Meta Moment after the deep dive, ahead of the outro, so the roundup still hands straight to the deep dive; separately, have its guard reject a sentence that ties a provider to a change whose commit line does not name it.",
+      "url": null,
+      "links": [],
+      "since": "2026-12-20",
       "draft": false,
       "ci": "none",
       "merge": "clean",
@@ -154,24 +191,6 @@
       "outcome": "Run failure 2026-12-13: the guard refused the words Meta and Moment, the name the prompt gives the segment, and the Sunday shipped without it and went red. The phrase now passes; Meta alone is still checked. Norwegian, also refused that night, is left to the guard. Merged on green.",
       "at": "2026-12-14",
       "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/660"
-    },
-    {
-      "title": "One subject's roundup stories air together, and kept folds are counted",
-      "outcome": "Approved by you; main merged in, a guard added for a plan with no roundup, and merged on green. The fold count shows on the review page.",
-      "at": "2026-12-12",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/652"
-    },
-    {
-      "title": "Riley's host card uses a word the show has banned",
-      "outcome": "Built and merged: the adverb is gone from Riley's daily and bespoke cards, and the host-card check now has nothing pending.",
-      "at": "2026-12-12",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/655"
-    },
-    {
-      "title": "Two one-line corrections to the CodeRabbit configs you approved",
-      "outcome": "Built and merged in both repos: decision records are review context again here, and the feed config names its real commit path.",
-      "at": "2026-12-12",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/656"
     }
   ]
 }
