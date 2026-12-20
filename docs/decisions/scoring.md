@@ -862,7 +862,10 @@ sizes and stratum weights are unchanged. With six categories under 25 (climate a
 are at 20-22), they share the slots after each lead, fewest first, and news (50 ratings)
 gives up the most. Their slot supply is still capped by what each stratum holds: small
 feeds have almost no near misses, so if the four settle under 20 again the next lever is a
-quota, which is the producer's call.
+quota, which is the producer's call. The rotation's count also took skipped and exemplar rows, which the audit
+leaves out (CodeRabbit on #441): 7 in those 28 days read homelab, scifi, outdoors and climate one
+or two higher than the audit. It now counts the audit's verdicts only
+(`REVIEW_COVERAGE_VERDICTS`, kept equal to `RATED` by a test).
 
 ## Reader data moved to a private repo (2026-12-03)
 

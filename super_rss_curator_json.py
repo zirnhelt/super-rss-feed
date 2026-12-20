@@ -8068,9 +8068,17 @@ def rotate_review_categories(articles: List[Article],
             sorted(keyed, key=lambda t: (t[0], priority(t[1])))]
 
 
+# The verdicts the audit counts toward a category's coverage (article_review_audit.RATED;
+# a test keeps the two equal). Skipped and exemplar rows carry a url and a category too,
+# and counting them read homelab, scifi, outdoors and climate one or two higher than the
+# audit in the 28 days to 2026-12-18.
+REVIEW_COVERAGE_VERDICTS = ('good', 'interesting', 'podcast_only', 'bad')
+
+
 def recent_ratings_by_category(days: int = 28, today: Optional[str] = None) -> Counter:
-    """Article ratings per shown category over the trailing `days`, from the live
-    feedback files (the audit's count: `original_category`, else `category`)."""
+    """Article verdicts per shown category over the trailing `days`, from the live
+    feedback files (the audit's count: `RATED` verdicts, `original_category`, else
+    `category`)."""
     end = datetime.strptime(today, '%Y-%m-%d').date() if today \
         else datetime.now(timezone.utc).date()
     cutoff = (end - timedelta(days=days)).isoformat()
@@ -8079,7 +8087,7 @@ def recent_ratings_by_category(days: int = 28, today: Optional[str] = None) -> C
         if day <= cutoff:
             continue
         for r in rows:
-            if r.get('url') and r.get('rating') != 'episode':
+            if r.get('url') and r.get('rating') in REVIEW_COVERAGE_VERDICTS:
                 counts[r.get('original_category') or r.get('category') or 'news'] += 1
     return counts
 
