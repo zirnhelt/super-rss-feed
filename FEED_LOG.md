@@ -3,6 +3,21 @@
 _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Full detail kept for the last 7 days; older entries are compressed to weekly summaries._
 
 
+## 2026-12-19 (Saturday)
+
+#### 🔧 Manual Run (10:12 PM Pacific)
+- Fetched **1602** → dedup **1276** → new **1198** → quality **92**
+- Mix: local:10(11%), ai-tech:18(20%), climate:12(13%), homelab:10(11%), wellness:10(11%), science:9(10%), design:6(7%), news:14(16%)
+- Feeds: local:58, ai-tech:96, climate:58, homelab:49, homestead:11, wellness:58, science:42, scifi:4, design:25, outdoors:6, news:379
+- Images: 82/92
+- Topic queries: **disabled** (config/system.json)
+- API calls: Claude:63, Cohere:16, Brave:5, Kagi:13, Kite:27 · 725,567 Claude tokens · est. cost $0.2093
+
+
+---
+
+
+
 ## 2026-12-18 (Friday)
 
 #### 🔧 Manual Run (10:14 PM Pacific)
@@ -144,35 +159,6 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Full detail kept for the la
 - Images: 56/61
 - Topic queries: **disabled** (config/system.json)
 - API calls: Claude:18, Cohere:10, Brave:2, Kagi:10, Kite:27 · 182,927 Claude tokens · est. cost $0.1261
-
-
----
-
-
-
-## 2026-12-11 (Friday)
-
-#### 🌙 8:30 PM Pacific
-- Fetched **1928** → dedup **1585** → new **1465** → quality **88**
-- Mix: local:7(8%), ai-tech:18(21%), climate:12(14%), homelab:8(9%), homestead:1(1%), wellness:10(12%), science:9(11%), design:6(7%), news:14(16%)
-- Feeds: local:45, ai-tech:119, climate:81, homelab:51, homestead:12, wellness:72, science:57, scifi:5, design:30, outdoors:13, news:203
-- Images: 88/88
-- Topic queries: **disabled** (config/system.json)
-- API calls: Claude:74, Cohere:16, Kagi:10, Kite:28 · 849,641 Claude tokens · est. cost $0.1737
-
-
----
-
-
-
-
-#### 🔧 Manual Run (10:07 PM Pacific)
-- Fetched **1443** → dedup **1202** → new **1032** → quality **65**
-- Mix: ai-tech:18(29%), climate:9(15%), wellness:10(16%), science:9(15%), design:2(3%), news:14(23%)
-- Feeds: local:45, ai-tech:137, climate:88, homelab:46, homestead:12, wellness:83, science:66, scifi:5, design:33, outdoors:13, news:228
-- Images: 65/65
-- Topic queries: **disabled** (config/system.json)
-- API calls: Claude:20, Cohere:10, Brave:5, Kagi:11, Kite:28 · 191,924 Claude tokens · est. cost $0.1485
 
 
 ---
@@ -3358,6 +3344,16 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Full detail kept for the la
 - 2 runs · avg fetched 1842 · avg quality 83
 - Dominant: **ai-tech** (23%) local:6 / ai-tech:37 / climate:24 / homelab:13 / homestead:2 / wellness:20 / science:17 / scifi:1 / design:9 / outdoors:3 / news:28
 - API calls: Claude:109, Cohere:26, Brave:5, Kagi:22, Kite:56 · est. cost $0.3414
+
+
+---
+
+
+
+## Week of 2026-12-11–2026-12-11
+- 2 runs · avg fetched 1686 · avg quality 76
+- Dominant: **ai-tech** (24%) local:7 / ai-tech:36 / climate:21 / homelab:8 / homestead:1 / wellness:20 / science:18 / design:8 / news:28
+- API calls: Claude:94, Cohere:26, Kagi:21, Kite:56, Brave:5 · est. cost $0.3222
 
 
 ---
