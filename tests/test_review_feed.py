@@ -227,6 +227,19 @@ def test_recent_ratings_count_the_shown_category_inside_the_window(monkeypatch):
         {'outdoors': 1, 'scifi': 1})
 
 
+def test_recent_ratings_count_only_the_audits_verdicts(monkeypatch):
+    """Skipped and exemplar rows carry a url and a category, but the audit's coverage
+    count skips them: counting them put the rotation a rating or two above the audit."""
+    import article_review_audit
+    assert m.REVIEW_COVERAGE_VERDICTS == article_review_audit.RATED
+    monkeypatch.setattr(m, '_load_live_feedback', lambda: [
+        ('2026-12-18', [{'url': 'u1', 'rating': 'skip', 'category': 'homelab'},
+                        {'url': 'u2', 'rating': 'exemplar', 'category': 'homelab'},
+                        {'url': 'u3', 'rating': 'podcast_only', 'category': 'homelab'}]),
+    ])
+    assert m.recent_ratings_by_category(28, today='2026-12-19') == m.Counter({'homelab': 1})
+
+
 def test_the_wildcard_is_its_own_stratum_and_never_also_in_feed(monkeypatch):
     """docs/MANIFESTO.md: the wildcard ships at the bottom of a category, so in_feed
     (top of the feed) would almost never sample it. A partition keeps the weights valid."""
