@@ -7981,9 +7981,12 @@ REVIEW_CURATED_TARGET = 10
 # Gate rejects rate 91% bad (679 of 827 to 2026-09-24): the verdict is settled, so two a
 # day keep the audit's false-negative rate measured.
 REVIEW_UNFILTERED_CAP = 2
-# The audit's coverage floor (article_review_audit COVERAGE_MIN_RATINGS over its
-# TREND_WINDOW_DAYS): a category under it goes first in the review rotation.
-REVIEW_COVERAGE_MIN = 20
+# A category under this many ratings in REVIEW_COVERAGE_DAYS goes first in the review
+# rotation. It sits above the audit's floor (article_review_audit COVERAGE_MIN_RATINGS,
+# 20), not on it: aiming at 20, homelab, homestead, scifi and outdoors reached it on
+# 2026-12-10, then lost their place on most nights (the rotation counted them at 20-22
+# on 12-14..12-17), and the Saturday audits of 12-13 and 12-19 both read 18-19.
+REVIEW_COVERAGE_MIN = 25
 REVIEW_COVERAGE_DAYS = 28
 
 

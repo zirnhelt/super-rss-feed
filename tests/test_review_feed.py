@@ -178,9 +178,22 @@ def test_categories_under_the_coverage_floor_come_first_after_the_lead():
 
     assert [(a.category, a.score) for a in rotated] == [
         ('news', 90),                                  # the stratum's lead stays first
-        ('outdoors', 50), ('homestead', 55), ('scifi', 70),   # under 20, fewest first
+        ('outdoors', 50), ('homestead', 55), ('scifi', 70),   # under the floor, fewest first
         ('design', 65),                                # measured: order of its best
         ('news', 88)]
+
+
+def test_the_rotation_aims_above_the_audits_floor():
+    """Feed state `unmeasured-categories` (2026-12-19): with the rotation's floor equal to
+    the audit's, the four small categories reached 20, lost their place most nights, and
+    two Saturday audits in a row read them at 18-19."""
+    import article_review_audit
+    assert m.REVIEW_COVERAGE_MIN > article_review_audit.COVERAGE_MIN_RATINGS
+    floor = article_review_audit.COVERAGE_MIN_RATINGS
+    pool = [_c('news', 90), _c('news', 88), _c('design', 65), _c('homelab', 30)]
+    rated = m.Counter({'news': 50, 'design': 40, 'homelab': floor})
+    rotated = m.rotate_review_categories(pool, rated)
+    assert [a.category for a in rotated[:2]] == ['news', 'homelab']
 
 
 def test_in_feed_hands_two_thin_categories_a_slot_after_the_lead():
