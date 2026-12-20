@@ -1,22 +1,6 @@
 {
-  "generated_at": "2026-12-20T19:18:28Z",
+  "generated_at": "2026-12-20T19:43:26Z",
   "items": [
-    {
-      "id": "pr:super-rss-feed#441",
-      "kind": "pr",
-      "repo": "super-rss-feed",
-      "title": "Review rotation aims above the audit's floor (feed state: unmeasured-categories)",
-      "detail": "Four small categories stalled one rating under the audit's floor of 20 for two audits running, because the review rotation stopped favouring a category the night it reached 20. This raises the rotation's floor to 25. Tests green and mergeable, but CodeRabbit flagged two privacy findings: the decision record and code comment quote category rating counts, and the rotation's public log line would list categories at 20-24. Those counts are already public each Saturday in the weekly state article, so I left both threads open for your call rather than merge.",
-      "fix": "Approve and it merges as is (category counts stay public like the weekly article). Comment if you want the counts out of the record, comment and log line, and it is pushed that way before it merges.",
-      "url": "https://github.com/zirnhelt/super-rss-feed/pull/441",
-      "links": [],
-      "since": "2026-12-19",
-      "draft": false,
-      "ci": "green",
-      "merge": "clean",
-      "response": "",
-      "acted": {}
-    },
     {
       "id": "note:2026-12-18:random-roundup",
       "kind": "proposal",
@@ -120,6 +104,18 @@
     }
   ],
   "done": [
+    {
+      "title": "Review rotation counts the audit's verdicts only",
+      "outcome": "Follow-up to #441 from its review: skipped and exemplar rows no longer count toward a category's coverage, matching the audit. Merged on green.",
+      "at": "2026-12-20",
+      "url": "https://github.com/zirnhelt/super-rss-feed/pull/442"
+    },
+    {
+      "title": "Review rotation aims above the audit's floor",
+      "outcome": "Approved by you in chat (counts stay public like the weekly article). Privacy threads resolved, merged on green. The next Saturday audit shows whether unmeasured-categories clears.",
+      "at": "2026-12-20",
+      "url": "https://github.com/zirnhelt/super-rss-feed/pull/441"
+    },
     {
       "title": "Cold open: a repeated greeting takes the retry at any length",
       "outcome": "Approved by you in chat; marked ready, CodeRabbit had no findings, tests green. Merged. A cold open that repeats a recent greeting now gets the greeting retry even when its first draft runs long.",
