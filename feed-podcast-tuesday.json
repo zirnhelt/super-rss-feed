@@ -23,47 +23,12 @@
     ],
     "theme_scoring_prompt": "Rate how well this article fits the theme 'Working Lands & Industry' — forestry, ranching, mining, and agriculture, the resource economy that defines the Cariboo and rural BC, and the tourism and outdoor economy that works the same land.\n\nOUT OF SCOPE — score 0-14: geopolitical and war news with no resource-economy connection; consumer tech and gadget reviews; wildlife content with no agricultural or working-lands relevance; crime and judicial news unrelated to resource industries; financial market and stock ticker stories.\n\nCALIBRATION — apply this ladder to everything else. Trade-press journalism counts fully: equipment, markets, and operations coverage is a real fit, not a near-zero. A BC tie raises a score but is NOT required to reach the top band.\n- 80-100: Excellent working-lands journalism. BC/Cariboo forestry, ranching, mining, and agriculture stories land here (mill closures, beetle kill, BCTS, Cariboo ranchers and water rights, local mine operations, Cariboo Cattlemen) — and so does outstanding national trade reporting with real operational or economic depth.\n- 55-79: Solid resource-economy journalism anywhere in Canada or beyond — Western Producer or Northern Miner-style coverage of farm machinery, harvest technology, livestock and commodity markets, mining operations and exploration, AgTech and precision agriculture, silviculture, sawmills, drone survey work, mine automation, and labour/workforce stories in these industries. Most genuine trade journalism belongs HERE, not below.\n- 30-54: Broader agriculture, forestry, or mining news with clear working-lands relevance but thin reporting — general farm economics, international resource-industry briefs, climate impacts on working lands.\n- Tourism and the outdoor economy count as working lands on the same ladder: guide outfitters, fishing and wilderness lodges, guest ranches, ski hills, and park and trail visitor economies. A Cariboo outfitter's season or a lodge closing lands in 80-100, tourism-industry trade coverage in 55-79, and a travel listicle or destination promotion in 15-29.\n- 15-29: Tangential mentions — a business, policy, or science story that touches forestry/agriculture/mining in passing, or Cariboo civic news unrelated to working lands.\n\nANCHORS: 'Williams Lake sawmill cuts second shift as beetle-kill supply dwindles' → 95. 'New John Deere baler cuts hay-drying time by a third' → 70. 'Cattle futures slip on weaker export demand' → 60. 'Global copper prices hit two-year high' → 40. 'Cariboo guide outfitters lose a season to wildfire closures' → 85.\n\nScore 0-100 where 100 is a perfect thematic match and 0 is completely unrelated.",
     "day": "tuesday",
-    "generated_at": "2026-12-20T06:11:50.362828+00:00",
-    "article_count": 104,
-    "bonus_count": 65,
+    "generated_at": "2026-12-21T06:08:16.102498+00:00",
+    "article_count": 100,
+    "bonus_count": 56,
     "scoring_method": "claude_theme_evaluation_weekly_cache"
   },
   "items": [
-    {
-      "id": "https://thenarwhal.ca/bc-coal-mine-telkwa-tenas-project/",
-      "url": "https://thenarwhal.ca/bc-coal-mine-telkwa-tenas-project/",
-      "title": "[The Daily Climate] In the shadow of a proposed coal mine, a British Columbia community reckons with its future",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fthenarwhal.ca%2Fbc-coal-mine-telkwa-tenas-project%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<img src=\"https://www.dailyclimate.org/media-library/open-pit-coal-mine-with-two-pieces-of-yellow-heavy-equipment-a-rock-truck-and-a-bucket-loader.jpg?id=68939543&amp;width=1245&amp;height=700&amp;coordinates=0%2C62%2C0%2C63\"/><br/><br/><p>The Telkwa coal mine, proposed to be built on Wet’suwet’en territory, is under final review. The divisive project has community members concerned.</p>",
-      "summary": "The Telkwa coal mine, proposed to be built on Wet’suwet’en territory, is under final review. The divisive project has community members concerned.",
-      "_excerpt": "The Telkwa coal mine, proposed to be built on Wet’suwet’en territory, is under final review. The divisive project has community members concerned.",
-      "date_published": "2026-12-16T12:23:14+00:00",
-      "authors": [
-        {
-          "name": "The Daily Climate",
-          "url": "https://dailyclimate.org"
-        }
-      ],
-      "ai_score": 67,
-      "_quality": 75,
-      "_relevance": 75,
-      "_local": 35,
-      "_theme_score": 90,
-      "_theme_score_raw": 68,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 83,
-      "_keyword_matches": 0,
-      "_category": "climate",
-      "_source_category": "climate",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://www.dailyclimate.org/media-library/open-pit-coal-mine-with-two-pieces-of-yellow-heavy-equipment-a-rock-truck-and-a-bucket-loader.jpg?id=68939543&width=980",
-      "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-19T06:13:46.395512+00:00"
-      }
-    },
     {
       "id": "https://www.woodbusiness.ca/whats-killing-pacific-northwests-tree-of-life-discovery-helps-explain-decline-of-yellow-cedar/",
       "url": "https://www.woodbusiness.ca/whats-killing-pacific-northwests-tree-of-life-discovery-helps-explain-decline-of-yellow-cedar/",
@@ -82,7 +47,7 @@
       "_quality": 65,
       "_relevance": 60,
       "_local": 35,
-      "_theme_score": 93,
+      "_theme_score": 92,
       "_theme_score_raw": 72,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -125,6 +90,41 @@
       "image": null
     },
     {
+      "id": "https://thenarwhal.ca/bc-coal-mine-telkwa-tenas-project/",
+      "url": "https://thenarwhal.ca/bc-coal-mine-telkwa-tenas-project/",
+      "title": "[The Daily Climate] In the shadow of a proposed coal mine, a British Columbia community reckons with its future",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fthenarwhal.ca%2Fbc-coal-mine-telkwa-tenas-project%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<img src=\"https://www.dailyclimate.org/media-library/open-pit-coal-mine-with-two-pieces-of-yellow-heavy-equipment-a-rock-truck-and-a-bucket-loader.jpg?id=68939543&amp;width=1245&amp;height=700&amp;coordinates=0%2C62%2C0%2C63\"/><br/><br/><p>The Telkwa coal mine, proposed to be built on Wet’suwet’en territory, is under final review. The divisive project has community members concerned.</p>",
+      "summary": "The Telkwa coal mine, proposed to be built on Wet’suwet’en territory, is under final review. The divisive project has community members concerned.",
+      "_excerpt": "The Telkwa coal mine, proposed to be built on Wet’suwet’en territory, is under final review. The divisive project has community members concerned.",
+      "date_published": "2026-12-16T12:23:14+00:00",
+      "authors": [
+        {
+          "name": "The Daily Climate",
+          "url": "https://dailyclimate.org"
+        }
+      ],
+      "ai_score": 67,
+      "_quality": 75,
+      "_relevance": 75,
+      "_local": 35,
+      "_theme_score": 89,
+      "_theme_score_raw": 68,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 82,
+      "_keyword_matches": 0,
+      "_category": "climate",
+      "_source_category": "climate",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://www.dailyclimate.org/media-library/open-pit-coal-mine-with-two-pieces-of-yellow-heavy-equipment-a-rock-truck-and-a-bucket-loader.jpg?id=68939543&width=980",
+      "_cross_theme": {
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-21T06:08:03.494353+00:00"
+      }
+    },
+    {
       "id": "https://www.mycariboonow.com/318113/news/business/conifex-temporarily-curtails-operations-at-mackenzie-sawmill/",
       "url": "https://www.mycariboonow.com/318113/news/business/conifex-temporarily-curtails-operations-at-mackenzie-sawmill/",
       "title": "[My Cariboo Now] Conifex temporarily curtails operations at Mackenzie sawmill",
@@ -154,44 +154,45 @@
       "_niche": false,
       "image": "https://mtn-cdn.vistareach.ca/mycariboonow/uploads/2025/11/Conifex-Fort-St.-James-NDIT.jpg",
       "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-19T06:13:46.395512+00:00"
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-21T06:08:03.494353+00:00"
       }
     },
     {
-      "id": "https://wltribune.com/2026/12/19/mr-and-mrs-claus-bring-joy-hope-while-supporting-williams-lake-salvation-army/",
-      "url": "https://wltribune.com/2026/12/19/mr-and-mrs-claus-bring-joy-hope-while-supporting-williams-lake-salvation-army/",
-      "title": "[Williams Lake Tribune] Mr. and Mrs. Claus bring joy, hope while supporting Williams Lake Salvation Army",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwltribune.com%2F2026%2F12%2F19%2Fmr-and-mrs-claus-bring-joy-hope-while-supporting-williams-lake-salvation-army%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n“Thankful to Santa and Mrs. Claus for giving of their precious time and supporting our mission to spread joy, hope and love to all our neighbours,” the Williams Lake Salvation Army wrote Dec. 5 on Facebook. Sandy and Danny Forseille of Williams Lake believe in the power of giving back and giving joy to others by dressing up as Santa and Mrs Claus. This is the second year they’ve been volunteering with the Williams Lake Salvation Army’s annual Christmas Kettle Campaign in which they could be found at the Walmart Supercentre dressed in the iconic holiday duo. The idea to suit up as the warm,",
-      "summary": "“Thankful to Santa and Mrs. Claus for giving of their precious time and supporting our mission to spread joy, hope and love to all our neighbours,” the Williams Lake Salvation Army wrote Dec. 5 on Facebook. Sandy and Danny Forseille of Williams Lake believe in the power of giving back and giving",
-      "_excerpt": "“Thankful to Santa and Mrs. Claus for giving of their precious time and supporting our mission to spread joy, hope and love to all our neighbours,” the Williams Lake Salvation Army wrote Dec. 5 on Facebook. Sandy and Danny Forseille of Williams Lake believe in the power of giving back and giving joy to others by dressing up as Santa and Mrs Claus. This is the second year they’ve been volunteering with the Williams Lake Salvation Army’s annual Christmas Kettle Campaign in which they could be found at the Walmart Supercentre dressed in the iconic holiday duo. The idea to suit up as the warm, kind-hearted North Pole residents was primarily inspired by Sandy’s children’s book co-authored with her granddaughter Taylah Hall, “I Believe In You.” The true story for all ages that has been shared in a narrated video on Youtube hopes to inspire one to believe and love themself to share that energy with others. They don’t believe in asking children if they have been bad or good but rather telling them that important message. For the adults, who Sandy maintains all still have an inner child, they also like sharing that message of self-confidence and asking if they would like a photo with them. “You’re never too old to have a picture with Santa,” Sandy added, observing most will laugh and come over for a picture. Before volunteering with the Salvation Army Christmas Kettle Campaign Sandy helped head Santa’s Workshop in Enderby that provides afforded gifts for kids and families to buy within their budgets at Christmas time. Enough funds were raised to not only support a school lunch program but seniors in long-term care who may not have items such as a toothbrush and toothpaste. In Williams Lake where they returned about five years ago Sandy saw firsthand the benefits of volunteering at the Salvation Army’s soup kitchen where she helped make sandwiches. She was motivated to do something more to give back to the community and have fun. “By bringing other people joy that is our",
-      "date_published": "2026-12-20T06:04:46.313455+00:00",
+      "id": "https://thewalrus.ca/canada-india-trade-lentils/",
+      "url": "https://thewalrus.ca/canada-india-trade-lentils/",
+      "title": "[thewalrus.ca] Modi's Toronto rally sharpens Canadian debate over trade and Sikh safety",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fthewalrus.ca%2Fcanada-india-trade-lentils%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nCanadian pulse exporters face uncertainty over access to India’s market as Prime Minister Mark Carney and Indian Prime Minister Narendra Modi seek to conclude trade negotiations. India has frequently changed import tariffs. Pulses accounted for about 97% of Canada’s agri-food exports to India from 2021 to 2025, and a proposed quota allowing a set volume at lower duties remains under discussion. Modi held a rally at Toronto’s Rogers Centre on Friday, Dec. 11, while Sikh activists protested outside over allegations of Indian government involvement in violence against Sikh Canadians—allegations India denies.\n\nCanadian farmers exported about 2.4 million tonnes of lentils in 2025. Lentils were Canada’s largest export category to India in 2024, worth $1.4 billion. India’s high commissioner said earlier this year that about 95% of the proposed agreement had been settled, with pulses potentially among the unresolved issues.\n\nCarney and Modi are due to meet in Ottawa on Saturday, Dec. 12. Canadian officials say negotiations are in their final stages; India’s high commissioner has said the sides aim to announce a conclusion this week and formally sign the agreement next year.",
+      "summary": "Canadian pulse exporters face uncertainty over access to India’s market as Prime Minister Mark Carney and Indian Prime Minister Narendra Modi seek to conclude trade negotiations. India has frequently changed import tariffs. Pulses accounted for about 97% of Canada’s agri-food exports to India from",
+      "_excerpt": "Canadian pulse exporters face uncertainty over access to India’s market as Prime Minister Mark Carney and Indian Prime Minister Narendra Modi seek to conclude trade negotiations. India has frequently changed import tariffs. Pulses accounted for about 97% of Canada’s agri-food exports to India from 2021 to 2025, and a proposed quota allowing a set volume at lower duties remains under discussion (thewalrus.ca). Modi held a rally at Toronto’s Rogers Centre on Friday, Dec. 11, while Sikh activists protested outside over allegations of Indian government involvement in violence against Sikh Canadians—allegations India denies (theglobeandmail.com, cbc.ca). Canadian farmers exported about 2.4 million tonnes of lentils in 2025. Lentils were Canada’s largest export category to India in 2024, worth $1.4 billion (thewalrus.ca). India’s high commissioner said earlier this year that about 95% of the proposed agreement had been settled, with pulses potentially among the unresolved issues (thewalrus.ca). Carney and Modi are due to meet in Ottawa on Saturday, Dec. 12. Canadian officials say negotiations are in their final stages; India’s high commissioner has said the sides aim to announce a conclusion this week and formally sign the agreement next year (straitstimes.com, lethbridgeherald.com). Farm output: Canadian farmers harvested 3.9 million tonnes of dry peas and a record 3.4 million tonnes of lentils in 2025; Canada exported about 2.7 million tonnes of peas (thewalrus.ca). Saskatchewan trade: Saskatchewan shipped $480 million worth of peas to India in 2024, while India ranked as Canada’s 11th-largest export market (thewalrus.ca, straitstimes.com). Public opinion: A November survey found that 61% of Canadians supported a comprehensive trade agreement with India, while 65% said they distrusted the country (angusreid.org). Safety concerns: More than 60 civil-society organizations wrote to Carney opposing the normalization of relations without accountability; police coordinated",
+      "date_published": "2026-12-11T11:30:41+00:00",
       "authors": [
         {
-          "name": "Williams Lake Tribune",
-          "url": "https://wltribune.com"
+          "name": "thewalrus.ca",
+          "url": "https://thewalrus.ca"
         }
       ],
-      "ai_score": 53,
-      "_quality": 45,
-      "_relevance": 40,
-      "_local": 100,
-      "_theme_score": 92,
-      "_theme_score_raw": null,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 81,
-      "_keyword_matches": 0,
-      "_category": "local",
-      "_source_category": "local",
-      "_is_bonus": true,
+      "ai_score": 61,
+      "_quality": 70,
+      "_relevance": 0,
+      "_local": 20,
+      "_theme_score": 87,
+      "_theme_score_raw": 66,
+      "_kite_sources": 41,
+      "_kite_context": "Where: Toronto, Canada\nPerspective: Pulse Canada: The national association of pulse growers, traders and processors supports tariff reductions and clear import policies, saying predictable trade is essential for the sector (thewalrus.ca). (The Walrus)\nPerspective: World Sikh Organization of Canada: Legal counsel Balpreet Singh urged Carney to press Modi for India’s full cooperation with Canadian investigations and argued that business ties should not require politicians to endorse the Indian leader (newsday.com, (Newsday, National Observer)\nPerspective: Canadian government: Carney said discussions with India included frank conversations about avoiding foreign interference; he characterized the Toronto rally as Modi’s personal event and did not attend (geo.tv, straitstimes.com). (Geo News)\nQuote: \"They want us to bow our heads down. They want us to be quiet. But we won’t.\" (Deep Singh Dhillon, The Globe and Mail)\nTimeline: 2010: Canada and India opened negotiations on a comprehensive trade agreement (lethbridgeherald.com)\nTimeline: September 2023: Canada suspended trade talks after allegations tied Indian agents to Nijjar’s killing (lethbridgeherald.com)\nTimeline: October 2024: Canada and India expelled six diplomats amid accusations of violence and intimidation (newsday.com)\nTimeline: 11 December 2026: Modi addressed supporters as Sikh activists protested outside Toronto’s Rogers Centre (theglobeandmail.com, cbc.ca)",
+      "_composite_podcast": 80,
+      "_keyword_matches": 1,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": false,
       "_niche": false,
-      "image": null,
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "Williams Lake Tribune"
+      "image": "https://kagiproxy.com/img/Duh5nyVzoZAG7v5zau2Z1FGD3sL3AtAhOieIdF3srmX_i4lx14cFBO-FyARl5bZuDBcNna3h4KjmpH1WuSmRlrhQgCdR7eJ6zNer_OWUJcIe",
+      "_cross_theme": {
+        "day": "thursday",
+        "label": "Indigenous Lands & Innovation",
+        "shown_at": "2026-12-17T06:18:18.989971+00:00"
+      }
     },
     {
       "id": "https://www.realagriculture.com/2026/12/the-case-for-fall-sulphur-and-the-potential-for-pre-harvest-red-clover-seeding/",
@@ -241,7 +242,7 @@
       "_quality": 80,
       "_relevance": 75,
       "_local": 0,
-      "_theme_score": 80,
+      "_theme_score": 78,
       "_theme_score_raw": 58,
       "_kite_sources": 3,
       "_kite_context": "Perspective: U.S. Environmental Protection Agency: The agency says the general public is unlikely to be exposed to food affected by sludge. It also says wastewater systems need a way to manage biosolids (apnews.com, newsday.com). (The Associated Press)\nPerspective: U.S. Food and Drug Administration: The agency said most foods from areas without known PFAS contamination do not have detectable levels of the chemicals. Asked which areas it meant, it cited Chinese firms flagged for PFAS in clams (newsday.com). (Newsday)\nPerspective: Elsie Sunderland: The Harvard environmental chemistry professor said regulators should acknowledge uncertainty, noting that researchers still lack a good understanding of the issue (reddit.com). (Reddit)\nQuote: \"It’s a dereliction of duty to walk away from that.\" (Andrew Lindstrom, retired EPA research scientist, Newsday)\nTimeline: 2007: A contamination emergency in Decatur, Alabama, raised concerns about PFAS-tainted sludge (newsday.com).\nTimeline: January 2010: An EPA public fact sheet said tests of beef from cattle found no detectable PFAS (newsday.com).\nTimeline: December 2026: The EPA issued recommendations to reduce risks from PFAS in biosolids (apnews.com, newsday.com).\nDid you know: In the cattle investigation in Decatur, Alabama, seven of nine cows had PFAS in their blood, and U.S. Department of Agriculture records showed PFAS in muscle from five of the cows (newsday.com).",
@@ -253,44 +254,9 @@
       "_niche": false,
       "image": null,
       "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-19T06:13:46.395512+00:00"
-      }
-    },
-    {
-      "id": "https://thewalrus.ca/canada-india-trade-lentils/",
-      "url": "https://thewalrus.ca/canada-india-trade-lentils/",
-      "title": "[thewalrus.ca] Modi's Toronto rally sharpens Canadian debate over trade and Sikh safety",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fthewalrus.ca%2Fcanada-india-trade-lentils%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nCanadian pulse exporters face uncertainty over access to India’s market as Prime Minister Mark Carney and Indian Prime Minister Narendra Modi seek to conclude trade negotiations. India has frequently changed import tariffs. Pulses accounted for about 97% of Canada’s agri-food exports to India from 2021 to 2025, and a proposed quota allowing a set volume at lower duties remains under discussion. Modi held a rally at Toronto’s Rogers Centre on Friday, Dec. 11, while Sikh activists protested outside over allegations of Indian government involvement in violence against Sikh Canadians—allegations India denies.\n\nCanadian farmers exported about 2.4 million tonnes of lentils in 2025. Lentils were Canada’s largest export category to India in 2024, worth $1.4 billion. India’s high commissioner said earlier this year that about 95% of the proposed agreement had been settled, with pulses potentially among the unresolved issues.\n\nCarney and Modi are due to meet in Ottawa on Saturday, Dec. 12. Canadian officials say negotiations are in their final stages; India’s high commissioner has said the sides aim to announce a conclusion this week and formally sign the agreement next year.",
-      "summary": "Canadian pulse exporters face uncertainty over access to India’s market as Prime Minister Mark Carney and Indian Prime Minister Narendra Modi seek to conclude trade negotiations. India has frequently changed import tariffs. Pulses accounted for about 97% of Canada’s agri-food exports to India from",
-      "_excerpt": "Canadian pulse exporters face uncertainty over access to India’s market as Prime Minister Mark Carney and Indian Prime Minister Narendra Modi seek to conclude trade negotiations. India has frequently changed import tariffs. Pulses accounted for about 97% of Canada’s agri-food exports to India from 2021 to 2025, and a proposed quota allowing a set volume at lower duties remains under discussion (thewalrus.ca). Modi held a rally at Toronto’s Rogers Centre on Friday, Dec. 11, while Sikh activists protested outside over allegations of Indian government involvement in violence against Sikh Canadians—allegations India denies (theglobeandmail.com, cbc.ca). Canadian farmers exported about 2.4 million tonnes of lentils in 2025. Lentils were Canada’s largest export category to India in 2024, worth $1.4 billion (thewalrus.ca). India’s high commissioner said earlier this year that about 95% of the proposed agreement had been settled, with pulses potentially among the unresolved issues (thewalrus.ca). Carney and Modi are due to meet in Ottawa on Saturday, Dec. 12. Canadian officials say negotiations are in their final stages; India’s high commissioner has said the sides aim to announce a conclusion this week and formally sign the agreement next year (straitstimes.com, lethbridgeherald.com). Farm output: Canadian farmers harvested 3.9 million tonnes of dry peas and a record 3.4 million tonnes of lentils in 2025; Canada exported about 2.7 million tonnes of peas (thewalrus.ca). Saskatchewan trade: Saskatchewan shipped $480 million worth of peas to India in 2024, while India ranked as Canada’s 11th-largest export market (thewalrus.ca, straitstimes.com). Public opinion: A November survey found that 61% of Canadians supported a comprehensive trade agreement with India, while 65% said they distrusted the country (angusreid.org). Safety concerns: More than 60 civil-society organizations wrote to Carney opposing the normalization of relations without accountability; police coordinated",
-      "date_published": "2026-12-11T11:30:41+00:00",
-      "authors": [
-        {
-          "name": "thewalrus.ca",
-          "url": "https://thewalrus.ca"
-        }
-      ],
-      "ai_score": 61,
-      "_quality": 70,
-      "_relevance": 0,
-      "_local": 20,
-      "_theme_score": 88,
-      "_theme_score_raw": 66,
-      "_kite_sources": 41,
-      "_kite_context": "Where: Toronto, Canada\nPerspective: Pulse Canada: The national association of pulse growers, traders and processors supports tariff reductions and clear import policies, saying predictable trade is essential for the sector (thewalrus.ca). (The Walrus)\nPerspective: World Sikh Organization of Canada: Legal counsel Balpreet Singh urged Carney to press Modi for India’s full cooperation with Canadian investigations and argued that business ties should not require politicians to endorse the Indian leader (newsday.com, (Newsday, National Observer)\nPerspective: Canadian government: Carney said discussions with India included frank conversations about avoiding foreign interference; he characterized the Toronto rally as Modi’s personal event and did not attend (geo.tv, straitstimes.com). (Geo News)\nQuote: \"They want us to bow our heads down. They want us to be quiet. But we won’t.\" (Deep Singh Dhillon, The Globe and Mail)\nTimeline: 2010: Canada and India opened negotiations on a comprehensive trade agreement (lethbridgeherald.com)\nTimeline: September 2023: Canada suspended trade talks after allegations tied Indian agents to Nijjar’s killing (lethbridgeherald.com)\nTimeline: October 2024: Canada and India expelled six diplomats amid accusations of violence and intimidation (newsday.com)\nTimeline: 11 December 2026: Modi addressed supporters as Sikh activists protested outside Toronto’s Rogers Centre (theglobeandmail.com, cbc.ca)",
-      "_composite_podcast": 80,
-      "_keyword_matches": 1,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": false,
-      "_niche": false,
-      "image": "https://kagiproxy.com/img/Duh5nyVzoZAG7v5zau2Z1FGD3sL3AtAhOieIdF3srmX_i4lx14cFBO-FyARl5bZuDBcNna3h4KjmpH1WuSmRlrhQgCdR7eJ6zNer_OWUJcIe",
-      "_cross_theme": {
-        "day": "thursday",
-        "label": "Indigenous Lands & Innovation",
-        "shown_at": "2026-12-17T06:18:18.989971+00:00"
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-21T06:08:03.494353+00:00"
       }
     },
     {
@@ -384,9 +350,9 @@
       "_thin_body": true,
       "image": "https://thetyee.ca/News/2026/12/15/WoodPelletsStack.jpg",
       "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-19T06:13:46.395512+00:00"
+        "day": "sunday",
+        "label": "Science, Wonder & the Natural World",
+        "shown_at": "2026-12-20T06:11:38.111713+00:00"
       }
     },
     {
@@ -407,7 +373,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 93,
+      "_theme_score": 92,
       "_theme_score_raw": 72,
       "_kite_sources": 8,
       "_kite_context": "Perspective: Lantmännen’s Per Germundsson warned that the wars in Ukraine and Iran show how external conflicts can affect Swedish food production (dagenslantbruk.se). (Dagens Lantbruk)\nPerspective: Jerry Klassen, an analyst with Resilient Capital, said alternative export routes may keep Russian and Ukrainian wheat moving even if Black Sea shipping remains restricted, but restored Black Sea trade could sharply increase Russian wheat supplies (The Western Producer)\nPerspective: CEMA survey respondents identified Northern Europe, North America and Oceania as among the few markets with favorable prospects (revista-ferma.ro). (Revista Ferma)\nQuote: \"There’s no extra cash this year.\" (Jerry Klassen, analyst with Resilient Capital, The Western Producer)",
@@ -437,7 +403,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 87,
+      "_theme_score": 86,
       "_theme_score_raw": 65,
       "_kite_sources": 4,
       "_kite_context": "Quote: \"As markets, technology and information flows continue to evolve, it is important that we periodically evaluate how and when key data are released.\" (Justin R. Benavidez, USDA chief economist, Feedstuffs)",
@@ -483,36 +449,6 @@
         "label": "Wild Spaces & Outdoor Life",
         "shown_at": "2026-12-18T06:15:08.226043+00:00"
       }
-    },
-    {
-      "id": "https://phys.org/news/2026-12-ways-pesticide.html",
-      "url": "https://phys.org/news/2026-12-ways-pesticide.html",
-      "title": "[phys.org] EU lawmakers resist indefinite pesticide approvals as vote faces delay",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fphys.org%2Fnews%2F2026-12-ways-pesticide.html\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nEuropean Parliament negotiators are resisting European Commission plans for indefinite approvals of active ingredients in crop-protection products, while researchers urge lawmakers to use the delay in the Food and Feed Safety Omnibus vote to reduce reliance on synthetic pesticides. Parliament’s current position allows 20-year approvals for substances other than those deemed low-risk, though some Social Democrat and Renew Europe lawmakers seek 15 years; the EU Council proposes indefinite approval only for low-risk substances.\n\nThe package also changes residue limits for imported food. France seeks automatic cuts for substances not approved for use in EU farming, while Germany, backed by the Netherlands and Austria, calls for economic and trade assessments first. Talks are more than three months behind schedule; a special parliamentary session has been proposed for Jan. 18, 2027, with a vote expected in February or March.",
-      "summary": "European Parliament negotiators are resisting European Commission plans for indefinite approvals of active ingredients in crop-protection products, while researchers urge lawmakers to use the delay in the Food and Feed Safety Omnibus vote to reduce reliance on synthetic pesticides. Parliament’s",
-      "_excerpt": "European Parliament negotiators are resisting European Commission plans for indefinite approvals of active ingredients in crop-protection products, while researchers urge lawmakers to use the delay in the Food and Feed Safety Omnibus vote to reduce reliance on synthetic pesticides (boerderij.nl, phys.org). Parliament’s current position allows 20-year approvals for substances other than those deemed low-risk, though some Social Democrat and Renew Europe lawmakers seek 15 years; the EU Council proposes indefinite approval only for low-risk substances (boerderij.nl). The package also changes residue limits for imported food. France seeks automatic cuts for substances not approved for use in EU farming, while Germany, backed by the Netherlands and Austria, calls for economic and trade assessments first (boerderij.nl). Talks are more than three months behind schedule; a special parliamentary session has been proposed for Jan. 18, 2027, with a vote expected in February or March (boerderij.nl). Polish forecasts: An HFFA Research analysis projected that pesticide withdrawals by 2030 could reduce Polish yields by 16.5% for winter wheat, 14.1% for winter rapeseed, 13.1% for potatoes and 7.8% for sugar beet (agroprofil.pl). Parliamentary hearing: On Sept. 2, researcher Martina Vijver presented findings on the Omnibus at a European Parliament hearing alongside five industry representatives (phys.org).",
-      "date_published": "2026-12-09T02:40:01+00:00",
-      "authors": [
-        {
-          "name": "phys.org",
-          "url": "https://phys.org"
-        }
-      ],
-      "ai_score": 50,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 77,
-      "_theme_score_raw": 52,
-      "_kite_sources": 3,
-      "_kite_context": "Timeline: April 2026: Vijver and colleagues assessed the Omnibus proposal for Dutch lawmakers (phys.org)\nTimeline: 16 September 2026: Martina Vijver launched a letter urging Parliament to pause Omnibus discussions (phys.org)\nTimeline: 18 November 2026: The open letter had signatures from 2,000 environmental and public-health experts (phys.org)",
-      "_composite_podcast": 76,
-      "_keyword_matches": 2,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": false,
-      "_niche": false,
-      "image": "https://kagiproxy.com/img/vTDNjXMYyc1FDhXWCKhQHmJmPSbcLerWlv9u6DIXGNfNoV0PLWv_pA6RRv9nmepUGzmwzqZc2EoQgKUMAJFzX-DniNp6YcSQaFpA2vIXRA92VLr3oY52jmuzHXRuQWXsmYWhshBvpL0K-gcQJHqA7vxgrvthXdcL4iuzZlGwZ_XRA5OSWoUzxe6FFnDx-oxDEwHWii1whxSgPuTHFTkffHvfLrphJQ2pVUx7KuQNRwLVtiPeyl5CovXV3Ejcizsz5bTOAy6osQ"
     },
     {
       "id": "https://globalnews.ca/news/12191963/bc-premier-admits-no-fan-dark-mornings-time-change/",
@@ -562,7 +498,7 @@
       "_quality": 75,
       "_relevance": 55,
       "_local": 0,
-      "_theme_score": 93,
+      "_theme_score": 92,
       "_theme_score_raw": 72,
       "_kite_sources": 5,
       "_kite_context": "Where: Abu Dhabi, UAE\nPerspective: Nichole Barger, a lead author of the report and a science executive at the Nature Conservancy, said large-scale agriculture can feed a growing population while protecting land, and that industrial supply chains and land stewardship can coexist (Inside Climate News)\nQuote: \"Degrading lands are ultimately a catalyst for conflict, for eroding world peace.\" (Narcisa Pricope, lead author of the report and director of the Center for Geospatial Intelligence & Technology at the)",
@@ -592,7 +528,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 97,
+      "_theme_score": 96,
       "_theme_score_raw": 78,
       "_kite_sources": 6,
       "_kite_context": "Perspective: LRF, Sweden’s farmers’ federation: LRF criticized a proposal to postpone expanded cattle support until 2028, saying uncertainty about future Common Agricultural Policy funding does not strengthen producers’ current incentive to invest (dagenslantbruk.se). (Dagens Lantbruk)\nPerspective: Dutch slaughterhouses: Boerderij reported that slaughterhouses facing weak meat trading and pressure on margins were considering reducing weekly slaughter volumes and making substantial price cuts to protect profitability (boerderij.nl). (Boerderij)\nPerspective: Rabobank: The Dutch bank expects slaughter-animal prices to remain near current high levels in most regions (lantbruksnytt.se). (Lantbruksnytt)\nTimeline: January 2026: EU slaughter cattle fetched record prices during January and February (lantbruksnytt.se)\nTimeline: December 2026: By December, EU slaughter-cow prices were down 8% from early September (lantbruksnytt.se)\nTimeline: 3 September 2026: The EU suspended Brazilian beef imports over antibiotic-rule compliance concerns (lantbruksnytt.se)\nTimeline: 1 December 2026: U.S. feedlots held 11.5 million cattle and calves, down year over year (rfdtv.com, americanagnetwork.com)\nBackground: Sweden’s farmers’ federation says the country’s cow numbers fell 40%, from 529,000 in 1996 to 296,000 in 2021 (dagenslantbruk.se). It says the number of legal requirements rose 135% over that period, from about 278 to 648, while applications and permits",
@@ -622,7 +558,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 90,
+      "_theme_score": 89,
       "_theme_score_raw": 68,
       "_kite_sources": 6,
       "_kite_context": "Perspective: Florin Barbu, Romania’s agriculture minister: Barbu warned that without the grain reverse-charge arrangement, Romania could face renewed tax evasion in grain trading (agrobiznes.ro). (AgroBiznes)\nPerspective: Cezar Gheorghe, grain-trade consultant and AGRIColumn founder: Gheorghe argued that the reverse-charge mechanism had helped stabilize the grain market (agrointel.ro). (Agrointeligența)\nTimeline: 2011: Romania began applying reverse charge to grain transactions (agrointel.ro)\nTimeline: 11 December 2026: Agrointel reported the extension after covering grain-trade consultant Cezar Gheorghe’s appeal for the measure (agrointel.ro)\nTimeline: 18 December 2026: Barbu announced the fuel plan and said the Commission had approved retaining reverse charge (agrointel.ro, digi24.ro)\nTimeline: 1 January 2027: The grain reverse-charge mechanism is scheduled to remain in force (agrobiznes.ro, agrointel.ro)",
@@ -633,6 +569,36 @@
       "_is_bonus": false,
       "_niche": false,
       "image": null
+    },
+    {
+      "id": "https://www.topagrar.pl/articles/wypadki-rolnicze/mroz-w-gospodarstwie-jak-rolnik-moze-uniknac-wychlodzenia-i-odmrozen-2697467",
+      "url": "https://www.topagrar.pl/articles/wypadki-rolnicze/mroz-w-gospodarstwie-jak-rolnik-moze-uniknac-wychlodzenia-i-odmrozen-2697467",
+      "title": "[topagrar.pl] Farmers urged to prepare workers, machinery and crops for winter",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.topagrar.pl%2Farticles%2Fwypadki-rolnicze%2Fmroz-w-gospodarstwie-jak-rolnik-moze-uniknac-wychlodzenia-i-odmrozen-2697467\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nWinter farm guidance in Poland and Sweden covers worker safety, machinery reliability and crop checks. Polish guidance says cold combined with wind, moisture or wet clothing raises the risk of hypothermia and frostbite during outdoor chores; it recommends warm-up breaks and changing out of wet clothes. A Swedish checklist urges farmers to service machinery before snow and freezing temperatures, while Polish guidance also advises orchard owners to whitewash fruit-tree trunks and inspect winter wheat.\n\nThe wheat field described in one report showed yellowing and brown lesions on older leaves despite daytime temperatures near 5°C. Those symptoms alone do not establish a disease or nutrient deficiency, so the report recommends checking representative plants, including their roots and growing points, before deciding on treatment.",
+      "summary": "Winter farm guidance in Poland and Sweden covers worker safety, machinery reliability and crop checks. Polish guidance says cold combined with wind, moisture or wet clothing raises the risk of hypothermia and frostbite during outdoor chores; it recommends warm-up breaks and changing out of wet",
+      "_excerpt": "Winter farm guidance in Poland and Sweden covers worker safety, machinery reliability and crop checks (topagrar.pl, dagenslantbruk.se, tygodnik-rolniczy.pl, agrofakt.pl). Polish guidance says cold combined with wind, moisture or wet clothing raises the risk of hypothermia and frostbite during outdoor chores; it recommends warm-up breaks and changing out of wet clothes (topagrar.pl). A Swedish checklist urges farmers to service machinery before snow and freezing temperatures, while Polish guidance also advises orchard owners to whitewash fruit-tree trunks and inspect winter wheat (dagenslantbruk.se, tygodnik-rolniczy.pl, agrofakt.pl). The wheat field described in one report showed yellowing and brown lesions on older leaves despite daytime temperatures near 5°C. Those symptoms alone do not establish a disease or nutrient deficiency, so the report recommends checking representative plants, including their roots and growing points, before deciding on treatment (agrofakt.pl). Alternative orchard protection: Wrapping trunks and thick branches in white paper or plastic guards can shield them from sun and temperature swings while also deterring deer and hares (tygodnik-rolniczy.pl). Disease clues: Wet weather and temperatures of 4–18°C can favor septoria leaf blotch, but confirmation requires examining representative plants for characteristic dark fungal structures (agrofakt.pl). Snow equipment: A Swedish snow-clearing checklist recommends checking plow wear bars, mounts, joints, valves and electrical connections, and test-driving the tractor-and-plow setup before heavy snowfall (dagenslantbruk.se).",
+      "date_published": "2026-12-20T07:00:00+00:00",
+      "authors": [
+        {
+          "name": "topagrar.pl",
+          "url": "https://www.topagrar.pl"
+        }
+      ],
+      "ai_score": 45,
+      "_quality": 50,
+      "_relevance": 55,
+      "_local": 10,
+      "_theme_score": 83,
+      "_theme_score_raw": 62,
+      "_kite_sources": 4,
+      "_kite_context": "",
+      "_composite_podcast": 76,
+      "_keyword_matches": 2,
+      "_category": "homestead",
+      "_source_category": "homestead",
+      "_is_bonus": false,
+      "_niche": false,
+      "image": "https://kagiproxy.com/img/-DOmJIZav-aRVFdMaszTV5EpR9F7QeOtYEADYEmZjGNgbrV4TNEn7YcFcjS3Y9pGbNAiaCTzH0F2wIMqhHauSTeEuCErQRF-BgbAxQ08h8oAM5380u-_gJkO3wYmX2R6Fh25yi3AX6VVlyXBOdFdOaulfFbiIEnLIbu8ti9mBSDSJws"
     },
     {
       "id": "https://www.castanet.net/news/Canada/641684/First-Nations-file-Natural-Resources-Transfer-Acts-lawsuit-against-Alberta-Canada",
@@ -664,9 +630,9 @@
       "_niche": false,
       "image": "https://www.castanet.net/content/2026/12/a65fce77b72a4d343ef8938ac30d6fadc3c6659be4e05247629dad6a0679b19b.jpg",
       "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-19T06:13:46.395512+00:00"
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-21T06:08:03.494353+00:00"
       }
     },
     {
@@ -699,9 +665,9 @@
       "_niche": false,
       "image": null,
       "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-19T06:13:46.395512+00:00"
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-21T06:08:03.494353+00:00"
       }
     },
     {
@@ -722,7 +688,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 92,
+      "_theme_score": 91,
       "_theme_score_raw": 70,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -733,75 +699,6 @@
       "_is_bonus": false,
       "_niche": false,
       "image": null
-    },
-    {
-      "id": "https://www.northernminer.com/news/london-symposium-mcewens-4-5b-copper-quest-highlights-missing-piece-of-mining-boom/1003903530/",
-      "url": "https://www.northernminer.com/news/london-symposium-mcewens-4-5b-copper-quest-highlights-missing-piece-of-mining-boom/1003903530/",
-      "title": "[The Northern Miner] London Symposium: McEwen’s $4.5B copper quest highlights missing piece of mining boom",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.northernminer.com%2Fnews%2Flondon-symposium-mcewens-4-5b-copper-quest-highlights-missing-piece-of-mining-boom%2F1003903530%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>Rob McEwen requires up to $4.5 billion (C$6.5 billion) to bring Argentina’s Los Azules copper project into production. For now, he sees the mining boom...</p>",
-      "summary": "Rob McEwen requires up to $4.5 billion (C$6.5 billion) to bring Argentina’s Los Azules copper project into production. For now, he sees the mining boom...",
-      "_excerpt": "Rob McEwen requires up to $4.5 billion (C$6.5 billion) to bring Argentina’s Los Azules copper project into production. For now, he sees the mining boom... The post London Symposium: McEwen’s $4.5B copper quest highlights missing piece of mining boom appeared first on The Northern Miner .",
-      "date_published": "2026-12-16T13:15:50+00:00",
-      "authors": [
-        {
-          "name": "The Northern Miner",
-          "url": "https://www.northernminer.com"
-        }
-      ],
-      "ai_score": 50,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 88,
-      "_theme_score_raw": 66,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 75,
-      "_keyword_matches": 1,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": false,
-      "_niche": false,
-      "image": null
-    },
-    {
-      "id": "https://wltribune.com/2026/12/15/xeni-gwetin-chief-asks-senate-to-slow-down-bill-c-39-2/",
-      "url": "https://wltribune.com/2026/12/15/xeni-gwetin-chief-asks-senate-to-slow-down-bill-c-39-2/",
-      "title": "[Williams Lake Tribune] Xeni Gwet’in chief asks Senate to slow down Bill C-39",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwltribune.com%2F2026%2F12%2F15%2Fxeni-gwetin-chief-asks-senate-to-slow-down-bill-c-39-2%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nXeni Gwet'in Chief Roger William, seen drumming in the background, took part in the Dec. 8 youth-led rally against Bill C-39 on Parliament Hill in Ottawa. Xeni Gwet’in Chief Roger William from Tŝilhqotʼin community wants senators to slow down Bill C-39 and give First Nations more say in how major projects are reviewed. William joined Indigenous youth at a Dec. 8 rally on Parliament Hill, where he estimated at least 2,000 people took part. He said youth came from across Canada and were joined by other First Nations and non-First Nations participants, including workers. He described the mood as",
-      "summary": "Xeni Gwet'in Chief Roger William, seen drumming in the background, took part in the Dec. 8 youth-led rally against Bill C-39 on Parliament Hill in Ottawa. Xeni Gwet’in Chief Roger William from Tŝilhqotʼin community wants senators to slow down Bill C-39 and give First Nations more say in how major",
-      "_excerpt": "Xeni Gwet'in Chief Roger William, seen drumming in the background, took part in the Dec. 8 youth-led rally against Bill C-39 on Parliament Hill in Ottawa. Xeni Gwet’in Chief Roger William from Tŝilhqotʼin community wants senators to slow down Bill C-39 and give First Nations more say in how major projects are reviewed. William joined Indigenous youth at a Dec. 8 rally on Parliament Hill, where he estimated at least 2,000 people took part. He said youth came from across Canada and were joined by other First Nations and non-First Nations participants, including workers. He described the mood as “really good energy” and said people came together to urge Prime Minister Mark Carney and the federal government to take another look at the bill. The Senate passed the bill at second reading on Dec. 10 and a special senate committee scheduled a clause-by-clause review for Dec. 14. Williams said First Nations should be involved from the beginning and the government should seek their consent before projects go ahead. He said if concerns about Aboriginal rights and title are left unresolved it could lead to court cases and more delays. “Canada wants to speed up the process, but Bill C-39 is not going to speed it up. It’s going to slow down even more,” he said. Williams added that First Nations should be able to hire their own experts to look at how a project could affect their lands and rights. He said the Tŝilhqotʼin National Government has its own approach to assessing projects, which looks at impact on land, water, fish and wildlife. He wants governments and companies to work with that process. Cariboo-Prince George-Omineca MP Todd Doherty said he opposed Bill C-39 because he believes it gives the federal cabinet too much power over how major projects are approved. In a written statement, Doherty said resource projects create well-paying jobs in the Cariboo and can have a long-term effects on land, water and livelihoods. He said Ottawa should consult First Nations early",
-      "date_published": "2026-12-16T04:42:09.532186+00:00",
-      "authors": [
-        {
-          "name": "Williams Lake Tribune",
-          "url": "https://wltribune.com"
-        }
-      ],
-      "ai_score": 78,
-      "_quality": 78,
-      "_relevance": 75,
-      "_local": 85,
-      "_theme_score": 62,
-      "_theme_score_raw": 22,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 75,
-      "_keyword_matches": 1,
-      "_category": "local",
-      "_source_category": "local",
-      "_is_bonus": false,
-      "_niche": false,
-      "image": null,
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "Williams Lake Tribune",
-      "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-19T06:13:46.395512+00:00"
-      }
     },
     {
       "id": "https://wltribune.com/2026/12/18/b-c-court-stays-nootka-aboriginal-title-order-as-case-awaits-appeal-hearing/",
@@ -837,40 +734,10 @@
       ],
       "_subscriber_access": "Williams Lake Tribune",
       "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-19T06:13:46.395512+00:00"
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-21T06:08:03.494353+00:00"
       }
-    },
-    {
-      "id": "https://www.theguardian.com/environment/2026/dec/18/tree-ring-data-study-forests-global-heating",
-      "url": "https://www.theguardian.com/environment/2026/dec/18/tree-ring-data-study-forests-global-heating",
-      "title": "[theguardian.com] Forest carbon uptake may not offset losses from heat and drought",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.theguardian.com%2Fenvironment%2F2026%2Fdec%2F18%2Ftree-ring-data-study-forests-global-heating\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nHeat and drought can limit wood growth, while northern ecosystems have released more carbon than they stored since 2016 following drought, wildfires and broader degradation. A study led by Oregon State University reconstructed tree responses from tree rings from 144 species at nearly 500 sites worldwide. It found that rising photosynthesis drove most of the increase in water-use efficiency from 1901 to 2014.\n\nResearchers said the additional carbon may instead go to roots, respiration, foliage or reproduction. Leaf-level photosynthesis alone does not establish how much carbon remains in long-term forest storage.",
-      "summary": "Heat and drought can limit wood growth, while northern ecosystems have released more carbon than they stored since 2016 following drought, wildfires and broader degradation. A study led by Oregon State University reconstructed tree responses from tree rings from 144 species at nearly 500 sites",
-      "_excerpt": "Heat and drought can limit wood growth, while northern ecosystems have released more carbon than they stored since 2016 following drought, wildfires and broader degradation (theguardian.com). A study led by Oregon State University reconstructed tree responses from tree rings from 144 species at nearly 500 sites worldwide. It found that rising photosynthesis drove most of the increase in water-use efficiency from 1901 to 2014 (theguardian.com, phys.org). Researchers said the additional carbon may instead go to roots, respiration, foliage or reproduction. Leaf-level photosynthesis alone does not establish how much carbon remains in long-term forest storage (theguardian.com, phys.org). Model gap: The widely used Community Land Model Version 5 simulated a slight decline in photosynthesis over the period, in contrast with the increase reconstructed from tree rings (phys.org). Growth timing: A separate study of 137 U.S. sites found that trees stopped growing months before photosynthesis ended (theguardian.com). Regional patterns: Boreal forests had some of the strongest relative responses to rising carbon dioxide, while tropical forests recorded the largest absolute increases in photosynthesis (phys.org).",
-      "date_published": "2026-12-18T19:00:15+00:00",
-      "authors": [
-        {
-          "name": "theguardian.com",
-          "url": "https://www.theguardian.com"
-        }
-      ],
-      "ai_score": 62,
-      "_quality": 75,
-      "_relevance": 78,
-      "_local": 0,
-      "_theme_score": 80,
-      "_theme_score_raw": 58,
-      "_kite_sources": 3,
-      "_kite_context": "Quote: \"The most important carbon pools in forests for long-term sequestration are in woody biomass and in soils\" (Mukund Palat Rao, carbon cycle scientist at the Lamont-Doherty Earth Observatory at Columbia University, The Guardian)",
-      "_composite_podcast": 75,
-      "_keyword_matches": 0,
-      "_category": "climate",
-      "_source_category": "climate",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://kagiproxy.com/img/XeHhws-amMzmJ8qXwR7OTueOxa54ex5NjOV-fURFXEIkFI0g9SD5ypAk3_Hk5YSru1e2H2voTCVjV4QqrNifPRDoCOVlebi_2pTSXK5g-_iPbMhL5h5VsAhSo-hwuD7u"
     },
     {
       "id": "https://www.northernminer.com/commodities-markets/spotlight-on-the-cusp-in-2027-part-2/1003898792/",
@@ -890,7 +757,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 90,
+      "_theme_score": 89,
       "_theme_score_raw": 68,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -901,6 +768,135 @@
       "_is_bonus": true,
       "_niche": false,
       "image": null
+    },
+    {
+      "id": "https://phys.org/news/2026-12-ways-pesticide.html",
+      "url": "https://phys.org/news/2026-12-ways-pesticide.html",
+      "title": "[phys.org] EU lawmakers resist indefinite pesticide approvals as vote faces delay",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fphys.org%2Fnews%2F2026-12-ways-pesticide.html\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nEuropean Parliament negotiators are resisting European Commission plans for indefinite approvals of active ingredients in crop-protection products, while researchers urge lawmakers to use the delay in the Food and Feed Safety Omnibus vote to reduce reliance on synthetic pesticides. Parliament’s current position allows 20-year approvals for substances other than those deemed low-risk, though some Social Democrat and Renew Europe lawmakers seek 15 years; the EU Council proposes indefinite approval only for low-risk substances.\n\nThe package also changes residue limits for imported food. France seeks automatic cuts for substances not approved for use in EU farming, while Germany, backed by the Netherlands and Austria, calls for economic and trade assessments first. Talks are more than three months behind schedule; a special parliamentary session has been proposed for Jan. 18, 2027, with a vote expected in February or March.",
+      "summary": "European Parliament negotiators are resisting European Commission plans for indefinite approvals of active ingredients in crop-protection products, while researchers urge lawmakers to use the delay in the Food and Feed Safety Omnibus vote to reduce reliance on synthetic pesticides. Parliament’s",
+      "_excerpt": "European Parliament negotiators are resisting European Commission plans for indefinite approvals of active ingredients in crop-protection products, while researchers urge lawmakers to use the delay in the Food and Feed Safety Omnibus vote to reduce reliance on synthetic pesticides (boerderij.nl, phys.org). Parliament’s current position allows 20-year approvals for substances other than those deemed low-risk, though some Social Democrat and Renew Europe lawmakers seek 15 years; the EU Council proposes indefinite approval only for low-risk substances (boerderij.nl). The package also changes residue limits for imported food. France seeks automatic cuts for substances not approved for use in EU farming, while Germany, backed by the Netherlands and Austria, calls for economic and trade assessments first (boerderij.nl). Talks are more than three months behind schedule; a special parliamentary session has been proposed for Jan. 18, 2027, with a vote expected in February or March (boerderij.nl). Polish forecasts: An HFFA Research analysis projected that pesticide withdrawals by 2030 could reduce Polish yields by 16.5% for winter wheat, 14.1% for winter rapeseed, 13.1% for potatoes and 7.8% for sugar beet (agroprofil.pl). Parliamentary hearing: On Sept. 2, researcher Martina Vijver presented findings on the Omnibus at a European Parliament hearing alongside five industry representatives (phys.org).",
+      "date_published": "2026-12-09T02:40:01+00:00",
+      "authors": [
+        {
+          "name": "phys.org",
+          "url": "https://phys.org"
+        }
+      ],
+      "ai_score": 50,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 74,
+      "_theme_score_raw": 52,
+      "_kite_sources": 3,
+      "_kite_context": "Timeline: April 2026: Vijver and colleagues assessed the Omnibus proposal for Dutch lawmakers (phys.org)\nTimeline: 16 September 2026: Martina Vijver launched a letter urging Parliament to pause Omnibus discussions (phys.org)\nTimeline: 18 November 2026: The open letter had signatures from 2,000 environmental and public-health experts (phys.org)",
+      "_composite_podcast": 74,
+      "_keyword_matches": 2,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": false,
+      "_niche": false,
+      "image": "https://kagiproxy.com/img/vTDNjXMYyc1FDhXWCKhQHmJmPSbcLerWlv9u6DIXGNfNoV0PLWv_pA6RRv9nmepUGzmwzqZc2EoQgKUMAJFzX-DniNp6YcSQaFpA2vIXRA92VLr3oY52jmuzHXRuQWXsmYWhshBvpL0K-gcQJHqA7vxgrvthXdcL4iuzZlGwZ_XRA5OSWoUzxe6FFnDx-oxDEwHWii1whxSgPuTHFTkffHvfLrphJQ2pVUx7KuQNRwLVtiPeyl5CovXV3Ejcizsz5bTOAy6osQ"
+    },
+    {
+      "id": "https://www.dagenslantbruk.se/lantma-nnen-kommenterar-ska-rdela-get-2025-god-ska-rd-att-va-nta-men-lantbrukarnas-la-nsamhet-utmanas",
+      "url": "https://www.dagenslantbruk.se/lantma-nnen-kommenterar-ska-rdela-get-2025-god-ska-rd-att-va-nta-men-lantbrukarnas-la-nsamhet-utmanas",
+      "title": "[dagenslantbruk.se] Swedish grain harvest forecast at 5.9 million tonnes, but farm margins remain weak",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.dagenslantbruk.se%2Flantma-nnen-kommenterar-ska-rdela-get-2025-god-ska-rd-att-va-nta-men-lantbrukarnas-la-nsamhet-utmanas\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nThe Swedish Board of Agriculture forecast Sweden’s 2025 grain harvest at 5.9 million tonnes, while farm cooperative Lantmännen assessed yields and quality as generally good despite regional variation. The crop followed two weak growing seasons, but low grain prices and high input costs continued to squeeze crop farmers’ profitability.\n\nThe large harvest also strained grain-receiving facilities, and growers reported difficulty delivering crops during the harvest period. Some farmers were considering more on-farm storage to delay sales until prices improve; a separate Lantmännen forecast in early July had put the crop at 5.5 million tonnes.",
+      "summary": "The Swedish Board of Agriculture forecast Sweden’s 2025 grain harvest at 5.9 million tonnes, while farm cooperative Lantmännen assessed yields and quality as generally good despite regional variation. The crop followed two weak growing seasons, but low grain prices and high input costs continued to",
+      "_excerpt": "The Swedish Board of Agriculture forecast Sweden’s 2025 grain harvest at 5.9 million tonnes, while farm cooperative Lantmännen assessed yields and quality as generally good despite regional variation (dagenslantbruk.se). The crop followed two weak growing seasons, but low grain prices and high input costs continued to squeeze crop farmers’ profitability (dagenslantbruk.se). The large harvest also strained grain-receiving facilities, and growers reported difficulty delivering crops during the harvest period (dagenslantbruk.se). Some farmers were considering more on-farm storage to delay sales until prices improve; a separate Lantmännen forecast in early July had put the crop at 5.5 million tonnes (dagenslantbruk.se). Storage plans: Advisers said some farmers are including grain storage in plans for machinery buildings, while livestock farms are considering silos or outdoor clamps for forage as plastic prices rise (dagenslantbruk.se). Price pressure: The Swedish Farmers’ Federation said world prices for wheat and barley had fallen 18% since January 2025, while fertilizer prices were rising in the EU (dagenslantbruk.se). Reserve supplies: Lantmännen said a good domestic harvest could help build national reserves of grain and agricultural inputs (dagenslantbruk.se).",
+      "date_published": "2026-12-20T07:07:41.346000+00:00",
+      "authors": [
+        {
+          "name": "dagenslantbruk.se",
+          "url": "https://www.dagenslantbruk.se"
+        }
+      ],
+      "ai_score": 38,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 95,
+      "_theme_score_raw": 74,
+      "_kite_sources": 1,
+      "_kite_context": "Perspective: Lantmännen: The cooperative argued that profitability must improve across the food value chain for farmers to continue producing Swedish food (dagenslantbruk.se). (Dagens lantbruk)\nPerspective: Swedish Farmers’ Federation (LRF): The farmers’ organization called for an EU nutrient strategy, arguing that import restrictions and weak competition were contributing to higher fertilizer prices; it also urged public financial support for climate adaptation (Dagens lantbruk)\nTimeline: 19 June 2025: LRF said weather would remain the main factor determining the still-unharvested crop’s volume and quality (dagenslantbruk.se)\nTimeline: July 2025: Lantmännen forecast a 5.5-million-tonne grain crop (dagenslantbruk.se)\nTimeline: 15 August 2025: Swedish Board of Agriculture projected 5.9 million tonnes (dagenslantbruk.se)\nTimeline: 11 September 2025: Hushållningssällskapet reported that autumn cereal sowing was beginning, while dry conditions had led to uneven emergence of winter oilseed rape (dagenslantbruk.se)\nBackground: The 2018 drought affected almost all of Sweden and prompted farmers to place greater value on keeping surplus forage in reserve (dagenslantbruk.se).",
+      "_composite_podcast": 74,
+      "_keyword_matches": 4,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": false,
+      "_niche": false,
+      "image": null
+    },
+    {
+      "id": "https://www.northernminer.com/news/london-symposium-mcewens-4-5b-copper-quest-highlights-missing-piece-of-mining-boom/1003903530/",
+      "url": "https://www.northernminer.com/news/london-symposium-mcewens-4-5b-copper-quest-highlights-missing-piece-of-mining-boom/1003903530/",
+      "title": "[The Northern Miner] London Symposium: McEwen’s $4.5B copper quest highlights missing piece of mining boom",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.northernminer.com%2Fnews%2Flondon-symposium-mcewens-4-5b-copper-quest-highlights-missing-piece-of-mining-boom%2F1003903530%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>Rob McEwen requires up to $4.5 billion (C$6.5 billion) to bring Argentina’s Los Azules copper project into production. For now, he sees the mining boom...</p>",
+      "summary": "Rob McEwen requires up to $4.5 billion (C$6.5 billion) to bring Argentina’s Los Azules copper project into production. For now, he sees the mining boom...",
+      "_excerpt": "Rob McEwen requires up to $4.5 billion (C$6.5 billion) to bring Argentina’s Los Azules copper project into production. For now, he sees the mining boom... The post London Symposium: McEwen’s $4.5B copper quest highlights missing piece of mining boom appeared first on The Northern Miner .",
+      "date_published": "2026-12-16T13:15:50+00:00",
+      "authors": [
+        {
+          "name": "The Northern Miner",
+          "url": "https://www.northernminer.com"
+        }
+      ],
+      "ai_score": 50,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 87,
+      "_theme_score_raw": 66,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 74,
+      "_keyword_matches": 1,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": false,
+      "_niche": false,
+      "image": null
+    },
+    {
+      "id": "https://wltribune.com/2026/12/15/xeni-gwetin-chief-asks-senate-to-slow-down-bill-c-39-2/",
+      "url": "https://wltribune.com/2026/12/15/xeni-gwetin-chief-asks-senate-to-slow-down-bill-c-39-2/",
+      "title": "[Williams Lake Tribune] Xeni Gwet’in chief asks Senate to slow down Bill C-39",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwltribune.com%2F2026%2F12%2F15%2Fxeni-gwetin-chief-asks-senate-to-slow-down-bill-c-39-2%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nXeni Gwet'in Chief Roger William, seen drumming in the background, took part in the Dec. 8 youth-led rally against Bill C-39 on Parliament Hill in Ottawa. Xeni Gwet’in Chief Roger William from Tŝilhqotʼin community wants senators to slow down Bill C-39 and give First Nations more say in how major projects are reviewed. William joined Indigenous youth at a Dec. 8 rally on Parliament Hill, where he estimated at least 2,000 people took part. He said youth came from across Canada and were joined by other First Nations and non-First Nations participants, including workers. He described the mood as",
+      "summary": "Xeni Gwet'in Chief Roger William, seen drumming in the background, took part in the Dec. 8 youth-led rally against Bill C-39 on Parliament Hill in Ottawa. Xeni Gwet’in Chief Roger William from Tŝilhqotʼin community wants senators to slow down Bill C-39 and give First Nations more say in how major",
+      "_excerpt": "Xeni Gwet'in Chief Roger William, seen drumming in the background, took part in the Dec. 8 youth-led rally against Bill C-39 on Parliament Hill in Ottawa. Xeni Gwet’in Chief Roger William from Tŝilhqotʼin community wants senators to slow down Bill C-39 and give First Nations more say in how major projects are reviewed. William joined Indigenous youth at a Dec. 8 rally on Parliament Hill, where he estimated at least 2,000 people took part. He said youth came from across Canada and were joined by other First Nations and non-First Nations participants, including workers. He described the mood as “really good energy” and said people came together to urge Prime Minister Mark Carney and the federal government to take another look at the bill. The Senate passed the bill at second reading on Dec. 10 and a special senate committee scheduled a clause-by-clause review for Dec. 14. Williams said First Nations should be involved from the beginning and the government should seek their consent before projects go ahead. He said if concerns about Aboriginal rights and title are left unresolved it could lead to court cases and more delays. “Canada wants to speed up the process, but Bill C-39 is not going to speed it up. It’s going to slow down even more,” he said. Williams added that First Nations should be able to hire their own experts to look at how a project could affect their lands and rights. He said the Tŝilhqotʼin National Government has its own approach to assessing projects, which looks at impact on land, water, fish and wildlife. He wants governments and companies to work with that process. Cariboo-Prince George-Omineca MP Todd Doherty said he opposed Bill C-39 because he believes it gives the federal cabinet too much power over how major projects are approved. In a written statement, Doherty said resource projects create well-paying jobs in the Cariboo and can have a long-term effects on land, water and livelihoods. He said Ottawa should consult First Nations early",
+      "date_published": "2026-12-16T04:42:09.532186+00:00",
+      "authors": [
+        {
+          "name": "Williams Lake Tribune",
+          "url": "https://wltribune.com"
+        }
+      ],
+      "ai_score": 78,
+      "_quality": 78,
+      "_relevance": 75,
+      "_local": 85,
+      "_theme_score": 61,
+      "_theme_score_raw": 22,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 74,
+      "_keyword_matches": 1,
+      "_category": "local",
+      "_source_category": "local",
+      "_is_bonus": false,
+      "_niche": false,
+      "image": null,
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "Williams Lake Tribune",
+      "_cross_theme": {
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-21T06:08:03.494353+00:00"
+      }
     },
     {
       "id": "https://www.biv.com/news/resources-agriculture/bc-government-to-amend-clean-energy-act-remove-green-power-generation-requirement-13150264",
@@ -930,28 +926,68 @@
       "_source_category": "climate",
       "_is_bonus": false,
       "_niche": false,
-      "image": "https://kagiproxy.com/img/ZRLJrpEcrXcskNhbfTf4SkF9yM732xEXeRQxbG4hZThJNkf59-kVJUeuTJGhV6i-HR14a4UWffSnAjjKT_MJ5OrWyVhpCUBtNXP5cEJKpWAeT1_3gVcWqRnPllIeynfDKyux1guwBRKH5oggebzrhZ3ToHVVzxEVPl9CxdL4gJP5UNHpwZ2stabILBTuqiPbnWYuS0d12kOZyeQ1JSpld8LG45yN9kjrms0HeMPiKhaaEs0TqpGg3btKZ6CZutzSWggs3cUAFfCEHWh6vQ"
+      "image": "https://kagiproxy.com/img/ZRLJrpEcrXcskNhbfTf4SkF9yM732xEXeRQxbG4hZThJNkf59-kVJUeuTJGhV6i-HR14a4UWffSnAjjKT_MJ5OrWyVhpCUBtNXP5cEJKpWAeT1_3gVcWqRnPllIeynfDKyux1guwBRKH5oggebzrhZ3ToHVVzxEVPl9CxdL4gJP5UNHpwZ2stabILBTuqiPbnWYuS0d12kOZyeQ1JSpld8LG45yN9kjrms0HeMPiKhaaEs0TqpGg3btKZ6CZutzSWggs3cUAFfCEHWh6vQ",
+      "_cross_theme": {
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-21T06:08:03.494353+00:00"
+      }
     },
     {
-      "id": "https://www.northernminer.com/news/us-backs-studies-for-congo-copper-cobalt-refinery/1003898917/",
-      "url": "https://www.northernminer.com/news/us-backs-studies-for-congo-copper-cobalt-refinery/1003898917/",
-      "title": "[The Northern Miner] US backs studies for Congo copper-cobalt refinery",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.northernminer.com%2Fnews%2Fus-backs-studies-for-congo-copper-cobalt-refinery%2F1003898917%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>The United States agreed to fund feasibility and environmental work for a Congolese-owned copper and cobalt refinery as Washington seeks to reduce reliance on China...</p>",
-      "summary": "The United States agreed to fund feasibility and environmental work for a Congolese-owned copper and cobalt refinery as Washington seeks to reduce reliance on China...",
-      "_excerpt": "The United States agreed to fund feasibility and environmental work for a Congolese-owned copper and cobalt refinery as Washington seeks to reduce reliance on China... The post US backs studies for Congo copper-cobalt refinery appeared first on The Northern Miner .",
-      "date_published": "2026-12-10T16:07:31+00:00",
+      "id": "https://www.theguardian.com/environment/2026/dec/18/tree-ring-data-study-forests-global-heating",
+      "url": "https://www.theguardian.com/environment/2026/dec/18/tree-ring-data-study-forests-global-heating",
+      "title": "[theguardian.com] Forest carbon uptake may not offset losses from heat and drought",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.theguardian.com%2Fenvironment%2F2026%2Fdec%2F18%2Ftree-ring-data-study-forests-global-heating\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nHeat and drought can limit wood growth, while northern ecosystems have released more carbon than they stored since 2016 following drought, wildfires and broader degradation. A study led by Oregon State University reconstructed tree responses from tree rings from 144 species at nearly 500 sites worldwide. It found that rising photosynthesis drove most of the increase in water-use efficiency from 1901 to 2014.\n\nResearchers said the additional carbon may instead go to roots, respiration, foliage or reproduction. Leaf-level photosynthesis alone does not establish how much carbon remains in long-term forest storage.",
+      "summary": "Heat and drought can limit wood growth, while northern ecosystems have released more carbon than they stored since 2016 following drought, wildfires and broader degradation. A study led by Oregon State University reconstructed tree responses from tree rings from 144 species at nearly 500 sites",
+      "_excerpt": "Heat and drought can limit wood growth, while northern ecosystems have released more carbon than they stored since 2016 following drought, wildfires and broader degradation (theguardian.com). A study led by Oregon State University reconstructed tree responses from tree rings from 144 species at nearly 500 sites worldwide. It found that rising photosynthesis drove most of the increase in water-use efficiency from 1901 to 2014 (theguardian.com, phys.org). Researchers said the additional carbon may instead go to roots, respiration, foliage or reproduction. Leaf-level photosynthesis alone does not establish how much carbon remains in long-term forest storage (theguardian.com, phys.org). Model gap: The widely used Community Land Model Version 5 simulated a slight decline in photosynthesis over the period, in contrast with the increase reconstructed from tree rings (phys.org). Growth timing: A separate study of 137 U.S. sites found that trees stopped growing months before photosynthesis ended (theguardian.com). Regional patterns: Boreal forests had some of the strongest relative responses to rising carbon dioxide, while tropical forests recorded the largest absolute increases in photosynthesis (phys.org).",
+      "date_published": "2026-12-18T19:00:15+00:00",
+      "authors": [
+        {
+          "name": "theguardian.com",
+          "url": "https://www.theguardian.com"
+        }
+      ],
+      "ai_score": 62,
+      "_quality": 75,
+      "_relevance": 78,
+      "_local": 0,
+      "_theme_score": 78,
+      "_theme_score_raw": 58,
+      "_kite_sources": 3,
+      "_kite_context": "Quote: \"The most important carbon pools in forests for long-term sequestration are in woody biomass and in soils\" (Mukund Palat Rao, carbon cycle scientist at the Lamont-Doherty Earth Observatory at Columbia University, The Guardian)",
+      "_composite_podcast": 74,
+      "_keyword_matches": 0,
+      "_category": "climate",
+      "_source_category": "climate",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://kagiproxy.com/img/XeHhws-amMzmJ8qXwR7OTueOxa54ex5NjOV-fURFXEIkFI0g9SD5ypAk3_Hk5YSru1e2H2voTCVjV4QqrNifPRDoCOVlebi_2pTSXK5g-_iPbMhL5h5VsAhSo-hwuD7u",
+      "_cross_theme": {
+        "day": "sunday",
+        "label": "Science, Wonder & the Natural World",
+        "shown_at": "2026-12-20T06:11:38.111713+00:00"
+      }
+    },
+    {
+      "id": "https://www.northernminer.com/news/london-symposium-boyd-sees-50-years-at-hope-bay/1003903669/",
+      "url": "https://www.northernminer.com/news/london-symposium-boyd-sees-50-years-at-hope-bay/1003903669/",
+      "title": "[The Northern Miner] London Symposium: Boyd looks forward to 50 years at Hope Bay as he recalls storied career",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.northernminer.com%2Fnews%2Flondon-symposium-boyd-sees-50-years-at-hope-bay%2F1003903669%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>Agnico Eagle Mines (TSX, NYSE: AEM) could spend half a century at Hope Bay in Nunavut, Chair Sean Boyd says. The gold producer approved the...</p>",
+      "summary": "Agnico Eagle Mines (TSX, NYSE: AEM) could spend half a century at Hope Bay in Nunavut, Chair Sean Boyd says. The gold producer approved the...",
+      "_excerpt": "Agnico Eagle Mines (TSX, NYSE: AEM) could spend half a century at Hope Bay in Nunavut, Chair Sean Boyd says. The gold producer approved the... The post London Symposium: Boyd looks forward to 50 years at Hope Bay as he recalls storied career appeared first on The Northern Miner .",
+      "date_published": "2026-12-18T20:20:00+00:00",
       "authors": [
         {
           "name": "The Northern Miner",
           "url": "https://www.northernminer.com"
         }
       ],
-      "ai_score": 47,
+      "ai_score": 45,
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 88,
-      "_theme_score_raw": 66,
+      "_theme_score": 89,
+      "_theme_score_raw": 68,
       "_kite_sources": 0,
       "_kite_context": "",
       "_composite_podcast": 73,
@@ -1020,7 +1056,51 @@
       "_source_category": "news",
       "_is_bonus": false,
       "_niche": false,
-      "image": null
+      "image": null,
+      "_cross_theme": {
+        "day": "sunday",
+        "label": "Science, Wonder & the Natural World",
+        "shown_at": "2026-12-20T06:11:38.111713+00:00"
+      }
+    },
+    {
+      "id": "https://wltribune.com/2026/12/17/tru-board-of-governors-delay-williams-lake-campus-closure-decision-to-june-2027/",
+      "url": "https://wltribune.com/2026/12/17/tru-board-of-governors-delay-williams-lake-campus-closure-decision-to-june-2027/",
+      "title": "[Williams Lake Tribune] TRU Board of Governors delay Williams Lake campus closure decision to June 2027",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwltribune.com%2F2026%2F12%2F17%2Ftru-board-of-governors-delay-williams-lake-campus-closure-decision-to-june-2027%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nA decision on the potential closure of the Thompson Rivers University (TRU) campus in Williams Lake won’t now be known until June 2027 after the Board of Governors recently agreed to its postponement. At a Dec. 17 extraordinary board meeting the board unanimously supported TRU President and Vice Chancellor Dr. Airini’s recommendation to extend their decision timeline to next year. The Board of Governors was initially anticipated to make a decision on the possible closure and disposition of the facilities at a Dec. 4. public board meeting, however, the item was not listed on the agenda. “This",
+      "summary": "A decision on the potential closure of the Thompson Rivers University (TRU) campus in Williams Lake won’t now be known until June 2027 after the Board of Governors recently agreed to its postponement. At a Dec. 17 extraordinary board meeting the board unanimously supported TRU President and Vice",
+      "_excerpt": "A decision on the potential closure of the Thompson Rivers University (TRU) campus in Williams Lake won’t now be known until June 2027 after the Board of Governors recently agreed to its postponement. At a Dec. 17 extraordinary board meeting the board unanimously supported TRU President and Vice Chancellor Dr. Airini’s recommendation to extend their decision timeline to next year. The Board of Governors was initially anticipated to make a decision on the possible closure and disposition of the facilities at a Dec. 4. public board meeting, however, the item was not listed on the agenda. “This will enable the board’s deliberations at that time to benefit from the completion from the work to do with the reimagining of post-secondary education in the Williams Lake region,” Airini said of the latest postponement. On June 19 the Board of Governors postponed the decision to December and approved a proposed engagement plan to reimagine post-secondary education in the Williams Lake region from 2026 to 2028. The first phase began with an in-person engagement week from Nov. 23 to Nov. 26 with a second round planned for January 2027. Airini said they are grateful to Dr. Liesel Knaack, vice-provost of learning and teaching, who is assisting with the coordination of that work, and that there has been a number of interesting and encouraging ideas including around flexible learning options and collaborative models of post-secondary education. “What we have also heard in that first round is the importance of having more work to build trust in the engagement process itself,” Airini added. “This postponement will help with that, so the first phase in November was quite narrow to let those big ideas emerge. Now in January and February we’re going wide and deep with those discussions, so we’re very much looking forward to exploring and refining these ideas and seeing what else emerges from the community itself.” Chair Christine Sorensen spoke favourably on extending postponement of",
+      "date_published": "2026-12-18T06:04:12.949669+00:00",
+      "authors": [
+        {
+          "name": "Williams Lake Tribune",
+          "url": "https://wltribune.com"
+        }
+      ],
+      "ai_score": 84,
+      "_quality": 80,
+      "_relevance": 80,
+      "_local": 100,
+      "_theme_score": 53,
+      "_theme_score_raw": 12,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 69,
+      "_keyword_matches": 0,
+      "_category": "local",
+      "_source_category": "local",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null,
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "Williams Lake Tribune",
+      "_cross_theme": {
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-21T06:08:03.494353+00:00"
+      }
     },
     {
       "id": "https://www.canadianminingjournal.com/news/first-majestic-to-buy-endeavour-silver-for-2-6b/",
@@ -1040,11 +1120,11 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 78,
+      "_theme_score": 76,
       "_theme_score_raw": 55,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 68,
+      "_composite_podcast": 67,
       "_keyword_matches": 1,
       "_category": "news",
       "_source_category": "news",
@@ -1070,7 +1150,7 @@
       "_quality": 80,
       "_relevance": 90,
       "_local": 100,
-      "_theme_score": 50,
+      "_theme_score": 49,
       "_theme_score_raw": 10,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -1082,9 +1162,9 @@
       "_niche": false,
       "image": null,
       "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-19T06:13:46.395512+00:00"
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-21T06:08:03.494353+00:00"
       }
     },
     {
@@ -1105,11 +1185,11 @@
       "_quality": 60,
       "_relevance": 72,
       "_local": 75,
-      "_theme_score": 62,
+      "_theme_score": 61,
       "_theme_score_raw": 22,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 67,
+      "_composite_podcast": 66,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -1117,9 +1197,9 @@
       "_niche": false,
       "image": null,
       "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-19T06:13:46.395512+00:00"
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-21T06:08:03.494353+00:00"
       }
     },
     {
@@ -1140,7 +1220,7 @@
       "_quality": 55,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 97,
+      "_theme_score": 96,
       "_theme_score_raw": 78,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -1183,42 +1263,6 @@
       "_niche": false,
       "_thin_body": true,
       "image": null
-    },
-    {
-      "id": "https://www.smallfarmcanada.ca/news/growing-indigenous-food-and-farming-projects-in-ontario/",
-      "url": "https://www.smallfarmcanada.ca/news/growing-indigenous-food-and-farming-projects-in-ontario/",
-      "title": "[Small Farm Canada] Growing Food, Businesses and Opportunity in Northern Ontario",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.smallfarmcanada.ca%2Fnews%2Fgrowing-indigenous-food-and-farming-projects-in-ontario%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nSix Indigenous-led agricultural projects will share up to $2.2 million in federal and provincial funding, from expanding community gardens to growing a maple syrup business and planning a regional food hub.",
-      "summary": "Six Indigenous-led agricultural projects will share up to $2.2 million in federal and provincial funding, from expanding community gardens to growing a maple syrup business and planning a regional food hub.",
-      "_excerpt": "Six Indigenous-led agricultural projects will share up to $2.2 million in federal and provincial funding, from expanding community gardens to growing a maple syrup business and planning a regional food hub.",
-      "date_published": "2026-12-15T16:41:40+00:00",
-      "authors": [
-        {
-          "name": "Small Farm Canada",
-          "url": "https://www.smallfarmcanada.ca"
-        }
-      ],
-      "ai_score": 45,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 93,
-      "_theme_score_raw": 72,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 62,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://www.smallfarmcanada.ca/downloads/5407/download/Ogimaa%20Wasauksing%20First%20Nation%20Maple%20Syrup.png?cb=67abfed34b8b63d5b7b360afb409a4b9",
-      "_cross_theme": {
-        "day": "thursday",
-        "label": "Indigenous Lands & Innovation",
-        "shown_at": "2026-12-17T06:18:18.989971+00:00"
-      }
     },
     {
       "id": "https://www.woodbusiness.ca/sfi-included-in-the-eudr-certification-repository/",
@@ -1269,7 +1313,7 @@
       "_quality": 60,
       "_relevance": 75,
       "_local": 0,
-      "_theme_score": 90,
+      "_theme_score": 89,
       "_theme_score_raw": 68,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -1283,24 +1327,24 @@
       "image": "https://www.smallfarmcanada.ca/downloads/3093/download/woodlot-pexels-lum3n-44775-167698.jpg?cb=4daa986b75cda72615627f7db2bc8c16"
     },
     {
-      "id": "https://www.mining.com/ivanhoe-mines-taps-ai-to-unlock-angolas-geological-archives/",
-      "url": "https://www.mining.com/ivanhoe-mines-taps-ai-to-unlock-angolas-geological-archives/",
-      "title": "[Mining.com] Ivanhoe Mines taps AI to unlock Angola’s geological archives",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.mining.com%2Fivanhoe-mines-taps-ai-to-unlock-angolas-geological-archives%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nGeoIntelX will digitize decades of historical records to help identify copper targets and build local geoscience skills.",
-      "summary": "GeoIntelX will digitize decades of historical records to help identify copper targets and build local geoscience skills.",
-      "_excerpt": "GeoIntelX will digitize decades of historical records to help identify copper targets and build local geoscience skills.",
-      "date_published": "2026-11-26T08:43:00+00:00",
+      "id": "https://www.smallfarmcanada.ca/news/growing-indigenous-food-and-farming-projects-in-ontario/",
+      "url": "https://www.smallfarmcanada.ca/news/growing-indigenous-food-and-farming-projects-in-ontario/",
+      "title": "[Small Farm Canada] Growing Food, Businesses and Opportunity in Northern Ontario",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.smallfarmcanada.ca%2Fnews%2Fgrowing-indigenous-food-and-farming-projects-in-ontario%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nSix Indigenous-led agricultural projects will share up to $2.2 million in federal and provincial funding, from expanding community gardens to growing a maple syrup business and planning a regional food hub.",
+      "summary": "Six Indigenous-led agricultural projects will share up to $2.2 million in federal and provincial funding, from expanding community gardens to growing a maple syrup business and planning a regional food hub.",
+      "_excerpt": "Six Indigenous-led agricultural projects will share up to $2.2 million in federal and provincial funding, from expanding community gardens to growing a maple syrup business and planning a regional food hub.",
+      "date_published": "2026-12-15T16:41:40+00:00",
       "authors": [
         {
-          "name": "Mining.com",
-          "url": "https://www.mining.com"
+          "name": "Small Farm Canada",
+          "url": "https://www.smallfarmcanada.ca"
         }
       ],
-      "ai_score": 42,
+      "ai_score": 45,
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 93,
+      "_theme_score": 92,
       "_theme_score_raw": 72,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -1311,41 +1355,11 @@
       "_is_bonus": true,
       "_niche": false,
       "_thin_body": true,
-      "image": null
-    },
-    {
-      "id": "https://cfjctoday.com/2026/12/18/bc-health-minister-not-opposed-to-delaying-kamloops-cancer-centre-to-build-it-properly/",
-      "url": "https://cfjctoday.com/2026/12/18/bc-health-minister-not-opposed-to-delaying-kamloops-cancer-centre-to-build-it-properly/",
-      "title": "[CFJC Today Kamloops] BC health minister not opposed to delaying Kamloops cancer centre to build it ‘properly’",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fcfjctoday.com%2F2026%2F12%2F18%2Fbc-health-minister-not-opposed-to-delaying-kamloops-cancer-centre-to-build-it-properly%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nHealth Minister Ryan Peterson at RIH (Dec 18) (Image Credit: CFJC Today) By Michael Reeve Minister in Kamloops BC health minister not opposed to delaying Kamloops cancer centre to build it ‘properly’ Dec 18, 2026 | 5:11 PM Share on Facebook Share on Bluesky Share on X Copy Link KAMLOOPS — New British Columbia Minister of Health Ryan Peterson was in Kamloops on Friday (Dec 18), meeting with healthcare professionals at Royal Inland Hospital (RIH) as he works to garner a lay of the land in his new post. Peterson has been on a tour of hospitals across the province, making a quick stop in Kamloops",
-      "summary": "Health Minister Ryan Peterson at RIH (Dec 18) (Image Credit: CFJC Today) By Michael Reeve Minister in Kamloops BC health minister not opposed to delaying Kamloops cancer centre to build it ‘properly’ Dec 18, 2026 | 5:11 PM Share on Facebook Share on Bluesky Share on X Copy Link KAMLOOPS — New",
-      "_excerpt": "Health Minister Ryan Peterson at RIH (Dec 18) (Image Credit: CFJC Today) By Michael Reeve Minister in Kamloops BC health minister not opposed to delaying Kamloops cancer centre to build it ‘properly’ Dec 18, 2026 | 5:11 PM Share on Facebook Share on Bluesky Share on X Copy Link KAMLOOPS — New British Columbia Minister of Health Ryan Peterson was in Kamloops on Friday (Dec 18), meeting with healthcare professionals at Royal Inland Hospital (RIH) as he works to garner a lay of the land in his new post. Peterson has been on a tour of hospitals across the province, making a quick stop in Kamloops",
-      "date_published": "2026-12-19T00:11:26+00:00",
-      "authors": [
-        {
-          "name": "CFJC Today Kamloops",
-          "url": "https://cfjctoday.com"
-        }
-      ],
-      "ai_score": 76,
-      "_quality": 65,
-      "_relevance": 75,
-      "_local": 90,
-      "_theme_score": 50,
-      "_theme_score_raw": 10,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 61,
-      "_keyword_matches": 0,
-      "_category": "local",
-      "_source_category": "local",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://media-cdn.socastsrm.com/wordpress/wp-content/blogs.dir/2311/files/2026/12/74ca112b-b944-4ee5-ad5d-71928d3c6f8c-2.jpg",
+      "image": "https://www.smallfarmcanada.ca/downloads/5407/download/Ogimaa%20Wasauksing%20First%20Nation%20Maple%20Syrup.png?cb=67abfed34b8b63d5b7b360afb409a4b9",
       "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-19T06:13:46.395512+00:00"
+        "day": "thursday",
+        "label": "Indigenous Lands & Innovation",
+        "shown_at": "2026-12-17T06:18:18.989971+00:00"
       }
     },
     {
@@ -1366,7 +1380,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 83,
+      "_theme_score": 81,
       "_theme_score_raw": 60,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -1380,33 +1394,34 @@
       "image": "https://www.smallfarmcanada.ca/downloads/5405/download/fam%26foodcare.png?cb=11b398fbb329c11226e3778354efe1ad"
     },
     {
-      "id": "https://100milefreepress.net/2026/12/19/yellowhead-community-services-moving-into-former-cariboo-family-enrichment-centre/",
-      "url": "https://100milefreepress.net/2026/12/19/yellowhead-community-services-moving-into-former-cariboo-family-enrichment-centre/",
-      "title": "[100 Mile Free Press] Yellowhead Community Services moving into former Cariboo Family Enrichment Centre",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2F100milefreepress.net%2F2026%2F12%2F19%2Fyellowhead-community-services-moving-into-former-cariboo-family-enrichment-centre%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nJack Keough is the chairperson for the Yellowhead Community Services Society. The torch for family and community services in 100 Mile House is being taken up by the Yellowhead Community Services Society. Since the Cariboo Family Enrichment Centre (CFEC) closed last month, the services it once provided have been scattered, with some being taken over by other local charities and others going into hiatus. However, the CFEC’s old office will soon have a new tenant that will carry on the spirit of its work: Yellowhead Community Services. Yellowhead chairperson Jack Keough, who lives in Green Lake,",
-      "summary": "Jack Keough is the chairperson for the Yellowhead Community Services Society. The torch for family and community services in 100 Mile House is being taken up by the Yellowhead Community Services Society. Since the Cariboo Family Enrichment Centre (CFEC) closed last month, the services it once",
-      "_excerpt": "Jack Keough is the chairperson for the Yellowhead Community Services Society. The torch for family and community services in 100 Mile House is being taken up by the Yellowhead Community Services Society. Since the Cariboo Family Enrichment Centre (CFEC) closed last month, the services it once provided have been scattered, with some being taken over by other local charities and others going into hiatus. However, the CFEC’s old office will soon have a new tenant that will carry on the spirit of its work: Yellowhead Community Services. Yellowhead chairperson Jack Keough, who lives in Green Lake, said that as a former executive director of the CFEC from 2007 to 2011, he had a vested interest in picking up where CFEC left off. “When we first heard CFEC was looking to dissolve as an agency, we contacted the Ministry of Children and Family Development to see what they were doing with those services. All the contracts and services CFEC would have done, we do as well and more,” Keough said. “When we reached out, they offered us one of the contacts: the Building Blocks, or home visitor, program. We entered into a contract with them for six months; we like to think and hope it will be longer.” In May, Keough said this contract and several others once administered by the CFEC will come up for bid and Yellowhead intends to bid for some of them. In addition, he hopes to bring many of the services once run by CFEC back under the same roof. In the meantime, Keough said Yellowhead is currently working to ensure it has the staff and space to run the program. Step one was securing the CFEC’s old space, Keough noted, and Yellowhead has taken a gamble and rented the entire building. “We have negotiated a reduced rent from the landlord, but with an expectation that once we’re able to utilize the existing space, the rent will go back up to what it was previously,” Keough said. “It will give us some time to look and consider services and programs that might benefit the community of 100",
-      "date_published": "2026-12-20T06:04:46.314097+00:00",
+      "id": "https://www.mining.com/ivanhoe-mines-taps-ai-to-unlock-angolas-geological-archives/",
+      "url": "https://www.mining.com/ivanhoe-mines-taps-ai-to-unlock-angolas-geological-archives/",
+      "title": "[Mining.com] Ivanhoe Mines taps AI to unlock Angola’s geological archives",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.mining.com%2Fivanhoe-mines-taps-ai-to-unlock-angolas-geological-archives%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nGeoIntelX will digitize decades of historical records to help identify copper targets and build local geoscience skills.",
+      "summary": "GeoIntelX will digitize decades of historical records to help identify copper targets and build local geoscience skills.",
+      "_excerpt": "GeoIntelX will digitize decades of historical records to help identify copper targets and build local geoscience skills.",
+      "date_published": "2026-11-26T08:43:00+00:00",
       "authors": [
         {
-          "name": "100 Mile Free Press",
-          "url": "https://100milefreepress.net"
+          "name": "Mining.com",
+          "url": "https://www.mining.com"
         }
       ],
-      "ai_score": 85,
-      "_quality": 60,
-      "_relevance": 88,
-      "_local": 100,
-      "_theme_score": 46,
-      "_theme_score_raw": 8,
+      "ai_score": 42,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 92,
+      "_theme_score_raw": 72,
       "_kite_sources": 0,
       "_kite_context": "",
       "_composite_podcast": 60,
       "_keyword_matches": 0,
-      "_category": "local",
-      "_source_category": "local",
+      "_category": "news",
+      "_source_category": "news",
       "_is_bonus": true,
       "_niche": false,
+      "_thin_body": true,
       "image": null
     },
     {
@@ -1463,7 +1478,7 @@
       "_quality": 80,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 54,
+      "_theme_score": 53,
       "_theme_score_raw": 12,
       "_kite_sources": 10,
       "_kite_context": "Perspective: Valentine Megevand and Sylvain Bernard, researchers at France’s National Museum of Natural History, highlighted open questions in their analysis about why phosphoester abundance varies among grains and what role minerals play at submicrometre scales (The Conversation)\nTimeline: 2018: The spacecraft reached Bennu after two years of travel (lavanguardia.com)\nTimeline: 2020: OSIRIS-REx collected material from Bennu after surveying the asteroid (lavanguardia.com)\nTimeline: 2023: The mission capsule returned Bennu samples to Earth (globo.com, lavanguardia.com)\nTimeline: 2 December 2026: The phosphoester findings appeared in Nature (nature.com, globo.com)\nBackground: Before this study, researchers had not observed phosphoesters—compounds with a carbon–oxygen–phosphorus bond—in extraterrestrial material, although they had reported alkyl phosphonates in the Murchison meteorite (nature.com). The Bennu team also found",
@@ -1475,10 +1490,71 @@
       "_niche": false,
       "image": null,
       "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-19T06:13:46.395512+00:00"
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-21T06:08:03.494353+00:00"
       }
+    },
+    {
+      "id": "https://forestnet.com/category/harvesting/",
+      "url": "https://forestnet.com/category/harvesting/",
+      "title": "[Logging and Sawmilling Journal] Harvesting Archives - Forestnet",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fforestnet.com%2Fcategory%2Fharvesting%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nHybrid Harvesting: <strong>Note to B.C</strong>. Premier David Eby: Just do your job, so the forest industry can get on with doing its job",
+      "summary": "Hybrid Harvesting: Note to B.C . Premier David Eby: Just do your job, so the forest industry can get on with doing its job",
+      "_excerpt": "Hybrid Harvesting: Note to B.C . Premier David Eby: Just do your job, so the forest industry can get on with doing its job",
+      "date_published": "2026-12-21T06:04:02.762018+00:00",
+      "authors": [
+        {
+          "name": "Logging and Sawmilling Journal",
+          "url": "https://forestnet.com"
+        }
+      ],
+      "ai_score": 22,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 96,
+      "_theme_score_raw": 78,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 55,
+      "_keyword_matches": 2,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": false,
+      "_niche": false,
+      "_thin_body": true,
+      "image": null
+    },
+    {
+      "id": "https://newatlas.com/military/lockheed-martin-drone-swarm-control-voice/",
+      "url": "https://newatlas.com/military/lockheed-martin-drone-swarm-control-voice/",
+      "title": "[New Atlas] Single operator controls a 30+ drone swarm via voice command",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fnewatlas.com%2Fmilitary%2Flockheed-martin-drone-swarm-control-voice%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"The swarm was made up of more than 30 winged aircraft and quadcopters\" src=\"https://assets.newatlas.com/dims4/default/a51f157/2147483647/strip/true/crop/1920x1125+0+0/resize/1440x844!/format/webp/quality/85/?url=https%3A%2F%2Fnewatlas-brightspot.s3.ap-southeast-2.amazonaws.com%2Fa1%2F8b%2Fb66382fa450ba91f4f5012b400e5%2Flion-autonomy-rsds-1920.jpg\"/><p>Lockheed Martin seems to have stepped over the line into science fiction as it demonstrates its Lion Swarm Autonomy system that allows a single operator to direct an entire swarm of autonomous drones by speaking in natural language.</p><p><a href=\"https://newatlas.com/military/lockheed-martin-drone-swarm-control-voice/\">Continue Reading</a></p><p><b>Category:</b> <a href=\"https://newatlas.com/military/\">Military</a>, <a href=\"https://newatlas.com/engineering/\">Engineering</a></p><p><b>Tags:</b> <a href=\"https://newatlas.com/tag/lockheed+martin/\" rel=\"tag\">Lockheed Martin</a>, <a href=\"https://newatlas.com/tag/drones/\" rel=\"tag\">drones</a>, <a href=\"https://newatlas.com/tag/flight/\" rel=\"tag\">Flight</a></p></p>",
+      "summary": "Lockheed Martin seems to have stepped over the line into science fiction as it demonstrates its Lion Swarm Autonomy system that allows a single operator to direct an entire swarm of autonomous drones by speaking in natural language. Continue Reading Category: Military , Engineering Tags: Lockheed",
+      "_excerpt": "Lockheed Martin seems to have stepped over the line into science fiction as it demonstrates its Lion Swarm Autonomy system that allows a single operator to direct an entire swarm of autonomous drones by speaking in natural language. Continue Reading Category: Military , Engineering Tags: Lockheed Martin , drones , Flight",
+      "date_published": "2026-12-13T12:03:00+00:00",
+      "authors": [
+        {
+          "name": "New Atlas",
+          "url": "https://newatlas.com"
+        }
+      ],
+      "ai_score": 42,
+      "_quality": 60,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 25,
+      "_theme_score_raw": 4,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 35,
+      "_keyword_matches": 1,
+      "_category": "ai-tech",
+      "_source_category": "ai-tech",
+      "_is_bonus": false,
+      "_niche": false,
+      "image": null
     },
     {
       "id": "https://english.elpais.com/health/2026-12-10/mosquitoes-prefer-beer-drinkers-and-people-who-share-their-bed.html",
@@ -1508,41 +1584,11 @@
       "_source_category": "science",
       "_is_bonus": true,
       "_niche": false,
-      "image": "https://kagiproxy.com/img/Q0qiGR6hlqRJMZSrWVwLRpR_RK4L2ride4mmE5SFiTJVyFF6N4F79w8_bM-UMolH3HGB7uup_pa9biul1KpUGBUgAAtuZhA66WpCv2pMRdBSQoTFrfIXkibIjdQwJkVCrdXGMeErRU2s7mTrb3GxevOOWWUhRTrcHDDmkS2tbFT4Q2JL2PK9sU4C7EeewB3B24btIHlQZ0e2b_eD91bi9o8Jg0KXmwRzIo7JtTo"
-    },
-    {
-      "id": "https://www.dezeen.com/2026/12/14/pes-architects-music-centre-fuuga/",
-      "url": "https://www.dezeen.com/2026/12/14/pes-architects-music-centre-fuuga/",
-      "title": "[Dezeen] PES Architects uses a palette of copper and spruce for concert hall in Finland",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.dezeen.com%2F2026%2F12%2F14%2Fpes-architects-music-centre-fuuga%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>Finnish studio PES Architects has completed Music Centre Fuuga in Turku, contrasting a dark, copper-clad exterior with a bright concert hall lined in pale spruce.</p>",
-      "summary": "Finnish studio PES Architects has completed Music Centre Fuuga in Turku, contrasting a dark, copper-clad exterior with a bright concert hall lined in pale spruce.",
-      "_excerpt": "Finnish studio PES Architects has completed Music Centre Fuuga in Turku, contrasting a dark, copper-clad exterior with a bright concert hall lined in pale spruce. The post PES Architects uses a palette of copper and spruce for concert hall in Finland appeared first on Dezeen .",
-      "date_published": "2026-12-14T11:30:00+00:00",
-      "authors": [
-        {
-          "name": "Dezeen",
-          "url": "https://www.dezeen.com"
-        }
-      ],
-      "ai_score": 30,
-      "_quality": 45,
-      "_relevance": 35,
-      "_local": 0,
-      "_theme_score": 39,
-      "_theme_score_raw": 6,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 32,
-      "_keyword_matches": 0,
-      "_category": "design",
-      "_source_category": "design",
-      "_is_bonus": true,
-      "_niche": true,
-      "image": "https://static-2026.dezeen.com/uploads/2026/12/turku-music-centre-fuuga-pes-architects-finland-architecture-public-leisure_dezeen_2364_sq-1024x1024.jpg",
+      "image": "https://kagiproxy.com/img/Q0qiGR6hlqRJMZSrWVwLRpR_RK4L2ride4mmE5SFiTJVyFF6N4F79w8_bM-UMolH3HGB7uup_pa9biul1KpUGBUgAAtuZhA66WpCv2pMRdBSQoTFrfIXkibIjdQwJkVCrdXGMeErRU2s7mTrb3GxevOOWWUhRTrcHDDmkS2tbFT4Q2JL2PK9sU4C7EeewB3B24btIHlQZ0e2b_eD91bi9o8Jg0KXmwRzIo7JtTo",
       "_cross_theme": {
-        "day": "friday",
-        "label": "Wild Spaces & Outdoor Life",
-        "shown_at": "2026-12-18T06:15:08.226043+00:00"
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-21T06:08:03.494353+00:00"
       }
     },
     {
@@ -1573,7 +1619,47 @@
       "_source_category": "homelab",
       "_is_bonus": true,
       "_niche": false,
-      "image": "https://hackaday.com/wp-content/uploads/2026/12/private-5g-main.jpg"
+      "image": "https://hackaday.com/wp-content/uploads/2026/12/private-5g-main.jpg",
+      "_cross_theme": {
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-21T06:08:03.494353+00:00"
+      }
+    },
+    {
+      "id": "https://www.dezeen.com/2026/12/14/pes-architects-music-centre-fuuga/",
+      "url": "https://www.dezeen.com/2026/12/14/pes-architects-music-centre-fuuga/",
+      "title": "[Dezeen] PES Architects uses a palette of copper and spruce for concert hall in Finland",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.dezeen.com%2F2026%2F12%2F14%2Fpes-architects-music-centre-fuuga%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>Finnish studio PES Architects has completed Music Centre Fuuga in Turku, contrasting a dark, copper-clad exterior with a bright concert hall lined in pale spruce.</p>",
+      "summary": "Finnish studio PES Architects has completed Music Centre Fuuga in Turku, contrasting a dark, copper-clad exterior with a bright concert hall lined in pale spruce.",
+      "_excerpt": "Finnish studio PES Architects has completed Music Centre Fuuga in Turku, contrasting a dark, copper-clad exterior with a bright concert hall lined in pale spruce. The post PES Architects uses a palette of copper and spruce for concert hall in Finland appeared first on Dezeen .",
+      "date_published": "2026-12-14T11:30:00+00:00",
+      "authors": [
+        {
+          "name": "Dezeen",
+          "url": "https://www.dezeen.com"
+        }
+      ],
+      "ai_score": 30,
+      "_quality": 45,
+      "_relevance": 35,
+      "_local": 0,
+      "_theme_score": 37,
+      "_theme_score_raw": 6,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 30,
+      "_keyword_matches": 0,
+      "_category": "design",
+      "_source_category": "design",
+      "_is_bonus": true,
+      "_niche": true,
+      "image": "https://static-2026.dezeen.com/uploads/2026/12/turku-music-centre-fuuga-pes-architects-finland-architecture-public-leisure_dezeen_2364_sq-1024x1024.jpg",
+      "_cross_theme": {
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-21T06:08:03.494353+00:00"
+      }
     },
     {
       "id": "https://github.com/prusa3d/PrusaSlicer/releases/tag/version_3.0.0-beta1",
@@ -1605,9 +1691,9 @@
       "_niche": false,
       "image": null,
       "_cross_theme": {
-        "day": "friday",
-        "label": "Wild Spaces & Outdoor Life",
-        "shown_at": "2026-12-18T06:15:08.226043+00:00"
+        "day": "sunday",
+        "label": "Science, Wonder & the Natural World",
+        "shown_at": "2026-12-20T06:11:38.111713+00:00"
       }
     },
     {
@@ -1641,40 +1727,10 @@
       "_thin_body": true,
       "image": "https://globalnews.ca/wp-content/uploads/2023/10/20231019141044-6531795bb06931227cd8fde6jpeg.jpg?quality=65&strip=all",
       "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-19T06:13:46.395512+00:00"
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-21T06:08:03.494353+00:00"
       }
-    },
-    {
-      "id": "https://quesnelobserver.com/2026/12/17/shopping-local-at-christmas-time-pays-off-year-round/",
-      "url": "https://quesnelobserver.com/2026/12/17/shopping-local-at-christmas-time-pays-off-year-round/",
-      "title": "[Quesnel Cariboo Observer] Shopping local at Christmas time pays off year-round",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fquesnelobserver.com%2F2026%2F12%2F17%2Fshopping-local-at-christmas-time-pays-off-year-round%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nThis holiday season, try giving friends and family members some homemade gifts. When people hear the words “shop local,” many automatically think of the regular shopping they do on a daily or weekly basis. While this shopping helps sustain businesses year-round, the Christmas season is often make-or-break time for them, particularly in areas where the usually busy summer season has been impacted by reduced tourism due to wildfires, smoke, flooding, and more. Locals often tighten their belts in the New Year as Christmas bills come due, and tourists can be few and far between until spring.",
-      "summary": "This holiday season, try giving friends and family members some homemade gifts. When people hear the words “shop local,” many automatically think of the regular shopping they do on a daily or weekly basis. While this shopping helps sustain businesses year-round, the Christmas season is often",
-      "_excerpt": "This holiday season, try giving friends and family members some homemade gifts. When people hear the words “shop local,” many automatically think of the regular shopping they do on a daily or weekly basis. While this shopping helps sustain businesses year-round, the Christmas season is often make-or-break time for them, particularly in areas where the usually busy summer season has been impacted by reduced tourism due to wildfires, smoke, flooding, and more. Locals often tighten their belts in the New Year as Christmas bills come due, and tourists can be few and far between until spring. There are plenty of ways to support local businesses at Christmas time that will help you cross some items off your gift list and take the stress out of Christmas shopping. You can also turn to local businesses to help you free up some time for yourself, so that you can enjoy more time with family and friends (or just relax with your favourite holiday movie or TV show). There are still Christmas craft fairs and markets on the horizon, so take the opportunity to support small local businesses, artists, and crafters. Not only are you helping them financially, you’re ensuring that the gifts you purchase are locally made or sourced. You’re also ensuring that many of the gifts you give are absolutely unique. Whether it’s a handmade wooden birdhouse, pair of earrings, quilted handbag, knitted sweater or scarf, pottery mug, or anything else lovingly made by an artisan, the recipient of your gift will know that they have something no one else does. And while it might be too late for this Christmas, many local creators will take commissions, allowing you to give a gift that’s absolutely one-of-a-kind. Since most of the vendors at local craft fairs are from the area, there’s also a good chance you can find them easily if you missed them at the market. The market organizer should be able to give you contact details, and the artisan in question will likely be able to accommodate you. Many",
-      "date_published": "2026-12-20T06:04:46.313821+00:00",
-      "authors": [
-        {
-          "name": "Quesnel Cariboo Observer",
-          "url": "https://quesnelobserver.com"
-        }
-      ],
-      "ai_score": 38,
-      "_quality": 40,
-      "_relevance": 30,
-      "_local": 60,
-      "_theme_score": 0,
-      "_theme_score_raw": null,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 16,
-      "_keyword_matches": 2,
-      "_category": "local",
-      "_source_category": "local",
-      "_is_bonus": false,
-      "_niche": false,
-      "image": "https://quesnelobserver.com/wp-content/uploads/sites/18/2026/12/pexels-cottonbro-6063706.jpg?w=1024"
     },
     {
       "id": "https://www.popularmechanics.com/science/a74503683/sulfuric-acid-alien-life/",
@@ -1694,11 +1750,11 @@
       "_quality": 55,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 14,
+      "_theme_score": 13,
       "_theme_score_raw": 3,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 15,
+      "_composite_podcast": 14,
       "_keyword_matches": 0,
       "_category": "science",
       "_source_category": "science",
@@ -1742,56 +1798,51 @@
       "image": null
     },
     {
-      "id": "https://forum.bambulab.com/t/mw-models-missing-info-about-the-categories-under-which-they-are-published/264082#post_2",
-      "url": "https://forum.bambulab.com/t/mw-models-missing-info-about-the-categories-under-which-they-are-published/264082#post_2",
-      "title": "[Bambu Lab Community Forum - Latest posts] MW Models missing info about the categories under which they are published",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fforum.bambulab.com%2Ft%2Fmw-models-missing-info-about-the-categories-under-which-they-are-published%2F264082%23post_2\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><a class=\"mention\" href=\"https://forum.bambulab.com/u/makerworld\">@MakerWorld</a>  : Can the category info be put back on the model page? The info is useful for two reasons:</p>\n<ol>\n<li>When a creator is not sure which category to use for a model, they can browse MW and see the category under which similar models have been published.</li>\n<li>When an AI generated model is published under a category that is not Generative 3D Model, other users can clearly see that it is against the rule and can report it, thus help to keep AI model generators honest.</li>\n</ol>",
-      "summary": "@MakerWorld : Can the category info be put back on the model page? The info is useful for two reasons: When a creator is not sure which category to use for a model, they can browse MW and see the category under which similar models have been published. When an AI generated model is published under",
-      "_excerpt": "@MakerWorld : Can the category info be put back on the model page? The info is useful for two reasons: When a creator is not sure which category to use for a model, they can browse MW and see the category under which similar models have been published. When an AI generated model is published under a category that is not Generative 3D Model, other users can clearly see that it is against the rule and can report it, thus help to keep AI model generators honest.",
-      "date_published": "2026-12-14T01:19:02+00:00",
+      "id": "https://www.neowin.net/news/child-safety-groups-urge-amazon-ebay-to-drop-ai-toys-over-safety-concerns/?utm_source=rss",
+      "url": "https://www.neowin.net/news/child-safety-groups-urge-amazon-ebay-to-drop-ai-toys-over-safety-concerns/?utm_source=rss",
+      "title": "[Neowin] Child safety groups urge Amazon, eBay to drop AI toys over safety concerns",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.neowin.net%2Fnews%2Fchild-safety-groups-urge-amazon-ebay-to-drop-ai-toys-over-safety-concerns%2F%3Futm_source%3Drss\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<div style=\"float:left;margin-right:10px;\"><img alt=\"\" src=\"https://cdn.neowin.com/news/images/uploaded/2026/11/1795494378_soft-plush-teddy-bear-red-depositphotos_765318836_xl_medium.webp\"/></div>In an open letter, a global alliance of child safety groups and experts is urging the Amazon and eBay CEOs to stop selling AI-powered toys, noting their alleged safety concerns. <a href=\"https://www.neowin.net/news/child-safety-groups-urge-amazon-ebay-to-drop-ai-toys-over-safety-concerns/\">Read more...</a>",
+      "summary": "In an open letter, a global alliance of child safety groups and experts is urging the Amazon and eBay CEOs to stop selling AI-powered toys, noting their alleged safety concerns. Read more...",
+      "_excerpt": "In an open letter, a global alliance of child safety groups and experts is urging the Amazon and eBay CEOs to stop selling AI-powered toys, noting their alleged safety concerns. Read more...",
+      "date_published": "2026-11-24T04:44:01+00:00",
       "authors": [
         {
-          "name": "Bambu Lab Community Forum - Latest posts",
-          "url": "https://forum.bambulab.com/latest"
+          "name": "Neowin",
+          "url": "https://www.neowin.net"
         }
       ],
-      "ai_score": 22,
-      "_quality": 0,
+      "ai_score": 37,
+      "_quality": 65,
       "_relevance": 0,
       "_local": 0,
       "_theme_score": 0,
       "_theme_score_raw": 2,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 6,
+      "_composite_podcast": 10,
       "_keyword_matches": 0,
       "_category": "ai-tech",
       "_source_category": "ai-tech",
       "_is_bonus": true,
       "_niche": false,
-      "image": null,
-      "_cross_theme": {
-        "day": "wednesday",
-        "label": "Repair Culture & Practical Tech",
-        "shown_at": "2026-12-16T04:51:58.476840+00:00"
-      }
+      "image": "https://cdn.neowin.com/news/images/uploaded/2026/11/1795494378_soft-plush-teddy-bear-red-depositphotos_765318836_xl_full.webp"
     },
     {
-      "id": "https://www.aljazeera.com/news/2026/11/23/who-chief-calls-for-peace-amid-heavy-fighting-in-ebola-hit-dr-congo-region?traffic_source=rss",
-      "url": "https://www.aljazeera.com/news/2026/11/23/who-chief-calls-for-peace-amid-heavy-fighting-in-ebola-hit-dr-congo-region?traffic_source=rss",
-      "title": "[Al Jazeera English] WHO chief calls for peace amid heavy fighting in Ebola-hit DR Congo region",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.aljazeera.com%2Fnews%2F2026%2F11%2F23%2Fwho-chief-calls-for-peace-amid-heavy-fighting-in-ebola-hit-dr-congo-region%3Ftraffic_source%3Drss\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nFighting near a DRC hospital disrupts Ebola efforts, putting patients and workers at 'grave risk', WHO warns.",
-      "summary": "Fighting near a DRC hospital disrupts Ebola efforts, putting patients and workers at 'grave risk', WHO warns.",
-      "_excerpt": "Fighting near a DRC hospital disrupts Ebola efforts, putting patients and workers at 'grave risk', WHO warns.",
-      "date_published": "2026-11-23T00:39:51+00:00",
+      "id": "https://globalnews.ca/news/12168338/vet-tranquilizer-found-regina-overdoses-sask/",
+      "url": "https://globalnews.ca/news/12168338/vet-tranquilizer-found-regina-overdoses-sask/",
+      "title": "[Global News] Veterinary tranquilizer detected amid spike in Regina drug overdoses",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fglobalnews.ca%2Fnews%2F12168338%2Fvet-tranquilizer-found-regina-overdoses-sask%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nThe Saskatchewan Ministry of Health says the substance involved is unknown and may have been sold as fentanyl, methamphetamine, cocaine or other substances.",
+      "summary": "The Saskatchewan Ministry of Health says the substance involved is unknown and may have been sold as fentanyl, methamphetamine, cocaine or other substances.",
+      "_excerpt": "The Saskatchewan Ministry of Health says the substance involved is unknown and may have been sold as fentanyl, methamphetamine, cocaine or other substances.",
+      "date_published": "2026-11-27T02:38:03+00:00",
       "authors": [
         {
-          "name": "Al Jazeera English",
-          "url": "https://www.aljazeera.com"
+          "name": "Global News",
+          "url": "https://globalnews.ca"
         }
       ],
-      "ai_score": 25,
-      "_quality": 50,
+      "ai_score": 32,
+      "_quality": 55,
       "_relevance": 0,
       "_local": 0,
       "_theme_score": 0,
@@ -1805,7 +1856,7 @@
       "_is_bonus": true,
       "_niche": false,
       "_thin_body": true,
-      "image": null,
+      "image": "https://globalnews.ca/wp-content/uploads/2026/11/GettyImages-1258771727.jpg?quality=65&strip=all",
       "_cross_theme": {
         "day": "wednesday",
         "label": "Repair Culture & Practical Tech",
