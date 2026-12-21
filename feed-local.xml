@@ -6,13 +6,68 @@
 <atom:link href="https://zirnhelt.github.io/super-rss-feed/feed-local.xml" rel="self" type="application/rss+xml" />
 <description>AI-curated local news articles</description>
 <language>en</language>
-<lastBuildDate>Mon, 21 Dec 2026 06:09:03 +0000</lastBuildDate>
+<lastBuildDate>Mon, 21 Dec 2026 10:08:47 +0000</lastBuildDate>
 <generator>Super RSS Feed Curator</generator>
 <image>
 <url>https://zirnhelt.github.io/super-rss-feed/favicon.ico</url>
 <title>🏔️ Williams Lake Local</title>
 <link>https://zirnhelt.github.io/super-rss-feed</link>
 </image>
+<item>
+<title>[Cariboo Signals Reviews] Episode Review — Arts, Culture &amp; Digital Storytelling, December 21, 2026</title>
+<link>https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fzirnhelt.github.io%2Fcurated-podcast-generator%2Fpodcasts%2Freviews%2Fepisode-review-2026-12-21.html&amp;c=feed%3Alocal&amp;d=2026-12-21&amp;s=62f5bac796e6ebdfb264d9fbab3b8ae0</link>
+<guid isPermaLink="false">https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-21.html</guid>
+<pubDate>Mon, 21 Dec 2026 10:06:26 +0000</pubDate>
+<dc:creator>Cariboo Signals Reviews</dc:creator>
+<category>local-priority</category>
+<description>&lt;p class=&quot;meta&quot;&gt;Theme: Arts, Culture &amp;amp; Digital Storytelling. Focus: Film &amp;amp; Screen (week 1 of 5). Run &lt;a href=&quot;https://github.com/zirnhelt/curated-podcast-generator/actions/runs/50756791576&quot;&gt;50756791576&lt;/a&gt;.&lt;/p&gt;
+&lt;div class=&quot;verdict lvl-good&quot;&gt;&lt;span class=&quot;icon&quot;&gt;✓&lt;/span&gt;&lt;div&gt;&lt;strong&gt;Shipped clean&lt;/strong&gt;Nothing broke and nothing fell back.&lt;/div&gt;&lt;/div&gt;
+&lt;h2&gt;What to do&lt;/h2&gt;
+&lt;p&gt;Nothing. The run needs no follow-up.&lt;/p&gt;
+&lt;h2&gt;What happened&lt;/h2&gt;
+&lt;h3&gt;Two held articles released, two still waiting on their focus week&lt;/h3&gt;
+&lt;p&gt;The focus rotation is on week 1 of 5, set to &lt;em&gt;Film &amp;amp; Screen&lt;/em&gt;. Two articles were released because they matched tonight&#x27;s focus. Two were held: one bound for &lt;em&gt;Earth Systems &amp;amp; Climate Science&lt;/em&gt; (released date 2027-01-03) and one for &lt;em&gt;Mining &amp;amp; Energy&lt;/em&gt; (released date 2026-12-22). Both held items keep their target focus and will not air until that week arrives.&lt;/p&gt;
+&lt;h3&gt;Roundup kept 18 stories, aired 14 citations, and cut 30 from the pool&lt;/h3&gt;
+&lt;p&gt;The roundup pool held 18 stories: 16 from the theme feed and 2 local. The airtime budget (NEWS_ROUNDUP_COUNT) cut 30 stories from the pool before the segment was built. Those cut stories are not lost; the pool is deliberately larger than one segment, and a cut story can return on a day that suits it better. Of the roundup citations, 14 of 18 matched the source material. The two local stories both aired, and the roundup opened on local content.&lt;/p&gt;
+&lt;p&gt;Twenty-two unused on-theme candidates remain. If the roundup feels thin on theme across several nights, the airtime budget is the lever to review in &lt;code&gt;NEWS_ROUNDUP_COUNT&lt;/code&gt;.&lt;/p&gt;
+&lt;h3&gt;First draft fell short of target and got one expand pass&lt;/h3&gt;
+&lt;p&gt;The first script draft ran 2668 words against a target of 3400. It went back for one expand pass and shipped at 3007 words, still below target. Under the pipeline&#x27;s rules a short day is intended and only counts as a problem against &lt;code&gt;SHORT_EPISODE_WORDS&lt;/code&gt;. Casey carried 43 percent of deep-dive words, and the voice ratio of Casey to Riley was 0.75.&lt;/p&gt;
+&lt;p&gt;A short day that still shipped under target is the pattern to watch. If it repeats, check whether the single expand pass is enough or whether the target should be lowered in the prompt config.&lt;/p&gt;
+&lt;h3&gt;Cold open repeats a recent greeting&lt;/h3&gt;
+&lt;p&gt;The cold open reused a line from a recent episode: &quot;morning and it&#x27;s wednesday so we&#x27;re deep in maker and repair this week.&quot; The pipeline has flagged this and requested one more attempt. If it appears again, the greeting template in the prompt needs a rotation or a recent-greeting check.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Script vs. storyboard: loosely kept.&lt;/strong&gt; The deep dive keeps its central question, stances and landing, but the roundup drops or reorders several planned stories and adds a lot of unplanned material. The Cariboo beat airs in a changed form, tying the Fouchier display to the question rather than the Hallmark evidence.&lt;/p&gt;
+&lt;h3&gt;The day&#x27;s triggers&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Trigger&lt;/th&gt;&lt;th&gt;Created&lt;/th&gt;&lt;th&gt;Drift&lt;/th&gt;&lt;th&gt;Outcome&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Primary (1:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;1:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;2:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3&gt;What shipped&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Measure&lt;/th&gt;&lt;th&gt;Value&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Articles loaded&lt;/td&gt;&lt;td&gt;68&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Kept after dedup&lt;/td&gt;&lt;td&gt;54&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Held / released&lt;/td&gt;&lt;td&gt;2 released, 2 held&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Roundup pool&lt;/td&gt;&lt;td&gt;18 stories — theme:16, local:2&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Deep dive&lt;/td&gt;&lt;td&gt;4 articles&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Script&lt;/td&gt;&lt;td&gt;0 pattern hit(s), voice ratio 0.75, 3007 words&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Deep dive split&lt;/td&gt;&lt;td&gt;Casey 43% of the words&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Audio&lt;/td&gt;&lt;td&gt;18.5 min&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Audio size&lt;/td&gt;&lt;td&gt;16.9 MB&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Citations matched&lt;/td&gt;&lt;td&gt;14/18 roundup, 4/4 deep dive&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Feed&lt;/td&gt;&lt;td&gt;327 episodes&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;YouTube&lt;/td&gt;&lt;td&gt;ok — processed, public&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Anthropic input tokens&lt;/td&gt;&lt;td&gt;93,122&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;API calls&lt;/td&gt;&lt;td&gt;108 total: openai-tts 67 · claude 14 · kagi-extract 9 · brave-search 8 · cohere 6 · brave-answers 4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Anthropic cost&lt;/td&gt;&lt;td&gt;$0.13 at list price (estimate)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Total cost&lt;/td&gt;&lt;td&gt;$0.64 at list price: OpenAI TTS $0.269 · Brave Answers $0.164 · Anthropic $0.132 · Brave Search $0.040 · Kagi Extract $0.036 · Cohere $0.003&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;OpenAI balance (est.)&lt;/td&gt;&lt;td&gt;$7.03 left, about 23 episodes&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;</description>
+</item>
 <item>
 <title>🔓 [Williams Lake Tribune] Joy of Christmas shared through intricate lights display in 100 Mile House</title>
 <link>https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwltribune.com%2F2026%2F12%2F20%2Fjoy-of-christmas-shared-through-intricate-lights-display-in-100-mile-house%2F&amp;c=feed%3Alocal&amp;d=2026-12-21&amp;s=bc5f2f244d465fddc9328602129395b7</link>
