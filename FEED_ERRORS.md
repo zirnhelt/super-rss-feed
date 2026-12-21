@@ -3,6 +3,36 @@
 _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds, errors, or warnings appear here. Full detail kept for the last 7 days; older entries are compressed to weekly summaries._
 
 
+## 2026-12-20 (Sunday)
+
+#### 🔧 Manual Run (10:09 PM Pacific)
+- ⚠️ **Civil Eats** failed — `520 Server Error: <none> for url: https://civileats.com/feed/`
+- ⚠️ **GN Western Producer** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en-CA&gl=CA&ceid=`
+- ⚠️ **Columbia Journalism Review** failed — `403 Client Error: Forbidden for url: https://www.cjr.org/feed`
+- ⚠️ **GN The Walrus** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:thewalrus.ca&hl=en&gl=CA&ceid=CA:`
+- ⚠️ **GN Dwell** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en&gl=CA&ceid=CA:en`
+- ⚠️ **Neuroscience News** failed — `520 Server Error: <none> for url: https://neurosciencenews.com/feed/`
+- ⚠️ **Climate - CBSNews.com** failed — `406 Client Error: Not Acceptable for url: https://www.cbsnews.com/latest/rss/climate`
+- ⚠️ **Articles - passivehouseplus.ie** failed — `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?3jv=5734-87180866-3-96&format=feed`
+- ⚠️ **Articles - passivehouseplus.ie** failed — `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?3jv=5734-87180866-3-96&format=feed&type=rss`
+- ⚠️ **Articles - passivehouseplus.ie** failed — `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?3jv=5734-87180866-3-96&format=feed&type=atom`
+- ⚠️ **Articles - passivehouseplus.ie** failed — `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?3jv=5734-72883236-4-61&format=feed`
+- ⚠️ **Articles - passivehouseplus.ie** failed — `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?3jv=5734-72883236-4-61&format=feed&type=rss`
+- ⚠️ **Articles - passivehouseplus.ie** failed — `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?3jv=5734-72883236-4-61&format=feed&type=atom`
+- ⚠️ **Articles - passivehouseplus.ie** failed — `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?format=feed`
+- ⚠️ **Articles - passivehouseplus.ie** failed — `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?format=feed&type=rss`
+- ⚠️ **Articles - passivehouseplus.ie** failed — `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?format=feed&type=atom`
+- ⚠️ **Articles - passivehouseplus.ie** failed — `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?qyt4=6659.8376052.5.61&format=feed`
+- ⚠️ **Articles - passivehouseplus.ie** failed — `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?qyt4=6659.8376052.5.61&format=feed&type=rss`
+- ⚠️ **Articles - passivehouseplus.ie** failed — `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?qyt4=6659.8376052.5.61&format=feed&type=atom`
+- ⚠️ **EEVblog** failed — `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/`
+- ⚠️ Kite News: not in this batch: 3d printing, climate change, cloud computing, diplomacy, energy, medicine, space
+
+
+---
+
+
+
 ## 2026-12-19 (Saturday)
 
 #### 🔧 Manual Run (10:12 PM Pacific)
@@ -124,35 +154,6 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds
 - ⚠️ **Wikipedia  - Recent changes [en]** failed — `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If`
 - ⚠️ **GN Neuroscience News** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:neurosciencenews.com&hl=en-CA&gl=`
 - ⚠️ Kite News: not in this batch: climate change, cloud computing, diplomacy
-
-
----
-
-
-
-## 2026-12-12 (Saturday)
-
-#### 🌙 8:30 PM Pacific
-- ⚠️ **Civil Eats** failed — `520 Server Error: <none> for url: https://civileats.com/feed/`
-- ⚠️ **Wikipedia  - Recent changes [en]** failed — `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If`
-- ⚠️ **Logging and Sawmilling Journal** failed — `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))`
-- ⚠️ **EEVblog** failed — `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/`
-- ⚠️ Kite News: not in this batch: diplomacy
-
-
----
-
-
-
-
-#### 🔧 Manual Run (10:08 PM Pacific)
-- ⚠️ **GN AgWeb** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl=en&gl=CA&ceid=CA:en`
-- ⚠️ **GN Wildfire Today** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:wildfiretoday.com&hl=en-CA&gl=CA&`
-- ⚠️ **GN Dwell** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en-CA&gl=CA&ceid=CA:`
-- ⚠️ **GN Parents** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.com&hl=en-CA&gl=CA&ceid=C`
-- ⚠️ **Wikipedia  - Recent changes [en]** failed — `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If`
-- ⚠️ **EEVblog** failed — `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/`
-- ⚠️ Kite News: not in this batch: diplomacy
 
 
 ---
@@ -2327,6 +2328,23 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds
 - ⚠️ Neuroscience News failed — 520 Server Error: <none> for url: https://neurosciencenews.com/feed/
 - ⚠️ GN Grainews failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:grainews.
 - ⚠️ Two Minute Papers failed — 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?ch
+
+
+---
+
+
+
+## Week of 2026-12-12–2026-12-12
+- 12 issues recorded
+- ⚠️ Civil Eats failed — 520 Server Error: <none> for url: https://civileats.com/feed/
+- ⚠️ Wikipedia  - Recent changes [en] failed — 429 Client Error: We suspect this request is automated: if so, please respe
+- ⚠️ Logging and Sawmilling Journal failed — ('Connection aborted.', RemoteDisconnected('Remote end closed connection with
+- ⚠️ EEVblog failed — 502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/
+- ⚠️ Kite News: not in this batch: diplomacy
+- ⚠️ GN AgWeb failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl
+- ⚠️ GN Wildfire Today failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:wil
+- ⚠️ GN Dwell failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl
+- ⚠️ GN Parents failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.co
 
 
 ---

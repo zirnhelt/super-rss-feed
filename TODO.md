@@ -8,6 +8,26 @@ Add your own notes in the **Notes & Review** section — it is never overwritten
 
 | Date | Slot | Issue | Detail |
 |------|------|-------|--------|
+| 2026-12-20 | 🔧 Manual Run | ⚠️ **Civil Eats** failed | `520 Server Error: <none> for url: https://civileats.com/feed/` |
+| 2026-12-20 | 🔧 Manual Run | ⚠️ **GN Western Producer** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en-CA&gl=CA&ceid=` |
+| 2026-12-20 | 🔧 Manual Run | ⚠️ **Columbia Journalism Review** failed | `403 Client Error: Forbidden for url: https://www.cjr.org/feed` |
+| 2026-12-20 | 🔧 Manual Run | ⚠️ **GN The Walrus** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:thewalrus.ca&hl=en&gl=CA&ceid=CA:` |
+| 2026-12-20 | 🔧 Manual Run | ⚠️ **GN Dwell** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en&gl=CA&ceid=CA:en` |
+| 2026-12-20 | 🔧 Manual Run | ⚠️ **Neuroscience News** failed | `520 Server Error: <none> for url: https://neurosciencenews.com/feed/` |
+| 2026-12-20 | 🔧 Manual Run | ⚠️ **Climate - CBSNews.com** failed | `406 Client Error: Not Acceptable for url: https://www.cbsnews.com/latest/rss/climate` |
+| 2026-12-20 | 🔧 Manual Run | ⚠️ **Articles - passivehouseplus.ie** failed | `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?3jv=5734-87180866-3-96&format=feed` |
+| 2026-12-20 | 🔧 Manual Run | ⚠️ **Articles - passivehouseplus.ie** failed | `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?3jv=5734-87180866-3-96&format=feed&type=rss` |
+| 2026-12-20 | 🔧 Manual Run | ⚠️ **Articles - passivehouseplus.ie** failed | `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?3jv=5734-87180866-3-96&format=feed&type=atom` |
+| 2026-12-20 | 🔧 Manual Run | ⚠️ **Articles - passivehouseplus.ie** failed | `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?3jv=5734-72883236-4-61&format=feed` |
+| 2026-12-20 | 🔧 Manual Run | ⚠️ **Articles - passivehouseplus.ie** failed | `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?3jv=5734-72883236-4-61&format=feed&type=rss` |
+| 2026-12-20 | 🔧 Manual Run | ⚠️ **Articles - passivehouseplus.ie** failed | `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?3jv=5734-72883236-4-61&format=feed&type=atom` |
+| 2026-12-20 | 🔧 Manual Run | ⚠️ **Articles - passivehouseplus.ie** failed | `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?format=feed` |
+| 2026-12-20 | 🔧 Manual Run | ⚠️ **Articles - passivehouseplus.ie** failed | `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?format=feed&type=rss` |
+| 2026-12-20 | 🔧 Manual Run | ⚠️ **Articles - passivehouseplus.ie** failed | `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?format=feed&type=atom` |
+| 2026-12-20 | 🔧 Manual Run | ⚠️ **Articles - passivehouseplus.ie** failed | `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?qyt4=6659.8376052.5.61&format=feed` |
+| 2026-12-20 | 🔧 Manual Run | ⚠️ **Articles - passivehouseplus.ie** failed | `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?qyt4=6659.8376052.5.61&format=feed&type=rss` |
+| 2026-12-20 | 🔧 Manual Run | ⚠️ **Articles - passivehouseplus.ie** failed | `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?qyt4=6659.8376052.5.61&format=feed&type=atom` |
+| 2026-12-20 | 🔧 Manual Run | ⚠️ **EEVblog** failed | `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/` |
 | 2026-12-19 | 🔧 Manual Run | ⚠️ **Civil Eats** failed | `520 Server Error: <none> for url: https://civileats.com/feed/` |
 | 2026-12-19 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
 | 2026-12-19 | 🔧 Manual Run | ⚠️ **Neuroscience News** failed | `520 Server Error: <none> for url: https://neurosciencenews.com/feed/` |
@@ -42,14 +62,6 @@ Add your own notes in the **Notes & Review** section — it is never overwritten
 | 2026-12-14 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
 | 2026-12-14 | 🔧 Manual Run | ⚠️ **Two Minute Papers** failed | `503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nv` |
 | 2026-12-14 | 🔧 Manual Run | ⚠️ **EEVblog** failed | `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/` |
-| 2026-12-13 | 🌙 8:30 PM Pacific | ⚠️ **EEVblog** failed | `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/` |
-| 2026-12-13 | 🔧 Manual Run | ⚠️ **GN Western Producer** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en-CA&gl=CA&ceid=` |
-| 2026-12-13 | 🔧 Manual Run | ⚠️ **GN The Walrus** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:thewalrus.ca&hl=en-CA&gl=CA&ceid=` |
-| 2026-12-13 | 🔧 Manual Run | ⚠️ **GN Dwell** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en&gl=CA&ceid=CA:en` |
-| 2026-12-13 | 🔧 Manual Run | ⚠️ **GN Consumer Reports** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:consumerreports.org&hl=en&gl=CA&c` |
-| 2026-12-13 | 🔧 Manual Run | ⚠️ **GN Parents** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.com&hl=en-CA&gl=CA&ceid=C` |
-| 2026-12-13 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
-| 2026-12-13 | 🔧 Manual Run | ⚠️ **GN Neuroscience News** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:neurosciencenews.com&hl=en-CA&gl=` |
 
 _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 
@@ -57,6 +69,7 @@ _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 
 | Date | Slot | Quality | Mix (top 3) |
 |------|------|---------|-------------|
+| 2026-12-20 | 🔧 manual | 75 | ai-tech:18(24%), news:15(20%), homelab:10(14%) |
 | 2026-12-19 | 🔧 manual | 92 | ai-tech:18(20%), news:14(16%), climate:12(13%) |
 | 2026-12-18 | 🔧 manual | 103 | ai-tech:19(19%), news:14(14%), local:12(12%) |
 | 2026-12-17 | 🔧 manual | 96 | ai-tech:18(19%), news:15(16%), climate:12(13%) |
@@ -64,12 +77,11 @@ _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 | 2026-12-15 | 🌙 evening | 95 | ai-tech:18(20%), news:14(15%), climate:12(13%) |
 | 2026-12-15 | 🔧 manual | 80 | ai-tech:19(25%), news:14(18%), climate:12(16%) |
 | 2026-12-14 | 🔧 manual | 91 | ai-tech:18(20%), news:14(16%), climate:12(14%) |
-| 2026-12-13 | 🌙 evening | 76 | ai-tech:18(24%), news:14(19%), climate:11(15%) |
-| 2026-12-13 | 🔧 manual | 48 | ai-tech:18(38%), news:14(30%), science:9(19%) |
 
-_Last updated by log\_feed\_results.py · 2026-12-20 06:12 UTC_
+_Last updated by log\_feed\_results.py · 2026-12-21 06:09 UTC_
 
 <!-- AUTO:END -->
+
 
 
 
