@@ -1,22 +1,6 @@
 {
-  "generated_at": "2026-12-20T19:43:26Z",
+  "generated_at": "2026-12-21T19:34:16Z",
   "items": [
-    {
-      "id": "note:2026-12-18:random-roundup",
-      "kind": "proposal",
-      "repo": "curated-podcast-generator",
-      "title": "Friday roundup filled with stories that share nothing",
-      "detail": "2026-12-18 roundup: a thin pool (61 candidates after filtering) and the 3-story cap on one discipline cluster cut 8 stories, including an on-theme climate story at the 88th percentile, while a school-curriculum story, a care-home report, an art installation, an Australian mine and garden bird tips aired in the community and tail slots. Editorial call: which should win the last slots.",
-      "fix": "Before the airtime cut, let an on-theme story at the 85th percentile or above outrank a non-local tail or community story under the theme floor.",
-      "url": null,
-      "links": [],
-      "since": "2026-12-19",
-      "draft": false,
-      "ci": "none",
-      "merge": "clean",
-      "response": "",
-      "acted": {}
-    },
     {
       "id": "note:2026-12-18:anchor-proposal",
       "kind": "proposal",
@@ -35,7 +19,7 @@
       "draft": false,
       "ci": "none",
       "merge": "clean",
-      "response": "",
+      "response": "Approved. Building it in the next run: it changes how the week's topic or the deep dive is chosen, so it gets a replay against past episodes first.",
       "acted": {}
     },
     {
@@ -51,23 +35,7 @@
       "draft": false,
       "ci": "none",
       "merge": "clean",
-      "response": "",
-      "acted": {}
-    },
-    {
-      "id": "note:2026-12-19:saturday-local-cuts",
-      "kind": "proposal",
-      "repo": "curated-podcast-generator",
-      "title": "Saturday cut five local-outlet stories you wanted",
-      "detail": "2026-12-19: five stories from local outlets were cut with 'local block trimmed to keep room for the theme' (84th-90th percentile): the provincial deficit and jobs numbers, the Clean Energy Act change, a Supreme Court ruling, and the 100 Mile ice story. The ice story had already aired on 12-17, but its citation was marked not discussed (a matcher miss), so Saturday saw it as fresh.",
-      "fix": "On the geographic day, keep a local-outlet civic story at the 84th percentile or above ahead of a lower theme story; separately, fix the citation matcher so a paraphrased story counts as aired.",
-      "url": null,
-      "links": [],
-      "since": "2026-12-19",
-      "draft": false,
-      "ci": "none",
-      "merge": "clean",
-      "response": "",
+      "response": "Approved. Building it in the next run: it changes how the week's topic or the deep dive is chosen, so it gets a replay against past episodes first.",
       "acted": {}
     },
     {
@@ -83,19 +51,35 @@
       "draft": false,
       "ci": "none",
       "merge": "clean",
+      "response": "Approved, and its tests pass locally (2136). The merge was held by a permission check in my session; it needs your OK there, or merge it on GitHub.",
+      "acted": {}
+    },
+    {
+      "id": "note:2026-12-21:meta-moment-transition",
+      "kind": "proposal",
+      "repo": "curated-podcast-generator",
+      "title": "Smooth the handoff into the Sunday Meta Moment",
+      "detail": "2026-12-20 follow-up: you kept the Meta Moment where it is but want smoother transitions. The storyboard never knows a Meta Moment airs, so the roundup's last line hands to the deep dive and the Meta Moment opens cold. It also told listeners the cold-open retry uses OpenAI; it uses Claude.",
+      "fix": "On Sundays tell the storyboard a Meta Moment follows the roundup, so the roundup's closing line hands into it and the Meta Moment's last line hands to the spotlight; and have its guard drop a provider name the cited commit line doesn't carry.",
+      "url": null,
+      "links": [],
+      "since": "2026-12-21",
+      "draft": false,
+      "ci": "none",
+      "merge": "clean",
       "response": "",
       "acted": {}
     },
     {
-      "id": "note:2026-12-20:meta-moment-placement",
+      "id": "note:2026-12-21:focus-archiving",
       "kind": "proposal",
       "repo": "curated-podcast-generator",
-      "title": "The Sunday Meta Moment breaks the roundup's handoff to the deep dive",
-      "detail": "2026-12-20: the roundup's last line set up the deep dive, then the Meta Moment cut in, then the spotlight, then the deep dive. The Meta Moment is spliced in after the script is written, ahead of the community spotlight, so the storyboard never knows it airs. The segment also told listeners the cold-open retry uses the same OpenAI model as the script; the cold open is written by Claude, and OpenAI only appears in the week's text-to-speech change.",
-      "fix": "Splice the Meta Moment after the deep dive, ahead of the outro, so the roundup still hands straight to the deep dive; separately, have its guard reject a sentence that ties a provider to a change whose commit line does not name it.",
+      "title": "A thin focus held the deep dive while a stronger thread aired in the roundup",
+      "detail": "2026-12-21: the week's Film and Screen focus kept the day on 2 of its own matches, so the deep dive took four separate film stories. The archiving thread you wanted (a stolen photo archive, the Library of Alexandria, a repatriation story, at the 92nd-98th percentile) aired in the roundup instead. The focus-fit measure, still shadow-only, saw that thread under two other focuses.",
+      "fix": "Let a focus with only 2 own matches give the deep dive to the pool's strongest thread when one is clearly stronger: the planned switch phase of focus fit, built for this day first.",
       "url": null,
       "links": [],
-      "since": "2026-12-20",
+      "since": "2026-12-21",
       "draft": false,
       "ci": "none",
       "merge": "clean",
@@ -104,6 +88,24 @@
     }
   ],
   "done": [
+    {
+      "title": "Friday roundup filled with stories that share nothing",
+      "outcome": "Approved by you; built and merged on green. A budget-cut story at the 85th percentile or above now replaces the weakest kept tail story under the theme floor.",
+      "at": "2026-12-21",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/678"
+    },
+    {
+      "title": "Saturday cut five local-outlet stories you wanted",
+      "outcome": "Approved by you; built and merged on green. On Saturday a trimmed local story at the 84th percentile or above now takes a lower theme-floor slot, and a sole outlet named on air counts as the story being told.",
+      "at": "2026-12-21",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/679"
+    },
+    {
+      "title": "The Sunday Meta Moment breaks the roundup's handoff to the deep dive",
+      "outcome": "Declined by you: the position stays. The smoother transition you asked for is a new proposal.",
+      "at": "2026-12-21",
+      "url": null
+    },
     {
       "title": "Review rotation counts the audit's verdicts only",
       "outcome": "Follow-up to #441 from its review: skipped and exemplar rows no longer count toward a category's coverage, matching the audit. Merged on green.",
