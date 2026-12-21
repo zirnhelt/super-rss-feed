@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T19:34:16Z",
+  "generated_at": "2026-12-21T20:35:55Z",
   "items": [
     {
       "id": "note:2026-12-18:anchor-proposal",
@@ -39,22 +39,6 @@
       "acted": {}
     },
     {
-      "id": "pr:curated-podcast-generator#673",
-      "kind": "pr",
-      "repo": "curated-podcast-generator",
-      "title": "Standing notes: current titles for officials",
-      "detail": "The weekly standing-notes bot proposes one line from this week's correction email: use an official's present title, not the one an older article gave. Merging adds it to every script and fact-check prompt from the next run; closing declines it for good. Bot PRs show no checks.",
-      "fix": "Merge to adopt, close to decline, or edit the wording first.",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/673",
-      "links": [],
-      "since": "2026-12-20",
-      "draft": false,
-      "ci": "none",
-      "merge": "clean",
-      "response": "Approved, and its tests pass locally (2136). The merge was held by a permission check in my session; it needs your OK there, or merge it on GitHub.",
-      "acted": {}
-    },
-    {
       "id": "note:2026-12-21:meta-moment-transition",
       "kind": "proposal",
       "repo": "curated-podcast-generator",
@@ -88,6 +72,12 @@
     }
   ],
   "done": [
+    {
+      "title": "Standing notes: current titles for officials",
+      "outcome": "Approved by you; tests passed locally (2136) and it merged. Scripts and fact-checks use an official's present title from the next run.",
+      "at": "2026-12-21",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/673"
+    },
     {
       "title": "Friday roundup filled with stories that share nothing",
       "outcome": "Approved by you; built and merged on green. A budget-cut story at the 85th percentile or above now replaces the weakest kept tail story under the theme floor.",
