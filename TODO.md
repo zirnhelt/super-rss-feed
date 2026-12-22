@@ -8,6 +8,11 @@ Add your own notes in the **Notes & Review** section — it is never overwritten
 
 | Date | Slot | Issue | Detail |
 |------|------|-------|--------|
+| 2026-12-21 | 🔧 Manual Run | ⚠️ **Civil Eats** failed | `520 Server Error: <none> for url: https://civileats.com/feed/` |
+| 2026-12-21 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
+| 2026-12-21 | 🔧 Manual Run | ⚠️ **Neuroscience News** failed | `520 Server Error: <none> for url: https://neurosciencenews.com/feed/` |
+| 2026-12-21 | 🔧 Manual Run | ⚠️ **My Property Life** failed | `500 Server Error: Internal Server Error for url: https://myproperty.life/feed/` |
+| 2026-12-21 | 🔧 Manual Run | ⚠️ **Logging and Sawmilling Journal** failed | `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))` |
 | 2026-12-20 | 🔧 Manual Run | ⚠️ **Civil Eats** failed | `520 Server Error: <none> for url: https://civileats.com/feed/` |
 | 2026-12-20 | 🔧 Manual Run | ⚠️ **GN Western Producer** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en-CA&gl=CA&ceid=` |
 | 2026-12-20 | 🔧 Manual Run | ⚠️ **Columbia Journalism Review** failed | `403 Client Error: Forbidden for url: https://www.cjr.org/feed` |
@@ -57,11 +62,6 @@ Add your own notes in the **Notes & Review** section — it is never overwritten
 | 2026-12-15 | 🔧 Manual Run | ⚠️ **GN Parents** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.com&hl=en-CA&gl=CA&ceid=C` |
 | 2026-12-15 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
 | 2026-12-15 | 🔧 Manual Run | ⚠️ **EEVblog** failed | `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/` |
-| 2026-12-14 | 🔧 Manual Run | ⚠️ **GN Western Producer** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en-CA&gl=CA&ceid=` |
-| 2026-12-14 | 🔧 Manual Run | ⚠️ **GN AgWeb** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl=en&gl=CA&ceid=CA:en` |
-| 2026-12-14 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
-| 2026-12-14 | 🔧 Manual Run | ⚠️ **Two Minute Papers** failed | `503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nv` |
-| 2026-12-14 | 🔧 Manual Run | ⚠️ **EEVblog** failed | `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/` |
 
 _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 
@@ -69,6 +69,7 @@ _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 
 | Date | Slot | Quality | Mix (top 3) |
 |------|------|---------|-------------|
+| 2026-12-21 | 🔧 manual | 94 | ai-tech:18(20%), news:15(16%), climate:12(13%) |
 | 2026-12-20 | 🔧 manual | 75 | ai-tech:18(24%), news:15(20%), homelab:10(14%) |
 | 2026-12-19 | 🔧 manual | 92 | ai-tech:18(20%), news:14(16%), climate:12(13%) |
 | 2026-12-18 | 🔧 manual | 103 | ai-tech:19(19%), news:14(14%), local:12(12%) |
@@ -76,11 +77,11 @@ _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 | 2026-12-16 | 🔧 manual | 92 | ai-tech:18(20%), news:15(17%), climate:12(13%) |
 | 2026-12-15 | 🌙 evening | 95 | ai-tech:18(20%), news:14(15%), climate:12(13%) |
 | 2026-12-15 | 🔧 manual | 80 | ai-tech:19(25%), news:14(18%), climate:12(16%) |
-| 2026-12-14 | 🔧 manual | 91 | ai-tech:18(20%), news:14(16%), climate:12(14%) |
 
-_Last updated by log\_feed\_results.py · 2026-12-21 06:09 UTC_
+_Last updated by log\_feed\_results.py · 2026-12-22 06:14 UTC_
 
 <!-- AUTO:END -->
+
 
 
 

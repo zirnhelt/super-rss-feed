@@ -3,6 +3,22 @@
 _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds, errors, or warnings appear here. Full detail kept for the last 7 days; older entries are compressed to weekly summaries._
 
 
+## 2026-12-21 (Monday)
+
+#### 🔧 Manual Run (10:14 PM Pacific)
+- ⚠️ **Civil Eats** failed — `520 Server Error: <none> for url: https://civileats.com/feed/`
+- ⚠️ **Wikipedia  - Recent changes [en]** failed — `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If`
+- ⚠️ **Neuroscience News** failed — `520 Server Error: <none> for url: https://neurosciencenews.com/feed/`
+- ⚠️ **My Property Life** failed — `500 Server Error: Internal Server Error for url: https://myproperty.life/feed/`
+- ⚠️ **Logging and Sawmilling Journal** failed — `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))`
+- ⚠️ Kagi fallback failed for myproperty.life: 429 Client Error: Too Many Requests for url: https://kagi.com/api/v1/search
+- ⚠️ Kite News: not in this batch: 3d printing, climate change, cloud computing, diplomacy
+
+
+---
+
+
+
 ## 2026-12-20 (Sunday)
 
 #### 🔧 Manual Run (10:09 PM Pacific)
@@ -127,33 +143,6 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds
 - ⚠️ **Two Minute Papers** failed — `503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nv`
 - ⚠️ **EEVblog** failed — `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/`
 - ⚠️ Kite News: not in this batch: cloud computing
-
-
----
-
-
-
-## 2026-12-13 (Sunday)
-
-#### 🌙 8:30 PM Pacific
-- ⚠️ **EEVblog** failed — `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/`
-- ⚠️ Kite News: not in this batch: climate change, cloud computing, diplomacy
-
-
----
-
-
-
-
-#### 🔧 Manual Run (10:06 PM Pacific)
-- ⚠️ **GN Western Producer** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en-CA&gl=CA&ceid=`
-- ⚠️ **GN The Walrus** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:thewalrus.ca&hl=en-CA&gl=CA&ceid=`
-- ⚠️ **GN Dwell** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en&gl=CA&ceid=CA:en`
-- ⚠️ **GN Consumer Reports** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:consumerreports.org&hl=en&gl=CA&c`
-- ⚠️ **GN Parents** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.com&hl=en-CA&gl=CA&ceid=C`
-- ⚠️ **Wikipedia  - Recent changes [en]** failed — `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If`
-- ⚠️ **GN Neuroscience News** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:neurosciencenews.com&hl=en-CA&gl=`
-- ⚠️ Kite News: not in this batch: climate change, cloud computing, diplomacy
 
 
 ---
@@ -2345,6 +2334,23 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds
 - ⚠️ GN Wildfire Today failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:wil
 - ⚠️ GN Dwell failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl
 - ⚠️ GN Parents failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.co
+
+
+---
+
+
+
+## Week of 2026-12-13–2026-12-13
+- 10 issues recorded
+- ⚠️ EEVblog failed — 502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/
+- ⚠️ Kite News: not in this batch: climate change, cloud computing, diplomacy
+- ⚠️ GN Western Producer failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:p
+- ⚠️ GN The Walrus failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:thewalr
+- ⚠️ GN Dwell failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl
+- ⚠️ GN Consumer Reports failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:c
+- ⚠️ GN Parents failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.co
+- ⚠️ Wikipedia  - Recent changes [en] failed — 429 Client Error: We suspect this request is automated: if so, please respe
+- ⚠️ GN Neuroscience News failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:
 
 
 ---
