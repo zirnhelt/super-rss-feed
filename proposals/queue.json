@@ -1,27 +1,6 @@
 {
-  "generated_at": "2026-12-21T20:35:55Z",
+  "generated_at": "2026-12-22T19:26:32Z",
   "items": [
-    {
-      "id": "note:2026-12-18:anchor-proposal",
-      "kind": "proposal",
-      "repo": "curated-podcast-generator",
-      "title": "Float next week's running case for approval on Fridays",
-      "detail": "2026-12-18: the week's running case (the Quesnel pulp mill) got its required one-line status in a wildfire and water deep dive and sounded forced. Since then #676 moved the case out of the deep dive into its own status beat and added a weekly lens, so the forced line is handled. Still open: your ask to approve next week's topic yourself, floated on Friday with Saturday as the backup.",
-      "fix": "Every Friday, post next week's lens and running-case candidates as a Proposals item (again Saturday if unanswered); Monday uses the approved ones, otherwise the automatic picks stand.",
-      "url": null,
-      "links": [
-        {
-          "label": "#676",
-          "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/676"
-        }
-      ],
-      "since": "2026-12-19",
-      "draft": false,
-      "ci": "none",
-      "merge": "clean",
-      "response": "Approved. Building it in the next run: it changes how the week's topic or the deep dive is chosen, so it gets a replay against past episodes first.",
-      "acted": {}
-    },
     {
       "id": "note:2026-12-18:deep-dive-one-story",
       "kind": "proposal",
@@ -35,8 +14,11 @@
       "draft": false,
       "ci": "none",
       "merge": "clean",
-      "response": "Approved. Building it in the next run: it changes how the week's topic or the deep dive is chosen, so it gets a replay against past episodes first.",
-      "acted": {}
+      "response": "Replayed first: on all 9 days the focus moved on keyword counts, no lead story had another report, so 'one story and its reports' would change nothing. The only version that changes those days is one story on its own, the shape you marked down on 11-15 and 11-16. Options: (a) one story alone plus research when the focus moved; (b) don't move the focus on keyword counts, keep the calendar focus or the plain theme ranking; (c) find other reports by meaning (Cohere), which needs the same-story cutoff you deferred. Comment with a letter.",
+      "acted": {
+        "decided_at": "2026-12-20T19:46:47.686Z",
+        "outcome": "Not built: replayed on the 9 days the focus moved since 11-27, no lead story had a second report, so the one-story rule would never have fired. Waiting on your choice."
+      }
     },
     {
       "id": "note:2026-12-21:meta-moment-transition",
@@ -69,9 +51,73 @@
       "merge": "clean",
       "response": "",
       "acted": {}
+    },
+    {
+      "id": "pr:curated-podcast-generator#685",
+      "kind": "pr",
+      "repo": "curated-podcast-generator",
+      "title": "Cold open: the greeting retry names the taken first words",
+      "detail": "Tonight's cold open repeated a past greeting's opening words: the retry dropped the weather and kept the same two words, so the repeat aired. The retry note now tells it which of its own first words are taken and asks for other ones, still never quoting a past greeting. It changes what the cold open says, so it is a draft until you approve it.",
+      "fix": "Approve and it merges on green; decline and the retry note stays as it is.",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/685",
+      "links": [],
+      "since": "2026-12-22",
+      "draft": true,
+      "ci": "green",
+      "merge": "clean",
+      "response": "",
+      "acted": {}
+    },
+    {
+      "id": "pr:curated-podcast-generator#682",
+      "kind": "pr",
+      "repo": "curated-podcast-generator",
+      "title": "Audit the lock file and raise nine vulnerable pins",
+      "detail": "Opened today by another session: the security audit now reads the lock file and nine transitive pins are raised past known CVEs. It overlaps #684, which changes the same two files the same way, so only one should merge. Tests green, mergeable.",
+      "fix": "Approve one of #682 and #684 and decline the other.",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/682",
+      "links": [
+        {
+          "label": "#684",
+          "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/684"
+        }
+      ],
+      "since": "2026-12-22",
+      "draft": false,
+      "ci": "green",
+      "merge": "clean",
+      "response": "",
+      "acted": {}
+    },
+    {
+      "id": "pr:curated-podcast-generator#684",
+      "kind": "pr",
+      "repo": "curated-podcast-generator",
+      "title": "Raise nine locked dependencies past known CVEs",
+      "detail": "Opened today by another session: the security audit now reads the lock file and nine transitive pins are raised past known CVEs. It overlaps #682, which changes the same two files the same way, so only one should merge. Tests green, mergeable.",
+      "fix": "Approve one of #682 and #684 and decline the other.",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/684",
+      "links": [
+        {
+          "label": "#682",
+          "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/682"
+        }
+      ],
+      "since": "2026-12-22",
+      "draft": false,
+      "ci": "green",
+      "merge": "clean",
+      "response": "",
+      "acted": {}
     }
   ],
   "done": [
+    {
+      "title": "Float next week's running case for approval on Fridays",
+      "outcome": "Approved by you; built and merged on green. The pipeline now honours a pinned case and lens for a week; from this Friday the fixer posts next week's candidates here, Saturday as the backup.",
+      "at": "2026-12-22",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/686"
+    },
     {
       "title": "Standing notes: current titles for officials",
       "outcome": "Approved by you; tests passed locally (2136) and it merged. Scripts and fact-checks use an official's present title from the next run.",
@@ -167,18 +213,6 @@
       "outcome": "Approved by you; a starved focus now reads the category feed it names (Health, Wellness and Aging reads the wellness feed) before the day moves, and keeps the focus when that brings it to four stories. Merged on green.",
       "at": "2026-12-15",
       "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/664"
-    },
-    {
-      "title": "Roundup order check: \"today\" places no story",
-      "outcome": "Review 2026-12-14: the episode opened local, but the order check placed a headline with \"Today's\" in it at the opening frame line, chased four misorders that were not there with two paid repair passes, and degraded. The matcher now ignores \"today\". Merged on green.",
-      "at": "2026-12-14",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/659"
-    },
-    {
-      "title": "Meta Moment guard: the segment's own name is not a name",
-      "outcome": "Run failure 2026-12-13: the guard refused the words Meta and Moment, the name the prompt gives the segment, and the Sunday shipped without it and went red. The phrase now passes; Meta alone is still checked. Norwegian, also refused that night, is left to the guard. Merged on green.",
-      "at": "2026-12-14",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/660"
     }
   ]
 }
