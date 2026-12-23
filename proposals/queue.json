@@ -1,117 +1,43 @@
 {
-  "generated_at": "2026-12-22T19:26:32Z",
-  "items": [
-    {
-      "id": "note:2026-12-18:deep-dive-one-story",
-      "kind": "proposal",
-      "repo": "curated-podcast-generator",
-      "title": "A deep dive built from four separate focus matches",
-      "detail": "2026-12-18: the calendar focus matched 2 stories and the rerank found none, so the day moved to the wildfire focus on 6 keyword matches and the deep dive took four different stories (soil sensors, mine water for a lake, a home fire rig in Australia, a Brazilian fire brigade). The storyboard had to invent the thread between them.",
-      "fix": "When the focus moves on keyword counts alone, centre the deep dive on one story and its other reports, as the Cariboo bar does, instead of four separate matches.",
-      "url": null,
-      "links": [],
-      "since": "2026-12-19",
-      "draft": false,
-      "ci": "none",
-      "merge": "clean",
-      "response": "Replayed first: on all 9 days the focus moved on keyword counts, no lead story had another report, so 'one story and its reports' would change nothing. The only version that changes those days is one story on its own, the shape you marked down on 11-15 and 11-16. Options: (a) one story alone plus research when the focus moved; (b) don't move the focus on keyword counts, keep the calendar focus or the plain theme ranking; (c) find other reports by meaning (Cohere), which needs the same-story cutoff you deferred. Comment with a letter.",
-      "acted": {
-        "decided_at": "2026-12-20T19:46:47.686Z",
-        "outcome": "Not built: replayed on the 9 days the focus moved since 11-27, no lead story had a second report, so the one-story rule would never have fired. Waiting on your choice."
-      }
-    },
-    {
-      "id": "note:2026-12-21:meta-moment-transition",
-      "kind": "proposal",
-      "repo": "curated-podcast-generator",
-      "title": "Smooth the handoff into the Sunday Meta Moment",
-      "detail": "2026-12-20 follow-up: you kept the Meta Moment where it is but want smoother transitions. The storyboard never knows a Meta Moment airs, so the roundup's last line hands to the deep dive and the Meta Moment opens cold. It also told listeners the cold-open retry uses OpenAI; it uses Claude.",
-      "fix": "On Sundays tell the storyboard a Meta Moment follows the roundup, so the roundup's closing line hands into it and the Meta Moment's last line hands to the spotlight; and have its guard drop a provider name the cited commit line doesn't carry.",
-      "url": null,
-      "links": [],
-      "since": "2026-12-21",
-      "draft": false,
-      "ci": "none",
-      "merge": "clean",
-      "response": "",
-      "acted": {}
-    },
-    {
-      "id": "note:2026-12-21:focus-archiving",
-      "kind": "proposal",
-      "repo": "curated-podcast-generator",
-      "title": "A thin focus held the deep dive while a stronger thread aired in the roundup",
-      "detail": "2026-12-21: the week's Film and Screen focus kept the day on 2 of its own matches, so the deep dive took four separate film stories. The archiving thread you wanted (a stolen photo archive, the Library of Alexandria, a repatriation story, at the 92nd-98th percentile) aired in the roundup instead. The focus-fit measure, still shadow-only, saw that thread under two other focuses.",
-      "fix": "Let a focus with only 2 own matches give the deep dive to the pool's strongest thread when one is clearly stronger: the planned switch phase of focus fit, built for this day first.",
-      "url": null,
-      "links": [],
-      "since": "2026-12-21",
-      "draft": false,
-      "ci": "none",
-      "merge": "clean",
-      "response": "",
-      "acted": {}
-    },
-    {
-      "id": "pr:curated-podcast-generator#685",
-      "kind": "pr",
-      "repo": "curated-podcast-generator",
-      "title": "Cold open: the greeting retry names the taken first words",
-      "detail": "Tonight's cold open repeated a past greeting's opening words: the retry dropped the weather and kept the same two words, so the repeat aired. The retry note now tells it which of its own first words are taken and asks for other ones, still never quoting a past greeting. It changes what the cold open says, so it is a draft until you approve it.",
-      "fix": "Approve and it merges on green; decline and the retry note stays as it is.",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/685",
-      "links": [],
-      "since": "2026-12-22",
-      "draft": true,
-      "ci": "green",
-      "merge": "clean",
-      "response": "",
-      "acted": {}
-    },
-    {
-      "id": "pr:curated-podcast-generator#682",
-      "kind": "pr",
-      "repo": "curated-podcast-generator",
-      "title": "Audit the lock file and raise nine vulnerable pins",
-      "detail": "Opened today by another session: the security audit now reads the lock file and nine transitive pins are raised past known CVEs. It overlaps #684, which changes the same two files the same way, so only one should merge. Tests green, mergeable.",
-      "fix": "Approve one of #682 and #684 and decline the other.",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/682",
-      "links": [
-        {
-          "label": "#684",
-          "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/684"
-        }
-      ],
-      "since": "2026-12-22",
-      "draft": false,
-      "ci": "green",
-      "merge": "clean",
-      "response": "",
-      "acted": {}
-    },
-    {
-      "id": "pr:curated-podcast-generator#684",
-      "kind": "pr",
-      "repo": "curated-podcast-generator",
-      "title": "Raise nine locked dependencies past known CVEs",
-      "detail": "Opened today by another session: the security audit now reads the lock file and nine transitive pins are raised past known CVEs. It overlaps #682, which changes the same two files the same way, so only one should merge. Tests green, mergeable.",
-      "fix": "Approve one of #682 and #684 and decline the other.",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/684",
-      "links": [
-        {
-          "label": "#682",
-          "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/682"
-        }
-      ],
-      "since": "2026-12-22",
-      "draft": false,
-      "ci": "green",
-      "merge": "clean",
-      "response": "",
-      "acted": {}
-    }
-  ],
+  "generated_at": "2026-12-23T19:41:51Z",
+  "items": [],
   "done": [
+    {
+      "title": "A deep dive built from four separate focus matches",
+      "outcome": "Approved by you with option (c); built and merged on green. A story's other reports are now found by meaning as well as by headline words, at a similarity cutoff of 0.70 fitted from three weeks of logged pairs (every pair at 0.70 or over was one story told by two outlets). Honest limit: on the focus-moved days your note was about, no lead had a report even by meaning, so a deep dive still takes four matches when the pool holds no second report.",
+      "at": "2026-12-23",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/689"
+    },
+    {
+      "title": "Smooth the handoff into the Sunday Meta Moment",
+      "outcome": "Approved by you; built and merged on green. The segment is now told the roundup's last lines and the next segment's first, so it opens as a pause in the roundup's thread and hands to the spotlight by name. A tool name must also belong to the change it is said of, which catches the 12-20 slip.",
+      "at": "2026-12-23",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/687"
+    },
+    {
+      "title": "A thin focus held the deep dive while a stronger thread aired in the roundup",
+      "outcome": "Approved by you; built and merged on green. A focus that would centre the deep dive on fewer than four of its own stories now gives the day to a sibling focus whose thread is clearly stronger by focus fit (1.15 times), unless that sibling repeats a deep dive from the past two weeks. Replayed over 13 nights it fires on 12-21 only. A focus that falls back to the plain theme is untouched; say if you want that case too.",
+      "at": "2026-12-23",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/688"
+    },
+    {
+      "title": "Cold open: the greeting retry names the taken first words",
+      "outcome": "Approved by you; marked ready, tests green, merged.",
+      "at": "2026-12-23",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/685"
+    },
+    {
+      "title": "Audit the lock file and raise nine vulnerable pins",
+      "outcome": "Already closed by you on 12-22 when you merged #684, which changes the same two files the same way; today's approval came after, so nothing to do.",
+      "at": "2026-12-23",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/682"
+    },
+    {
+      "title": "Raise nine locked dependencies past known CVEs",
+      "outcome": "Already merged by you on 12-22, before today's decline; it covers what #682 did. Nothing to undo unless you want #682's wording, which would be a new PR.",
+      "at": "2026-12-23",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/684"
+    },
     {
       "title": "Float next week's running case for approval on Fridays",
       "outcome": "Approved by you; built and merged on green. The pipeline now honours a pinned case and lens for a week; from this Friday the fixer posts next week's candidates here, Saturday as the backup.",
@@ -201,18 +127,6 @@
       "outcome": "Approved by you; the nightly branch cleanup had deleted it (no PR), so it was restored from its commit and opened as a PR. Not merged: see the PR item for the privacy question it raised.",
       "at": "2026-12-16",
       "url": "https://github.com/zirnhelt/super-rss-feed/pull/439"
-    },
-    {
-      "title": "The cold open's greeting retry keeps the length, and one detail",
-      "outcome": "Approved by you; the retry note now restates 45-70 words and asks for one detail, not a list. Merged on green.",
-      "at": "2026-12-15",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/663"
-    },
-    {
-      "title": "A starved Sunday focus looks in the wellness feed before the day moves",
-      "outcome": "Approved by you; a starved focus now reads the category feed it names (Health, Wellness and Aging reads the wellness feed) before the day moves, and keeps the focus when that brings it to four stories. Merged on green.",
-      "at": "2026-12-15",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/664"
     }
   ]
 }
