@@ -3,6 +3,23 @@
 _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds, errors, or warnings appear here. Full detail kept for the last 7 days; older entries are compressed to weekly summaries._
 
 
+## 2026-12-23 (Wednesday)
+
+#### 🔧 Manual Run (10:13 PM Pacific)
+- ⚠️ **Civil Eats** failed — `520 Server Error: <none> for url: https://civileats.com/feed/`
+- ⚠️ **GN AgWeb** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl=en&gl=CA&ceid=CA:en`
+- ⚠️ **GN The Walrus** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:thewalrus.ca&hl=en&gl=CA&ceid=CA:`
+- ⚠️ **GN Consumer Reports** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:consumerreports.org&hl=en-CA&gl=C`
+- ⚠️ **Wikipedia  - Recent changes [en]** failed — `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If`
+- ⚠️ **Neuroscience News** failed — `520 Server Error: <none> for url: https://neurosciencenews.com/feed/`
+- ⚠️ **Logging and Sawmilling Journal** failed — `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))`
+- ⚠️ Kite News: not in this batch: cloud computing
+
+
+---
+
+
+
 ## 2026-12-22 (Tuesday)
 
 #### 🔧 Manual Run (10:17 PM Pacific)
@@ -114,34 +131,6 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds
 - ⚠️ **GN Dwell** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en&gl=CA&ceid=CA:en`
 - ⚠️ **Wikipedia  - Recent changes [en]** failed — `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If`
 - ⚠️ Kite News: not in this batch: cloud computing
-
-
----
-
-
-
-## 2026-12-15 (Tuesday)
-
-#### 🌙 8:30 PM Pacific
-- ⚠️ **Adventure Journal** failed — `503 Server Error: Service Unavailable for url: https://www.adventure-journal.com/feed/`
-- ⚠️ **blog.hmvh.net** failed — `415 Client Error: Unsupported Media Type for url: http://blog.hmvh.net/feed/`
-- ⚠️ **The Council of Canadians** failed — `415 Client Error: Unsupported Media Type for url: https://canadians.org/feed`
-- ⚠️ **American Solar Energy Society** failed — `415 Client Error: Unsupported Media Type for url: https://ases.org/feed/`
-
-
----
-
-
-
-
-#### 🔧 Manual Run (10:09 PM Pacific)
-- ⚠️ **GN Civil Eats** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:civileats.com&hl=en&gl=CA&ceid=CA`
-- ⚠️ **GN Wildfire Today** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:wildfiretoday.com&hl=en-CA&gl=CA&`
-- ⚠️ **GN Dwell** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en&gl=CA&ceid=CA:en`
-- ⚠️ **GN Consumer Reports** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:consumerreports.org&hl=en-CA&gl=C`
-- ⚠️ **GN Parents** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.com&hl=en-CA&gl=CA&ceid=C`
-- ⚠️ **Wikipedia  - Recent changes [en]** failed — `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If`
-- ⚠️ **EEVblog** failed — `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/`
 
 
 ---
@@ -2364,6 +2353,25 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds
 - ⚠️ Two Minute Papers failed — 503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?ch
 - ⚠️ EEVblog failed — 502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/
 - ⚠️ Kite News: not in this batch: cloud computing
+
+
+---
+
+
+
+## Week of 2026-12-15–2026-12-15
+- 11 issues recorded
+- ⚠️ Adventure Journal failed — 503 Server Error: Service Unavailable for url: https://www.adventure-journal.com/feed/
+- ⚠️ blog.hmvh.net failed — 415 Client Error: Unsupported Media Type for url: http://blog.hmvh.net/feed/
+- ⚠️ The Council of Canadians failed — 415 Client Error: Unsupported Media Type for url: https://canadians.org/feed
+- ⚠️ American Solar Energy Society failed — 415 Client Error: Unsupported Media Type for url: https://ases.org/feed/
+- ⚠️ GN Civil Eats failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:civilea
+- ⚠️ GN Wildfire Today failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:wil
+- ⚠️ GN Dwell failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl
+- ⚠️ GN Consumer Reports failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:c
+- ⚠️ GN Parents failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:parents.co
+- ⚠️ Wikipedia  - Recent changes [en] failed — 429 Client Error: We suspect this request is automated: if so, please respe
+- ⚠️ EEVblog failed — 502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/
 
 
 ---
