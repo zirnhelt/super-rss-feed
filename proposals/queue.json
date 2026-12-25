@@ -1,6 +1,23 @@
 {
-  "generated_at": "2026-12-24T19:28:53Z",
-  "items": [],
+  "generated_at": "2026-12-25T19:17:00Z",
+  "items": [
+    {
+      "id": "note:2026-12-25:next-week-topic",
+      "kind": "proposal",
+      "repo": "curated-podcast-generator",
+      "title": "Next week's topic (2026-W53)",
+      "detail": "Next week, 2026-W53 (Monday 12-28 to Sunday 01-03). Lens: money, 'Who pays, and who gets paid?'. Running case: quesnel-fireSmart-funding, the Quesnel FireSmart application (2 sources), the automatic pick and the only eligible case this week.",
+      "fix": "Approve to pin the Quesnel FireSmart case and the money lens for W53, or comment with another case id or lens id. No answer by Sunday's run and the automatic pick stands.",
+      "url": null,
+      "links": [],
+      "since": "2026-12-25",
+      "draft": false,
+      "ci": "none",
+      "merge": "clean",
+      "response": "",
+      "acted": {}
+    }
+  ],
   "done": [
     {
       "title": "Focus fit switch extended to days that fall back to the plain theme",
@@ -91,24 +108,6 @@
       "outcome": "Approved by you in chat; marked ready, CodeRabbit had no findings, tests green. Merged. A cold open that repeats a recent greeting now gets the greeting retry even when its first draft runs long.",
       "at": "2026-12-18",
       "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/670"
-    },
-    {
-      "title": "Episode cuts: a story whose topic aired is not a cut",
-      "outcome": "Approved by you in chat; green and mergeable with every review thread resolved. Merged.",
-      "at": "2026-12-17",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/668"
-    },
-    {
-      "title": "Roundup order: the theme's own name places no story",
-      "outcome": "Tonight's review degraded script/roundup-order (third sighting). A headline that never aired matched the first local turn on a first name and the theme word, so the order check saw eight misorders that weren't there and a repair pass rewrote the roundup. The check now ignores the theme name's words; replayed over 303 episodes it moves 9 placements, 7 of them wrong. Merged on green.",
-      "at": "2026-12-17",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/669"
-    },
-    {
-      "title": "Reader signals in the weekly review: design, plan and audit code",
-      "outcome": "Approved by you on 2026-12-17 after your privacy call; outlet names from reading stay out of every public surface (one unnamed row), all review threads resolved, merged on green.",
-      "at": "2026-12-17",
-      "url": "https://github.com/zirnhelt/super-rss-feed/pull/439"
     }
   ]
 }
