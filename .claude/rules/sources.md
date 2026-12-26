@@ -12,6 +12,7 @@ paths:
   - "config/topic_queries.json"
   - "tests/test_kite_*.py"
   - "tests/test_comment_feed_gate.py"
+  - "tests/test_discovery_known_feeds.py"
   - "tests/test_feed_health_nightly_block.py"
   - "tests/test_local_excerpts.py"
 ---
@@ -36,6 +37,7 @@ paths:
 - **Comment feeds are not article feeds.** `integrate_discoveries.is_comment_feed()` is the single predicate, applied at the top of `evaluate_candidates()` and in `_probe_page_for_feeds()`. Never add one by hand.
 - **A source whose format the reader rejects is demoted by source type, not blocked** (`source_preferences.json` → `source_types`): ArchDaily is `project_showcase` (−10, 2 a day) because its essays rate well and its showcases don't.
 - **A niche-interest outlet is routed, not demoted** (`source_types.niche`: Dezeen, Architizer, PyTorch, Dark Reading, Pitchfork, Stereogum). `reader_category()` ships its stories in the Miscellany feed (3 slots, 2 an outlet) instead of their category's; their category stays for scoring and the podcast pool, which reads `_niche` for its weekly closer. Miscellany is `source_routed`: never in the model's category guide, never filed by keyword.
+- **A feed URL is not feed identity.** Compare feeds with `integrate_discoveries.feed_keys()` (normalised URL, or host + title), never by `xmlUrl`: one site's random query parameter became 21 subscriptions. `known_feed_keys()` gates discovery before scoring, the auto-add, and the weekly report's "New Feeds" list.
 - Some sites reject the default User-Agent: both `fetch_images.py` and feed fetching send custom UA headers.
 
 ## Feed health agent (`integrate_discoveries.py --heal`)
