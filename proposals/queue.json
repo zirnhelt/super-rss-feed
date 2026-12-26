@@ -1,7 +1,13 @@
 {
-  "generated_at": "2026-12-25T21:19:47Z",
+  "generated_at": "2026-12-26T19:20:24Z",
   "items": [],
   "done": [
+    {
+      "title": "Feed state: the Anthropic price table was stale",
+      "outcome": "Fixer row from today's audit; refreshed against the pricing page and merged on green. Every listed price was unchanged; Sonnet 5.6 and Opus 5.6 were added. The next audit drops the row.",
+      "at": "2026-12-26",
+      "url": "https://github.com/zirnhelt/super-rss-feed/pull/445"
+    },
     {
       "title": "Next week's topic (2026-W53)",
       "outcome": "Approved by you in chat; pinned 2026-W53 to the Quesnel FireSmart case and the money lens, merged on green before Monday's first run.",
@@ -91,12 +97,6 @@
       "outcome": "Approved by you in chat (counts stay public like the weekly article). Privacy threads resolved, merged on green. The next Saturday audit shows whether unmeasured-categories clears.",
       "at": "2026-12-20",
       "url": "https://github.com/zirnhelt/super-rss-feed/pull/441"
-    },
-    {
-      "title": "Cold open: a repeated greeting takes the retry at any length",
-      "outcome": "Approved by you in chat; marked ready, CodeRabbit had no findings, tests green. Merged. A cold open that repeats a recent greeting now gets the greeting retry even when its first draft runs long.",
-      "at": "2026-12-18",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/670"
     }
   ]
 }
