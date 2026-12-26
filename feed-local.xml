@@ -6,13 +6,73 @@
 <atom:link href="https://zirnhelt.github.io/super-rss-feed/feed-local.xml" rel="self" type="application/rss+xml" />
 <description>AI-curated local news articles</description>
 <language>en</language>
-<lastBuildDate>Sat, 26 Dec 2026 06:09:13 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 10:08:10 +0000</lastBuildDate>
 <generator>Super RSS Feed Curator</generator>
 <image>
 <url>https://zirnhelt.github.io/super-rss-feed/favicon.ico</url>
 <title>🏔️ Williams Lake Local</title>
 <link>https://zirnhelt.github.io/super-rss-feed</link>
 </image>
+<item>
+<title>[Cariboo Signals Reviews] Episode Review — Cariboo Local Affairs, December 26, 2026</title>
+<link>https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fzirnhelt.github.io%2Fcurated-podcast-generator%2Fpodcasts%2Freviews%2Fepisode-review-2026-12-26.html&amp;c=feed%3Alocal&amp;d=2026-12-26&amp;s=532bdb4e0dfa723c2856495d12b32ac0</link>
+<guid isPermaLink="false">https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-26.html</guid>
+<pubDate>Sat, 26 Dec 2026 10:06:15 +0000</pubDate>
+<dc:creator>Cariboo Signals Reviews</dc:creator>
+<category>local-priority</category>
+<description>&lt;p class=&quot;meta&quot;&gt;Theme: Cariboo Local Affairs. Run &lt;a href=&quot;https://github.com/zirnhelt/curated-podcast-generator/actions/runs/51925769960&quot;&gt;51925769960&lt;/a&gt;.&lt;/p&gt;
+&lt;div class=&quot;verdict lvl-warn&quot;&gt;&lt;span class=&quot;icon&quot;&gt;▲&lt;/span&gt;&lt;div&gt;&lt;strong&gt;Shipped, needs a look&lt;/strong&gt;2 things to look at before tomorrow&#x27;s run.&lt;/div&gt;&lt;/div&gt;
+&lt;h2&gt;What to do&lt;/h2&gt;
+&lt;ol class=&quot;actions&quot;&gt;
+&lt;li&gt;&lt;strong&gt;Open the failed run&#x27;s log. A later rung shipping does not make it a non-event: it spent a retry window.&lt;/strong&gt;&lt;br/&gt;&lt;span class=&quot;evidence&quot;&gt;failed: Primary (1:05 AM Pacific) — Cloudflare scheduler&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Investigate.&lt;/strong&gt;&lt;br/&gt;&lt;span class=&quot;evidence&quot;&gt;one subject aired in separate places: health minister&lt;/span&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2&gt;What happened&lt;/h2&gt;
+&lt;h3&gt;Primary run failed; fallback rendered the episode through OpenAI&lt;/h3&gt;
+&lt;p&gt;The primary run at 1:05 AM Pacific ended with conclusion &lt;code&gt;failure&lt;/code&gt; after finishing at 1:13 AM Pacific. The fallback at 2:05 AM Pacific (run 51925769960) completed with conclusion &lt;code&gt;success&lt;/code&gt;, and this run began at 3:05 AM Pacific as the second fallback. The published episode came from the fallback. The failure cost the listener nothing beyond the hour of delay, but the primary&#x27;s cause is not in the facts and needs checking in the log before the next night.&lt;/p&gt;
+&lt;p&gt;Check the primary&#x27;s failed step in run 51919405574 and fix it there, not in the fallback.&lt;/p&gt;
+&lt;h3&gt;Roundup pool kept 18 of 29 local stories; 50 were cut for airtime&lt;/h3&gt;
+&lt;p&gt;The roundup pool held 18 stories, all local, and the airtime budget (NEWS_ROUNDUP_COUNT) cut 50 more. Of the 29 local stories available, 18 aired. The roundup opened on a local story and the health minister subject was split across two items. Cut stories are not lost: they stay in the pool for a better-matched day.&lt;/p&gt;
+&lt;p&gt;No change is needed unless the pool should draw from non-local sources, which it did not tonight.&lt;/p&gt;
+&lt;h3&gt;Script came in at 2617 words against a 3400 target and shipped at 3152&lt;/h3&gt;
+&lt;p&gt;The first draft was 2617 words against a 3400-word target, so it went back for one expand pass. The shipped script was 3152 words, still under target. Under the current configuration this is intended; it becomes a problem only if the figure drops below SHORT_EPISODE_WORDS.&lt;/p&gt;
+&lt;p&gt;Leave the target alone unless thin days should be padded more aggressively; the expand pass is where that would change.&lt;/p&gt;
+&lt;h3&gt;Six stories were held by focus routing and none were released&lt;/h3&gt;
+&lt;p&gt;Six articles were held for future focus slots and zero were released tonight. The held items target Digital Life &amp;amp; Security, The Living World, Guardians &amp;amp; Land Stewardship, Homestead &amp;amp; Off-Grid Tech, Earth Systems &amp;amp; Climate Science, and Agriculture &amp;amp; Ranching, with release dates between 2026-12-27 and 2027-01-06. The theme block contained no off-charter titles.&lt;/p&gt;
+&lt;p&gt;Nothing to change; the held queue is working as configured.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Script vs. storyboard: loosely kept.&lt;/strong&gt; The deep dive keeps its central question and stances, but the Williams Lake code-of-conduct thread is partly reworked and the plan&#x27;s required landing (who should answer for it) is left open rather than matched. Several roundup stories were reordered and some bridges were ignored, and the script adds material the plan never planned, including the Quesnel airport and BC Transit items.&lt;/p&gt;
+&lt;h3&gt;The day&#x27;s triggers&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Trigger&lt;/th&gt;&lt;th&gt;Created&lt;/th&gt;&lt;th&gt;Drift&lt;/th&gt;&lt;th&gt;Outcome&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Primary (1:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;1:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;failure&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;2:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3&gt;What shipped&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Measure&lt;/th&gt;&lt;th&gt;Value&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Articles loaded&lt;/td&gt;&lt;td&gt;107&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Kept after dedup&lt;/td&gt;&lt;td&gt;72&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Held / released&lt;/td&gt;&lt;td&gt;0 released, 6 held&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Roundup pool&lt;/td&gt;&lt;td&gt;18 stories — local:18&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Deep dive&lt;/td&gt;&lt;td&gt;5 articles&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Script&lt;/td&gt;&lt;td&gt;0 pattern hit(s), voice ratio 0.79, 3152 words&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Deep dive split&lt;/td&gt;&lt;td&gt;Casey 42% of the words&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Audio&lt;/td&gt;&lt;td&gt;19.7 min&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Audio size&lt;/td&gt;&lt;td&gt;18.1 MB&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Citations matched&lt;/td&gt;&lt;td&gt;16/18 roundup, 3/5 deep dive&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Feed&lt;/td&gt;&lt;td&gt;332 episodes&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;YouTube&lt;/td&gt;&lt;td&gt;ok — processed, public&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Anthropic input tokens&lt;/td&gt;&lt;td&gt;87,986&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;API calls&lt;/td&gt;&lt;td&gt;138 total: openai-tts 96 · kagi-extract 18 · claude 12 · brave-search 4 · brave-answers 4 · cohere 4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Anthropic cost&lt;/td&gt;&lt;td&gt;$0.17 at list price (estimate)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Total cost&lt;/td&gt;&lt;td&gt;$0.71 at list price: OpenAI TTS $0.287 · Anthropic $0.165 · Brave Answers $0.164 · Kagi Extract $0.072 · Brave Search $0.020 · Cohere $0.001&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;OpenAI balance (est.)&lt;/td&gt;&lt;td&gt;$5.56 left, about 18 episodes&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;</description>
+</item>
 <item>
 <title>[Quesnel Cariboo Observer] Driver wanted on warrants in Clearwater, Kamloops arrested in 100 Mile House</title>
 <link>https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fquesnelobserver.com%2F2026%2F12%2F24%2Fdriver-wanted-on-warrants-in-clearwater-kamloops-arrested-in-100-mile-house%2F&amp;c=feed%3Alocal&amp;d=2026-12-26&amp;s=1915bcc5847d3d2a7aba3e23572c8883</link>
