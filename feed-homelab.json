@@ -13,8 +13,28 @@
   "language": "en",
   "items": [
     {
+      "id": "https://forum.bambulab.com/t/decreasing-filament-quantity-on-spools/264960#post_13",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fforum.bambulab.com%2Ft%2Fdecreasing-filament-quantity-on-spools%2F264960%23post_13&c=feed%3Ahomelab&d=2026-12-26&s=f542a9946fddb844623a5101c6791ee6",
+      "title": "[Bambu Lab Community Forum - Latest posts] Decreasing Filament Quantity on Spools",
+      "content_html": "<p><strong>Before Calling a Spool Underfilled, Let’s Weigh It</strong></p>\n<p>I’ve been following this discussion, and there’s an important distinction that I think is being overlooked.</p>\n<p>Bambu’s Filament Manager is giving you an estimated remaining weight. The AMS tracks filament movement and spool rotation; it doesn’t physically weigh the filament. Bambu’s own development team has also acknowledged that the displayed weight is calculated using an estimation method. (<a href=\"https://github.com/bambulab/BambuStudio/issues/11318\" rel=\"noopener nofollow ugc\">Source</a>)</p>\n<p>The conversion from length to weight depends on filament diameter and material density. Those can vary between materials, formulations and even batches. Winding tension can also make two spools with the same weight look quite different.</p>\n<p>Moisture is another factor. I live in Las Vegas, where the environment is generally dry, but someone in a humid climate may have quite different storage conditions. Hygroscopic filaments absorb water, adding weight; drying removes that moisture. For example, Bambu’s PETG-HF data sheet lists water absorption of 0.40% at 25°C and 55% relative humidity. That’s about 4 grams per kilogram under those test conditions, not enough by itself to explain a reported 100-gram shortage. (<a href=\"https://store.bblcdn.com/s6/default/20423d7f839c4a66b9712508549c68b4/Bambu_PETG_HF_TDS.pdf#page=2\" rel=\"noopener nofollow ugc\">PETG-HF technical data sheet</a>)</p>\n<p>That’s why a display reading 908 grams or a spool that looks less full isn’t proof that the manufacturer supplied less than a kilogram.</p>\n<p>The simplest test doesn’t require destroying a spool:</p>\n<ol>\n<li>Weigh an empty spool of the exact same type, including its cardboard core if present.</li>\n<li>Weigh a fresh, unused spool without its packaging.</li>\n<li>Subtract the empty spool weight from the full weight.</li>\n<li>Record the material, color, batch number, humidity and as-opened weight. If drying the filament according to its manufacturer’s instructions, record the cooled weight separately. Repeat across multiple spools to account for variation.</li>\n<li>When you eventually finish that roll, weigh its own empty spool and core to check the original calculation. No filament needs to be wasted.</li>\n</ol>\n<p>For perspective, my own MakerWorld year-in-review reports 40,822 meters of filament used. That’s 25.37 miles! It doesn’t report the actual weight of all that material, because length alone cannot establish mass.</p>\n<p>If a scale confirms a significant shortfall, that’s absolutely worth investigating. But until we have measurements, let’s not confuse an estimate with evidence. I’d be interested in seeing actual scale readings from anyone who has encountered this, particularly for PETG-HF.</p>\n<p>Scott | Layer Shift 3D</p>",
+      "date_published": "2026-12-25T23:09:27+00:00",
+      "authors": [
+        {
+          "name": "Bambu Lab Community Forum - Latest posts",
+          "url": "https://forum.bambulab.com/latest"
+        }
+      ],
+      "image": "https://forum-cdn.bambulab.com/original/3X/8/1/8118fbb27d75727f58b885d4a059bdcadfba16f6.png",
+      "_score": 31,
+      "_quality": 35,
+      "_relevance": 40,
+      "_local_score": 0,
+      "_content_type": "feature",
+      "external_url": "https://forum.bambulab.com/t/decreasing-filament-quantity-on-spools/264960#post_13"
+    },
+    {
       "id": "https://forum.bambulab.com/t/3d-printing-room-free-browser-print-simulator-for-bambu-lab-h3c/265032#post_5",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fforum.bambulab.com%2Ft%2F3d-printing-room-free-browser-print-simulator-for-bambu-lab-h3c%2F265032%23post_5&c=feed%3Ahomelab&d=2026-12-25&s=318f2719c85f9e0bb5014f5d996f56c8",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fforum.bambulab.com%2Ft%2F3d-printing-room-free-browser-print-simulator-for-bambu-lab-h3c%2F265032%23post_5&c=feed%3Ahomelab&d=2026-12-26&s=cd81b6fdcfa10b0415426d40e38db07e",
       "title": "[Bambu Lab Community Forum - Latest posts] 3D Printing Room: free browser print simulator for Bambu Lab H3C",
       "content_html": "<p>Nice solution - really like the idea of adding extra checks that you can customise to pick up  common problems and rule out warnings that wont be an issue.</p>\n<p>Also like the idea of doing pre-checks like correct plate installed in the printer etc.</p>\n<p>I guess using the real bambu studio is ideal, so the gcode.3mf route would be my preference.</p>\n<p>Picking up issues like incomplete/impossible  first layers is something I would add to any version I added to my workflow.</p>\n<p>There would also be the possibility of modifying the gcode.3mf too within the same workflow.</p>\n<p>Always doing prints via a gcode.3mf stage would give the possibility to capture the real gcode used for every print and re-validate the gcode and time lapses or full print captures of any failed (or successful) prints back against the simulator  to improve the accuracy over time.</p>\n<p>Also I think having a full accurate simulation of what the print will look like as it builds up bring to possibility of monitoring real prints against the layer by layer simulation -</p>\n<p>I’ve been working on quite a lot of this sort of stuff too (on non BL printers) including</p>\n<p>Post processors to modify/optimise prints</p>\n<p>Validators/Animators - a bit like your fool</p>\n<p>Full simulators of printers - that simulate the actual electronics and printer hardware and material behaviour- which can then run through whole prints to check them.</p>\n<p>On machine pre-print full simulations</p>\n<p>More cameras monitoring the real prints - and checking them dynamically against simulated camera viewa - to pick up on issues that generic spagetti detection might not notice.</p>",
       "date_published": "2026-12-25T05:49:47+00:00",
@@ -34,7 +54,7 @@
     },
     {
       "id": "https://forum.bambulab.com/t/how-long-can-you-pause-a-print/264759#post_8",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fforum.bambulab.com%2Ft%2Fhow-long-can-you-pause-a-print%2F264759%23post_8&c=feed%3Ahomelab&d=2026-12-25&s=4a10ace7173aa84b6aeb0ff57dd82717",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fforum.bambulab.com%2Ft%2Fhow-long-can-you-pause-a-print%2F264759%23post_8&c=feed%3Ahomelab&d=2026-12-26&s=fec39885fd1e1ce2514b1ddce90f9a57",
       "title": "[Bambu Lab Community Forum - Latest posts] How long can you pause a print?",
       "content_html": "<p>For short rescues, pausing has worked cleanly for me on Bambu PETG Basic on an H3C as long as the bed stays held at 70 C. I paused a drawer plate around layer 9 to pick off a small PETG blob and resumed normally, and on another plate (the top crown, 9 layers from done) I paused with the bed held at 70 C, cleared debris after four tall upright splines got knocked over at layer 61, used Skip Objects on the failed parts, and the crown still finished 100% with 0 HMS.</p>\n<p>For deliberately splitting a 24 hour job into 12 hour overnight windows, though, I would rather split the build across separate plates than rely on a long mid-print pause. On my NodeStack modular Gridfinity storage build (V18, the version I actually printed on the H3C: 12 plates, 34 parts, 2,899.77 g, 84h 09m 53s total in Bambu PETG Basic), grouping the job into 12 plates by color and by risk made overnight runs much safer because a failure only costs one plate instead of the whole build.</p>\n<p>Here is the plate layout technique and H3C print profile that kept those overnight plates predictable:</p>\n<ul>\n<li>Plate layout: run the longest frame plates first (P1 and P2 white tier bays at 19h 46m and 19h 52m, 667 g each), then single-color plates back to back (P1 to P10 have zero filament changes and zero purge waste), and save the 3-color side armor plates (P11 and P12) for last. Keep every part, brim, and prime tower at least 10 mm inside all four edges of the 330 x 320 mm bed, orient the least visible wall to the back so seam position back hides it, and never share a plate between a tall fragile part and a low hero part.</li>\n<li>H3C optimizations: zero supports by design (overhangs and bevels at 45 degrees or less, arched tunnel instead of a flat bridge), 3 walls, 15% crosshatch infill at 0.55 mm sparse line width (in slicer estimates that cut sparse moves by 42.2% vs 0.45 mm and saved 57m 21s on plate 1), and side armor printed face down so all color swaps (10 on P11, 11 on P12) happen in the first 1.0 to 1.2 mm.</li>\n<li>Print profile: 0.20mm Standard <a class=\"mention\" href=\"https://forum.bambulab.com/u/bbl\">@BBL</a> H3C, Bambu PETG Basic <a class=\"mention\" href=\"https://forum.bambulab.com/u/bbl\">@BBL</a> H3C, Textured PEI Plate at 70 C with no brim on most plates, nozzle 245 C first layer and 255 C after, flow ratio 0.94, max volumetric speed 18 mm3/s, retraction 0.8 mm at 30 mm/s with 0.4 mm Z hop, outer wall 95 mm/s, inner wall 200 mm/s, sparse infill 250 mm/s, fan off for the first 3 layers then 20% min / 55% max / 75% overhangs and 10% aux fan.</li>\n</ul>\n<p>Credits for the design: built on the Gridfinity 42 mm standard by Zack Freedman, with side armor and tag patterns adapted from Cyberpunk Storage Stacker by ScarfMeadow (MakerWorld 1936984).</p>",
       "date_published": "2026-12-25T04:07:30+00:00",
@@ -54,7 +74,7 @@
     },
     {
       "id": "https://forum.bambulab.com/t/spacemouse-support-for-bambu-scan/264497#post_9",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fforum.bambulab.com%2Ft%2Fspacemouse-support-for-bambu-scan%2F264497%23post_9&c=feed%3Ahomelab&d=2026-12-25&s=4b5a0188815b1e1bce41ff9f396eb751",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fforum.bambulab.com%2Ft%2Fspacemouse-support-for-bambu-scan%2F264497%23post_9&c=feed%3Ahomelab&d=2026-12-26&s=a1408b9ce0b8675008f395e3cfb0cc22",
       "title": "[Bambu Lab Community Forum - Latest posts] Spacemouse support for bambu scan",
       "content_html": "<p>I’ve been a tester for the H3C, so I have a contact at Bambu Lab. I will drop them a hint. <img alt=\":slight_smile:\" class=\"emoji\" height=\"20\" src=\"https://forum.bambulab.com/images/emoji/twitter/slight_smile.png?v=15\" title=\":slight_smile:\" width=\"20\"/></p>",
       "date_published": "2026-12-24T22:03:07+00:00",
@@ -73,7 +93,7 @@
     },
     {
       "id": "https://www.xda-developers.com/if-starting-home-assistant-from-scratch-these-are-the-things-do-first/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.xda-developers.com%2Fif-starting-home-assistant-from-scratch-these-are-the-things-do-first%2F&c=feed%3Ahomelab&d=2026-12-25&s=320eecfbdcf0ba1cfa13ce8c264e8ab4",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.xda-developers.com%2Fif-starting-home-assistant-from-scratch-these-are-the-things-do-first%2F&c=feed%3Ahomelab&d=2026-12-26&s=3ccc6b12a04f359960a0550b826511ed",
       "title": "[XDA Developers] If I were starting Home Assistant from scratch this winter, these are the 6 things I'd do first",
       "content_html": "I'd build a smarter foundation, not more complicated automations",
       "date_published": "2026-12-24T22:00:19+00:00",
@@ -92,8 +112,48 @@
       "external_url": "https://www.xda-developers.com/if-starting-home-assistant-from-scratch-these-are-the-things-do-first/"
     },
     {
+      "id": "https://www.tomshardware.com/pc-components/gpus/used-msi-geforce-gtx-1650-teardown-uncovers-double-sided-tape-cooling-the-vram-uneven-strips-sit-atop-worn-thermal-pads",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.tomshardware.com%2Fpc-components%2Fgpus%2Fused-msi-geforce-gtx-1650-teardown-uncovers-double-sided-tape-cooling-the-vram-uneven-strips-sit-atop-worn-thermal-pads&c=feed%3Ahomelab&d=2026-12-26&s=3a741cc9cdf8bc982980df8d39fafb93",
+      "title": "[Tom's Hardware] Buyer opens used MSI GTX 1650 to find double-sided tape ‘cooling’ the VRAM chips",
+      "content_html": "A Redditor repasting a second-hand MSI GeForce GTX 1650 Ventus found double-sided tape on the card’s VRAM.",
+      "date_published": "2026-12-24T20:30:00+00:00",
+      "authors": [
+        {
+          "name": "Tom's Hardware",
+          "url": "https://www.tomshardware.com"
+        }
+      ],
+      "image": "https://cdn.mos.cms.futurecdn.net/Jy2YSXbQ24V6QaV7hLx5Wn-1920-80.jpg",
+      "_score": 29,
+      "_quality": 40,
+      "_relevance": 35,
+      "_local_score": 0,
+      "_content_type": "feature",
+      "external_url": "https://www.tomshardware.com/pc-components/gpus/used-msi-geforce-gtx-1650-teardown-uncovers-double-sided-tape-cooling-the-vram-uneven-strips-sit-atop-worn-thermal-pads"
+    },
+    {
+      "id": "https://hackaday.com/2026/12/24/3d-printer-music-just-in-time-for-the-holidays/",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F24%2F3d-printer-music-just-in-time-for-the-holidays%2F&c=feed%3Ahomelab&d=2026-12-26&s=a5602b11aac63a8b2b6732f4dc92b346",
+      "title": "[hackaday.com] Maker programs Bambu Lab 3D printer to play 'Carol of the Bells'",
+      "content_html": "Maker Ryan of Mostly Automated has released a Python script that makes a Bambu Lab P2S 3D printer play “Carol of the Bells” after finishing a small print. The program adds G-code movements to the end of a print job, using the printer’s stepper motors to produce notes without firmware changes or additional hardware.\n\nThe script skips the tune if the printed object is taller than 20 millimeters. Users can generate custom end-of-print G-code with a command-line program and request a WAV rendition of the song. Hackaday cautioned that it could not guarantee the modification would leave the printer’s warranty intact.",
+      "date_published": "2026-12-24T19:30:28+00:00",
+      "authors": [
+        {
+          "name": "hackaday.com",
+          "url": "https://hackaday.com"
+        }
+      ],
+      "image": "https://hackaday.com/wp-content/uploads/2026/12/Screenshot-2026-12-23-163007.jpg",
+      "_score": 35,
+      "_quality": 40,
+      "_relevance": 45,
+      "_local_score": 0,
+      "_content_type": "feature",
+      "external_url": "https://hackaday.com/2026/12/24/3d-printer-music-just-in-time-for-the-holidays/"
+    },
+    {
       "id": "https://www.tomshardware.com/3d-printing/pentagon-bans-us-military-from-buying-bambu-lab-creality-and-elegoo-3d-printers-bars-military-purchases-of-popular-chinese-brands-with-no-expiration-date-no-general-waiver",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.tomshardware.com%2F3d-printing%2Fpentagon-bans-us-military-from-buying-bambu-lab-creality-and-elegoo-3d-printers-bars-military-purchases-of-popular-chinese-brands-with-no-expiration-date-no-general-waiver&c=feed%3Ahomelab&d=2026-12-25&s=b06e7ca3943dcbc3b458791851ab8b1f",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.tomshardware.com%2F3d-printing%2Fpentagon-bans-us-military-from-buying-bambu-lab-creality-and-elegoo-3d-printers-bars-military-purchases-of-popular-chinese-brands-with-no-expiration-date-no-general-waiver&c=feed%3Ahomelab&d=2026-12-26&s=f043432269cde4322b437d47f088099b",
       "title": "[Tom's Hardware] Pentagon bans US military from buying Bambu Lab, Creality, and Elegoo 3D printers",
       "content_html": "The Pentagon just released a memo detailing how Section 849 of the 2026 NDAA, which bans certain 3D printers from military use, should be implemented.",
       "date_published": "2026-12-24T15:20:00+00:00",
@@ -117,8 +177,28 @@
       "external_url": "https://www.tomshardware.com/3d-printing/pentagon-bans-us-military-from-buying-bambu-lab-creality-and-elegoo-3d-printers-bars-military-purchases-of-popular-chinese-brands-with-no-expiration-date-no-general-waiver"
     },
     {
+      "id": "https://www.simon42.com/fritz-mesh-home-assistant/",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.simon42.com%2Ffritz-mesh-home-assistant%2F&c=feed%3Ahomelab&d=2026-12-26&s=373ead279e1aa2c3d8ff9596c56e32d8",
+      "title": "[simon42.com] Free Home Assistant add-on shows which repeater serves devices on the FRITZ! Mesh",
+      "content_html": "The free FRITZ! Mesh community integration by developer David Werth shows in Home Assistant which mesh node individual devices are connected to. Version 1.3.0 adds an optional label for devices on the guest Wi-Fi and fixes a bug that caused repeaters and the devices connected to them to disappear from the overview in certain network configurations.\n\nThe network map can help troubleshoot whether a device is actually using the desired repeater. The integration is not an official product of FRITZ! or Home Assistant. Requirements are Home Assistant version 2024.12 or later and a FRITZ!Box with Mesh enabled and FRITZ!OS 7.0 or later.",
+      "date_published": "2026-12-24T07:00:00+00:00",
+      "authors": [
+        {
+          "name": "simon42.com",
+          "url": "https://www.simon42.com"
+        }
+      ],
+      "image": "https://www.simon42.com/wp-content/uploads/2026/12/fritz-mesh-home-assistant-cover.jpg",
+      "_score": 57,
+      "_quality": 60,
+      "_relevance": 75,
+      "_local_score": 0,
+      "_content_type": "analysis",
+      "external_url": "https://www.simon42.com/fritz-mesh-home-assistant/"
+    },
+    {
       "id": "https://3dprintingindustry.com/news/th-koln-and-poly-iq-target-industrial-3d-printing-with-recycled-polymers-290710/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2F3dprintingindustry.com%2Fnews%2Fth-koln-and-poly-iq-target-industrial-3d-printing-with-recycled-polymers-290710%2F&c=feed%3Ahomelab&d=2026-12-25&s=65bfe042bf4e87d388099d4083e7eae4",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2F3dprintingindustry.com%2Fnews%2Fth-koln-and-poly-iq-target-industrial-3d-printing-with-recycled-polymers-290710%2F&c=feed%3Ahomelab&d=2026-12-26&s=7abdd48431db1596e35861d227ede952",
       "title": "[3D Printing Industry] TH Köln and Poly-IQ target industrial 3D printing with recycled polymers",
       "content_html": "Germany’s TH Köln, University of Applied Sciences, and plastics specialist Poly-IQ are developing recycled polymer filaments and compounds for industrial 3D printing through a joint research project supported by approximately €220,000 (US$239,000) from Germany’s Federal Ministry for Economic Affairs and Energy (BMWE). The project, named naTHan, is funded through the Central Innovation Program for SMEs [&#8230;]",
       "date_published": "2026-12-24T06:30:49+00:00",
@@ -138,7 +218,7 @@
     },
     {
       "id": "https://homekitnews.com/2026/12/24/shelly-releases-matter-over-thread-beta-for-eight-gen4-devices/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fhomekitnews.com%2F2026%2F12%2F24%2Fshelly-releases-matter-over-thread-beta-for-eight-gen4-devices%2F&c=feed%3Ahomelab&d=2026-12-25&s=0584b4ee48a08ea4547afbf249c8465f",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fhomekitnews.com%2F2026%2F12%2F24%2Fshelly-releases-matter-over-thread-beta-for-eight-gen4-devices%2F&c=feed%3Ahomelab&d=2026-12-26&s=035f5bc60576118da35130bc5d3e1515",
       "title": "[homekitnews.com] Shelly launches Thread beta for eight Gen4 smart home devices",
       "content_html": "Shelly has released beta firmware 2.3.0-beta2, which lets eight Gen4 devices use Matter over Thread instead of Wi-Fi. Supported devices include the Shelly 1, 1L, 1PM, 2L, 1 Mini and 1PM Mini, as well as the Plug US and the Power Strip; the 2PM Gen4 is not on the list so far. Shelly announced the beta at IFA 2026; it has been available since December 23.\n\nAfter switching, the Shelly app, the devices’ local web interface, and their application programming interface (API) remain usable. However, scripts and the reception of Shelly BLU sensor data are no longer available with the Thread firmware. A Thread Border Router is required for setup, but a Shelly hub is not.",
       "date_published": "2026-12-24T06:02:55+00:00",
@@ -158,7 +238,7 @@
     },
     {
       "id": "https://hackaday.com/2026/12/23/overengineering-a-router-to-show-off-to-friends/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F23%2Foverengineering-a-router-to-show-off-to-friends%2F&c=feed%3Ahomelab&d=2026-12-25&s=161ba2d73fc69337fc656ec75d5363b9",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F23%2Foverengineering-a-router-to-show-off-to-friends%2F&c=feed%3Ahomelab&d=2026-12-26&s=1014bcdb0fef051e9359f6c9f58fd547",
       "title": "[Hackaday] Overengineering a Router to Show off to Friends",
       "content_html": "<div><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"450\" src=\"https://hackaday.com/wp-content/uploads/2026/12/routerFeat.jpg?w=800\" style=\"margin:0 auto;margin-bottom:15px;\" width=\"800\"/></div>Routers are one of the most important aspects of home networking. Concerned by that the aging Google WiFi router would become unsupported [Made By Dennis] decided to get a new <a class=\"read-more\" href=\"https://hackaday.com/2026/12/23/overengineering-a-router-to-show-off-to-friends/\">…read more</a>",
       "date_published": "2026-12-24T00:00:07+00:00",
@@ -178,7 +258,7 @@
     },
     {
       "id": "https://www.techradar.com/pro/has-oracle-killed-off-virtualbox-popular-virtualization-software-platform-looks-set-for-the-chop-after-users-claim-the-future-looks-bleak",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.techradar.com%2Fpro%2Fhas-oracle-killed-off-virtualbox-popular-virtualization-software-platform-looks-set-for-the-chop-after-users-claim-the-future-looks-bleak&c=feed%3Ahomelab&d=2026-12-25&s=9d9d6663823346126c7b37ef04615ab9",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.techradar.com%2Fpro%2Fhas-oracle-killed-off-virtualbox-popular-virtualization-software-platform-looks-set-for-the-chop-after-users-claim-the-future-looks-bleak&c=feed%3Ahomelab&d=2026-12-26&s=e670c4f8433f19b91c447d2a272038a1",
       "title": "[TechRadar] Has Oracle killed off VirtualBox? Popular virtualization software platform looks set for the chop after users claim the future looks bleak",
       "content_html": "VirtualBox isn't officially dead, but its architect has left Oracle and commits have fallen off a cliff.",
       "date_published": "2026-12-23T20:35:00+00:00",
@@ -198,7 +278,7 @@
     },
     {
       "id": "https://aurorasilicon.org/blog/aurora-beta/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Faurorasilicon.org%2Fblog%2Faurora-beta%2F&c=feed%3Ahomelab&d=2026-12-25&s=d3065ba7d2cbda0f0a7b8b634e292a67",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Faurorasilicon.org%2Fblog%2Faurora-beta%2F&c=feed%3Ahomelab&d=2026-12-26&s=88cc3af2f6bed9ebc9d52fdff50c333c",
       "title": "[aurorasilicon.org] Aurora Silicon beta brings Linux to most M1-M6 Macs",
       "content_html": "Aurora Silicon, an open-source project, launched a public beta on Dec. 22 that lets owners of most Apple computers with M1 through M6 chips, as well as the A18 Pro-powered MacBook Neo, install Linux alongside macOS and boot either system directly. The project builds on Asahi Linux and supplies a customized kernel and hardware drivers; installation requires macOS 27.2 or later.\n\nAurora says the beta supports six Linux distributions and can run Steam games without a virtual machine, but compatibility varies by Mac model, and some devices remain untested or lack certain functions. The team says it used artificial intelligence agents to speed development, while Asahi Linux prohibits generative AI contributions. Aurora warns users to back up before installation and says further beta builds will follow.",
       "date_published": "2026-12-23T13:39:59+00:00",
@@ -218,7 +298,7 @@
     },
     {
       "id": "https://linuxiac.com/kdes-kwi-terminal-emulator-gets-its-most-requested-feature/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Flinuxiac.com%2Fkdes-kwi-terminal-emulator-gets-its-most-requested-feature%2F&c=feed%3Ahomelab&d=2026-12-25&s=cd1f9cd2b41875cf367406b7119cf677",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Flinuxiac.com%2Fkdes-kwi-terminal-emulator-gets-its-most-requested-feature%2F&c=feed%3Ahomelab&d=2026-12-26&s=68528ea81d06abf0db8e79178b7a5f40",
       "title": "[linuxiac.com] KDE terminal adds split panes as Linux desktop tools update",
       "content_html": "KDE released version 0.3 of its Kwi terminal emulator on Dec. 23, adding support for splitting a terminal tab into independently managed panes—the most-requested feature since its debut. The update also lets users rearrange panes, turn them into tabs or windows, and create panes from command-line scripts.\n\nThe same day, GNOME 51.2 arrived with security fixes and stability improvements, while version 5.7 of the Noctalia Wayland desktop shell added a built-in color picker and expanded Wi-Fi controls. LinuxLinks also featured Fcitx 5 Osk, a configurable on-screen keyboard designed to work with the Fcitx input method framework, particularly on KDE Plasma under Wayland.",
       "date_published": "2026-12-23T10:04:54+00:00",
@@ -238,7 +318,7 @@
     },
     {
       "id": "https://blog.bambulab.com/flexible-strips-rigid-structures-how-y-zipper-takes-shape-with-3d-printing/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fblog.bambulab.com%2Fflexible-strips-rigid-structures-how-y-zipper-takes-shape-with-3d-printing%2F&c=feed%3Ahomelab&d=2026-12-25&s=fe67aabf8c9d8ad3d45065ec28acbdaf",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fblog.bambulab.com%2Fflexible-strips-rigid-structures-how-y-zipper-takes-shape-with-3d-printing%2F&c=feed%3Ahomelab&d=2026-12-26&s=53f785c6505a68b369e0f2d5b21bff3d",
       "title": "[Bambu Lab Blog] Flexible strips, rigid structures: how Y-zipper takes shape with 3D printing",
       "content_html": "A 1985 zipper idea returns as 3D-printed strips that become tent frames and robot legs",
       "date_published": "2026-12-23T07:59:44+00:00",
@@ -258,7 +338,7 @@
     },
     {
       "id": "https://forum.bambulab.com/t/free-ai-assisted-web-app-custom-m1006-start-end-chimes/264971#post_1",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fforum.bambulab.com%2Ft%2Ffree-ai-assisted-web-app-custom-m1006-start-end-chimes%2F264971%23post_1&c=feed%3Ahomelab&d=2026-12-25&s=00cc59b6652fbc305ec9f2c7142ced46",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fforum.bambulab.com%2Ft%2Ffree-ai-assisted-web-app-custom-m1006-start-end-chimes%2F264971%23post_1&c=feed%3Ahomelab&d=2026-12-26&s=a6e07da412d498db2c1505bd310a8b97",
       "title": "[Bambu Lab Community Forum - Latest posts] Free AI-Assisted Web App: Custom M1006 Start & End Chimes",
       "content_html": "<p>Hey everyone,</p>\n<p>I used AI assistance (full disclosure) to develop a free, browser-based <strong>Bambu Lab M1006 Sound &amp; Melody G-code Generator</strong> so anyone can preview and copy custom start/end-of-print chimes without writing frequency commands by hand or running local Python scripts. I also paired it with a fast-printing <strong>Guitar Pick Sound Test Token</strong> (26.0 × 32.7 × 1.0 mm, ~2 minutes / &lt;0.5 g filament) on MakerWorld so you can easily audition new melodies.</p>\n<h2><a class=\"anchor\" href=\"https://forum.bambulab.com#p-762647-links-1\"></a>Links</h2>\n<ul>\n<li><strong>Live Web App (No Install):</strong> <a class=\"inline-onebox\" href=\"https://rjt4455.github.io/bambu-m1006-sound-generator/\" rel=\"noopener nofollow ugc\">Bambu Lab M1006 Sound &amp; Melody G-code Generator</a></li>\n<li><strong>MakerWorld Guitar Pick Test Token:</strong> <a class=\"inline-onebox\" href=\"https://makerworld.com/en/models/3891713-bambu-m1006-sound-melody-g-code-generator-pick#profileId-4512307\" rel=\"noopener nofollow ugc\">Bambu M1006 Sound &amp; Melody G-code Generator + Pick - Free 3D Print Model - MakerWorld</a></li>\n<li><strong>GitHub Source Code (MIT License):</strong> <a class=\"inline-onebox\" href=\"https://github.com/rjt4455/bambu-m1006-sound-generator\" rel=\"noopener nofollow ugc\">GitHub - rjt4455/bambu-m1006-sound-generator · GitHub</a></li>\n</ul>\n<h2><a class=\"anchor\" href=\"https://forum.bambulab.com#p-762647-key-features-2\"></a>Key Features</h2>\n<ul>\n<li><strong>Built-in Melodies &amp; Alerts:</strong> Video game classics (<em>Super Mario Bros.</em>, <em>Donkey Kong</em>), console startups, utility alerts, and TV/movie themes (<em>The Simpsons</em>, <em>Mission: Impossible</em>, <em>Star Trek</em> TOS &amp; TNG, <em>Doctor Who</em>, <em>The Office</em>, <em>Green Acres</em>, and <em>SpongeBob SquarePants</em>).</li>\n<li><strong>Live Browser Preview &amp; Controls:</strong> Listen to the melody in your browser before copying, and adjust <strong>Volume (L)</strong>, <strong>Pitch</strong> (in 0.5 half-octave steps), and <strong>Tempo (%)</strong> on the fly.</li>\n<li><strong>Universal M1006 G-code:</strong> Outputs standard M1006 commands that automatically route to the built-in piezo speaker on <strong>H2D / H2C / H2S</strong> or stepper motor resonance on <strong>A1 / A1 Mini / P2S</strong>, and works with the newer <strong>X2D / H3C / P3C</strong> models as well (<em>X2D, gen3</em> <em>needs validation</em>). <em>(Note: Older X1/P1 models do not support M1006.)</em></li>\n</ul>\n<h2><a class=\"anchor\" href=\"https://forum.bambulab.com#p-762647-how-to-test-it-3\"></a>How to Test It</h2>\n<ul>\n<li><strong>Standard Print Test:</strong> Because MakerWorld’s cloud slicer resets custom Machine G-code back to factory defaults, download the .3mf or .stl locally in <strong>Bambu Studio</strong>, open your printer preset (<strong>Edit</strong> icon → <strong>Machine G-code</strong> tab), paste your generated M1006 block into <strong>Machine end G-code</strong> (keeping M17 before the tones), and print the 2-minute (print time) pick token.</li>\n<li><strong>Advanced USB Cold-Test (No Heating or Filament):</strong> If you want to audition chimes in seconds without waiting for bed/nozzle heating or filament loading, clone a temporary printer preset, clear <strong>Machine start G-code</strong> (leaving just M17), set <strong>Nozzle</strong> and <strong>Bed</strong> temps to 0°C, slice, and choose <strong>Export plate sliced file</strong> (.gcode.3mf) to a USB stick. Run it with the toolhead safely raised above the bed—just remember to switch back to your normal preset afterward!</li>\n</ul>\n<p>Feedback, song requests, and reports on how it sounds on different models (especially X2D, H3C, and P3C) are very welcome!</p>",
       "date_published": "2026-12-23T05:29:32+00:00",
@@ -278,7 +358,7 @@
     },
     {
       "id": "https://forum.bambulab.com/t/commission-a-designer-megathread/147510?page=4#post_74",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fforum.bambulab.com%2Ft%2Fcommission-a-designer-megathread%2F147510%3Fpage%3D4%23post_74&c=feed%3Ahomelab&d=2026-12-25&s=5b13e0291ca4c73876aaed39790d5bdc",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fforum.bambulab.com%2Ft%2Fcommission-a-designer-megathread%2F147510%3Fpage%3D4%23post_74&c=feed%3Ahomelab&d=2026-12-26&s=32f3e45a6945d18680cc3d5cfa7cf8af",
       "title": "[Bambu Lab Community Forum - Latest posts] Commission a Designer (Megathread)",
       "content_html": "<p>Hi Fraukje!</p>\n<p>I came across your post and would love the opportunity to collaborate with you.</p>\n<p>My name is Maicon, and I’m a professional 3D designer from Brazil, specializing in custom 3D modeling and file optimization for 3D printing.</p>\n<p>I have experience creating architectural miniatures, keychains, personalized products, and technical components. I work with Rhinoceros, Blender, and Bambu Studio, paying particular attention to printability, dimensional accuracy, and clean geometry.</p>\n<p>I understand the importance of creating recognizable designs that are easy to print, especially at smaller scales, while considering nozzle size, wall thickness, and multicolor printing with AMS.</p>\n<p>Your proposed budget of €40–€60 per model works for me, depending on the complexity. I’m also comfortable granting commercial rights to sell the physical printed products.</p>\n<p>I’m particularly interested in establishing a reliable, long-term partnership. My priorities are quality, clear communication, attention to detail, and customer satisfaction.</p>\n<p>I’d be happy to share examples of my previous work. If you’re still looking for a designer, please feel free to send me the references for your first project so we can discuss the details.</p>\n<p>I look forward to hearing from you!</p>\n<p>Best regards,<br/>\nMaicon Miranda<br/>\n<strong>Projeto Ideal 3D — Professional 3D Modeling &amp; Design</strong></p>",
       "date_published": "2026-12-23T04:24:52+00:00",
@@ -297,7 +377,7 @@
     },
     {
       "id": "https://peira.dev/articles/blind-test-local-llms-open-webui/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fpeira.dev%2Farticles%2Fblind-test-local-llms-open-webui%2F&c=feed%3Ahomelab&d=2026-12-25&s=73d0e8874b6eb78b8eabd8887a5c54d7",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fpeira.dev%2Farticles%2Fblind-test-local-llms-open-webui%2F&c=feed%3Ahomelab&d=2026-12-26&s=8bed322a6e7076662cc29049bd5ef777",
       "title": "[Build a Homelab] Blind-testing 8 local LLMs in Open WebUI: who actually won",
       "content_html": "I blind-tested eight small local LLMs on 56 prompts, judged by Claude and Codex. Gemma 4 12B came first, but only three results survived my own rules.",
       "date_published": "2026-12-23T00:00:00+00:00",
@@ -317,7 +397,7 @@
     },
     {
       "id": "https://hackaday.com/2026/12/22/3d-printing-a-proper-train/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F22%2F3d-printing-a-proper-train%2F&c=feed%3Ahomelab&d=2026-12-25&s=52e1e432eeb70f09b062be9d19cac98b",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F22%2F3d-printing-a-proper-train%2F&c=feed%3Ahomelab&d=2026-12-26&s=7bb00f29eea691ac5e6ef15a9b51f231",
       "title": "[Hackaday] 3D Printing a Proper Train",
       "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F22%2F3d-printing-a-proper-train%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<div><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"450\" src=\"https://hackaday.com/wp-content/uploads/2026/12/3dp-train-featured.jpg?w=800\" style=\"margin:0 auto;margin-bottom:15px;\" width=\"800\"/></div>3D printing has revolutionised the hobby of model railways, with a resin printer being capable of turning out beautiful miniature rolling stock shells for exquisite models. But of course, model <a class=\"read-more\" href=\"https://hackaday.com/2026/12/22/3d-printing-a-proper-train/\">…read more</a>",
       "date_published": "2026-12-22T16:30:37+00:00",
@@ -337,7 +417,7 @@
     },
     {
       "id": "https://blog.adafruit.com/2026/12/22/when-2-cores-are-faster-than-4-llm-decoding-on-raspberry-pi-5/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fblog.adafruit.com%2F2026%2F12%2F22%2Fwhen-2-cores-are-faster-than-4-llm-decoding-on-raspberry-pi-5%2F&c=feed%3Ahomelab&d=2026-12-25&s=39fa690aa69ec4d07d6a1884093f0095",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fblog.adafruit.com%2F2026%2F12%2F22%2Fwhen-2-cores-are-faster-than-4-llm-decoding-on-raspberry-pi-5%2F&c=feed%3Ahomelab&d=2026-12-26&s=40d27bcef6bd6ac3cb7a4d635585dbe4",
       "title": "[Adafruit Blog] When 2 cores are faster than 4: LLM decoding on Raspberry Pi 5",
       "content_html": "Jean-Luc Aufranc writes on CNX Software about benchmark results from Manu Nicholas Jacob. He tested how large language models scale across the cores of a Raspberry Pi 5. He used his own open-source Python tool, llama-roofline, to run llama-bench with Qwen2.5 models. The tool measures two separate parts of running a model. Prefill is the [&#8230;]",
       "date_published": "2026-12-22T16:17:22+00:00",
@@ -357,7 +437,7 @@
     },
     {
       "id": "https://3dprint.com/337737/2027-outlook-predictions-industrial-metal-additive-manufacturing/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2F3dprint.com%2F337737%2F2027-outlook-predictions-industrial-metal-additive-manufacturing%2F&c=feed%3Ahomelab&d=2026-12-25&s=cd586016b58862472d7408855507be4f",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2F3dprint.com%2F337737%2F2027-outlook-predictions-industrial-metal-additive-manufacturing%2F&c=feed%3Ahomelab&d=2026-12-26&s=fca72d9ef9d9b29bcfc8170a42498eae",
       "title": "[3dprint.com] KONGSBERG connects metal 3D-printing quality records ahead of fleet expansion",
       "content_html": "Norwegian technology group KONGSBERG has adopted software from Hamburg-based amsight to connect quality records for its metal 3D-printing operation after a six-month trial. The platform links powder histories, material tests, build jobs and thermal-process records; some records track individual 60-micron build layers.\n\nKONGSBERG initially used metal powder-bed printing to shorten design iterations, then expanded into production for defense, aerospace and other engineering work. A statistical check in the new system identified mislabeled tensile-test specimens in a spreadsheet, allowing the company to correct the records before incorrect values were used in later work. KONGSBERG plans to expand its in-house fleet to 10 metal additive-manufacturing systems in the coming years.",
       "date_published": "2026-12-22T14:00:00+00:00",
@@ -377,7 +457,7 @@
     },
     {
       "id": "https://forum.bambulab.com/t/x2d-cannot-fit-right-hotend-after-extruder-repair/264913#post_2",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fforum.bambulab.com%2Ft%2Fx2d-cannot-fit-right-hotend-after-extruder-repair%2F264913%23post_2&c=feed%3Ahomelab&d=2026-12-25&s=ef73c8cecf879c6e2cedd86925604675",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fforum.bambulab.com%2Ft%2Fx2d-cannot-fit-right-hotend-after-extruder-repair%2F264913%23post_2&c=feed%3Ahomelab&d=2026-12-26&s=92fedd124c994e545a325dbcd8066a78",
       "title": "[Bambu Lab Community Forum - Latest posts] X2D cannot fit right hotend after extruder repair",
       "content_html": "<p>Your post made me recall a video I saw I while back. Hopefully this fix works for you.</p>\n<p><a href=\"https://www.youtube.com/watch?v=9PeVMCJYI3Y\">Fix Right Hotend Falling Out on the Bambu Lab X2D 3D Printer</a></p>",
       "date_published": "2026-12-22T04:05:52+00:00",
@@ -396,7 +476,7 @@
     },
     {
       "id": "https://hackaday.com/2026/12/21/making-a-sub-250-gram-long-range-flying-wing-drone/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F21%2Fmaking-a-sub-250-gram-long-range-flying-wing-drone%2F&c=feed%3Ahomelab&d=2026-12-25&s=d9069215991b4fa20614f7c27f6c09a7",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F21%2Fmaking-a-sub-250-gram-long-range-flying-wing-drone%2F&c=feed%3Ahomelab&d=2026-12-26&s=4bd2597fd1a67ec21aae2e090e8871c5",
       "title": "[Hackaday] Making a Sub-250 Gram Long-Range Flying Wing Drone",
       "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F21%2Fmaking-a-sub-250-gram-long-range-flying-wing-drone%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<div><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"445\" src=\"https://hackaday.com/wp-content/uploads/2026/12/long-range_drone_adam_hajek_youtube.jpg?w=800\" style=\"margin:0 auto;margin-bottom:15px;\" width=\"800\"/></div>There are many ways to build flying drones, each with its own advantages and limitations. For [Adam Hajek] the goal was to make a light-weight, long-range and ideally very cheap <a class=\"read-more\" href=\"https://hackaday.com/2026/12/21/making-a-sub-250-gram-long-range-flying-wing-drone/\">…read more</a>",
       "date_published": "2026-12-22T03:00:33+00:00",
@@ -416,7 +496,7 @@
     },
     {
       "id": "https://forum.bambulab.com/t/smooth-building-plate/264888#post_4",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fforum.bambulab.com%2Ft%2Fsmooth-building-plate%2F264888%23post_4&c=feed%3Ahomelab&d=2026-12-25&s=7932ec4b87e1e67ffdce53ae5c98ea65",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fforum.bambulab.com%2Ft%2Fsmooth-building-plate%2F264888%23post_4&c=feed%3Ahomelab&d=2026-12-26&s=0a69d8cc8c54f7fd415a5413cfdaa6ca",
       "title": "[Bambu Lab Community Forum - Latest posts] Smooth building plate?",
       "content_html": "<p>The BIQU is a great plate.</p>\n<p>If you wish to use BL products, the following gives you a smooth plate:</p>\n<ul>\n<li>Bambu Dual-Texture PEI Plate (two different textures)</li>\n<li>Bambu Engineering Plate</li>\n</ul>\n<p>I have also had great experiences with 3rd party plates. This is a list of those I have tried, some smooth, some dual sided (one smooth), some textured. All will work.</p>\n<p>The BUQU already suggested and a couple here are low temp plates.</p>\n<ul>\n<li><strong>Adiwo</strong> 3D Build Plate, 257x257mm PEO PET Build Plate with Spring Steel, High-Temperature Resistant, Strong Adhesion for PLA PETG TPU ABS, with Bambulab X1C/X1/X1E/P1P/P1S/A1 3D Printer<br/>\n<a href=\"https://amzn.eu/d/0140Xfgl\" rel=\"noopener nofollow ugc\">https://amzn.eu/d/0140Xfgl</a></li>\n<li><strong>IdeaFormer</strong> for Bambu Lab Build Plate 257x257mm, Spring Steel PEI Print Bed for Bambulab X1 X1C P1P P1S A1, Double-Sided Textured PEI + Smooth PET, Easy Release 3D Printer Replacement Plate<br/>\n<a href=\"https://amzn.eu/d/06o3DqGa\" rel=\"noopener nofollow ugc\">https://amzn.eu/d/06o3DqGa</a></li>\n<li><strong>YOOPAI</strong> Build Plate for Bambu Lab P2S, P1S, A1, X2D, X1C, P1P, X1E 3D Printers, Double-Sided UltraTack Cool Plate for Low-Temperature Printing, Fine-Textured Spring Steel Sheet, 257x257mm, 2 Packs<br/>\n<a href=\"https://amzn.eu/d/0bT6dQCZ\" rel=\"noopener nofollow ugc\">https://amzn.eu/d/0bT6dQCZ</a></li>\n<li><strong>UniTak</strong> for Bambu Lab X2D/P2S/P1S/A1/X1C/P3C Cold Build Plate 257x257mm-Pink | Double Sided Glossy+Textured Low-Temperature Print Platform | Compatible with X2D/P2S/A1/P1S/P1P/X1/P3C 3D Printers<br/>\n<a class=\"inline-onebox\" href=\"https://amzn.eu/d/06RRYSem\" rel=\"noopener nofollow ugc\">Amazon.co.uk</a></li>\n</ul>",
       "date_published": "2026-12-22T02:03:52+00:00",
@@ -435,7 +515,7 @@
     },
     {
       "id": "https://hackaday.com/2026/12/21/3d-printing-the-fdm-version-of-wax-audio-cylinders/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F21%2F3d-printing-the-fdm-version-of-wax-audio-cylinders%2F&c=feed%3Ahomelab&d=2026-12-25&s=d9562caa784256bcf093308c5b04f094",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F21%2F3d-printing-the-fdm-version-of-wax-audio-cylinders%2F&c=feed%3Ahomelab&d=2026-12-26&s=cb2c386e7b3f6231474d58950608a90e",
       "title": "[Hackaday] 3D Printing the FDM Version of Wax Audio Cylinders",
       "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F21%2F3d-printing-the-fdm-version-of-wax-audio-cylinders%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<div><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"519\" src=\"https://hackaday.com/wp-content/uploads/2026/12/fdm_printed_phonograph_cylinder_unnecessary_automation_youtube.jpg?w=800\" style=\"margin:0 auto;margin-bottom:15px;\" width=\"800\"/></div>Before the era of flat disc shellac and vinyl records, the go-to format for audio recording and playback involved phonograph cylinders, as invented by [Thomas Edison] in the late 19th <a class=\"read-more\" href=\"https://hackaday.com/2026/12/21/3d-printing-the-fdm-version-of-wax-audio-cylinders/\">…read more</a>",
       "date_published": "2026-12-21T21:00:20+00:00",
@@ -455,7 +535,7 @@
     },
     {
       "id": "https://blog.adafruit.com/2026/12/21/a-three-button-macropad-that-works-as-a-bluetooth-keyboard-and-sends-code-to-a-local-ai-model/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fblog.adafruit.com%2F2026%2F12%2F21%2Fa-three-button-macropad-that-works-as-a-bluetooth-keyboard-and-sends-code-to-a-local-ai-model%2F&c=feed%3Ahomelab&d=2026-12-25&s=3806c811b8d907d30f99b3839c4e1a37",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fblog.adafruit.com%2F2026%2F12%2F21%2Fa-three-button-macropad-that-works-as-a-bluetooth-keyboard-and-sends-code-to-a-local-ai-model%2F&c=feed%3Ahomelab&d=2026-12-26&s=e015e3af644f47df3de5d7f9eecdebce",
       "title": "[Adafruit Blog] A three-button macropad that works as a Bluetooth keyboard and sends code to a local AI model",
       "content_html": "Ryan has posted K3Y on Hackster.io, a three-button macropad that works as a Bluetooth keyboard and sends code to a local AI model. The keys handle hotkeys like a normal macropad until the companion programs are running. With those running, a key press sends the current line of code to an Arduino UNO Q running [&#8230;]",
       "date_published": "2026-12-21T20:58:25+00:00",
@@ -475,7 +555,7 @@
     },
     {
       "id": "https://newatlas.com/wearables/ringio-talks-back-through-skin/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fnewatlas.com%2Fwearables%2Fringio-talks-back-through-skin%2F&c=feed%3Ahomelab&d=2026-12-25&s=29d0d0b44de3d38df78f8a0ea6f0e28f",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fnewatlas.com%2Fwearables%2Fringio-talks-back-through-skin%2F&c=feed%3Ahomelab&d=2026-12-26&s=25fbd6c2041792baeb565dce08988bdd",
       "title": "[New Atlas] New type of smart ring 'talks back' through your skin",
       "content_html": "<p><img alt=\"RingIO features both a touch input surface and a tactile feedback system\" src=\"https://assets.newatlas.com/dims4/default/8544622/2147483647/strip/true/crop/2519x1679+0+0/resize/1440x960!/format/webp/quality/85/?url=https%3A%2F%2Fnewatlas-brightspot.s3.ap-southeast-2.amazonaws.com%2F19%2F70%2F2d564cba4b8aa56cd2fe713d10fc%2F3-fulldevice-wearingcredit-lonniechien-and-pedrolopes.jpeg\"/><p>Gollum from The Lord of the Rings fantasy world spent centuries muttering to the One Ring. Sadly, like most smart rings today, it never quite \"spoke back.\" Researchers at the University of Chicago have now developed a smart ring that responds to its wearer while also enabling touchscreen-like interaction with digital interfaces.</p><p><a href=\"https://newatlas.com/wearables/ringio-talks-back-through-skin/\">Continue Reading</a></p><p><b>Category:</b> <a href=\"https://newatlas.com/wearables/\">Wearables</a>, <a href=\"https://newatlas.com/consumer-tech/\">Consumer Tech</a>, <a href=\"https://newatlas.com/technology/\">Technology</a></p><p><b>Tags:</b> <a href=\"https://newatlas.com/tag/ring/\" rel=\"tag\">ring</a>, <a href=\"https://newatlas.com/tag/university-of-chicago/\" rel=\"tag\">University of Chicago</a>, <a href=\"https://newatlas.com/tag/tactile/\" rel=\"tag\">Tactile</a>, <a href=\"https://newatlas.com/tag/input-device/\" rel=\"tag\">Input Device</a></p></p>",
       "date_published": "2026-12-21T19:34:20+00:00",
@@ -495,7 +575,7 @@
     },
     {
       "id": "https://blog.adafruit.com/2026/12/21/santas-workshop-a-3d-printed-diorama-that-moves-on-its-own/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fblog.adafruit.com%2F2026%2F12%2F21%2Fsantas-workshop-a-3d-printed-diorama-that-moves-on-its-own%2F&c=feed%3Ahomelab&d=2026-12-25&s=62e0ff632592589ea202105b378f40e3",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fblog.adafruit.com%2F2026%2F12%2F21%2Fsantas-workshop-a-3d-printed-diorama-that-moves-on-its-own%2F&c=feed%3Ahomelab&d=2026-12-26&s=d128cda9a4ac3615871ab623548e56ea",
       "title": "[Adafruit Blog] Santa’s workshop: a 3D-printed diorama that moves on its own",
       "content_html": "Emanuele Esposito published Santa&#8217;s Workshop on GitHub, a 3D-printed Christmas diorama that runs on its own once it&#8217;s switched on. The tree lights up and the gift ring turns. An elf pushes the gifts one at a time through Santa&#8217;s sleigh and into a drawer. The timing changes from one power-up to the next. The [&#8230;]",
       "date_published": "2026-12-21T17:10:52+00:00",
@@ -514,7 +594,7 @@
     },
     {
       "id": "https://hackaday.com/2026/12/21/questioning-the-food-safety-aspects-of-3d-printed-objects/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F21%2Fquestioning-the-food-safety-aspects-of-3d-printed-objects%2F&c=feed%3Ahomelab&d=2026-12-25&s=eb0ea92349f393ea05385b8c70dc1b53",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F21%2Fquestioning-the-food-safety-aspects-of-3d-printed-objects%2F&c=feed%3Ahomelab&d=2026-12-26&s=fe50b41fc88d11ae522b3f4e46e4eb3e",
       "title": "[Hackaday] Questioning the Food Safety Aspects of 3D Printed Objects",
       "content_html": "<div><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"450\" src=\"https://hackaday.com/wp-content/uploads/2026/12/cookiecutter_plate_cnckitchen.jpg?w=800\" style=\"margin:0 auto;margin-bottom:15px;\" width=\"800\"/></div>When it comes to 3D printing and the overlap with implements you’d use on or with foodstuffs, there are definitely many options. But between the dizzying number of filament types <a class=\"read-more\" href=\"https://hackaday.com/2026/12/21/questioning-the-food-safety-aspects-of-3d-printed-objects/\">…read more</a>",
       "date_published": "2026-12-21T16:30:01+00:00",
@@ -534,9 +614,9 @@
     },
     {
       "id": "https://www.smarthomeassistent.de/homebridge-2-6-ios-27-kameras/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.smarthomeassistent.de%2Fhomebridge-2-6-ios-27-kameras%2F&c=feed%3Ahomelab&d=2026-12-25&s=e63726a5a33c97a3815788d51fb5528a",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.smarthomeassistent.de%2Fhomebridge-2-6-ios-27-kameras%2F&c=feed%3Ahomelab&d=2026-12-26&s=ad9d8021a71516195b58344ee1ce5843",
       "title": "[smarthomeassistent.de] Homebridge 2.6 upgrades cameras for Apple’s new iOS 27 features",
-      "content_html": "With version 2.6.0, the open-source software Homebridge supports new iOS 27 camera features in Apple Home. These include live video in multiple quality levels, remote access via WebRTC, and recordings uploaded by the camera itself. The stable version was released on December 20.\n\nThe new features require an updated camera plugin, an HEVC-capable camera, and an Apple Home hub running version 27. Cameras that have already been set up will initially continue to work as before. Plugin developers must each integrate the new technology. Homebridge 2.6.0 also requires at least Node.js 22.20.",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🏔️ <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.smarthomeassistent.de%2Fhomebridge-2-6-ios-27-kameras%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nWith version 2.6.0, the open-source software Homebridge supports new iOS 27 camera features in Apple Home. These include live video in multiple quality levels, remote access via WebRTC, and recordings uploaded by the camera itself. The stable version was released on December 20.\n\nThe new features require an updated camera plugin, an HEVC-capable camera, and an Apple Home hub running version 27. Cameras that have already been set up will initially continue to work as before. Plugin developers must each integrate the new technology. Homebridge 2.6.0 also requires at least Node.js 22.20.",
       "date_published": "2026-12-21T08:25:45+00:00",
       "authors": [
         {
@@ -551,165 +631,6 @@
       "_local_score": 0,
       "_content_type": "analysis",
       "external_url": "https://www.smarthomeassistent.de/homebridge-2-6-ios-27-kameras/"
-    },
-    {
-      "id": "https://forum.bambulab.com/t/outward-bulging-of-outer-walls-at-the-base-to-wall-transition/264844#post_1",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fforum.bambulab.com%2Ft%2Foutward-bulging-of-outer-walls-at-the-base-to-wall-transition%2F264844%23post_1&c=feed%3Ahomelab&d=2026-12-25&s=7f9fee9e5a6b119344c9552ce0ebc898",
-      "title": "[Bambu Lab Community Forum - Latest posts] Outward Bulging of Outer Walls at the Base-to-Wall Transition",
-      "content_html": "<p>Hello everyone!</p>\n<p>I’m experiencing a printing issue with my Bambu Lab A2L.</p>\n<p>The outer walls develop a noticeable outward bulge along the entire perimeter, exactly where the vertical walls connect to the previously printed base.</p>\n<p><strong>Printing sequence:</strong></p>\n<ol>\n<li>\n<p>The base is printed with 15% infill.</p>\n</li>\n<li>\n<p>The top surface of the base is printed, completely closing the infill.</p>\n</li>\n<li>\n<p>The vertical walls are printed. The outward bulging appears immediately at the transition between the base and the walls.</p>\n</li>\n</ol>\n<p>Initially, I thought the issue might be caused by the walls being too thin (2 mm). I modified the model geometry in 3ds Max and increased the actual wall thickness to 4 mm. The infill density remained at 15%, but this did not solve the problem.</p>\n<p>The deformation occurs along the entire perimeter, not just in one isolated area.</p>\n<p></p><div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://forum-cdn.bambulab.com/original/3X/1/1/114d9497a30b177df121a9dc74d9f4f876890c28.jpeg\" title=\"image\"><img alt=\"image\" height=\"500\" src=\"https://forum-cdn.bambulab.com/optimized/3X/1/1/114d9497a30b177df121a9dc74d9f4f876890c28_2_373x500.jpeg\" width=\"373\"/></a></div><p></p>\n<p></p><div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://forum-cdn.bambulab.com/original/3X/8/c/8cc31e19471bf5acba4cf1c56e6fc5182f6b1909.jpeg\" title=\"image\"><img alt=\"image\" height=\"500\" src=\"https://forum-cdn.bambulab.com/optimized/3X/8/c/8cc31e19471bf5acba4cf1c56e6fc5182f6b1909_2_376x500.jpeg\" width=\"376\"/></a></div><p></p>\n<p><strong>Printer and printing parameters:</strong></p>\n<ul>\n<li>\n<p>Printer: Bambu Lab A2L</p>\n</li>\n<li>\n<p>Filament: Bambu Lab PLA Basic Black</p>\n</li>\n<li>\n<p>Nozzle diameter: 0.4 mm</p>\n</li>\n<li>\n<p>Layer height: 0.2 mm</p>\n</li>\n<li>\n<p>Wall loops: 2</p>\n</li>\n<li>\n<p>Infill density: 15%</p>\n</li>\n</ul>\n<p><strong>My questions:</strong></p>\n<ol>\n<li>\n<p>What could cause the outer walls to bulge outward exactly at the base-to-wall transition?</p>\n</li>\n<li>\n<p>Could this be related to excessive material accumulation, extrusion settings, or the way the slicer generates the transition between the base and vertical walls?</p>\n</li>\n<li>\n<p>Which settings should I check to eliminate this deformation?</p>\n</li>\n</ol>\n<p>I have attached photos showing the issue.</p>\n<p>Thank you in advance for your help!</p>",
-      "date_published": "2026-12-21T05:45:19+00:00",
-      "authors": [
-        {
-          "name": "Bambu Lab Community Forum - Latest posts",
-          "url": "https://forum.bambulab.com/latest"
-        }
-      ],
-      "image": "https://forum-cdn.bambulab.com/original/3X/1/1/114d9497a30b177df121a9dc74d9f4f876890c28.jpeg",
-      "_score": 38,
-      "_quality": 40,
-      "_relevance": 50,
-      "_local_score": 0,
-      "_content_type": "analysis",
-      "external_url": "https://forum.bambulab.com/t/outward-bulging-of-outer-walls-at-the-base-to-wall-transition/264844#post_1"
-    },
-    {
-      "id": "https://peira.dev/articles/oxynote-self-hosted-wiki-tested/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fpeira.dev%2Farticles%2Foxynote-self-hosted-wiki-tested%2F&c=feed%3Ahomelab&d=2026-12-25&s=5d7cb51e37afa278f76b8e946fbc9ef4",
-      "title": "[Build a Homelab] Oxynote Tested: a Self-Hosted Wiki With Live Prometheus Charts",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🌾 🔧 🌲 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fpeira.dev%2Farticles%2Foxynote-self-hosted-wiki-tested%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nI ran Oxynote 0.14.0 against my own Prometheus: runbooks with live charts, reviewed drafts, an AI agent over MCP, and the import bugs to know about first.",
-      "date_published": "2026-12-21T00:00:00+00:00",
-      "authors": [
-        {
-          "name": "Build a Homelab",
-          "url": "https://peira.dev/articles/complete-proxmox-homelab-guide/"
-        }
-      ],
-      "image": "https://peira.dev/og/oxynote-self-hosted-wiki-tested.png",
-      "_score": 64,
-      "_quality": 75,
-      "_relevance": 82,
-      "_local_score": 0,
-      "_content_type": "analysis",
-      "external_url": "https://peira.dev/articles/oxynote-self-hosted-wiki-tested/"
-    },
-    {
-      "id": "https://www.howtogeek.com/truenas-or-unraid-on-an-old-pc-only-one-made-sense-for-my-firstnas/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.howtogeek.com%2Ftruenas-or-unraid-on-an-old-pc-only-one-made-sense-for-my-firstnas%2F&c=feed%3Ahomelab&d=2026-12-25&s=1dc0d753185f999c88bf4d8c3e9ac506",
-      "title": "[How-To Geek] TrueNAS or Unraid on an old PC? Only one made sense for my first NAS",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.howtogeek.com%2Ftruenas-or-unraid-on-an-old-pc-only-one-made-sense-for-my-firstnas%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nRecent changes to NAS software have made the choice much easier for first-time builders!",
-      "date_published": "2026-12-20T23:30:14+00:00",
-      "authors": [
-        {
-          "name": "How-To Geek",
-          "url": "https://www.howtogeek.com"
-        }
-      ],
-      "image": "https://static0.howtogeekimages.com/wordpress/wp-content/uploads/wm/2026/09/truenas-vs-unraid-1.jpg",
-      "_score": 61,
-      "_quality": 65,
-      "_relevance": 80,
-      "_local_score": 0,
-      "_content_type": "analysis",
-      "external_url": "https://www.howtogeek.com/truenas-or-unraid-on-an-old-pc-only-one-made-sense-for-my-firstnas/"
-    },
-    {
-      "id": "https://www.xda-developers.com/i-gave-my-parents-access-to-my-jellyfin-server-with-tailscale-and-i-never-opened-a-single-port/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.xda-developers.com%2Fi-gave-my-parents-access-to-my-jellyfin-server-with-tailscale-and-i-never-opened-a-single-port%2F&c=feed%3Ahomelab&d=2026-12-25&s=f5c833a397257d012dc8702f18fec3f5",
-      "title": "[XDA Developers] I gave my parents access to my Jellyfin server with Tailscale, and I never opened a single port",
-      "content_html": "My router's port forwarding list stays empty.",
-      "date_published": "2026-12-20T23:00:19+00:00",
-      "authors": [
-        {
-          "name": "XDA Developers",
-          "url": "https://www.xda-developers.com"
-        }
-      ],
-      "image": "https://static0.xdaimages.com/wordpress/wp-content/uploads/wm/2026/12/tailscale-for-sharing-jellyfin-library.jpg",
-      "_score": 54,
-      "_quality": 45,
-      "_relevance": 75,
-      "_local_score": 0,
-      "_content_type": "analysis",
-      "external_url": "https://www.xda-developers.com/i-gave-my-parents-access-to-my-jellyfin-server-with-tailscale-and-i-never-opened-a-single-port/"
-    },
-    {
-      "id": "https://hackaday.com/2026/12/20/camera-lens-changes-shape-to-adjust-focus/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F20%2Fcamera-lens-changes-shape-to-adjust-focus%2F&c=feed%3Ahomelab&d=2026-12-25&s=b2306befc151402184865ceaaf1d90f5",
-      "title": "[Hackaday] Camera Lens Changes Shape to Adjust Focus",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F20%2Fcamera-lens-changes-shape-to-adjust-focus%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<div><img alt=\"A clear silicone lens is shown in the middle of a grey 3D-printed iris mechanism. The lens has eight silicone tabs around the edges, which are attacked to the blades of the iris.\" class=\"attachment-large size-large wp-post-image\" height=\"450\" src=\"https://hackaday.com/wp-content/uploads/2026/12/deforming_lens.png?w=800\" style=\"margin:0 auto;margin-bottom:15px;\" width=\"800\"/></div>The human eye is a remarkable piece of optical equipment, accomplishing with two organic lenses what generally takes a camera lens four or more precision-made elements to achieve. A healthy <a class=\"read-more\" href=\"https://hackaday.com/2026/12/20/camera-lens-changes-shape-to-adjust-focus/\">…read more</a>",
-      "date_published": "2026-12-20T21:00:56+00:00",
-      "authors": [
-        {
-          "name": "Hackaday",
-          "url": "https://hackaday.com"
-        }
-      ],
-      "image": "https://hackaday.com/wp-content/uploads/2026/12/deforming_lens.png",
-      "_score": 39,
-      "_quality": 60,
-      "_relevance": 45,
-      "_local_score": 0,
-      "_content_type": "analysis",
-      "external_url": "https://hackaday.com/2026/12/20/camera-lens-changes-shape-to-adjust-focus/"
-    },
-    {
-      "id": "https://hackaday.com/2026/12/20/color-e-ink-pokemon-gotta-dither-em-all/",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F20%2Fcolor-e-ink-pokemon-gotta-dither-em-all%2F&c=feed%3Ahomelab&d=2026-12-25&s=8f284a0bcda211ff735a9da980d181ac",
-      "title": "[Hackaday] Color e-ink Pokémon: Gotta Dither ‘Em All!",
-      "content_html": "<div><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"450\" src=\"https://hackaday.com/wp-content/uploads/2026/12/pokemon_eink_card_1ff59d.jpg?w=800\" style=\"margin:0 auto;margin-bottom:15px;\" width=\"800\"/></div>Collecting all 20,000 cards in the Pokémon trading card game is a daunting and expensive pursuit. [Zeroshot] has a solution: an electronic Pokémon card using an e-ink display. The trick <a class=\"read-more\" href=\"https://hackaday.com/2026/12/20/color-e-ink-pokemon-gotta-dither-em-all/\">…read more</a>",
-      "date_published": "2026-12-20T15:00:26+00:00",
-      "authors": [
-        {
-          "name": "Hackaday",
-          "url": "https://hackaday.com"
-        }
-      ],
-      "image": "https://hackaday.com/wp-content/uploads/2026/12/pokemon_eink_card_1ff59d.jpg",
-      "_score": 45,
-      "_quality": 77,
-      "_relevance": 50,
-      "_local_score": 0,
-      "_content_type": "analysis",
-      "external_url": "https://hackaday.com/2026/12/20/color-e-ink-pokemon-gotta-dither-em-all/"
-    },
-    {
-      "id": "https://www.tomshardware.com/3d-printing/dev-makes-a-better-bambu-lab-print-watcher-that-doesnt-use-ai-to-stop-failed-prints-3d-print-monitor-uses-simulated-g-code-and-computer-vision-to-match-real-world-geometry",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fwww.tomshardware.com%2F3d-printing%2Fdev-makes-a-better-bambu-lab-print-watcher-that-doesnt-use-ai-to-stop-failed-prints-3d-print-monitor-uses-simulated-g-code-and-computer-vision-to-match-real-world-geometry&c=feed%3Ahomelab&d=2026-12-25&s=ba15c6097124a81b1d846613b25b7640",
-      "title": "[Tom's Hardware] Dev makes a better Bambu Lab print watcher that doesn’t use AI to stop failed prints",
-      "content_html": "SeedSigner lead developer asked Claude to make him a 3D print watcher that matches a simulated print with the real camera footage on his P1S.",
-      "date_published": "2026-12-20T14:50:00+00:00",
-      "authors": [
-        {
-          "name": "Tom's Hardware",
-          "url": "https://www.tomshardware.com"
-        }
-      ],
-      "image": "https://cdn.mos.cms.futurecdn.net/CWEFFbRwBnNw8w739WpSq5-1920-80.jpg",
-      "_score": 55,
-      "_quality": 58,
-      "_relevance": 72,
-      "_local_score": 0,
-      "_content_type": "feature",
-      "external_url": "https://www.tomshardware.com/3d-printing/dev-makes-a-better-bambu-lab-print-watcher-that-doesnt-use-ai-to-stop-failed-prints-3d-print-monitor-uses-simulated-g-code-and-computer-vision-to-match-real-world-geometry"
-    },
-    {
-      "id": "https://yeechie.nl/weeknote-51-2026",
-      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fyeechie.nl%2Fweeknote-51-2026&c=feed%3Ahomelab&d=2026-12-25&s=a8a8b1ca0cdde55f49e4dd38111c050d",
-      "title": "[yeechie.nl] Weeknote 51/2026",
-      "content_html": "<p>Well, this week has been easy-going and a little bit dramatic. I went to my employer's office to fill out the <a href=\"https://www.uwv.nl/en/employers/forms/creating-an-action-plan-to-help-your-employee-return-to-work\"><em>action plan</em></a> regarding my sick leave. Actually, we didn't fill out anything at all because the company doctor <em>(Aside: Occupational health physician?)</em> advised that I am unable to work right now, so it just needed a signature. I also went to the cinema twice to watch <a href=\"https://www.rottentomatoes.com/m/dune_part_three\"><em>Dune: Part Three</em></a> and <a href=\"https://www.rottentomatoes.com/m/avengers_doomsday\"><em>Avengers: Doomsday</em></a>.</p><p>Also, I've been removing more “useless” people from my life, the ones who don't think about me or reach out unless I contact them first. I'd rather have nobody in my life and be alone than have people who make me keep wondering, “<em>Do I matter to them?</em>”</p><p>I finally managed to get in contact with my little brother. He'd been kind of AWOL for a while, and I still haven't seen him in over a year.</p><p>I haven't had many social interactions in real life, since they drain my mental energy faster than normal. So I'm mostly spending my free time at home, tinkering with homelab things. Once the weather gets better, meaning it stops being so wet and turns colder with sunny days, I plan to start hiking in the forest. All of this while waiting for my therapy to start in 2027. <em>#mentalhealth</em></p><p>Lastly, I managed to do some housekeeping. <strong>:D</strong></p><h2>Daily Journal</h2><p>I started a daily journal on a self-hosted note-taking service: <a href=\"https://github.com/sheshbabu/zen\">Zen</a>. Every day I write down my morning focus: the one thing I want to get done and what I'm looking forward to, along with my top 3 tasks. If I don't finish a task, I move it to the master backlog. Then in the evening, I return to the journal and answer three questions: what went well, what I'm grateful for, and what could be improved. I also write down anything noteworthy that happened that day.</p><h2>Website</h2><p>Added more <a href=\"https://atproto.com/\">AT Protocol integrations</a> besides <a href=\"https://www.beaconbits.app\">beacon bits</a> check-ins (<a href=\"https://yeechie.nl/where\"><code>/where</code></a>):</p><ul>\n<li>\n<a href=\"https://standard.site/\">Standard.site</a> publishing (<a href=\"https://pdsls.dev/at://did:plc:h3i4kbz5sd6jcah654aeun62/site.standard.document/7rxrn2l7hhefm\">example</a>)</li>\n<li>\n<a href=\"https://bookhive.buzz\">BookHive</a> (<a href=\"https://yeechie.nl/bookshelf\"><code>/bookshelf</code></a>), using its <a href=\"https://apps.apple.com/us/app/bookhive-a-better-goodreads/id6749799032\">iOS app</a> rather than updating <code>books.json</code> manually. Hopefully, this will motivate me to start making progress <strong>;)</strong>\n</li>\n<li>\n<a href=\"https://popfeed.social\">Popfeed</a> (<a href=\"https://yeechie.nl/movies\"><code>/movies</code></a>)</li>\n</ul><h2>Gaming</h2><p>Bought a couple of casual games during the Steam Winter Sale:</p><ul>\n<li><a href=\"https://store.steampowered.com/app/2459550/Emberward/\">Emberward</a></li>\n<li><a href=\"https://store.steampowered.com/app/4352900/Tiny_Fortress/\">Tiny Fortress</a></li>\n</ul><p>I still play <a href=\"https://store.steampowered.com/app/2904000/The_Spell_Brigade/\">The Spell Brigade</a> sometimes, but current focus is on the new games <strong>:)</strong></p><h2>Watching</h2><ul><li>\n<a href=\"https://www.crunchyroll.com/series/GT00384002/huo-wang\">Huo Wang</a>, a Chinese horror animated series. The intro song really sets the mood.</li></ul><p><a href=\"https://www.youtube.com/watch?v=iK5V85-C7io\">https://www.youtube.com/watch?v=iK5V85-C7io</a></p><h2>Software</h2><ul>\n<li>\n<a href=\"https://bramble.sh/\">Bramble</a>, a local-first, end-to-end encrypted password manager. I started a $5 monthly donation to help fund their first security audit.</li>\n<li>\n<a href=\"https://at-fire-sync.nickthesick.com/\">AT Fire Sync</a>, a Firefox Sync on the AT Protocol using the new private <a href=\"https://atproto.com/guides/spaces\">Spaces</a> feature. I am considering trying this out. It's possible to <a href=\"https://github.com/nperez0111/at-fire-sync/blob/main/docs/self-hosting.md\">self-host</a>.</li>\n<li>\n<a href=\"https://fluxer.com/\">Fluxer</a>, an open-source, <strong>EU-based</strong> Discord alternative. I wish people would move over from Discord. I even found a <a href=\"https://fluxer.gg/neurodivergent\"><em>neurodivergent community</em></a> on it.</li>\n<li>\n<a href=\"https://amical.ai/\">Amical</a>, a dictation software. For me as a Dutch speaker, it works much more reliably than <a href=\"https://wisprflow.ai/\">Whispr</a>. <a href=\"https://handy.computer/\">Handy</a> <em>(free, open-source)</em> is also good and more reliable <em>(using </em><a href=\"https://cohere.com/blog/transcribe-2\"><em>Cohere Transcribe 2</em></a><em> model)</em> than Whispr, but it still makes some mistakes. So far, Amical is working perfectly for me.</li>\n</ul><h2>Homelab: Raspberry Pi 5</h2><p>Set up and configured several self-hosted services. Kept the setup simple. I'll write a future post about it. I'm also shocked at how much a Raspberry Pi costs these days: more than double what it used to be. Guess they also got hit by rising RAM prices.</p><h3>Speed upgrade</h3><p>Went from onboard 1 GbE to a <a href=\"https://www.amazon.nl/-/en/dp/B0CWV2Q6HJ?th=1\">2.5 GbE USB 3.0 adapter</a>, so it can fully use my fiber connection if needed.</p>",
-      "date_published": "2026-12-20T12:06:28+00:00",
-      "authors": [
-        {
-          "name": "yeechie.nl",
-          "url": "https://yeechie.nl"
-        }
-      ],
-      "image": "https://og.pagecord.com/og?accentColor=%239b2c20&avatar=https%3A%2F%2Fpagecord.com%2Frails%2Factive_storage%2Frepresentations%2Fredirect%2FeyJfcmFpbHMiOnsiZGF0YSI6NjAxMjksInB1ciI6ImJsb2JfaWQifX0%3D--36b0a0cd52b490c4a6410ac0392a22cc75144fa9%2FeyJfcmFpbHMiOnsiZGF0YSI6eyJyZXNpemVfdG9fbGltaXQiOls5Niw5Nl0sImZvcm1hdCI6InBuZyIsInNhdmVyIjp7InN0cmlwIjp0cnVlfX0sInB1ciI6InZhcmlhdGlvbiJ9fQ%3D%3D--56a1fcee2c2a69b948f7367991c3b92df1a05b97%2Favatar-christmas-v2-transparent.png&bgColor=%23f4f1ea&blogTitle=Yee+Chie%27s+Corner&signature=b9a2a481570dbfeab86d3b63089dbddfb5dfd317ede2dc488b91813faa4d3838&textColor=%232c2823&title=Weeknote+51%2F2026",
-      "_score": 18,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local_score": 0,
-      "external_url": "https://yeechie.nl/weeknote-51-2026"
     }
   ]
 }
