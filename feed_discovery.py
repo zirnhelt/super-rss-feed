@@ -25,7 +25,7 @@ import config_loader
 import cohere_integration
 from cache import atomic_write_json
 from sanitize import get_public
-from integrate_discoveries import is_comment_feed
+from integrate_discoveries import feed_keys, is_comment_feed, known_feed_keys, load_opml
 
 
 def _build_prescore_keywords() -> frozenset:
@@ -394,6 +394,7 @@ class FeedDiscovery:
         self.api_key = api_key
         self.existing_opml_path = existing_opml_path
         self.existing_feeds = self._load_existing_feeds()
+        self.known_keys = known_feed_keys(load_opml(existing_opml_path), 'feed_http_cache.json')
         self.cache = self._load_cache()
         
     def _load_existing_feeds(self) -> Set[str]:
@@ -601,6 +602,19 @@ class FeedDiscovery:
         kept = [c for c in candidates if not is_comment_feed(c.url, c.title)]
         if len(kept) < len(candidates):
             print(f"  🗑  Dropped {len(candidates) - len(kept)} comment feed(s) before scoring")
+        candidates = kept
+
+        # Same choke point, same reason: a feed we already have, or a second
+        # format of one in this batch, is not worth a Haiku call.
+        seen = set(self.known_keys)
+        kept = []
+        for candidate in candidates:
+            keys = feed_keys(candidate.url, candidate.title)
+            if not keys & seen:
+                seen |= keys
+                kept.append(candidate)
+        if len(kept) < len(candidates):
+            print(f"  ♻️  Dropped {len(candidates) - len(kept)} feed(s) already known under another URL")
         candidates = kept
 
         # Separate cached vs new candidates

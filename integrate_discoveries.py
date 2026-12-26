@@ -26,12 +26,12 @@ import re
 import sys
 import argparse
 import io
-from typing import List, Dict, Optional
-from urllib.parse import urlparse, quote_plus
+from typing import List, Dict, Optional, Set, Tuple
+from urllib.parse import parse_qsl, quote_plus, urlencode, urlparse
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
-from cache import atomic_write_text
+from cache import FeedHTTPCache, atomic_write_text
 
 def load_discovery_report() -> Dict:
     """Load the latest discovery report"""
@@ -60,20 +60,60 @@ def write_opml(tree: ET.ElementTree, path: str) -> None:
     atomic_write_text(path, buffer.getvalue().decode('utf-8'))
 
 
-def get_existing_feeds(tree: ET.ElementTree) -> set:
-    """Get set of feed URLs already present in the OPML, retired ones included.
+# Query parameters that pick a format of a feed, not a different feed.
+_FORMAT_PARAMS = {'type': {'rss', 'atom', 'rss2', 'rss2.0'}, 'alt': {'rss', 'atom'}}
+
+# One host, many publishers: a shared title there says nothing about identity.
+_SHARED_FEED_HOSTS = frozenset({'news.google.com', 'youtube.com'})
+
+
+def feed_keys(url: str, title: str = '') -> Set[Tuple[str, ...]]:
+    """Identities of a feed. Two feeds sharing any one of them are the same feed.
+
+    The URL alone is not identity: scheme, www, a trailing slash and the format
+    parameter vary for one feed, and some sites put a random parameter in every
+    link they serve. No list of parameter names catches the last kind, so a
+    feed is also known by its host and title.
+    """
+    parsed = urlparse((url or '').strip())
+    host = parsed.netloc.lower().removeprefix('www.')
+    query = sorted(
+        (key, value) for key, value in parse_qsl(parsed.query, keep_blank_values=True)
+        if value.lower() not in _FORMAT_PARAMS.get(key.lower(), ())
+    )
+    keys: Set[Tuple[str, ...]] = {('url', host + parsed.path.rstrip('/'), urlencode(query))}
+    clean_title = ' '.join((title or '').split()).casefold()
+    if clean_title and host not in _SHARED_FEED_HOSTS:
+        keys.add(('title', host, clean_title))
+    return keys
+
+
+def known_feed_keys(tree: ET.ElementTree, http_cache_path: Optional[str] = None) -> Set[Tuple[str, ...]]:
+    """Identities of every feed already in the OPML, retired ones included.
 
     Retirement is a decision, not an absence: a feed the health agent retired
     last week is still "known", and discovery must not re-add it as though it
     were a fresh find. Matching on xmlUrl rather than type keeps that decision
     sticky until a human (or a successful recheck) reverses it.
+
+    With http_cache_path, the URLs the nightly relocated feeds to count too:
+    they live in that cache until the healer promotes them.
     """
-    existing = set()
+    http_cache = FeedHTTPCache(http_cache_path) if http_cache_path else None
+    if http_cache:
+        http_cache.load()
+    known: Set[Tuple[str, ...]] = set()
     for outline in tree.iter('outline'):
-        url = outline.get('xmlUrl')
-        if url:
-            existing.add(url.strip())
-    return existing
+        url = (outline.get('xmlUrl') or '').strip()
+        if not url:
+            continue
+        title = outline.get('title') or outline.get('text') or ''
+        known |= feed_keys(url, title)
+        resolved = http_cache.entry(url).get('resolved_url') if http_cache else None
+        if resolved:
+            known |= feed_keys(resolved, title)
+    return known
+
 
 # WordPress and Blogger publish a parallel comment feed next to every content
 # feed (/comments/feed/, ?feed=comments-rss2, /feeds/comments/default). They
@@ -703,7 +743,6 @@ def append_health_log(actions: List[Dict], dry_run: bool, path: str = HEALTH_LOG
 
 def run_heal(args) -> int:
     """Entry point for --heal. Returns the number of OPML mutations applied."""
-    from cache import FeedHTTPCache
 
     tree = load_opml(args.opml_path)
 
@@ -921,9 +960,8 @@ def main():
     
     # Load existing OPML
     opml_tree = load_opml(args.opml_path)
-    existing_feeds = get_existing_feeds(opml_tree)
-    
-    print(f"📚 Loaded {len(existing_feeds)} existing feeds from {args.opml_path}")
+    known_keys = known_feed_keys(opml_tree, args.http_cache_path)
+
     print(f"🎯 Discovery report has {report['recommended_feeds']} recommendations")
     
     # Collect feeds to add
@@ -934,8 +972,9 @@ def main():
         print(f"\n🤖 AUTO-ADD MODE (threshold: {args.auto_add_threshold})")
         for category, data in report['categories'].items():
             for feed in data['feeds']:
-                if (feed['average_score'] >= args.auto_add_threshold and
-                    feed['url'] not in existing_feeds):
+                keys = feed_keys(feed['url'], feed.get('title', ''))
+                if feed['average_score'] >= args.auto_add_threshold and not keys & known_keys:
+                    known_keys |= keys   # one copy per run, too
                     feed['category'] = category
                     feeds_to_add.append(feed)
                     print(f"  ✅ Auto-selected: {feed['title']} (score: {feed['average_score']})")
@@ -947,7 +986,8 @@ def main():
         
         # Filter out feeds already in OPML
         for category, data in report['categories'].items():
-            data['feeds'] = [f for f in data['feeds'] if f['url'] not in existing_feeds]
+            data['feeds'] = [f for f in data['feeds'] 
+                             if not feed_keys(f['url'], f.get('title', '')) & known_keys]
         
         feeds_to_add = interactive_selection(report)
     

@@ -326,3 +326,22 @@ Handyman's feed is mostly lifestyle (the reader rated two of its three stories b
 scored out. Four `BRAVE_SEARCH_TOPICS` now look for tourism and outdoor-economy outlets, and for
 small-engine, farm-equipment and household repair how-tos; candidates go through the weekly PR
 like any other. Four more Brave calls a week, $0.02.
+
+## A feed URL is not feed identity (2026-12-26)
+
+The weekly report listed "Articles - passivehouseplus.ie" three times as a new feed, five weeks
+running. Discovery matched on the exact URL. That site puts a random query parameter in every link
+it serves (`?3jv=…`, `?qyt4=…`, `?2srk=…`) and advertises three formats (`format=feed`, `&type=rss`,
+`&type=atom`), so each Saturday found three unseen URLs, paid Haiku to score them and subscribed.
+With the .co.uk edition that made 21 subscriptions to one magazine, each fetched nightly.
+
+`feed_keys()` gives a feed two identities, and sharing either makes it the same feed: the URL
+without scheme, `www.`, trailing slash and format parameter, and the host plus the feed's title.
+The title catches random parameters, which no list of tracking names can. Google News and YouTube
+are exempt from it (one host, many publishers). The cost: two sections of one site that share a
+title count as one feed. Add the second by hand if it is wanted.
+
+URLs in `feed_http_cache.json` → `resolved_url` count as known too: the nightly had moved Small
+Farm Canada to its new feed in September, and discovery then "found" that URL. The report's list
+uses the same keys and skips Google News stand-ins, which are repairs. 28 duplicate entries left
+`feeds.opml`; they were deleted, not retired, because the surviving entry is the same feed.

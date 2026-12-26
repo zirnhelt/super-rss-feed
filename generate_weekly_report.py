@@ -29,6 +29,7 @@ import api_usage
 from api_usage import FLAT_COST_PER_CALL
 from cache import atomic_write_json, atomic_write_text
 from config_loader import private_path
+from integrate_discoveries import feed_keys, known_feed_keys
 from sanitize import plain_text, sanitize_feed
 
 BASE_URL = "https://zirnhelt.github.io/super-rss-feed"
@@ -42,19 +43,6 @@ CATEGORY_ORDER = ["local", "ai-tech", "climate", "homelab", "homestead", "wellne
 # ---------------------------------------------------------------------------
 # New feed detection via git diff
 # ---------------------------------------------------------------------------
-
-def _opml_urls(text: str) -> dict:
-    """Parse OPML text → {xmlUrl: title}."""
-    try:
-        root = ET.fromstring(text)
-        return {
-            o.get("xmlUrl"): (o.get("title") or o.get("text") or o.get("xmlUrl", ""))
-            for o in root.iter("outline")
-            if o.get("xmlUrl")
-        }
-    except ET.ParseError:
-        return {}
-
 
 def get_new_feeds_this_week() -> list:
     """Return feeds added to feeds.opml in the past 7 days."""
@@ -83,20 +71,19 @@ def get_new_feeds_this_week() -> list:
         ).stdout
         curr_text = Path("feeds.opml").read_text("utf-8")
 
-        old_urls = _opml_urls(old_text)
-        curr_urls = _opml_urls(curr_text)
-        new_url_set = set(curr_urls) - set(old_urls)
-
+        # A new URL is not a new feed: a relocated feed keeps its identity, and a
+        # Google News stand-in (substituteFor) is the health agent's repair.
+        known = known_feed_keys(ET.ElementTree(ET.fromstring(old_text)))
         feeds = []
-        if new_url_set:
-            root = ET.fromstring(curr_text)
-            for o in root.iter("outline"):
-                url = o.get("xmlUrl")
-                if url in new_url_set:
-                    feeds.append({
-                        "title": o.get("title") or o.get("text") or url,
-                        "url": url,
-                    })
+        for o in ET.fromstring(curr_text).iter("outline"):
+            url = o.get("xmlUrl")
+            if not url or o.get("substituteFor"):
+                continue
+            title = o.get("title") or o.get("text") or url
+            keys = feed_keys(url, title)
+            if not keys & known:
+                known |= keys
+                feeds.append({"title": title, "url": url})
         return feeds
 
     except Exception as exc:
