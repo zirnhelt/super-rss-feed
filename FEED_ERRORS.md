@@ -3,6 +3,21 @@
 _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds, errors, or warnings appear here. Full detail kept for the last 7 days; older entries are compressed to weekly summaries._
 
 
+## 2026-12-25 (Friday)
+
+#### 🔧 Manual Run (10:09 PM Pacific)
+- ⚠️ **Civil Eats** failed — `520 Server Error: <none> for url: https://civileats.com/feed/`
+- ⚠️ **Wildfire Today** failed — `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))`
+- ⚠️ **Wikipedia  - Recent changes [en]** failed — `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If`
+- ⚠️ **Neuroscience News** failed — `520 Server Error: <none> for url: https://neurosciencenews.com/feed/`
+- ⚠️ **Logging and Sawmilling Journal** failed — `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))`
+- ⚠️ Kite News: not in this batch: cloud computing
+
+
+---
+
+
+
 ## 2026-12-24 (Thursday)
 
 #### 🔧 Manual Run (10:12 PM Pacific)
@@ -119,19 +134,6 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds
 - ⚠️ **American Solar Energy Society** failed — `415 Client Error: Unsupported Media Type for url: https://ases.org/feed/`
 - ⚠️ **GN Logging and Sawmilling Journal** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:forestnet.com&hl=en-CA&gl=CA&ceid`
 - ⚠️ Kite News: not in this batch: cloud computing
-
-
----
-
-
-
-## 2026-12-17 (Thursday)
-
-#### 🔧 Manual Run (10:16 PM Pacific)
-- ⚠️ **GN Civil Eats** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:civileats.com&hl=en&gl=CA&ceid=CA`
-- ⚠️ **GN Wildfire Today** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:wildfiretoday.com&hl=en-CA&gl=CA&`
-- ⚠️ **Wikipedia  - Recent changes [en]** failed — `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If`
-- ⚠️ **EEVblog** failed — `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/`
 
 
 ---
@@ -2385,6 +2387,18 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds
 - ⚠️ GN Dwell failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl
 - ⚠️ Wikipedia  - Recent changes [en] failed — 429 Client Error: We suspect this request is automated: if so, please respe
 - ⚠️ Kite News: not in this batch: cloud computing
+
+
+---
+
+
+
+## Week of 2026-12-17–2026-12-17
+- 4 issues recorded
+- ⚠️ GN Civil Eats failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:civilea
+- ⚠️ GN Wildfire Today failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:wil
+- ⚠️ Wikipedia  - Recent changes [en] failed — 429 Client Error: We suspect this request is automated: if so, please respe
+- ⚠️ EEVblog failed — 502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/
 
 
 ---
