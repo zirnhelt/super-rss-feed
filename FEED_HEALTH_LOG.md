@@ -191,3 +191,14 @@ No feed met the failure floor — nothing to heal.
 | ✅ Restored | Wildfire Today | retired source is reachable again | retired unknown |
 | ✅ Restored | Neuroscience News | retired source is reachable again | retired unknown |
 | ✅ Restored | Logging and Sawmilling Journal | retired source is reachable again | retired unknown |
+
+
+## 2026-12-26
+
+| Action | Feed | Detail | Evidence |
+|---|---|---|---|
+| ✓ Recovered on its own | Civil Eats | fetches normally again | 7 failures over 7d (http_520, via feed_http_cache.json+FEED_ERRORS.md) |
+| ✓ Recovered on its own | Wildfire Today | fetches normally again | 7 failures over 7d (network, via feed_http_cache.json+FEED_ERRORS.md) |
+| ✓ Recovered on its own | Neuroscience News | fetches normally again | 7 failures over 7d (http_520, via feed_http_cache.json+FEED_ERRORS.md) |
+| ✓ Recovered on its own | Logging and Sawmilling Journal | fetches normally again | 7 failures over 7d (network, via feed_http_cache.json+FEED_ERRORS.md) |
+| ✓ Recovered on its own | Wikipedia  - Recent changes [en] | fetches normally again | 6 failures over 6d (http_429, via feed_http_cache.json+FEED_ERRORS.md) |
