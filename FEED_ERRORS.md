@@ -3,6 +3,26 @@
 _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds, errors, or warnings appear here. Full detail kept for the last 7 days; older entries are compressed to weekly summaries._
 
 
+## 2026-12-26 (Saturday)
+
+#### 🔧 Manual Run (10:09 PM Pacific)
+- ⚠️ **GN Western Producer** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en&gl=CA&ceid=CA:`
+- ⚠️ **GN AgWeb** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl=en&gl=CA&ceid=CA:en`
+- ⚠️ **Wikipedia  - Recent changes [en]** failed — `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If`
+- ⚠️ **alpennia.com** failed — `415 Client Error: Unsupported Media Type for url: http://alpennia.com/blog/feed/`
+- ⚠️ **NRDC** failed — `520 Server Error: <none> for url: https://www.nrdc.org/rss.xml`
+- ⚠️ **Two Minute Papers** failed — `503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nv`
+- ⚠️ **blog.hmvh.net** failed — `415 Client Error: Unsupported Media Type for url: http://blog.hmvh.net/feed/`
+- ⚠️ **Automated Home** failed — `415 Client Error: Unsupported Media Type for url: https://automatedhome.com/feed/`
+- ⚠️ **The Council of Canadians** failed — `415 Client Error: Unsupported Media Type for url: https://canadians.org/feed`
+- ⚠️ **American Solar Energy Society** failed — `415 Client Error: Unsupported Media Type for url: https://ases.org/feed/`
+- ⚠️ Kite News: not in this batch: climate change, cloud computing
+
+
+---
+
+
+
 ## 2026-12-25 (Friday)
 
 #### 🔧 Manual Run (10:09 PM Pacific)
@@ -117,23 +137,6 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds
 - ⚠️ **Neuroscience News** failed — `520 Server Error: <none> for url: https://neurosciencenews.com/feed/`
 - ⚠️ **Climate - CBSNews.com** failed — `406 Client Error: Not Acceptable for url: https://www.cbsnews.com/latest/rss/climate`
 - ⚠️ Kite News: not in this batch: 3d printing
-
-
----
-
-
-
-## 2026-12-18 (Friday)
-
-#### 🔧 Manual Run (10:14 PM Pacific)
-- ⚠️ **GN Western Producer** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en-CA&gl=CA&ceid=`
-- ⚠️ **GN AgWeb** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl=en-CA&gl=CA&ceid=CA:`
-- ⚠️ **alpennia.com** failed — `415 Client Error: Unsupported Media Type for url: http://alpennia.com/blog/feed/`
-- ⚠️ **blog.hmvh.net** failed — `415 Client Error: Unsupported Media Type for url: http://blog.hmvh.net/feed/`
-- ⚠️ **The Council of Canadians** failed — `415 Client Error: Unsupported Media Type for url: https://canadians.org/feed`
-- ⚠️ **American Solar Energy Society** failed — `415 Client Error: Unsupported Media Type for url: https://ases.org/feed/`
-- ⚠️ **GN Logging and Sawmilling Journal** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:forestnet.com&hl=en-CA&gl=CA&ceid`
-- ⚠️ Kite News: not in this batch: cloud computing
 
 
 ---
@@ -2399,6 +2402,22 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds
 - ⚠️ GN Wildfire Today failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:wil
 - ⚠️ Wikipedia  - Recent changes [en] failed — 429 Client Error: We suspect this request is automated: if so, please respe
 - ⚠️ EEVblog failed — 502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/
+
+
+---
+
+
+
+## Week of 2026-12-18–2026-12-18
+- 8 issues recorded
+- ⚠️ GN Western Producer failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:p
+- ⚠️ GN AgWeb failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl
+- ⚠️ alpennia.com failed — 415 Client Error: Unsupported Media Type for url: http://alpennia.com/blog/feed/
+- ⚠️ blog.hmvh.net failed — 415 Client Error: Unsupported Media Type for url: http://blog.hmvh.net/feed/
+- ⚠️ The Council of Canadians failed — 415 Client Error: Unsupported Media Type for url: https://canadians.org/feed
+- ⚠️ American Solar Energy Society failed — 415 Client Error: Unsupported Media Type for url: https://ases.org/feed/
+- ⚠️ GN Logging and Sawmilling Journal failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/s
+- ⚠️ Kite News: not in this batch: cloud computing
 
 
 ---

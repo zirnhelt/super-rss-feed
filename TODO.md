@@ -8,6 +8,16 @@ Add your own notes in the **Notes & Review** section — it is never overwritten
 
 | Date | Slot | Issue | Detail |
 |------|------|-------|--------|
+| 2026-12-26 | 🔧 Manual Run | ⚠️ **GN Western Producer** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en&gl=CA&ceid=CA:` |
+| 2026-12-26 | 🔧 Manual Run | ⚠️ **GN AgWeb** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl=en&gl=CA&ceid=CA:en` |
+| 2026-12-26 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
+| 2026-12-26 | 🔧 Manual Run | ⚠️ **alpennia.com** failed | `415 Client Error: Unsupported Media Type for url: http://alpennia.com/blog/feed/` |
+| 2026-12-26 | 🔧 Manual Run | ⚠️ **NRDC** failed | `520 Server Error: <none> for url: https://www.nrdc.org/rss.xml` |
+| 2026-12-26 | 🔧 Manual Run | ⚠️ **Two Minute Papers** failed | `503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nv` |
+| 2026-12-26 | 🔧 Manual Run | ⚠️ **blog.hmvh.net** failed | `415 Client Error: Unsupported Media Type for url: http://blog.hmvh.net/feed/` |
+| 2026-12-26 | 🔧 Manual Run | ⚠️ **Automated Home** failed | `415 Client Error: Unsupported Media Type for url: https://automatedhome.com/feed/` |
+| 2026-12-26 | 🔧 Manual Run | ⚠️ **The Council of Canadians** failed | `415 Client Error: Unsupported Media Type for url: https://canadians.org/feed` |
+| 2026-12-26 | 🔧 Manual Run | ⚠️ **American Solar Energy Society** failed | `415 Client Error: Unsupported Media Type for url: https://ases.org/feed/` |
 | 2026-12-25 | 🔧 Manual Run | ⚠️ **Civil Eats** failed | `520 Server Error: <none> for url: https://civileats.com/feed/` |
 | 2026-12-25 | 🔧 Manual Run | ⚠️ **Wildfire Today** failed | `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))` |
 | 2026-12-25 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
@@ -53,10 +63,6 @@ Add your own notes in the **Notes & Review** section — it is never overwritten
 | 2026-12-20 | 🔧 Manual Run | ⚠️ **Articles - passivehouseplus.ie** failed | `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?qyt4=6659.8376052.5.61&format=feed&type=rss` |
 | 2026-12-20 | 🔧 Manual Run | ⚠️ **Articles - passivehouseplus.ie** failed | `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?qyt4=6659.8376052.5.61&format=feed&type=atom` |
 | 2026-12-20 | 🔧 Manual Run | ⚠️ **EEVblog** failed | `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/` |
-| 2026-12-19 | 🔧 Manual Run | ⚠️ **Civil Eats** failed | `520 Server Error: <none> for url: https://civileats.com/feed/` |
-| 2026-12-19 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
-| 2026-12-19 | 🔧 Manual Run | ⚠️ **Neuroscience News** failed | `520 Server Error: <none> for url: https://neurosciencenews.com/feed/` |
-| 2026-12-19 | 🔧 Manual Run | ⚠️ **Climate - CBSNews.com** failed | `406 Client Error: Not Acceptable for url: https://www.cbsnews.com/latest/rss/climate` |
 
 _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 
@@ -64,17 +70,18 @@ _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 
 | Date | Slot | Quality | Mix (top 3) |
 |------|------|---------|-------------|
+| 2026-12-26 | 🔧 manual | 87 | ai-tech:18(21%), news:15(18%), climate:10(12%) |
 | 2026-12-25 | 🔧 manual | 72 | ai-tech:18(26%), news:15(22%), wellness:10(14%) |
 | 2026-12-24 | 🔧 manual | 87 | ai-tech:18(21%), news:14(17%), climate:12(14%) |
 | 2026-12-23 | 🔧 manual | 94 | ai-tech:18(20%), news:15(16%), climate:12(13%) |
 | 2026-12-22 | 🔧 manual | 89 | ai-tech:18(21%), news:14(16%), climate:12(14%) |
 | 2026-12-21 | 🔧 manual | 94 | ai-tech:18(20%), news:15(16%), climate:12(13%) |
 | 2026-12-20 | 🔧 manual | 75 | ai-tech:18(24%), news:15(20%), homelab:10(14%) |
-| 2026-12-19 | 🔧 manual | 92 | ai-tech:18(20%), news:14(16%), climate:12(13%) |
 
-_Last updated by log\_feed\_results.py · 2026-12-26 06:09 UTC_
+_Last updated by log\_feed\_results.py · 2026-12-27 06:09 UTC_
 
 <!-- AUTO:END -->
+
 
 
 
