@@ -13,6 +13,29 @@
   "language": "en",
   "items": [
     {
+      "id": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-27.html",
+      "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fzirnhelt.github.io%2Fcurated-podcast-generator%2Fpodcasts%2Freviews%2Fepisode-review-2026-12-27.html&c=feed%3Alocal&d=2026-12-27&s=e7e25c4a06b3c8930afab96a5a690543",
+      "title": "[Cariboo Signals Reviews] Episode Review — Cariboo Signals, December 27, 2026",
+      "content_html": "<p class=\"meta\">Focus: Discovery, Health &amp; How Science Works (moved from The Living World, week 2 of 5). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/52085540710\">52085540710</a>.</p>\n<div class=\"verdict lvl-warn\"><span class=\"icon\">▲</span><div><strong>Shipped, needs a look</strong>1 thing to look at before tomorrow's run.</div></div>\n<h2>Evolution ledger (shadow mode)</h2>\n<ul><li>This repo: <code>runtime.storyboard_batch_timeout_s</code> 300 → 420: <strong>would_merge</strong>. inside the envelope; shadow mode records instead of merging</li><li>This repo: <code>runtime.storyboard_batch_timeout_s</code> 300 → 420: <strong>skipped</strong>. lock held by 2026-12-25:runtime.storyboard_batch_timeout_s:1</li></ul><h2>Billed vs estimated</h2>\n<p>No billed data yet.</p>\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong>Open the failed run's log. A later rung shipping does not make it a non-event: it spent a retry window.</strong><br/><span class=\"evidence\">failed: Primary (1:05 AM Pacific) — Cloudflare scheduler</span></li>\n</ol>\n<h2>What happened</h2>\n<h3>The 1:05 AM primary run failed and the 2:05 AM fallback carried the day</h3>\n<p>The primary run, created at 1:05 AM Pacific from the Cloudflare scheduler, finished at 1:24 AM Pacific with a failure conclusion. The first fallback, created at 2:05 AM Pacific, completed successfully and finished at the same minute it was created. The listener's episode came from the fallback, not the primary. The failed primary run is linked from the run table for anyone who needs its logs.</p>\n<p>The fallback started on time, so the one-hour delay between the primary and the fallback is the schedule working as designed. What the facts do not show is the cause of the primary failure; the maintainer will need to read the run log at <code>run_id 52078988805</code> to find it.</p>\n<p>Change the primary's failure handling only after reading that log. The fallback schedule itself needs no change tonight.</p>\n<h3>The second fallback is still running and was not needed</h3>\n<p>Fallback 2, run <code>52092320455</code>, was created at 3:05 AM Pacific and is the run producing this review. It has no finish time yet. Because fallback 1 succeeded, fallback 2 duplicates an episode that already exists.</p>\n<p>The OpenAI balance reads 5.56 at the start of the record and 18 at the end, so a second full generation costs API budget the pipeline has already spent on the first fallback. Add a check in the scheduler that skips a fallback when a successful run for the same date already exists.</p>\n<p><strong>Script vs. storyboard: loosely kept.</strong> The script keeps the episode's shape: the central question about trust and who keeps the measuring running is argued, and the Cariboo beat airs. The main gaps are that the roundup opens on the Christmas-morning power outage and weather rather than the plan's quiet-Sunday frame, and the deep dive's Lewisuchus and Global Burden beats are fuller than planned.</p>\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>failure</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n</tbody>\n</table>\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>OpenAI balance (est.)</td><td>$5.56 left, about 18 episodes</td></tr>\n<tr><td>API calls</td><td>0</td></tr>\n</tbody>\n</table>",
+      "date_published": "2026-12-27T10:06:27+00:00",
+      "authors": [
+        {
+          "name": "Cariboo Signals Reviews",
+          "url": "https://zirnhelt.github.io/curated-podcast-generator"
+        }
+      ],
+      "image": null,
+      "_score": 0,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local_score": 0,
+      "_local": true,
+      "tags": [
+        "local-priority"
+      ],
+      "external_url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-27.html"
+    },
+    {
       "id": "https://100milefreepress.net/2026/12/24/series-of-thefts-and-impaired-drivers-plague-100-mile-house/",
       "url": "https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2F100milefreepress.net%2F2026%2F12%2F24%2Fseries-of-thefts-and-impaired-drivers-plague-100-mile-house%2F&c=feed%3Alocal&d=2026-12-27&s=1e81ea74239ae968af5474e7e6630960",
       "title": "[100 Mile Free Press] Series of thefts and impaired drivers plague 100 Mile House",

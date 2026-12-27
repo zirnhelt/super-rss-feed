@@ -6,13 +6,55 @@
 <atom:link href="https://zirnhelt.github.io/super-rss-feed/feed-local.xml" rel="self" type="application/rss+xml" />
 <description>AI-curated local news articles</description>
 <language>en</language>
-<lastBuildDate>Sun, 27 Dec 2026 09:43:22 +0000</lastBuildDate>
+<lastBuildDate>Sun, 27 Dec 2026 10:08:36 +0000</lastBuildDate>
 <generator>Super RSS Feed Curator</generator>
 <image>
 <url>https://zirnhelt.github.io/super-rss-feed/favicon.ico</url>
 <title>🏔️ Williams Lake Local</title>
 <link>https://zirnhelt.github.io/super-rss-feed</link>
 </image>
+<item>
+<title>[Cariboo Signals Reviews] Episode Review — Cariboo Signals, December 27, 2026</title>
+<link>https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fzirnhelt.github.io%2Fcurated-podcast-generator%2Fpodcasts%2Freviews%2Fepisode-review-2026-12-27.html&amp;c=feed%3Alocal&amp;d=2026-12-27&amp;s=e7e25c4a06b3c8930afab96a5a690543</link>
+<guid isPermaLink="false">https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-27.html</guid>
+<pubDate>Sun, 27 Dec 2026 10:06:27 +0000</pubDate>
+<dc:creator>Cariboo Signals Reviews</dc:creator>
+<category>local-priority</category>
+<description>&lt;p class=&quot;meta&quot;&gt;Focus: Discovery, Health &amp;amp; How Science Works (moved from The Living World, week 2 of 5). Run &lt;a href=&quot;https://github.com/zirnhelt/curated-podcast-generator/actions/runs/52085540710&quot;&gt;52085540710&lt;/a&gt;.&lt;/p&gt;
+&lt;div class=&quot;verdict lvl-warn&quot;&gt;&lt;span class=&quot;icon&quot;&gt;▲&lt;/span&gt;&lt;div&gt;&lt;strong&gt;Shipped, needs a look&lt;/strong&gt;1 thing to look at before tomorrow&#x27;s run.&lt;/div&gt;&lt;/div&gt;
+&lt;h2&gt;Evolution ledger (shadow mode)&lt;/h2&gt;
+&lt;ul&gt;&lt;li&gt;This repo: &lt;code&gt;runtime.storyboard_batch_timeout_s&lt;/code&gt; 300 → 420: &lt;strong&gt;would_merge&lt;/strong&gt;. inside the envelope; shadow mode records instead of merging&lt;/li&gt;&lt;li&gt;This repo: &lt;code&gt;runtime.storyboard_batch_timeout_s&lt;/code&gt; 300 → 420: &lt;strong&gt;skipped&lt;/strong&gt;. lock held by 2026-12-25:runtime.storyboard_batch_timeout_s:1&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Billed vs estimated&lt;/h2&gt;
+&lt;p&gt;No billed data yet.&lt;/p&gt;
+&lt;h2&gt;What to do&lt;/h2&gt;
+&lt;ol class=&quot;actions&quot;&gt;
+&lt;li&gt;&lt;strong&gt;Open the failed run&#x27;s log. A later rung shipping does not make it a non-event: it spent a retry window.&lt;/strong&gt;&lt;br/&gt;&lt;span class=&quot;evidence&quot;&gt;failed: Primary (1:05 AM Pacific) — Cloudflare scheduler&lt;/span&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2&gt;What happened&lt;/h2&gt;
+&lt;h3&gt;The 1:05 AM primary run failed and the 2:05 AM fallback carried the day&lt;/h3&gt;
+&lt;p&gt;The primary run, created at 1:05 AM Pacific from the Cloudflare scheduler, finished at 1:24 AM Pacific with a failure conclusion. The first fallback, created at 2:05 AM Pacific, completed successfully and finished at the same minute it was created. The listener&#x27;s episode came from the fallback, not the primary. The failed primary run is linked from the run table for anyone who needs its logs.&lt;/p&gt;
+&lt;p&gt;The fallback started on time, so the one-hour delay between the primary and the fallback is the schedule working as designed. What the facts do not show is the cause of the primary failure; the maintainer will need to read the run log at &lt;code&gt;run_id 52078988805&lt;/code&gt; to find it.&lt;/p&gt;
+&lt;p&gt;Change the primary&#x27;s failure handling only after reading that log. The fallback schedule itself needs no change tonight.&lt;/p&gt;
+&lt;h3&gt;The second fallback is still running and was not needed&lt;/h3&gt;
+&lt;p&gt;Fallback 2, run &lt;code&gt;52092320455&lt;/code&gt;, was created at 3:05 AM Pacific and is the run producing this review. It has no finish time yet. Because fallback 1 succeeded, fallback 2 duplicates an episode that already exists.&lt;/p&gt;
+&lt;p&gt;The OpenAI balance reads 5.56 at the start of the record and 18 at the end, so a second full generation costs API budget the pipeline has already spent on the first fallback. Add a check in the scheduler that skips a fallback when a successful run for the same date already exists.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Script vs. storyboard: loosely kept.&lt;/strong&gt; The script keeps the episode&#x27;s shape: the central question about trust and who keeps the measuring running is argued, and the Cariboo beat airs. The main gaps are that the roundup opens on the Christmas-morning power outage and weather rather than the plan&#x27;s quiet-Sunday frame, and the deep dive&#x27;s Lewisuchus and Global Burden beats are fuller than planned.&lt;/p&gt;
+&lt;h3&gt;The day&#x27;s triggers&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Trigger&lt;/th&gt;&lt;th&gt;Created&lt;/th&gt;&lt;th&gt;Drift&lt;/th&gt;&lt;th&gt;Outcome&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Primary (1:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;1:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;failure&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;2:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3&gt;What shipped&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Measure&lt;/th&gt;&lt;th&gt;Value&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;OpenAI balance (est.)&lt;/td&gt;&lt;td&gt;$5.56 left, about 18 episodes&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;API calls&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;</description>
+</item>
 <item>
 <title>[100 Mile Free Press] Series of thefts and impaired drivers plague 100 Mile House</title>
 <link>https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2F100milefreepress.net%2F2026%2F12%2F24%2Fseries-of-thefts-and-impaired-drivers-plague-100-mile-house%2F&amp;c=feed%3Alocal&amp;d=2026-12-27&amp;s=1e81ea74239ae968af5474e7e6630960</link>
