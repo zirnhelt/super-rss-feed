@@ -1440,8 +1440,12 @@ def reader_engagement(events: List[Dict], ratings: List[Dict], today: date) -> D
     if not month:
         return {'recorded': False}
     w, m = _engagement_row(week), _engagement_row(month)
-    by_feed = [_engagement_row([s for s in month if s['feed'] == f], feed=f)
-               for f in sorted({s['feed'] for s in month})]
+    # Each window credits a story on its own events, so a feed can be in the week alone.
+    by_feed = []
+    for feed in sorted({s['feed'] for s in month + week}):
+        this_week = _engagement_row([s for s in week if s['feed'] == feed])
+        by_feed.append({**_engagement_row([s for s in month if s['feed'] == feed], feed=feed),
+                        **{f'{key}_7d': value for key, value in this_week.items()}})
     sources = Counter(s['source'] for s in month)
     by_source = [_engagement_row([s for s in month if s['source'] == src], source=src)
                  for src, n in sources.most_common() if n >= READER_MIN_SHOWN_PER_SOURCE]
@@ -1972,10 +1976,13 @@ def _reader_engagement_lines(engagement: Dict[str, Any]) -> List[str]:
 
     def rows(items: List[Dict], key: str) -> List[List[Any]]:
         return [[r[key], r['shown'], r['opened'], r['clicked'],
-                 '—' if r['open_pct'] is None else r['open_pct']] for r in items]
+                 pct(r['open_pct'])] for r in items]
 
     def tops(pairs: List[Any]) -> str:
         return ', '.join(f'{src} {n}' for src, n in pairs) or 'none'
+
+    def pct(value: Optional[float]) -> Any:
+        return '—' if value is None else value
 
     headers = ['Shown', 'Opened', 'Clicked', 'Open %']
     agree = engagement['rating_agreement']
@@ -1988,7 +1995,11 @@ def _reader_engagement_lines(engagement: Dict[str, Any]) -> List[str]:
         f"{engagement['click_pct_28d']}% clicked through, of {engagement['shown_28d']}. "
         'A story counts once however many outlets covered it. Evidence, never a rating._',
         '',
-        _md_table(['Feed'] + headers, rows(engagement['by_feed'], 'feed')),
+        _md_table(['Feed'] + [f'{h}, 7 d' for h in headers] + [f'Open %, {TREND_WINDOW_DAYS} d'],
+                  [[r['feed'], r['shown_7d'], r['opened_7d'], r['clicked_7d'],
+                    pct(r['open_pct_7d']), pct(r['open_pct'])] for r in engagement['by_feed']]),
+        '',
+        f'_Score bands, sources and the lines below cover {TREND_WINDOW_DAYS} days._',
         '',
         _md_table(['Score band'] + headers, rows(engagement['by_band'], 'band')),
         '',
