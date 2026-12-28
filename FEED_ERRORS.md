@@ -3,6 +3,22 @@
 _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds, errors, or warnings appear here. Full detail kept for the last 7 days; older entries are compressed to weekly summaries._
 
 
+## 2026-12-27 (Sunday)
+
+#### 🔧 Manual Run (10:10 PM Pacific)
+- ⚠️ **Civil Eats** failed — `520 Server Error: <none> for url: https://civileats.com/feed/`
+- ⚠️ **GN AgWeb** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl=en&gl=CA&ceid=CA:en`
+- ⚠️ **GN The Walrus** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:thewalrus.ca&hl=en-CA&gl=CA&ceid=`
+- ⚠️ **Wikipedia  - Recent changes [en]** failed — `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If`
+- ⚠️ **Neuroscience News** failed — `520 Server Error: <none> for url: https://neurosciencenews.com/feed/`
+- ⚠️ **Two Minute Papers** failed — `503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nv`
+- ⚠️ Kite News: not in this batch: 3d printing, cloud computing, diplomacy
+
+
+---
+
+
+
 ## 2026-12-26 (Saturday)
 
 #### 🔧 Manual Run (10:09 PM Pacific)
@@ -123,20 +139,6 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds
 - ⚠️ **Articles - passivehouseplus.ie** failed — `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?qyt4=6659.8376052.5.61&format=feed&type=atom`
 - ⚠️ **EEVblog** failed — `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/`
 - ⚠️ Kite News: not in this batch: 3d printing, climate change, cloud computing, diplomacy, energy, medicine, space
-
-
----
-
-
-
-## 2026-12-19 (Saturday)
-
-#### 🔧 Manual Run (10:12 PM Pacific)
-- ⚠️ **Civil Eats** failed — `520 Server Error: <none> for url: https://civileats.com/feed/`
-- ⚠️ **Wikipedia  - Recent changes [en]** failed — `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If`
-- ⚠️ **Neuroscience News** failed — `520 Server Error: <none> for url: https://neurosciencenews.com/feed/`
-- ⚠️ **Climate - CBSNews.com** failed — `406 Client Error: Not Acceptable for url: https://www.cbsnews.com/latest/rss/climate`
-- ⚠️ Kite News: not in this batch: 3d printing
 
 
 ---
@@ -2418,6 +2420,19 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds
 - ⚠️ American Solar Energy Society failed — 415 Client Error: Unsupported Media Type for url: https://ases.org/feed/
 - ⚠️ GN Logging and Sawmilling Journal failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/s
 - ⚠️ Kite News: not in this batch: cloud computing
+
+
+---
+
+
+
+## Week of 2026-12-19–2026-12-19
+- 5 issues recorded
+- ⚠️ Civil Eats failed — 520 Server Error: <none> for url: https://civileats.com/feed/
+- ⚠️ Wikipedia  - Recent changes [en] failed — 429 Client Error: We suspect this request is automated: if so, please respe
+- ⚠️ Neuroscience News failed — 520 Server Error: <none> for url: https://neurosciencenews.com/feed/
+- ⚠️ Climate - CBSNews.com failed — 406 Client Error: Not Acceptable for url: https://www.cbsnews.com/latest/rss/climate
+- ⚠️ Kite News: not in this batch: 3d printing
 
 
 ---
