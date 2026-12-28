@@ -6,13 +6,67 @@
 <atom:link href="https://zirnhelt.github.io/super-rss-feed/feed-local.xml" rel="self" type="application/rss+xml" />
 <description>AI-curated local news articles</description>
 <language>en</language>
-<lastBuildDate>Mon, 28 Dec 2026 06:10:18 +0000</lastBuildDate>
+<lastBuildDate>Mon, 28 Dec 2026 10:08:31 +0000</lastBuildDate>
 <generator>Super RSS Feed Curator</generator>
 <image>
 <url>https://zirnhelt.github.io/super-rss-feed/favicon.ico</url>
 <title>🏔️ Williams Lake Local</title>
 <link>https://zirnhelt.github.io/super-rss-feed</link>
 </image>
+<item>
+<title>[Cariboo Signals Reviews] Episode Review — Arts, Culture &amp; Digital Storytelling, December 28, 2026</title>
+<link>https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2Fzirnhelt.github.io%2Fcurated-podcast-generator%2Fpodcasts%2Freviews%2Fepisode-review-2026-12-28.html&amp;c=feed%3Alocal&amp;d=2026-12-28&amp;s=71112541909336960f469300f50c3faa</link>
+<guid isPermaLink="false">https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-28.html</guid>
+<pubDate>Mon, 28 Dec 2026 10:06:22 +0000</pubDate>
+<dc:creator>Cariboo Signals Reviews</dc:creator>
+<category>local-priority</category>
+<description>&lt;p class=&quot;meta&quot;&gt;Theme: Arts, Culture &amp;amp; Digital Storytelling. Focus: Music &amp;amp; Live Performance (week 2 of 5). Run &lt;a href=&quot;https://github.com/zirnhelt/curated-podcast-generator/actions/runs/52253359184&quot;&gt;52253359184&lt;/a&gt;.&lt;/p&gt;
+&lt;div class=&quot;verdict lvl-warn&quot;&gt;&lt;span class=&quot;icon&quot;&gt;▲&lt;/span&gt;&lt;div&gt;&lt;strong&gt;Shipped, needs a look&lt;/strong&gt;2 things to look at before tomorrow&#x27;s run.&lt;/div&gt;&lt;/div&gt;
+&lt;h2&gt;What to do&lt;/h2&gt;
+&lt;ol class=&quot;actions&quot;&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;script/claim-check&lt;/code&gt; fell back. Search the run log for &lt;code&gt;Degraded &#x27;script/claim-check&#x27;&lt;/code&gt; and decide whether the fallback is acceptable or the cause needs fixing.&lt;/strong&gt;&lt;br/&gt;&lt;span class=&quot;evidence&quot;&gt;degrade() row: 3 claim(s) aired without support (no usable rewrite, or the story&#x27;s lead sentence)&lt;/span&gt; &lt;span class=&quot;recur&quot;&gt;Recurring: on the roadmap, seen 2 nights.&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;script/storyboard-batch&lt;/code&gt; fell back. Search the run log for &lt;code&gt;Degraded &#x27;script/storyboard-batch&#x27;&lt;/code&gt; and decide whether the fallback is acceptable or the cause needs fixing.&lt;/strong&gt;&lt;br/&gt;&lt;span class=&quot;evidence&quot;&gt;degrade() row: batch not finished in 300s; planned in real time&lt;/span&gt; &lt;span class=&quot;recur&quot;&gt;Recurring: on the roadmap, seen 2 nights.&lt;/span&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2&gt;What happened&lt;/h2&gt;
+&lt;h3&gt;Two of five roundup weeks&#x27; worth of pipeline steps timed out or ran long, and the script shipped under-filled before a single expand pass&lt;/h3&gt;
+&lt;p&gt;The batch &lt;code&gt;msgbatch_01HeBE9qRNjo9soHYiNGtYsw&lt;/code&gt; did not finish within 300s, so the storyboard was planned in real time instead of in batch. The script step took 700.0 seconds, the longest step in the run, and the claim check let 3 claims air without support, either because no usable rewrite existed or because the story&#x27;s lead sentence was the unsupported claim. The listener hears those 3 claims as stated; the pipeline did not catch them.&lt;/p&gt;
+&lt;p&gt;The first script draft came in at 2693 words against a target of 3400. It was sent back for one expand pass, and 3385 words shipped. That is under target by the margin shown and above the 2693-word first draft, so the expand pass did real work, but the first draft was thin. Under the facts, that is intended behaviour, and the only thing that would make it a problem is a breach of &lt;code&gt;SHORT_EPISODE_WORDS&lt;/code&gt;, which the facts do not show. The claim-check gap is the item to act on: check whether the rewrite step is failing on lead sentences specifically, since that is the case where no rewrite can save the claim.&lt;/p&gt;
+&lt;h3&gt;A single Dezeen story held since December was released while five January stories stayed held&lt;/h3&gt;
+&lt;p&gt;Five stories were held by focus routing and one was released. The released story, &quot;[Dezeen] PES Architects uses a palette of copper and spruce&quot;, had been held since 2026-12-18 at kw=1, so it was the oldest item in the queue. The five held stories all carry 2027 release dates, from 2027-01-01 to 2027-01-10, and target four different focus weeks: Earth Systems &amp;amp; Climate Science, Conservation &amp;amp; the Environment, Wildfire &amp;amp; Climate Resilience, and Discovery, Health &amp;amp; How Science Works. Since this episode was dated 2026-12-28, those holds are scheduled ahead of the date and are not yet due. The release went to the one overdue item, which is the release order the routing is supposed to produce.&lt;/p&gt;
+&lt;p&gt;The held queue is almost entirely science and climate material while tonight&#x27;s focus week was Music &amp;amp; Live Performance. That matches the routing, but it means that for the next several weeks the episode&#x27;s science beats depend on stories released from this queue. Check that the Earth Systems and Wildfire focus weeks have enough on-theme candidates from the other sources to avoid a thin week.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Script vs. storyboard: loosely kept.&lt;/strong&gt; The script keeps the central question, both stances, and the landing, but it drops the planned Cariboo beat&#x27;s framing as a likely effect and adds several facts the plan never listed. Several planned bridges were also replaced by hard cuts.&lt;/p&gt;
+&lt;h3&gt;The day&#x27;s triggers&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Trigger&lt;/th&gt;&lt;th&gt;Created&lt;/th&gt;&lt;th&gt;Drift&lt;/th&gt;&lt;th&gt;Outcome&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Primary (1:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;1:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;2:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3&gt;What shipped&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Measure&lt;/th&gt;&lt;th&gt;Value&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Articles loaded&lt;/td&gt;&lt;td&gt;74&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Kept after dedup&lt;/td&gt;&lt;td&gt;60&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Held / released&lt;/td&gt;&lt;td&gt;1 released, 5 held&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Roundup pool&lt;/td&gt;&lt;td&gt;18 stories — theme:14, local:4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Deep dive&lt;/td&gt;&lt;td&gt;4 articles&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Script&lt;/td&gt;&lt;td&gt;1 pattern hit(s), voice ratio 0.68, 3385 words&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Deep dive split&lt;/td&gt;&lt;td&gt;Casey 37% of the words&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Audio&lt;/td&gt;&lt;td&gt;21.2 min&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Audio size&lt;/td&gt;&lt;td&gt;19.4 MB&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Citations matched&lt;/td&gt;&lt;td&gt;16/18 roundup, 3/4 deep dive&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Feed&lt;/td&gt;&lt;td&gt;334 episodes&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;YouTube&lt;/td&gt;&lt;td&gt;ok — processed, public&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Anthropic input tokens&lt;/td&gt;&lt;td&gt;118,537&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;API calls&lt;/td&gt;&lt;td&gt;136 total: openai-tts 86 · kagi-extract 19 · claude 14 · brave-search 7 · cohere 6 · brave-answers 4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Anthropic cost&lt;/td&gt;&lt;td&gt;$0.23 at list price (estimate)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Total cost&lt;/td&gt;&lt;td&gt;$0.82 at list price: OpenAI TTS $0.311 · Anthropic $0.234 · Brave Answers $0.164 · Kagi Extract $0.076 · Brave Search $0.035 · Cohere $0.003&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;OpenAI balance (est.)&lt;/td&gt;&lt;td&gt;$4.92 left, about 16 episodes&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;</description>
+</item>
 <item>
 <title>[100 Mile Free Press] Series of thefts and impaired drivers plague 100 Mile House</title>
 <link>https://cariboo-signals-clicks.zirnhelt.workers.dev/go?u=https%3A%2F%2F100milefreepress.net%2F2026%2F12%2F24%2Fseries-of-thefts-and-impaired-drivers-plague-100-mile-house%2F&amp;c=feed%3Alocal&amp;d=2026-12-28&amp;s=a78c98e6b09e62b5b4b13597682c5a01</link>
