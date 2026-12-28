@@ -1,7 +1,67 @@
 {
-  "generated_at": "2026-12-27T19:22:39Z",
-  "items": [],
+  "generated_at": "2026-12-28T19:23:51Z",
+  "items": [
+    {
+      "repo": "curated-podcast-generator",
+      "url": null,
+      "links": [],
+      "since": "2026-12-28",
+      "draft": false,
+      "ci": "none",
+      "merge": "clean",
+      "response": "",
+      "acted": {},
+      "id": "note:2026-12-28:repeat-url",
+      "kind": "proposal",
+      "title": "The same article aired twice, 16 days apart",
+      "detail": "2026-12-28: the roundup aired a Quesnel-area gas station's fine for a fuel leak. The identical article (same link) had aired on 12-12, and the same story aired again on 12-17 from another outlet. The repeat check only reads the last 8 days of episodes, and the upstream pool was still carrying the article 17 days after it was published.",
+      "fix": "Never re-air a link that has aired before, at any age: the exact-link check reads every past episode, not just the last 8 days. Local reads, no API cost. Story-level repeats past 8 days are a larger change and wait for your say."
+    },
+    {
+      "repo": "curated-podcast-generator",
+      "url": null,
+      "links": [],
+      "since": "2026-12-28",
+      "draft": false,
+      "ci": "none",
+      "merge": "clean",
+      "response": "",
+      "acted": {},
+      "id": "note:2026-12-28:suno-disclosure",
+      "kind": "proposal",
+      "title": "The Suno disclosure on the 12-28 episode",
+      "detail": "2026-12-28: your note says the Suno story did not carry the disclosure. The script has it once, in the deep dive's first lines (Suno made the show's theme song). The cold open teased the Suno lawsuit without it, and the lawsuit passage later in the deep dive did not repeat it.",
+      "fix": "Comment with which part you meant. If it is the tease or the later passage, the disclosure can be required in every segment that names Suno, not once per episode."
+    },
+    {
+      "repo": "curated-podcast-generator",
+      "url": null,
+      "links": [
+        {
+          "label": "#691",
+          "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/691"
+        }
+      ],
+      "since": "2026-12-28",
+      "draft": false,
+      "ci": "none",
+      "merge": "clean",
+      "response": "",
+      "acted": {},
+      "id": "note:2026-12-28:merge-claim-check-private",
+      "kind": "proposal",
+      "title": "Keep the claim check's unsupported claims somewhere private",
+      "detail": "Merge #691: the claim check leaves a claim on air when it cannot cut or rewrite it (1 on 12-25, 1 on 12-27, 3 on 12-28), and by design never records its text, because citations and reviews are public. So no one can tell a real error from a missing source.",
+      "fix": "Write the left claims' text and their story to the private curator-data repo each night (it already holds listener mail), never to anything public. No API cost."
+    }
+  ],
   "done": [
+    {
+      "title": "Roadmap: split-topic flagged separate stories sharing a stock phrase",
+      "outcome": "Fixed and merged on green, following the weekly triage: health minister, farmers weigh and elected mayor no longer join separate stories as one subject.",
+      "at": "2026-12-28",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/701"
+    },
     {
       "title": "Sunday Meta Moment dropped: a seam line named people and Nations",
       "outcome": "Tonight's review; fixed and merged on green. The lines around the segment are now quoted only when they name nothing the guard would refuse, so the segment is no longer handed names it may not say. The run report also keeps the first draft's reason when a retry fails.",
@@ -91,18 +151,6 @@
       "outcome": "Declined by you: the position stays. The smoother transition you asked for is a new proposal.",
       "at": "2026-12-21",
       "url": null
-    },
-    {
-      "title": "Review rotation counts the audit's verdicts only",
-      "outcome": "Follow-up to #441 from its review: skipped and exemplar rows no longer count toward a category's coverage, matching the audit. Merged on green.",
-      "at": "2026-12-20",
-      "url": "https://github.com/zirnhelt/super-rss-feed/pull/442"
-    },
-    {
-      "title": "Review rotation aims above the audit's floor",
-      "outcome": "Approved by you in chat (counts stay public like the weekly article). Privacy threads resolved, merged on green. The next Saturday audit shows whether unmeasured-categories clears.",
-      "at": "2026-12-20",
-      "url": "https://github.com/zirnhelt/super-rss-feed/pull/441"
     }
   ]
 }
