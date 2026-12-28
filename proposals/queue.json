@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T19:23:51Z",
+  "generated_at": "2026-12-28T19:24:30Z",
   "items": [
     {
       "repo": "curated-podcast-generator",
@@ -53,6 +53,22 @@
       "title": "Keep the claim check's unsupported claims somewhere private",
       "detail": "Merge #691: the claim check leaves a claim on air when it cannot cut or rewrite it (1 on 12-25, 1 on 12-27, 3 on 12-28), and by design never records its text, because citations and reviews are public. So no one can tell a real error from a missing source.",
       "fix": "Write the left claims' text and their story to the private curator-data repo each night (it already holds listener mail), never to anything public. No API cost."
+    },
+    {
+      "id": "branch:super-rss-feed:claude/epic-bell-chdpcn",
+      "kind": "branch",
+      "repo": "super-rss-feed",
+      "title": "Audit: each feed's 7-day reader rates beside its 28-day rate",
+      "detail": "Pushed today by another session, one commit with no pull request: the weekly audit shows each feed's last-7-day reader rates next to its 28-day rate (article_review_audit.py and its test). Report only; it changes nothing on air.",
+      "fix": "Approve to open a pull request and merge it on green, or decline to delete the branch.",
+      "url": "https://github.com/zirnhelt/super-rss-feed/tree/claude/epic-bell-chdpcn",
+      "links": [],
+      "since": "2026-12-28",
+      "draft": false,
+      "ci": "none",
+      "merge": "clean",
+      "response": "",
+      "acted": {}
     }
   ],
   "done": [
