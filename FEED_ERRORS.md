@@ -3,6 +3,21 @@
 _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds, errors, or warnings appear here. Full detail kept for the last 7 days; older entries are compressed to weekly summaries._
 
 
+## 2026-12-28 (Monday)
+
+#### 🔧 Manual Run (10:11 PM Pacific)
+- ⚠️ **Civil Eats** failed — `520 Server Error: <none> for url: https://civileats.com/feed/`
+- ⚠️ **GN Western Producer** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en-CA&gl=CA&ceid=`
+- ⚠️ **Wikipedia  - Recent changes [en]** failed — `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If`
+- ⚠️ **Neuroscience News** failed — `520 Server Error: <none> for url: https://neurosciencenews.com/feed/`
+- ⚠️ **GN Grainews** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:grainews.ca&hl=en&gl=CA&ceid=CA:e`
+- ⚠️ Kite News: not in this batch: 3d printing, cloud computing, diplomacy, medicine
+
+
+---
+
+
+
 ## 2026-12-27 (Sunday)
 
 #### 🔧 Manual Run (10:10 PM Pacific)
@@ -109,36 +124,6 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds
 - ⚠️ **Logging and Sawmilling Journal** failed — `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))`
 - ⚠️ Kagi fallback failed for myproperty.life: 429 Client Error: Too Many Requests for url: https://kagi.com/api/v1/search
 - ⚠️ Kite News: not in this batch: 3d printing, climate change, cloud computing, diplomacy
-
-
----
-
-
-
-## 2026-12-20 (Sunday)
-
-#### 🔧 Manual Run (10:09 PM Pacific)
-- ⚠️ **Civil Eats** failed — `520 Server Error: <none> for url: https://civileats.com/feed/`
-- ⚠️ **GN Western Producer** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en-CA&gl=CA&ceid=`
-- ⚠️ **Columbia Journalism Review** failed — `403 Client Error: Forbidden for url: https://www.cjr.org/feed`
-- ⚠️ **GN The Walrus** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:thewalrus.ca&hl=en&gl=CA&ceid=CA:`
-- ⚠️ **GN Dwell** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en&gl=CA&ceid=CA:en`
-- ⚠️ **Neuroscience News** failed — `520 Server Error: <none> for url: https://neurosciencenews.com/feed/`
-- ⚠️ **Climate - CBSNews.com** failed — `406 Client Error: Not Acceptable for url: https://www.cbsnews.com/latest/rss/climate`
-- ⚠️ **Articles - passivehouseplus.ie** failed — `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?3jv=5734-87180866-3-96&format=feed`
-- ⚠️ **Articles - passivehouseplus.ie** failed — `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?3jv=5734-87180866-3-96&format=feed&type=rss`
-- ⚠️ **Articles - passivehouseplus.ie** failed — `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?3jv=5734-87180866-3-96&format=feed&type=atom`
-- ⚠️ **Articles - passivehouseplus.ie** failed — `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?3jv=5734-72883236-4-61&format=feed`
-- ⚠️ **Articles - passivehouseplus.ie** failed — `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?3jv=5734-72883236-4-61&format=feed&type=rss`
-- ⚠️ **Articles - passivehouseplus.ie** failed — `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?3jv=5734-72883236-4-61&format=feed&type=atom`
-- ⚠️ **Articles - passivehouseplus.ie** failed — `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?format=feed`
-- ⚠️ **Articles - passivehouseplus.ie** failed — `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?format=feed&type=rss`
-- ⚠️ **Articles - passivehouseplus.ie** failed — `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?format=feed&type=atom`
-- ⚠️ **Articles - passivehouseplus.ie** failed — `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?qyt4=6659.8376052.5.61&format=feed`
-- ⚠️ **Articles - passivehouseplus.ie** failed — `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?qyt4=6659.8376052.5.61&format=feed&type=rss`
-- ⚠️ **Articles - passivehouseplus.ie** failed — `526 Server Error: <none> for url: https://www.passivehouseplus.ie/?qyt4=6659.8376052.5.61&format=feed&type=atom`
-- ⚠️ **EEVblog** failed — `502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/`
-- ⚠️ Kite News: not in this batch: 3d printing, climate change, cloud computing, diplomacy, energy, medicine, space
 
 
 ---
@@ -2433,6 +2418,27 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds
 - ⚠️ Neuroscience News failed — 520 Server Error: <none> for url: https://neurosciencenews.com/feed/
 - ⚠️ Climate - CBSNews.com failed — 406 Client Error: Not Acceptable for url: https://www.cbsnews.com/latest/rss/climate
 - ⚠️ Kite News: not in this batch: 3d printing
+
+
+---
+
+
+
+## Week of 2026-12-20–2026-12-20
+- 21 issues recorded
+- ⚠️ Civil Eats failed — 520 Server Error: <none> for url: https://civileats.com/feed/
+- ⚠️ GN Western Producer failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:p
+- ⚠️ Columbia Journalism Review failed — 403 Client Error: Forbidden for url: https://www.cjr.org/feed
+- ⚠️ GN The Walrus failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:thewalr
+- ⚠️ GN Dwell failed — 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl
+- ⚠️ Neuroscience News failed — 520 Server Error: <none> for url: https://neurosciencenews.com/feed/
+- ⚠️ Climate - CBSNews.com failed — 406 Client Error: Not Acceptable for url: https://www.cbsnews.com/latest/rss/climate
+- ⚠️ Articles - passivehouseplus.ie failed — 526 Server Error: <none> for url: https://www.passivehouseplus.ie/?3jv=5734-8
+- ⚠️ Articles - passivehouseplus.ie failed — 526 Server Error: <none> for url: https://www.passivehouseplus.ie/?3jv=5734-7
+- ⚠️ Articles - passivehouseplus.ie failed — 526 Server Error: <none> for url: https://www.passivehouseplus.ie/?format=fee
+- ⚠️ Articles - passivehouseplus.ie failed — 526 Server Error: <none> for url: https://www.passivehouseplus.ie/?qyt4=6659.
+- ⚠️ EEVblog failed — 502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/
+- ⚠️ Kite News: not in this batch: 3d printing, climate change, cloud computing, diplomacy, energy, medicine, space
 
 
 ---
