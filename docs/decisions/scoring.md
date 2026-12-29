@@ -896,6 +896,11 @@ clicks what was opened, and only `seen` says what was shown and left.
 - **Counting.** A story cluster counts once; its score and source come from the version opened.
   The feed clicks the Worker records (`feed:` categories, above) stay out of this section, so the
   two are never added together.
+- **The week ends on Friday (2026-12-29).** The audit runs Saturday around 18:00 UTC, before
+  that day's reading arrives. Ending on the run day dropped Saturday from every weekly count (the
+  26 December audit said 1,078 shown; the full week was 1,224). Both windows now end on the last
+  finished Friday, UTC days (`reader_week_end`), and `week_end` records it. Each feed row carries
+  its 7-day numbers (`*_7d`) beside the 28-day ones.
 - **Findings.** `reader-score-inversion` (owner `fixer`, metric `reader_band_gap_28d`, the 60-79
   open rate minus the 80-100 one, lower is better) needs 30 stories shown in each of the
   80-100 and 60-79 bands and the top band opened less, three audits running: the score is ranking

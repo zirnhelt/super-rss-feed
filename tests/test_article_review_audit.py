@@ -504,6 +504,13 @@ def test_reader_engagement_windows():
     assert eng['open_pct_28d'] == 50.0
 
 
+def test_reader_week_ends_on_the_last_finished_friday():
+    friday = date(2027, 1, 1)
+    for run_day in range(2, 9):   # Saturday 2 January to the next Friday, still in progress
+        assert audit.reader_week_end(date(2027, 1, run_day)) == friday
+    assert audit.reader_week_end(date(2027, 1, 9)) == date(2027, 1, 8)
+
+
 def test_reader_engagement_by_feed_has_the_week_beside_the_28_days():
     events = [{**_ev('old', 'click_through', days_ago=10), 'feed': 'local'},
               {**_ev('new'), 'feed': 'local'},
@@ -612,12 +619,16 @@ def test_run_audit_carries_reader_keys(tmp_path, monkeypatch):
     events_dir = tmp_path / 'reader'
     events_dir.mkdir()
     today = date.today()
-    (events_dir / f'{today:%Y-%m-%d}.jsonl').write_text(
-        json.dumps({**_ev('a', 'snippet'), 'at': f'{today.isoformat()}T12:00:00+00:00'}) + '\n',
-        encoding='utf-8')
+    friday = audit.reader_week_end(today)
+    rows = [{**_ev('a', 'snippet'), 'at': f'{friday.isoformat()}T12:00:00+00:00'},
+            {**_ev('b'), 'at': f'{(friday + timedelta(days=1)).isoformat()}T12:00:00+00:00'}]
+    (events_dir / f'{friday:%Y-%m-%d}.jsonl').write_text(
+        '\n'.join(json.dumps(r) for r in rows) + '\n', encoding='utf-8')
     monkeypatch.setattr(audit, 'READER_EVENTS_DIR', events_dir)
     result = audit.run_audit(today, history_path=tmp_path / 'weekly_metrics.jsonl')
     assert result['reader_engagement']['recorded'] is True
+    assert result['reader_engagement']['week_end'] == friday.isoformat()
+    assert result['reader_engagement']['shown_7d'] == 1   # Saturday's story waits for next week
     record = result['trend'][-1]
     for key in ('reader_shown_7d', 'reader_open_pct_7d', 'reader_click_pct_7d', 'reader_inverted'):
         assert key in record
