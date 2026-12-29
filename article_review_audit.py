@@ -1430,8 +1430,15 @@ def _scored(story: Dict) -> Optional[float]:
     return story['score'] if isinstance(story.get('score'), (int, float)) else None
 
 
+def reader_week_end(today: date) -> date:
+    """The last Friday (UTC) before `today`: the audit runs on Saturday, with that day's reading
+    still to come, so both windows end on the last finished week."""
+    return today - timedelta(days=(today.weekday() - 5) % 7 + 1)
+
+
 def reader_engagement(events: List[Dict], ratings: List[Dict], today: date) -> Dict[str, Any]:
-    """What the reader opened of what the reader app showed: counts for 7 days, rates for 28.
+    """What the reader opened of what the reader app showed: counts for 7 days, rates for 28,
+    both ending on `today` (run_audit passes `reader_week_end`).
 
     Nothing until an event exists in the window (no events is not a signal).
     """
@@ -1440,8 +1447,12 @@ def reader_engagement(events: List[Dict], ratings: List[Dict], today: date) -> D
     if not month:
         return {'recorded': False}
     w, m = _engagement_row(week), _engagement_row(month)
-    by_feed = [_engagement_row([s for s in month if s['feed'] == f], feed=f)
-               for f in sorted({s['feed'] for s in month})]
+    # Each window credits a story on its own events, so a feed can be in the week alone.
+    by_feed = []
+    for feed in sorted({s['feed'] for s in month + week}):
+        this_week = _engagement_row([s for s in week if s['feed'] == feed])
+        by_feed.append({**_engagement_row([s for s in month if s['feed'] == feed], feed=feed),
+                        **{f'{key}_7d': value for key, value in this_week.items()}})
     sources = Counter(s['source'] for s in month)
     by_source = [_engagement_row([s for s in month if s['source'] == src], source=src)
                  for src, n in sources.most_common() if n >= READER_MIN_SHOWN_PER_SOURCE]
@@ -1465,6 +1476,7 @@ def reader_engagement(events: List[Dict], ratings: List[Dict], today: date) -> D
                               'open_pct': _pct(sum(u in opened_ids for u in urls), len(urls))}
     return {
         'recorded': True,
+        'week_end': today.isoformat(),
         'shown_7d': w['shown'], 'opened_7d': w['opened'], 'clicked_7d': w['clicked'],
         'open_pct_7d': w['open_pct'], 'click_pct_7d': w['click_pct'],
         'shown_28d': m['shown'], 'open_pct_28d': m['open_pct'], 'click_pct_28d': m['click_pct'],
@@ -1972,23 +1984,30 @@ def _reader_engagement_lines(engagement: Dict[str, Any]) -> List[str]:
 
     def rows(items: List[Dict], key: str) -> List[List[Any]]:
         return [[r[key], r['shown'], r['opened'], r['clicked'],
-                 '—' if r['open_pct'] is None else r['open_pct']] for r in items]
+                 pct(r['open_pct'])] for r in items]
 
     def tops(pairs: List[Any]) -> str:
         return ', '.join(f'{src} {n}' for src, n in pairs) or 'none'
 
+    def pct(value: Optional[float]) -> Any:
+        return '—' if value is None else value
+
     headers = ['Shown', 'Opened', 'Clicked', 'Open %']
     agree = engagement['rating_agreement']
     lines = [
-        f'### Reader engagement (last 7 days, rates over {TREND_WINDOW_DAYS})',
+        f'### Reader engagement (7 days to {engagement["week_end"]}, rates over {TREND_WINDOW_DAYS})',
         '',
-        f"_The reader app showed {engagement['shown_7d']} stories this week; you opened "
+        f"_The reader app showed {engagement['shown_7d']} stories that week; you opened "
         f"{engagement['opened_7d']} and went to the original for {engagement['clicked_7d']}. "
         f"Over {TREND_WINDOW_DAYS} days: {engagement['open_pct_28d']}% opened, "
         f"{engagement['click_pct_28d']}% clicked through, of {engagement['shown_28d']}. "
         'A story counts once however many outlets covered it. Evidence, never a rating._',
         '',
-        _md_table(['Feed'] + headers, rows(engagement['by_feed'], 'feed')),
+        _md_table(['Feed'] + [f'{h}, 7 d' for h in headers] + [f'Open %, {TREND_WINDOW_DAYS} d'],
+                  [[r['feed'], r['shown_7d'], r['opened_7d'], r['clicked_7d'],
+                    pct(r['open_pct_7d']), pct(r['open_pct'])] for r in engagement['by_feed']]),
+        '',
+        f'_Score bands, sources and the lines below cover {TREND_WINDOW_DAYS} days._',
         '',
         _md_table(['Score band'] + headers, rows(engagement['by_band'], 'band')),
         '',
@@ -2279,7 +2298,8 @@ def run_audit(today: Optional[date] = None,
     category_retag = category_retag_audit(recent)
     headlines = headline_coverage(runs, today)
     clicks = digest_clicks(runs, load_digest_clicks(), today)
-    engagement = reader_engagement(load_reader_events(READER_EVENTS_DIR), ratings, today)
+    engagement = reader_engagement(load_reader_events(READER_EVENTS_DIR), ratings,
+                                   reader_week_end(today))
     inverted = reader_inverted(engagement)
     findings += reader_findings(engagement, history, today, inverted)
     latest_wins = next((run['theme_argmax']['wins'] for run in reversed(runs)
