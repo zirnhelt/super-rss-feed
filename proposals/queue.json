@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T19:18:02Z",
+  "generated_at": "2026-12-29T21:32:49Z",
   "items": [
     {
       "repo": "curated-podcast-generator",
@@ -64,38 +64,6 @@
       "merge": "clean",
       "response": "",
       "acted": {},
-      "id": "note:2026-12-29:canada-first-roundup",
-      "kind": "proposal",
-      "title": "A Working Lands roundup mostly from foreign farm trade press",
-      "detail": "2026-12-29: 11 of the 18 roundup stories came from foreign farm and trade outlets (France, Sweden, Turkey, Poland, Eritrea, Rwanda, a US screwworm story), while Canadian stories were cut for airtime: The Tyee on BC rivers, Global News on the Stanley Park storm, RealAgriculture, Canadian Forest Industries on Mercer, and Avalon's NWT rare earths. The B.C.-before-abroad swap only covers B.C. stories at a high percentile, and the theme block's floor kept the foreign farm stories.",
-      "fix": "At the budget cut, a Canadian story outlasts one from outside Canada, not just a B.C. one, with the theme floor counting Canadian theme stories first. Pure Python, no API cost."
-    },
-    {
-      "repo": "curated-podcast-generator",
-      "url": null,
-      "links": [],
-      "since": "2026-12-29",
-      "draft": false,
-      "ci": "none",
-      "merge": "clean",
-      "response": "",
-      "acted": {},
-      "id": "note:2026-12-29:high-impact-repeat",
-      "kind": "proposal",
-      "title": "A wide foreign story moved the week's focus to one aired a week ago",
-      "detail": "2026-12-29: a 30-outlet story on Chile's Mapocho pollution moved the Tourism week to Mining and Energy, and the deep dive took Chile, Brazil and US rare earths stories. Mining and Energy had led the deep dive on 12-22; its lens sits 0.58 from that question, over the 0.5 no-repeat veto. You approved on 12-08 that the veto also covers a high-impact move, but it was built only for the thin-focus switch.",
-      "fix": "Apply the no-repeat veto to the high-impact move: a sibling within 0.5 of a past-14-day deep dive cannot take the day, and the calendar focus or the plain theme stands. Optionally, a high-impact story must also be Canadian to move the day. No API cost."
-    },
-    {
-      "repo": "curated-podcast-generator",
-      "url": null,
-      "links": [],
-      "since": "2026-12-29",
-      "draft": false,
-      "ci": "none",
-      "merge": "clean",
-      "response": "",
-      "acted": {},
       "id": "note:2026-12-29:pronunciation-tenneh",
       "kind": "proposal",
       "title": "T'enneh aired without a pronunciation entry",
@@ -104,6 +72,18 @@
     }
   ],
   "done": [
+    {
+      "title": "A Working Lands roundup mostly from foreign farm trade press",
+      "outcome": "Approved by you in chat; built and merged on green. At the budget cut a Canadian story now outlasts one from outside Canada, B.C. first, and a Canadian theme story can take a foreign theme story's slot at the theme floor.",
+      "at": "2026-12-29",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/703"
+    },
+    {
+      "title": "A wide foreign story moved the week's focus to one aired a week ago",
+      "outcome": "Approved by you in chat; built and merged on green. A borrowed focus that repeats a deep dive from the past two weeks is vetoed in the high-impact move and the starved-week search. Replayed, it would have changed 12-09, 12-16 and 12-29. The optional Canadian-only rule for high-impact moves was not built.",
+      "at": "2026-12-29",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/702"
+    },
     {
       "title": "Audit: each feed's 7-day reader rates beside its 28-day rate",
       "outcome": "Merged on 12-29 as a pull request from its own session; nothing left to do here.",
