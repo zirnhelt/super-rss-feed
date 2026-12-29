@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T19:24:30Z",
+  "generated_at": "2026-12-29T19:18:02Z",
   "items": [
     {
       "repo": "curated-podcast-generator",
@@ -55,23 +55,61 @@
       "fix": "Write the left claims' text and their story to the private curator-data repo each night (it already holds listener mail), never to anything public. No API cost."
     },
     {
-      "id": "branch:super-rss-feed:claude/epic-bell-chdpcn",
-      "kind": "branch",
-      "repo": "super-rss-feed",
-      "title": "Audit: each feed's 7-day reader rates beside its 28-day rate",
-      "detail": "Pushed today by another session, one commit with no pull request: the weekly audit shows each feed's last-7-day reader rates next to its 28-day rate (article_review_audit.py and its test). Report only; it changes nothing on air.",
-      "fix": "Approve to open a pull request and merge it on green, or decline to delete the branch.",
-      "url": "https://github.com/zirnhelt/super-rss-feed/tree/claude/epic-bell-chdpcn",
+      "repo": "curated-podcast-generator",
+      "url": null,
       "links": [],
-      "since": "2026-12-28",
+      "since": "2026-12-29",
       "draft": false,
       "ci": "none",
       "merge": "clean",
       "response": "",
-      "acted": {}
+      "acted": {},
+      "id": "note:2026-12-29:canada-first-roundup",
+      "kind": "proposal",
+      "title": "A Working Lands roundup mostly from foreign farm trade press",
+      "detail": "2026-12-29: 11 of the 18 roundup stories came from foreign farm and trade outlets (France, Sweden, Turkey, Poland, Eritrea, Rwanda, a US screwworm story), while Canadian stories were cut for airtime: The Tyee on BC rivers, Global News on the Stanley Park storm, RealAgriculture, Canadian Forest Industries on Mercer, and Avalon's NWT rare earths. The B.C.-before-abroad swap only covers B.C. stories at a high percentile, and the theme block's floor kept the foreign farm stories.",
+      "fix": "At the budget cut, a Canadian story outlasts one from outside Canada, not just a B.C. one, with the theme floor counting Canadian theme stories first. Pure Python, no API cost."
+    },
+    {
+      "repo": "curated-podcast-generator",
+      "url": null,
+      "links": [],
+      "since": "2026-12-29",
+      "draft": false,
+      "ci": "none",
+      "merge": "clean",
+      "response": "",
+      "acted": {},
+      "id": "note:2026-12-29:high-impact-repeat",
+      "kind": "proposal",
+      "title": "A wide foreign story moved the week's focus to one aired a week ago",
+      "detail": "2026-12-29: a 30-outlet story on Chile's Mapocho pollution moved the Tourism week to Mining and Energy, and the deep dive took Chile, Brazil and US rare earths stories. Mining and Energy had led the deep dive on 12-22; its lens sits 0.58 from that question, over the 0.5 no-repeat veto. You approved on 12-08 that the veto also covers a high-impact move, but it was built only for the thin-focus switch.",
+      "fix": "Apply the no-repeat veto to the high-impact move: a sibling within 0.5 of a past-14-day deep dive cannot take the day, and the calendar focus or the plain theme stands. Optionally, a high-impact story must also be Canadian to move the day. No API cost."
+    },
+    {
+      "repo": "curated-podcast-generator",
+      "url": null,
+      "links": [],
+      "since": "2026-12-29",
+      "draft": false,
+      "ci": "none",
+      "merge": "clean",
+      "response": "",
+      "acted": {},
+      "id": "note:2026-12-29:pronunciation-tenneh",
+      "kind": "proposal",
+      "title": "T'enneh aired without a pronunciation entry",
+      "detail": "2026-12-29: the deep dive named Tano T'enneh Enterprises, the Lheidli T'enneh First Nation's development arm, and the voice read T'enneh unmapped (script/pronunciation). The table has Lheidli T'enneh from the BC guide, but nothing for T'enneh on its own, so a respelling would be derived, which the rules leave to you.",
+      "fix": "Approve to add T'enneh, derived from the guide's Lheidli T'enneh entry, recorded as derived the way Esk'et was. Comment if the Nation's own pronunciation differs."
     }
   ],
   "done": [
+    {
+      "title": "Audit: each feed's 7-day reader rates beside its 28-day rate",
+      "outcome": "Merged on 12-29 as a pull request from its own session; nothing left to do here.",
+      "at": "2026-12-29",
+      "url": "https://github.com/zirnhelt/super-rss-feed/pull/446"
+    },
     {
       "title": "Roadmap: split-topic flagged separate stories sharing a stock phrase",
       "outcome": "Fixed and merged on green, following the weekly triage: health minister, farmers weigh and elected mayor no longer join separate stories as one subject.",
@@ -143,30 +181,6 @@
       "outcome": "Approved by you; built and merged on green. The pipeline now honours a pinned case and lens for a week; from this Friday the fixer posts next week's candidates here, Saturday as the backup.",
       "at": "2026-12-22",
       "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/686"
-    },
-    {
-      "title": "Standing notes: current titles for officials",
-      "outcome": "Approved by you; tests passed locally (2136) and it merged. Scripts and fact-checks use an official's present title from the next run.",
-      "at": "2026-12-21",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/673"
-    },
-    {
-      "title": "Friday roundup filled with stories that share nothing",
-      "outcome": "Approved by you; built and merged on green. A budget-cut story at the 85th percentile or above now replaces the weakest kept tail story under the theme floor.",
-      "at": "2026-12-21",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/678"
-    },
-    {
-      "title": "Saturday cut five local-outlet stories you wanted",
-      "outcome": "Approved by you; built and merged on green. On Saturday a trimmed local story at the 84th percentile or above now takes a lower theme-floor slot, and a sole outlet named on air counts as the story being told.",
-      "at": "2026-12-21",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/679"
-    },
-    {
-      "title": "The Sunday Meta Moment breaks the roundup's handoff to the deep dive",
-      "outcome": "Declined by you: the position stays. The smoother transition you asked for is a new proposal.",
-      "at": "2026-12-21",
-      "url": null
     }
   ]
 }
