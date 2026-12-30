@@ -922,3 +922,15 @@ clicks what was opened, and only `seen` says what was shown and left.
   set to the article id, so every existing consumer reads them unchanged.
 
 Design: [docs/superpowers/specs/2026-12-15-reader-signals-design.md](../superpowers/specs/2026-12-15-reader-signals-design.md).
+
+## A forum wishlist or support story is opinion, not news (2026-12-30, the producer's call)
+
+On 2026-12-30 the reader marked a 3D-printer forum thread as opinion. It was one buyer's account of a wrong order and the support that followed, and it shipped in homelab at score 27. Only the podcast pool excludes opinion (`podcast_content_exclusion`). The category feeds' content filter drops fluff, sponsored and non-local recaps, and most forum threads carry no content type at all, because they aren't deep-scored. So a filter on the tag would have caught 1 of the 2 threads marked this way in two months.
+
+The ten threads rated from that forum's feed split cleanly by kind:
+- **Wanted:** how-tos and troubleshooting, and two detailed reports of a new printer failing, one of them complaining about support too.
+- **Not wanted:** two wishlists or feature requests, the order-and-support story, a promotional listicle, and one too-niche annoyance.
+
+The producer chose a charter line over a filter or a source block. The 0-19 band now names a forum post that is one user's wishlist, feature request, or order, delivery or support experience as opinion. A post that documents how a product fails, or how to fix or use something, is judged as technical content, so the wanted kinds keep their score.
+
+The cost is about 75 more input tokens per quality-gate batch, well under a cent a night. `charter_fingerprint` hashes only each day's theme prompt, so the edit re-asks no cached scores. Cached `q_gate` values stay as they are; the line applies to new articles.
