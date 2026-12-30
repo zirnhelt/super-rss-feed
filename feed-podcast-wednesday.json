@@ -23,12 +23,42 @@
     ],
     "theme_scoring_prompt": "Rate how well this article fits the theme 'Repair Culture & Practical Tech': fixing, maintaining and making things last, told so a handy rural household could follow it or use it. The right to repair, gear that outlasts its manufacturer, DIY fixes, and tools built for longevity.\n\nOUT OF SCOPE — score 0-9: geopolitical conflict; natural disasters without an engineering or preparedness angle; wildlife and conservation; working-lands policy; Indigenous governance; science discoveries with no DIY or hardware relevance; financial market news.\n\nCALIBRATION — ask whether a capable DIYer without an electronics lab could follow it, use it, or decide something from it. Apply this ladder to everything else.\n- 80-100: Repair a household meets — right-to-repair legislation wins and losses, teardowns scoring repairability, gear designed for user serviceability, products outliving manufacturer support and how owners keep them running, replacement parts (3D-printed included), battery and screen replacement guides, appliance, tool, vehicle and small-engine repair, rural and off-grid repair self-sufficiency.\n- 55-79: Hands-on projects and how-tos a capable DIYer can follow — workshop and woodworking techniques, home and building maintenance, practical electronics with a clear everyday use (home automation, mesh radio, solar and backup power), 3D printing, off-grid gear, tool and equipment reviews with real technical substance.\n- 30-54: Enthusiast hardware for specialists — chip and CPU internals, retro computing and emulators, firmware rooting and reverse engineering, component-level electronics; gadget and device reviews with some technical substance; consumer electronics touching software longevity or ecosystem lock-in.\n- 10-29: Surface-level product announcements, gadget speculation, leaked specs, trade and import rules on gadgets with no repair angle, general tech news with no hardware or repair angle.\n\nANCHORS: 'Framework Laptop 16 teardown: a 9/10 repairability score' → 98. 'Oregon's right-to-repair law takes effect' → 92. 'How to replace the recoil starter on a chainsaw' → 85. 'Building a solar-powered Raspberry Pi weather station' → 68. 'Inside the Intel 8087 chip: floating-point addition' → 35. 'Samsung teases thinner bezels on next Galaxy' → 15.\n\nScore 0-100 where 100 is a perfect thematic match and 0 is completely unrelated.",
     "day": "wednesday",
-    "generated_at": "2026-12-29T06:11:14.229799+00:00",
-    "article_count": 100,
-    "bonus_count": 68,
+    "generated_at": "2026-12-30T06:10:11.412614+00:00",
+    "article_count": 104,
+    "bonus_count": 72,
     "scoring_method": "claude_theme_evaluation_weekly_cache"
   },
   "items": [
+    {
+      "id": "https://www.mycariboonow.com/318333/news/weather/avalanche-warning-continues-for-parts-of-the-cariboo-region/",
+      "url": "https://www.mycariboonow.com/318333/news/weather/avalanche-warning-continues-for-parts-of-the-cariboo-region/",
+      "title": "[My Cariboo Now] Avalanche Warning continues for parts of the Cariboo region",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.mycariboonow.com%2F318333%2Fnews%2Fweather%2Favalanche-warning-continues-for-parts-of-the-cariboo-region%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"391\" src=\"https://i0.wp.com/www.mycariboonow.com/wp-content/uploads/2026/12/Screenshot_23-12-2026_161056_.webp?fit=696%2C391&amp;quality=80&amp;ssl=1\" width=\"696\"/>A Special Public Avalanche Warning has been extended for the BC Interior.</p>",
+      "summary": "A Special Public Avalanche Warning has been extended for the BC Interior.",
+      "_excerpt": "A Special Public Avalanche Warning has been extended for the BC Interior. The post Avalanche Warning continues for parts of the Cariboo region appeared first on My Cariboo Now .",
+      "date_published": "2026-12-29T18:32:52+00:00",
+      "authors": [
+        {
+          "name": "My Cariboo Now",
+          "url": "https://www.mycariboonow.com"
+        }
+      ],
+      "ai_score": 80,
+      "_quality": 65,
+      "_relevance": 78,
+      "_local": 100,
+      "_theme_score": 86,
+      "_theme_score_raw": 3,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 82,
+      "_keyword_matches": 0,
+      "_category": "local",
+      "_source_category": "local",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null
+    },
     {
       "id": "https://www.smarthomeassistent.de/homebridge-2-6-ios-27-kameras/",
       "url": "https://www.smarthomeassistent.de/homebridge-2-6-ios-27-kameras/",
@@ -47,7 +77,7 @@
       "_quality": 60,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 96,
+      "_theme_score": 95,
       "_theme_score_raw": 58,
       "_kite_sources": 3,
       "_kite_context": "",
@@ -82,47 +112,17 @@
       "_quality": 77,
       "_relevance": 62,
       "_local": 0,
-      "_theme_score": 94,
+      "_theme_score": 92,
       "_theme_score_raw": 45,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 81,
+      "_composite_podcast": 80,
       "_keyword_matches": 0,
       "_category": "homelab",
       "_source_category": "homelab",
       "_is_bonus": true,
       "_niche": false,
       "image": "https://hackaday.com/wp-content/uploads/2026/12/Screenshot-2026-12-23-144539.png"
-    },
-    {
-      "id": "https://hackaday.com/2026/12/28/open-source-laser-powder-bed-fusion-machine/",
-      "url": "https://hackaday.com/2026/12/28/open-source-laser-powder-bed-fusion-machine/",
-      "title": "[Hackaday] Open-Source Laser Powder Bed Fusion Machine",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F28%2Fopen-source-laser-powder-bed-fusion-machine%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<div><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"450\" src=\"https://hackaday.com/wp-content/uploads/2026/12/metal-printer-main.jpg?w=800\" style=\"margin:0 auto;margin-bottom:15px;\" width=\"800\"/></div>Although research teams in various labs had been building proprietary 3D printers for commercial applications since the ’80s, it wasn’t until low-cost open-source 3D printing came around in the late <a class=\"read-more\" href=\"https://hackaday.com/2026/12/28/open-source-laser-powder-bed-fusion-machine/\">…read more</a>",
-      "summary": "Although research teams in various labs had been building proprietary 3D printers for commercial applications since the ’80s, it wasn’t until low-cost open-source 3D printing came around in the late …read more",
-      "_excerpt": "Although research teams in various labs had been building proprietary 3D printers for commercial applications since the ’80s, it wasn’t until low-cost open-source 3D printing came around in the late …read more",
-      "date_published": "2026-12-28T18:00:00+00:00",
-      "authors": [
-        {
-          "name": "Hackaday",
-          "url": "https://hackaday.com"
-        }
-      ],
-      "ai_score": 47,
-      "_quality": 70,
-      "_relevance": 55,
-      "_local": 0,
-      "_theme_score": 90,
-      "_theme_score_raw": 40,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 80,
-      "_keyword_matches": 1,
-      "_category": "homelab",
-      "_source_category": "homelab",
-      "_is_bonus": false,
-      "_niche": false,
-      "image": "https://hackaday.com/wp-content/uploads/2026/12/metal-printer-main.jpg"
     },
     {
       "id": "https://hackaday.com/2026/12/27/overbuilding-a-tape-dispenser-with-hand-tools/",
@@ -155,6 +155,36 @@
       "image": "https://hackaday.com/wp-content/uploads/2026/12/tapeDespensorFeat.jpg"
     },
     {
+      "id": "https://hackaday.com/2026/12/28/open-source-laser-powder-bed-fusion-machine/",
+      "url": "https://hackaday.com/2026/12/28/open-source-laser-powder-bed-fusion-machine/",
+      "title": "[Hackaday] Open-Source Laser Powder Bed Fusion Machine",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F28%2Fopen-source-laser-powder-bed-fusion-machine%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<div><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"450\" src=\"https://hackaday.com/wp-content/uploads/2026/12/metal-printer-main.jpg?w=800\" style=\"margin:0 auto;margin-bottom:15px;\" width=\"800\"/></div>Although research teams in various labs had been building proprietary 3D printers for commercial applications since the ’80s, it wasn’t until low-cost open-source 3D printing came around in the late <a class=\"read-more\" href=\"https://hackaday.com/2026/12/28/open-source-laser-powder-bed-fusion-machine/\">…read more</a>",
+      "summary": "Although research teams in various labs had been building proprietary 3D printers for commercial applications since the ’80s, it wasn’t until low-cost open-source 3D printing came around in the late …read more",
+      "_excerpt": "Although research teams in various labs had been building proprietary 3D printers for commercial applications since the ’80s, it wasn’t until low-cost open-source 3D printing came around in the late …read more",
+      "date_published": "2026-12-28T18:00:00+00:00",
+      "authors": [
+        {
+          "name": "Hackaday",
+          "url": "https://hackaday.com"
+        }
+      ],
+      "ai_score": 47,
+      "_quality": 70,
+      "_relevance": 55,
+      "_local": 0,
+      "_theme_score": 88,
+      "_theme_score_raw": 40,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 79,
+      "_keyword_matches": 1,
+      "_category": "homelab",
+      "_source_category": "homelab",
+      "_is_bonus": false,
+      "_niche": false,
+      "image": "https://hackaday.com/wp-content/uploads/2026/12/metal-printer-main.jpg"
+    },
+    {
       "id": "https://blog.adafruit.com/2026/12/18/project-pigeon-a-smart-network-video-recorder/",
       "url": "https://blog.adafruit.com/2026/12/18/project-pigeon-a-smart-network-video-recorder/",
       "title": "[Adafruit Blog] Project Pigeon, a smart network video recorder",
@@ -177,66 +207,6 @@
       "_kite_sources": 0,
       "_kite_context": "",
       "_composite_podcast": 79,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": null
-    },
-    {
-      "id": "https://blog.adafruit.com/2026/12/28/the-ibm-mainframe-how-it-runs-and-why-it-survives/",
-      "url": "https://blog.adafruit.com/2026/12/28/the-ibm-mainframe-how-it-runs-and-why-it-survives/",
-      "title": "[Adafruit Blog] The IBM mainframe: how it runs and why it survives",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fblog.adafruit.com%2F2026%2F12%2F28%2Fthe-ibm-mainframe-how-it-runs-and-why-it-survives%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nArs Technica has published an explainer on the IBM mainframe, the machine behind most of the world’s high-volume financial transactions. Two-thirds of Fortune 500 companies run on them. They’re built to hold 99.999 percent uptime. That’s about five minutes of outage a year. RAM, CPUs and disks are hot-swappable. The system is divided into logical […]",
-      "summary": "Ars Technica has published an explainer on the IBM mainframe, the machine behind most of the world’s high-volume financial transactions. Two-thirds of Fortune 500 companies run on them. They’re built to hold 99.999 percent uptime. That’s about five minutes of outage a year. RAM, CPUs and disks are",
-      "_excerpt": "Ars Technica has published an explainer on the IBM mainframe, the machine behind most of the world’s high-volume financial transactions. Two-thirds of Fortune 500 companies run on them. They’re built to hold 99.999 percent uptime. That’s about five minutes of outage a year. RAM, CPUs and disks are hot-swappable. The system is divided into logical […]",
-      "date_published": "2026-12-28T15:25:00+00:00",
-      "authors": [
-        {
-          "name": "Adafruit Blog",
-          "url": "https://blog.adafruit.com"
-        }
-      ],
-      "ai_score": 60,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 90,
-      "_theme_score_raw": 40,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 79,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": null
-    },
-    {
-      "id": "https://blog.adafruit.com/2026/12/28/bdpm-is-bench-dc-power-meter-for-the-bench/",
-      "url": "https://blog.adafruit.com/2026/12/28/bdpm-is-bench-dc-power-meter-for-the-bench/",
-      "title": "[Adafruit Blog] BDPM is bench DC power meter for the bench",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fblog.adafruit.com%2F2026%2F12%2F28%2Fbdpm-is-bench-dc-power-meter-for-the-bench%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nfritzenlab has built BDPM, a bench DC power meter. It measures DC voltage and current, calculates power and shows the readings on a 16×2 LCD. An INA219 chip does the measurement. It’s a high-side sensor, wired between the supply’s positive terminal and the load. Readings go to an ESP32-C6 Super Mini over I2C, and fritzenlab […]",
-      "summary": "fritzenlab has built BDPM, a bench DC power meter. It measures DC voltage and current, calculates power and shows the readings on a 16×2 LCD. An INA219 chip does the measurement. It’s a high-side sensor, wired between the supply’s positive terminal and the load. Readings go to an ESP32-C6 Super",
-      "_excerpt": "fritzenlab has built BDPM, a bench DC power meter. It measures DC voltage and current, calculates power and shows the readings on a 16×2 LCD. An INA219 chip does the measurement. It’s a high-side sensor, wired between the supply’s positive terminal and the load. Readings go to an ESP32-C6 Super Mini over I2C, and fritzenlab […]",
-      "date_published": "2026-12-28T16:35:13+00:00",
-      "authors": [
-        {
-          "name": "Adafruit Blog",
-          "url": "https://blog.adafruit.com"
-        }
-      ],
-      "ai_score": 45,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 95,
-      "_theme_score_raw": 50,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 78,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -275,6 +245,66 @@
       "image": null
     },
     {
+      "id": "https://blog.adafruit.com/2026/12/28/bdpm-is-bench-dc-power-meter-for-the-bench/",
+      "url": "https://blog.adafruit.com/2026/12/28/bdpm-is-bench-dc-power-meter-for-the-bench/",
+      "title": "[Adafruit Blog] BDPM is bench DC power meter for the bench",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fblog.adafruit.com%2F2026%2F12%2F28%2Fbdpm-is-bench-dc-power-meter-for-the-bench%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nfritzenlab has built BDPM, a bench DC power meter. It measures DC voltage and current, calculates power and shows the readings on a 16×2 LCD. An INA219 chip does the measurement. It’s a high-side sensor, wired between the supply’s positive terminal and the load. Readings go to an ESP32-C6 Super Mini over I2C, and fritzenlab […]",
+      "summary": "fritzenlab has built BDPM, a bench DC power meter. It measures DC voltage and current, calculates power and shows the readings on a 16×2 LCD. An INA219 chip does the measurement. It’s a high-side sensor, wired between the supply’s positive terminal and the load. Readings go to an ESP32-C6 Super",
+      "_excerpt": "fritzenlab has built BDPM, a bench DC power meter. It measures DC voltage and current, calculates power and shows the readings on a 16×2 LCD. An INA219 chip does the measurement. It’s a high-side sensor, wired between the supply’s positive terminal and the load. Readings go to an ESP32-C6 Super Mini over I2C, and fritzenlab […]",
+      "date_published": "2026-12-28T16:35:13+00:00",
+      "authors": [
+        {
+          "name": "Adafruit Blog",
+          "url": "https://blog.adafruit.com"
+        }
+      ],
+      "ai_score": 45,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 94,
+      "_theme_score_raw": 50,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 77,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null
+    },
+    {
+      "id": "https://blog.adafruit.com/2026/12/28/controlling-cnc-with-a-usb-hid-keyboard-jog-pendant/",
+      "url": "https://blog.adafruit.com/2026/12/28/controlling-cnc-with-a-usb-hid-keyboard-jog-pendant/",
+      "title": "[Adafruit Blog] Controlling CNC with a USB HID keyboard jog pendant",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fblog.adafruit.com%2F2026%2F12%2F28%2Fcontrolling-cnc-with-a-usb-hid-keyboard-jog-pendant%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nErich Styger has built a jog pendant for his CNC machine. Writing on MCU on Eclipse, he describes a board that shows up to the computer as a USB keyboard and sends the shortcut keys Carbide Motion uses for jogging. The pendant has tactile keys, an OLED display and a rotary encoder. Addressable LEDs light […]",
+      "summary": "Erich Styger has built a jog pendant for his CNC machine. Writing on MCU on Eclipse, he describes a board that shows up to the computer as a USB keyboard and sends the shortcut keys Carbide Motion uses for jogging. The pendant has tactile keys, an OLED display and a rotary encoder. Addressable LEDs",
+      "_excerpt": "Erich Styger has built a jog pendant for his CNC machine. Writing on MCU on Eclipse, he describes a board that shows up to the computer as a USB keyboard and sends the shortcut keys Carbide Motion uses for jogging. The pendant has tactile keys, an OLED display and a rotary encoder. Addressable LEDs light […]",
+      "date_published": "2026-12-28T14:45:16+00:00",
+      "authors": [
+        {
+          "name": "Adafruit Blog",
+          "url": "https://blog.adafruit.com"
+        }
+      ],
+      "ai_score": 40,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 95,
+      "_theme_score_raw": 58,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 77,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null
+    },
+    {
       "id": "https://www.popularwoodworking.com/techniques/a_better_way_to_sharpen_scrapers/",
       "url": "https://www.popularwoodworking.com/techniques/a_better_way_to_sharpen_scrapers/",
       "title": "[Popular Woodworking] A Better Way to Sharpen Scrapers",
@@ -292,7 +322,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 98,
+      "_theme_score": 97,
       "_theme_score_raw": 60,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -326,7 +356,7 @@
       "_quality": 45,
       "_relevance": 70,
       "_local": 0,
-      "_theme_score": 90,
+      "_theme_score": 88,
       "_theme_score_raw": 40,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -337,6 +367,70 @@
       "_is_bonus": false,
       "_niche": false,
       "image": null
+    },
+    {
+      "id": "https://community.home-assistant.io/t/voice-system-changeover/1041539",
+      "url": "https://community.home-assistant.io/t/voice-system-changeover/1041539",
+      "title": "[community.home-assistant.io] Open-source tool boosts microphone levels on older Echo speakers for Home Assistant",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fcommunity.home-assistant.io%2Ft%2Fvoice-system-changeover%2F1041539\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nSince version 0.5.2, the free, open-source project overdub has boosted the level of quiet voice commands on older Amazon Echo devices before forwarding them to Assist, Home Assistant’s voice assistant. Alexa stays on the device; in “intercept” mode, the wake word “Alexa” still triggers recording. Assist then processes the command.\n\nDeveloper Bryce Boe tested the adjustment with nine voice recordings: without level adjustment, speech recognition returned no text for five recordings; with it, it returned text for all nine. This small developer test does not guarantee results in other rooms or on other devices. overdub supports the second- and third-generation Echo Dot and the second-generation Echo.",
+      "summary": "Since version 0.5.2, the free, open-source project overdub has boosted the level of quiet voice commands on older Amazon Echo devices before forwarding them to Assist, Home Assistant’s voice assistant. Alexa stays on the device; in “intercept” mode, the wake word “Alexa” still triggers recording.",
+      "_excerpt": "Since version 0.5.2, the free, open-source project overdub has boosted the level of quiet voice commands on older Amazon Echo devices before forwarding them to Assist, Home Assistant’s voice assistant. Alexa stays on the device; in “intercept” mode, the wake word “Alexa” still triggers recording. Assist then processes the command (smarthomeassistent.de, simon42.com). Developer Bryce Boe tested the adjustment with nine voice recordings: without level adjustment, speech recognition returned no text for five recordings; with it, it returned text for all nine. This small developer test does not guarantee results in other rooms or on other devices. overdub supports the second- and third-generation Echo Dot and the second-generation Echo (simon42.com, smarthomeassistent.de). Alexa features: In “intercept” mode, Alexa alarms, reminders, and music commands are unavailable. According to the documentation, timers also work neither through Alexa nor through Home Assistant (smarthomeassistent.de, simon42.com). Installing the update: Devices running Fire OS 6 can be updated through an update entity that overdub creates in Home Assistant. Echo Dots running Fire OS 5 must be connected to a computer via USB for this, and are upgraded to Fire OS 6 during installation (smarthomeassistent.de, simon42.com). Modification risk: Before the first installation, devices must be unlocked with the firebreak tool. overdub may stop working after a Fire OS update; Amazon does not support the modification (smarthomeassistent.de).",
+      "date_published": "2026-12-29T00:52:22+00:00",
+      "authors": [
+        {
+          "name": "community.home-assistant.io",
+          "url": "https://community.home-assistant.io"
+        }
+      ],
+      "ai_score": 59,
+      "_quality": 60,
+      "_relevance": 78,
+      "_local": 0,
+      "_theme_score": 95,
+      "_theme_score_raw": 58,
+      "_kite_sources": 3,
+      "_kite_context": "Perspective: Home Assistant community user: A user who wants to replace Echo devices with Home Assistant voice devices reported longer response times than with Alexa. On their Home Assistant system, lighting commands took one to three seconds, compared with less than a (Home Assistant Community)",
+      "_composite_podcast": 76,
+      "_keyword_matches": 1,
+      "_category": "homelab",
+      "_source_category": "homelab",
+      "_is_bonus": false,
+      "_niche": false,
+      "image": null
+    },
+    {
+      "id": "https://www.popularwoodworking.com/projects/more-than-a-spatula-introducing-kids-to-woodworking/",
+      "url": "https://www.popularwoodworking.com/projects/more-than-a-spatula-introducing-kids-to-woodworking/",
+      "title": "[Popular Woodworking] More Than a Spatula: Introducing Kids to Woodworking",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.popularwoodworking.com%2Fprojects%2Fmore-than-a-spatula-introducing-kids-to-woodworking%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"1024\" src=\"https://media.popularwoodworking.com/app/uploads/2026/12/23111709/img_0152-768x1024.jpeg\" style=\"float:left;margin:0 15px 15px 0;\" width=\"768\"/>My son Asher, who is approaching his twelfth birthday, and I were recently trying to come up with a gift for James, an enthusiastic cook in our family. When Asher...\n<p><a href=\"https://www.popularwoodworking.com/projects/more-than-a-spatula-introducing-kids-to-woodworking/\" rel=\"nofollow\">Source</a></p>",
+      "summary": "My son Asher, who is approaching his twelfth birthday, and I were recently trying to come up with a gift for James, an enthusiastic cook in our family. When Asher... Source",
+      "_excerpt": "My son Asher, who is approaching his twelfth birthday, and I were recently trying to come up with a gift for James, an enthusiastic cook in our family. When Asher... Source",
+      "date_published": "2026-12-29T16:56:21+00:00",
+      "authors": [
+        {
+          "name": "Popular Woodworking",
+          "url": "https://www.popularwoodworking.com"
+        }
+      ],
+      "ai_score": 46,
+      "_quality": 63,
+      "_relevance": 55,
+      "_local": 0,
+      "_theme_score": 97,
+      "_theme_score_raw": 60,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 76,
+      "_keyword_matches": 0,
+      "_category": "homelab",
+      "_source_category": "homelab",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null,
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "Apple News+"
     },
     {
       "id": "https://www.popularwoodworking.com/end-grain/end-grain-the-myth-of-original-design/",
@@ -356,7 +450,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 98,
+      "_theme_score": 97,
       "_theme_score_raw": 60,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -424,7 +518,7 @@
       "_quality": 55,
       "_relevance": 80,
       "_local": 0,
-      "_theme_score": 94,
+      "_theme_score": 92,
       "_theme_score_raw": 45,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -454,56 +548,17 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 89,
+      "_theme_score": 86,
       "_theme_score_raw": 38,
       "_kite_sources": 23,
       "_kite_context": "Quote: \"“We have 2 loops because we anticipated failures like this.”\" (Leroy Chiao, former NASA astronaut, CNN)\nTimeline: 21 December 2026: Cooling Loop B shut down; restart attempts failed, prompting contingency repairs (spaceflightnow.com).\nTimeline: 24 December 2026: The spacewalk was the station’s 287th for assembly, maintenance or upgrades (dawn.com).\nTimeline: 26 December 2026: NASA originally targeted this date for another spacewalk to resume disconnecting the lines and replace the pump, but later placed the schedule under review (scmp.com, space.com).\nTimeline: 29 December 2026: If needed, a third outing could finish stowing the failed pump and complete cleanup after the swap (tribuneindia.com).\nBackground: Astronauts needed three spacewalks to replace a failed cooling pump in 2010 and two in 2013 (scmp.com, cbsnews.com). The station has been continuously inhabited for about a quarter-century and is scheduled for deorbit around 2030 (phys.org, dawn.com).",
-      "_composite_podcast": 73,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://kagiproxy.com/img/aIqUxGeSOPJpzRrr-2AW_UdILlNuxSY-AO2bMrQ1Nohbv8V37LVygumkyKyAEUKVeDcMyH6hD-w4q_PIKSchki-d4qvHj2JMSNmqX2jxhvz6MTLvv1qD3DiRNeWlNG2p"
-    },
-    {
-      "id": "https://www.theverge.com/gadgets/1062644/fcc-dji-white-label-ban",
-      "url": "https://www.theverge.com/gadgets/1062644/fcc-dji-white-label-ban",
-      "title": "[The Verge] The FCC is retroactively banning ‘DJI white-label’ products",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.theverge.com%2Fgadgets%2F1062644%2Ffcc-dji-white-label-ban\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nThe FCC has followed through on this summer's threats to retroactively ban previously approved products from nine different companies it calls \"DJI white-label entities,\" including Xtra cameras and Skyrover drones. The companies, and other retailers, have 60 days to comply. Xtra and the other companies on the list produce cameras and drones that are, shall […]",
-      "summary": "The FCC has followed through on this summer's threats to retroactively ban previously approved products from nine different companies it calls \"DJI white-label entities,\" including Xtra cameras and Skyrover drones. The companies, and other retailers, have 60 days to comply. Xtra and the other",
-      "_excerpt": "The FCC has followed through on this summer's threats to retroactively ban previously approved products from nine different companies it calls \"DJI white-label entities,\" including Xtra cameras and Skyrover drones. The companies, and other retailers, have 60 days to comply. Xtra and the other companies on the list produce cameras and drones that are, shall […]",
-      "date_published": "2026-12-24T11:27:03+00:00",
-      "authors": [
-        {
-          "name": "The Verge",
-          "url": "https://www.theverge.com"
-        }
-      ],
-      "ai_score": 60,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 80,
-      "_theme_score_raw": 30,
-      "_kite_sources": 0,
-      "_kite_context": "",
       "_composite_podcast": 71,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
       "_is_bonus": true,
       "_niche": false,
-      "image": null,
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "Apple News",
-      "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-26T06:08:16.678776+00:00"
-      }
+      "image": "https://kagiproxy.com/img/aIqUxGeSOPJpzRrr-2AW_UdILlNuxSY-AO2bMrQ1Nohbv8V37LVygumkyKyAEUKVeDcMyH6hD-w4q_PIKSchki-d4qvHj2JMSNmqX2jxhvz6MTLvv1qD3DiRNeWlNG2p"
     },
     {
       "id": "https://www.ifixit.com/News/121504/bipartisan-freedom-to-fix-act-introduced-in-the-us-house-of-representatives",
@@ -542,78 +597,107 @@
       }
     },
     {
-      "id": "https://wltribune.com/2026/12/24/b-c-government-ended-heat-pump-rebates-to-save-money/",
-      "url": "https://wltribune.com/2026/12/24/b-c-government-ended-heat-pump-rebates-to-save-money/",
-      "title": "[Williams Lake Tribune] B.C. government ended heat pump rebates to save money",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwltribune.com%2F2026%2F12%2F24%2Fb-c-government-ended-heat-pump-rebates-to-save-money%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nB.C. government ended heat pump rebates to save money | Williams Lake Tribune The B.C. government has confirmed that the CleanBC heat pump rebate program was paused on Dec. 1 to save money. “Record demand from British Columbians has fully committed available funding,” the energy ministry said in an emailed statement. “The government must manage public funds responsibly.” “Pausing program intakes helps ensure current commitments can be honoured while maintaining a disciplined approach to spending and protecting British Columbia taxpayers,” the ministry said. Premier Lorne Doerkson instructed",
-      "summary": "B.C. government ended heat pump rebates to save money | Williams Lake Tribune The B.C. government has confirmed that the CleanBC heat pump rebate program was paused on Dec. 1 to save money. “Record demand from British Columbians has fully committed available funding,” the energy ministry said in an",
-      "_excerpt": "B.C. government ended heat pump rebates to save money | Williams Lake Tribune The B.C. government has confirmed that the CleanBC heat pump rebate program was paused on Dec. 1 to save money. “Record demand from British Columbians has fully committed available funding,” the energy ministry said in an emailed statement. “The government must manage public funds responsibly.” “Pausing program intakes helps ensure current commitments can be honoured while maintaining a disciplined approach to spending and protecting British Columbia taxpayers,” the ministry said. Premier Lorne Doerkson instructed new Environment Minister Áʼa:líya Warbus in her mandate letter to repeal the laws and regulations underpinning CleanBC, the program that funds the rebates. In his first quarterly report, new Finance Minister Peter Milobar revealed that B.C.’s annual budget deficit is projected to exceed $14 billion for the first time this year. George Anderson, the NDP’s energy critic, says the way the Conservative Party went about this change, by pausing the rebate without any prior public announcement or warning, has “pulled the rug out” from under families just before Christmas without any explanation. “This program saves families money on their monthly heating bill while helping address climate change,” Anderson said. “As families exchange gifts this holiday season, the last thing they need is another unexpected expense.” The income-based CleanBC rebates provided up to $16,000 per family for heat pump retrofits. Homeowners can still access up to $4,000 in rebates from BC Hydro or FortisBC. The federal government is also introducing income-based rebates of between $2,000 and $10,000 in 2027.",
-      "date_published": "2026-12-24T20:13:53+00:00",
+      "id": "https://www.theverge.com/gadgets/1062644/fcc-dji-white-label-ban",
+      "url": "https://www.theverge.com/gadgets/1062644/fcc-dji-white-label-ban",
+      "title": "[The Verge] The FCC is retroactively banning ‘DJI white-label’ products",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.theverge.com%2Fgadgets%2F1062644%2Ffcc-dji-white-label-ban\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nThe FCC has followed through on this summer's threats to retroactively ban previously approved products from nine different companies it calls \"DJI white-label entities,\" including Xtra cameras and Skyrover drones. The companies, and other retailers, have 60 days to comply. Xtra and the other companies on the list produce cameras and drones that are, shall […]",
+      "summary": "The FCC has followed through on this summer's threats to retroactively ban previously approved products from nine different companies it calls \"DJI white-label entities,\" including Xtra cameras and Skyrover drones. The companies, and other retailers, have 60 days to comply. Xtra and the other",
+      "_excerpt": "The FCC has followed through on this summer's threats to retroactively ban previously approved products from nine different companies it calls \"DJI white-label entities,\" including Xtra cameras and Skyrover drones. The companies, and other retailers, have 60 days to comply. Xtra and the other companies on the list produce cameras and drones that are, shall […]",
+      "date_published": "2026-12-24T11:27:03+00:00",
       "authors": [
         {
-          "name": "Williams Lake Tribune",
-          "url": "https://wltribune.com"
+          "name": "The Verge",
+          "url": "https://www.theverge.com"
         }
       ],
-      "ai_score": 72,
-      "_quality": 68,
-      "_relevance": 75,
-      "_local": 65,
-      "_theme_score": 67,
-      "_theme_score_raw": 12,
+      "ai_score": 60,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 78,
+      "_theme_score_raw": 30,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 67,
-      "_keyword_matches": 1,
-      "_category": "climate",
-      "_source_category": "climate",
-      "_is_bonus": false,
+      "_composite_podcast": 69,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
       "_niche": false,
       "image": null,
       "tags": [
         "subscriber-access"
       ],
-      "_subscriber_access": "Williams Lake Tribune",
+      "_subscriber_access": "Apple News",
       "_cross_theme": {
-        "day": "monday",
-        "label": "Arts, Culture & Digital Storytelling",
-        "shown_at": "2026-12-28T06:08:59.797704+00:00"
+        "day": "saturday",
+        "label": "Cariboo Local Affairs",
+        "shown_at": "2026-12-26T06:08:16.678776+00:00"
       }
     },
     {
-      "id": "https://www.dezeen.com/2026/12/28/cotswold-coach-house-stamp/",
-      "url": "https://www.dezeen.com/2026/12/28/cotswold-coach-house-stamp/",
-      "title": "[Dezeen] Folding timber shutters front Cotswolds coach house revamped by Stamp",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.dezeen.com%2F2026%2F12%2F28%2Fcotswold-coach-house-stamp%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>Architecture studio Stamp has renovated a Grade II-listed coach house in the Cotswolds, future-proofing its layout and fronting it with folding timber shutters that nod to its former use.</p>",
-      "summary": "Architecture studio Stamp has renovated a Grade II-listed coach house in the Cotswolds, future-proofing its layout and fronting it with folding timber shutters that nod to its former use.",
-      "_excerpt": "Architecture studio Stamp has renovated a Grade II-listed coach house in the Cotswolds, future-proofing its layout and fronting it with folding timber shutters that nod to its former use. The post Folding timber shutters front Cotswolds coach house revamped by Stamp appeared first on Dezeen .",
-      "date_published": "2026-12-28T11:00:00+00:00",
+      "id": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+      "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+      "title": "[The Verge] PlayStation has been training AI on your personal data for months",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.theverge.com%2Fgames%2F1063188%2Fsony-playstation-policy-update-ai-training\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nSony may have been using personal data it automatically collects from PlayStation accounts to train its AI systems for the last few months despite informing users of the change only last week. According to a notification sent to PlayStation owners (including Verge editor Tom Warren) as of December 26th, Sony's updated privacy policy allows it […]",
+      "summary": "Sony may have been using personal data it automatically collects from PlayStation accounts to train its AI systems for the last few months despite informing users of the change only last week. According to a notification sent to PlayStation owners (including Verge editor Tom Warren) as of December",
+      "_excerpt": "Sony may have been using personal data it automatically collects from PlayStation accounts to train its AI systems for the last few months despite informing users of the change only last week. According to a notification sent to PlayStation owners (including Verge editor Tom Warren) as of December 26th, Sony's updated privacy policy allows it […]",
+      "date_published": "2026-12-29T13:57:14+00:00",
       "authors": [
         {
-          "name": "Dezeen",
-          "url": "https://www.dezeen.com"
+          "name": "The Verge",
+          "url": "https://www.theverge.com"
         }
       ],
-      "ai_score": 24,
-      "_quality": 45,
-      "_relevance": 25,
+      "ai_score": 65,
+      "_quality": 0,
+      "_relevance": 0,
       "_local": 0,
-      "_theme_score": 85,
-      "_theme_score_raw": 35,
+      "_theme_score": 76,
+      "_theme_score_raw": 24,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 69,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null,
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "Apple News"
+    },
+    {
+      "id": "https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/",
+      "url": "https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/",
+      "title": "From Atomic Contention to 100x Speedups: Redesigning PyTorch’s index_select Backward on AMD GPUs",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fpytorch.org%2Fblog%2Ffrom-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>TL;DR To eliminate severe atomic-addition contention on duplicate-heavy recommendation model batches, Meta and AMD contributors redesigned PyTorch’s index_select backward path on AMD GPUs (AMD Instinct™ MI300X and MI350X) by replacing...</p>",
+      "summary": "TL;DR To eliminate severe atomic-addition contention on duplicate-heavy recommendation model batches, Meta and AMD contributors redesigned PyTorch’s index_select backward path on AMD GPUs (AMD Instinct™ MI300X and MI350X) by replacing... The post From Atomic Contention to 100x Speedups: Redesigning",
+      "_excerpt": "TL;DR To eliminate severe atomic-addition contention on duplicate-heavy recommendation model batches, Meta and AMD contributors redesigned PyTorch’s index_select backward path on AMD GPUs (AMD Instinct™ MI300X and MI350X) by replacing... The post From Atomic Contention to 100x Speedups: Redesigning PyTorch’s index_select Backward on AMD GPUs appeared first on PyTorch .",
+      "date_published": "2026-12-29T17:55:00+00:00",
+      "authors": [
+        {
+          "name": "PyTorch",
+          "url": ""
+        }
+      ],
+      "ai_score": 60,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 72,
+      "_theme_score_raw": 20,
       "_kite_sources": 0,
       "_kite_context": "",
       "_composite_podcast": 67,
       "_keyword_matches": 0,
-      "_category": "design",
-      "_source_category": "design",
+      "_category": "news",
+      "_source_category": "news",
       "_is_bonus": true,
       "_niche": true,
-      "image": "https://static-2026.dezeen.com/uploads/2026/12/cotswold-coach-house-renovation-stamp-sq_dezeen_2364_col_0-1024x1024.jpg",
-      "_cross_theme": {
-        "day": "tuesday",
-        "label": "Working Lands & Industry",
-        "shown_at": "2026-12-29T06:10:50.698411+00:00"
-      }
+      "image": null
     },
     {
       "id": "https://www.theverge.com/transportation/1062349/tesla-first-autonomous-cybercab-private-delivery-austin-mkbhd-bet",
@@ -633,11 +717,11 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 73,
+      "_theme_score": 71,
       "_theme_score_raw": 18,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 67,
+      "_composite_podcast": 66,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -672,119 +756,15 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 73,
+      "_theme_score": 71,
       "_theme_score_raw": 18,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 67,
+      "_composite_podcast": 66,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
       "_is_bonus": true,
-      "_niche": false,
-      "image": null
-    },
-    {
-      "id": "https://newsriver.animikii.com/archive/the-matriarchs-asking-questions-about-a-data/",
-      "url": "https://newsriver.animikii.com/archive/the-matriarchs-asking-questions-about-a-data/",
-      "title": "[Animikii News River] The matriarchs asking questions about a data centre",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fnewsriver.animikii.com%2Farchive%2Fthe-matriarchs-asking-questions-about-a-data%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>Boozhoo News River Readers,</p>\n<p>The solstice has passed and the days are getting longer again, if only barely. Thank you for reading this edition of News River, whether you're between batches of baking or stuck at an airport gate.</p>\n<h2>Feature article: a data centre proposal near Natoaganeg First Nation</h2>\n<p><a href=\"https://www.cbc.ca/news/canada/new-brunswick/data-centre-proposal-miramichi-natoaganeg-first-nation-9.7462610?utm_source=newsriver&amp;utm_medium=email&amp;utm_campaign=the-matriarchs-asking-questions-about-a-data\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>Natoaganeg First Nation members feeling unheard in Miramichi data centre talks</strong></a>, <em>CBC News</em></p>\n<p>Katelin Belliveau reports on a plan by Faster Than Light, a Fredericton company, to build a 100-megawatt data centre on an old pulp and paper mill site about a kilometre from Natoaganeg First Nation. A group of women and traditional matriarchs wants to know how water and land would be protected. They're also asking how a promised Indigenous equity stake (at least 25 per cent) would reach community members. Many people left a December open house with more questions than answers.</p>\n<blockquote><p>\"We're demanding answers, but nobody seems to reply.\"<br/>Raylene Martin, CBC News</p></blockquote>\n<p>CEO Josh Vautour says he won't rush engagement, and that the project won't go ahead at that site without Natoaganeg as a partner.</p>\n<p><strong>Why we think it matters:</strong> The company's timeline has construction starting in April, but there's no environmental impact assessment yet and the Mi'gmaq rights impact assessment is on the first of eight steps. Free, prior and informed consent means a community gets the facts, and time to say no, before anyone sets a construction date.</p>\n<h2>More reads</h2>\n<p><a href=\"https://www.torontomu.ca/diversity/reports/state-of-indigenous-economics-report/?utm_source=newsriver&amp;utm_medium=email&amp;utm_campaign=the-matriarchs-asking-questions-about-a-data\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>State of Indigenous Economics Report</strong></a>, <em>Diversity Institute, Toronto Metropolitan University</em></p>\n<p>Indigenous-owned businesses contribute about $31 billion a year to Canada's GDP. This report looks at what still gets in the way, including access to financing and weak broadband.</p>\n<p><a href=\"https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0364642&amp;utm_source=newsriver&amp;utm_medium=email&amp;utm_campaign=the-matriarchs-asking-questions-about-a-data\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>Connecting Indigenous identity, belonging, and wellbeing in cities</strong></a>, <em>PLOS One</em></p>\n<p>Sarah Catherine Bourke and her co-authors are studying what belonging means to Indigenous people living in Canberra and Toronto. There are no findings yet, but we liked the section on who governs the data.</p>\n<blockquote><p>\"It is our right as Indigenous peoples to conceptualise, investigate, and create knowledge...\"<br/>Sarah Catherine Bourke and co-authors</p></blockquote>\n<p><a href=\"https://medium.com/@nyulibraries/supporting-indigenous-communities-through-data-ed5ebc720bc8?utm_source=newsriver&amp;utm_medium=email&amp;utm_campaign=the-matriarchs-asking-questions-about-a-data\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>Supporting Indigenous Communities Through Data Sovereignty</strong></a>, <em>NYU Libraries</em></p>\n<p>NYU researchers can now use the Local Contexts Hub, where communities attach Labels that explain how their knowledge should be shared and used.</p>\n<p><a href=\"https://www.mun.ca/medicine/strategic-plan/strategic-domains/working-together-for-indigenous-health-/?utm_source=newsriver&amp;utm_medium=email&amp;utm_campaign=the-matriarchs-asking-questions-about-a-data\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>Working Together for Indigenous Health</strong></a>, <em>Faculty of Medicine, Memorial University</em></p>\n<p>Memorial's medical school has written OCAP®-aligned practices and Inuit data sovereignty principles into its strategic plan. Recommendations from a review of its Indigenous Health Office are due by October 2027.</p>\n<h2>Resources and opportunities</h2>\n<ul><li><p><strong>Apply:</strong> The Digital Research Alliance of Canada is looking for <a href=\"https://www.alliancecan.ca/en/opportunities/call-for-participation-task-forces-to-define-the-reference-national-data-space?utm_source=newsriver&amp;utm_medium=email&amp;utm_campaign=the-matriarchs-asking-questions-about-a-data\" rel=\"noopener noreferrer\" target=\"_blank\">task force members to define a Reference National Data Space</a>. One of the four groups will cover data sovereignty and trust, including First Nations, Inuit and Métis authority over their data. Apply by January 18, 2027 (you'll need a letter of support from your manager).</p></li><li><p><strong>Bookmark it:</strong> First Nations, Inuit and Métis communities and Indigenous organizations with a health question can <a href=\"https://chiefs-of-ontario.org/interested-in-getting-your-own-data-from-ices/?utm_source=newsriver&amp;utm_medium=email&amp;utm_campaign=the-matriarchs-asking-questions-about-a-data\" rel=\"noopener noreferrer\" target=\"_blank\">ask ICES to run an analysis of its Ontario health data</a> for free, if the request is eligible. This Chiefs of Ontario post is from 2022, so check with ICES that the details still apply.</p></li><li><p><strong>Support it:</strong> The Native BioData Consortium is <a href=\"https://nativebio.org/giving-tuesday?utm_source=newsriver&amp;utm_medium=email&amp;utm_campaign=the-matriarchs-asking-questions-about-a-data\" rel=\"noopener noreferrer\" target=\"_blank\">raising funds to carry its work into 2027</a>. That work includes training Indigenous students in genomics and data, and building data governance tools.</p></li><li><p><strong>From 2022:</strong> Mitacs profiled <a href=\"https://www.mitacs.ca/our-innovation-insights/nothing-about-us-without-us-indigenous-data-sovereignty-3/?utm_source=newsriver&amp;utm_medium=email&amp;utm_campaign=the-matriarchs-asking-questions-about-a-data\" rel=\"noopener noreferrer\" target=\"_blank\">Dr. Moneca Sinclaire and the Our Data Indigenous app</a>. Dr. Sinclaire is a member of Opaskwayak Cree Nation, and communities that use the app own the survey data they collect.</p></li><li><p><strong>Deeper read:</strong> <a href=\"https://link.springer.com/article/10.1007/s00146-026-02931-z?utm_source=newsriver&amp;utm_medium=email&amp;utm_campaign=the-matriarchs-asking-questions-about-a-data\" rel=\"noopener noreferrer\" target=\"_blank\">Preventing AI extractivism</a> by Maria Schulz and Jordan Loewen-Colón argues that AI needs binding rules like the ones that already cover genetic resources, where users have to get consent, agree on terms and share the benefits. The authors build their version on OCAP® and CARE. (March 2026)</p></li><li><p><strong>Even deeper:</strong> <a href=\"https://www.sciencedirect.com/science/article/pii/S1877050926044236?utm_source=newsriver&amp;utm_medium=email&amp;utm_campaign=the-matriarchs-asking-questions-about-a-data\" rel=\"noopener noreferrer\" target=\"_blank\">This review of 43 studies on digital sovereignty and AI</a> finds that Indigenous Data Sovereignty has grown up as its own body of work, and is now starting to connect with the mainstream research.</p></li></ul>\n<p class=\"empty-line\" style=\"height:16px;margin:0px;\"></p>\n<div class=\"buttondown-subscribe-form\"></div>",
-      "summary": "Boozhoo News River Readers, The solstice has passed and the days are getting longer again, if only barely. Thank you for reading this edition of News River, whether you're between batches of baking or stuck at an airport gate. Feature article: a data centre proposal near Natoaganeg First Nation",
-      "_excerpt": "Boozhoo News River Readers, The solstice has passed and the days are getting longer again, if only barely. Thank you for reading this edition of News River, whether you're between batches of baking or stuck at an airport gate. Feature article: a data centre proposal near Natoaganeg First Nation Natoaganeg First Nation members feeling unheard in Miramichi data centre talks , CBC News Katelin Belliveau reports on a plan by Faster Than Light, a Fredericton company, to build a 100-megawatt data centre on an old pulp and paper mill site about a kilometre from Natoaganeg First Nation. A group of",
-      "date_published": "2026-12-23T19:00:00+00:00",
-      "authors": [
-        {
-          "name": "Animikii News River",
-          "url": "https://animikii.com/news-river"
-        }
-      ],
-      "ai_score": 63,
-      "_quality": 70,
-      "_relevance": 75,
-      "_local": 20,
-      "_theme_score": 55,
-      "_theme_score_raw": 6,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 66,
-      "_keyword_matches": 2,
-      "_category": "ai-tech",
-      "_source_category": "ai-tech",
-      "_is_bonus": false,
-      "_niche": false,
-      "image": null,
-      "_cross_theme": {
-        "day": "tuesday",
-        "label": "Working Lands & Industry",
-        "shown_at": "2026-12-29T06:10:50.698411+00:00"
-      }
-    },
-    {
-      "id": "https://wltribune.com/2026/12/28/cariboo-regional-district-seeks-compensation-for-cattle-lost-in-collisions/",
-      "url": "https://wltribune.com/2026/12/28/cariboo-regional-district-seeks-compensation-for-cattle-lost-in-collisions/",
-      "title": "[Williams Lake Tribune] Cariboo Regional District seeks compensation for cattle lost in collisions",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwltribune.com%2F2026%2F12%2F28%2Fcariboo-regional-district-seeks-compensation-for-cattle-lost-in-collisions%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nCariboo Regional District Board is seeking provincial compensation for ranchers whose cattle are killed in vehicle during the authorized open-range grazing season. The Cariboo Regional District (CRD) is calling on the provincial government to address financial losses faced by ranchers whose cattle are killed in vehicle collisions while grazing within authorized open-range areas. The board sent a letter to the Ministry of Finance on Dec. 4 requesting action on compensation for livestock owners. CRD chair Margo Wagner said concerns stem from the introduction of the Insurance Corporation of",
-      "summary": "Cariboo Regional District Board is seeking provincial compensation for ranchers whose cattle are killed in vehicle during the authorized open-range grazing season. The Cariboo Regional District (CRD) is calling on the provincial government to address financial losses faced by ranchers whose cattle",
-      "_excerpt": "Cariboo Regional District Board is seeking provincial compensation for ranchers whose cattle are killed in vehicle during the authorized open-range grazing season. The Cariboo Regional District (CRD) is calling on the provincial government to address financial losses faced by ranchers whose cattle are killed in vehicle collisions while grazing within authorized open-range areas. The board sent a letter to the Ministry of Finance on Dec. 4 requesting action on compensation for livestock owners. CRD chair Margo Wagner said concerns stem from the introduction of the Insurance Corporation of British Columbia’s (ICBC) Enhanced Care insurance model in 2021 and have intensified in recent years as cattle prices have increased. According to Wagner, ranchers can be left to absorb substantial financial losses when driver liability cannot be established despite complying with range management requirements and operating within authorized grazing areas. “If a cow got hit, it may have been like a $2,000 loss. Now it can be five times or more higher than that,” Wagner said, describing the increase in cattle values. She said the loss of a pregnant cow could cost a rancher upwards $8000 while cattle from high-quality registered herds could be worth between $10,000 and $12,000. Recent livestock sales in Williams Lake illustrate the value of cattle in the region. November market reports from the BC Livestock Producers Co-operative recorded individual bred heifers selling for as much as $9,400. Tolin Pare, CRD director for Area J (West Chilcotin) said the issue is longstanding but rising cattle prices have increased the financial pressure on ranchers. He estimated an average for five to six cattle are struck annually along Highway 20 between Anahim Lake and Tatla Lake although comprehensive regional collision statistics were not available from the CRD. Pare said individual losses could range from $5,000 to $9,000 depending on the animal, with breeding bulls potentially worth",
-      "date_published": "2026-12-29T06:04:28.281545+00:00",
-      "authors": [
-        {
-          "name": "Williams Lake Tribune",
-          "url": "https://wltribune.com"
-        }
-      ],
-      "ai_score": 90,
-      "_quality": 82,
-      "_relevance": 90,
-      "_local": 100,
-      "_theme_score": 55,
-      "_theme_score_raw": 6,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 66,
-      "_keyword_matches": 0,
-      "_category": "local",
-      "_source_category": "local",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": null,
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "Williams Lake Tribune",
-      "_cross_theme": {
-        "day": "tuesday",
-        "label": "Working Lands & Industry",
-        "shown_at": "2026-12-29T06:10:50.698411+00:00"
-      }
-    },
-    {
-      "id": "https://makezine.com/article/maker-news/youtube-secret-santa-makers-keep-on-giving/",
-      "url": "https://makezine.com/article/maker-news/youtube-secret-santa-makers-keep-on-giving/",
-      "title": "[Make Magazine] Youtube Secret Santa Makers Keep on Giving",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fmakezine.com%2Farticle%2Fmaker-news%2Fyoutube-secret-santa-makers-keep-on-giving%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<div><img alt=\"Youtube Secret Santa Makers Keep on Giving\" class=\"attachment-medium size-medium wp-post-image\" height=\"466\" src=\"https://i0.wp.com/makezine.com/wp-content/uploads/2026/12/KidsInventStuff_MakerSecretSanta-scaled.jpg?fit=750%2C466&amp;ssl=1\" style=\"margin-bottom:15px;\" width=\"750\"/></div>\n<p>Youtube Makers Secret Santa has 10 videos for you to autoplay something simultaneously festive and over-engineered.</p>",
-      "summary": "Youtube Makers Secret Santa has 10 videos for you to autoplay something simultaneously festive and over-engineered.",
-      "_excerpt": "Youtube Makers Secret Santa has 10 videos for you to autoplay something simultaneously festive and over-engineered. The post Youtube Secret Santa Makers Keep on Giving appeared first on Make: DIY Projects and Ideas for Makers .",
-      "date_published": "2026-12-23T17:00:00+00:00",
-      "authors": [
-        {
-          "name": "Make Magazine",
-          "url": "https://makezine.com"
-        }
-      ],
-      "ai_score": 30,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 80,
-      "_theme_score_raw": 30,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 65,
-      "_keyword_matches": 1,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": false,
       "_niche": false,
       "image": null
     },
@@ -841,7 +821,7 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 93,
+      "_theme_score": 91,
       "_theme_score_raw": 42,
       "_kite_sources": 0,
       "_kite_context": "",
@@ -895,6 +875,184 @@
       "_subscriber_access": "Apple News+"
     },
     {
+      "id": "https://wltribune.com/2026/12/24/b-c-government-ended-heat-pump-rebates-to-save-money/",
+      "url": "https://wltribune.com/2026/12/24/b-c-government-ended-heat-pump-rebates-to-save-money/",
+      "title": "[Williams Lake Tribune] B.C. government ended heat pump rebates to save money",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwltribune.com%2F2026%2F12%2F24%2Fb-c-government-ended-heat-pump-rebates-to-save-money%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nB.C. government ended heat pump rebates to save money | Williams Lake Tribune The B.C. government has confirmed that the CleanBC heat pump rebate program was paused on Dec. 1 to save money. “Record demand from British Columbians has fully committed available funding,” the energy ministry said in an emailed statement. “The government must manage public funds responsibly.” “Pausing program intakes helps ensure current commitments can be honoured while maintaining a disciplined approach to spending and protecting British Columbia taxpayers,” the ministry said. Premier Lorne Doerkson instructed",
+      "summary": "B.C. government ended heat pump rebates to save money | Williams Lake Tribune The B.C. government has confirmed that the CleanBC heat pump rebate program was paused on Dec. 1 to save money. “Record demand from British Columbians has fully committed available funding,” the energy ministry said in an",
+      "_excerpt": "B.C. government ended heat pump rebates to save money | Williams Lake Tribune The B.C. government has confirmed that the CleanBC heat pump rebate program was paused on Dec. 1 to save money. “Record demand from British Columbians has fully committed available funding,” the energy ministry said in an emailed statement. “The government must manage public funds responsibly.” “Pausing program intakes helps ensure current commitments can be honoured while maintaining a disciplined approach to spending and protecting British Columbia taxpayers,” the ministry said. Premier Lorne Doerkson instructed new Environment Minister Áʼa:líya Warbus in her mandate letter to repeal the laws and regulations underpinning CleanBC, the program that funds the rebates. In his first quarterly report, new Finance Minister Peter Milobar revealed that B.C.’s annual budget deficit is projected to exceed $14 billion for the first time this year. George Anderson, the NDP’s energy critic, says the way the Conservative Party went about this change, by pausing the rebate without any prior public announcement or warning, has “pulled the rug out” from under families just before Christmas without any explanation. “This program saves families money on their monthly heating bill while helping address climate change,” Anderson said. “As families exchange gifts this holiday season, the last thing they need is another unexpected expense.” The income-based CleanBC rebates provided up to $16,000 per family for heat pump retrofits. Homeowners can still access up to $4,000 in rebates from BC Hydro or FortisBC. The federal government is also introducing income-based rebates of between $2,000 and $10,000 in 2027.",
+      "date_published": "2026-12-24T20:13:53+00:00",
+      "authors": [
+        {
+          "name": "Williams Lake Tribune",
+          "url": "https://wltribune.com"
+        }
+      ],
+      "ai_score": 72,
+      "_quality": 68,
+      "_relevance": 75,
+      "_local": 65,
+      "_theme_score": 64,
+      "_theme_score_raw": 12,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 65,
+      "_keyword_matches": 1,
+      "_category": "climate",
+      "_source_category": "climate",
+      "_is_bonus": false,
+      "_niche": false,
+      "image": null,
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "Williams Lake Tribune",
+      "_cross_theme": {
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-28T06:08:59.797704+00:00"
+      }
+    },
+    {
+      "id": "https://wltribune.com/2026/12/28/cariboo-regional-district-seeks-compensation-for-cattle-lost-in-collisions/",
+      "url": "https://wltribune.com/2026/12/28/cariboo-regional-district-seeks-compensation-for-cattle-lost-in-collisions/",
+      "title": "[Williams Lake Tribune] Cariboo Regional District seeks compensation for cattle lost in collisions",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwltribune.com%2F2026%2F12%2F28%2Fcariboo-regional-district-seeks-compensation-for-cattle-lost-in-collisions%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nCariboo Regional District Board is seeking provincial compensation for ranchers whose cattle are killed in vehicle during the authorized open-range grazing season. The Cariboo Regional District (CRD) is calling on the provincial government to address financial losses faced by ranchers whose cattle are killed in vehicle collisions while grazing within authorized open-range areas. The board sent a letter to the Ministry of Finance on Dec. 4 requesting action on compensation for livestock owners. CRD chair Margo Wagner said concerns stem from the introduction of the Insurance Corporation of",
+      "summary": "Cariboo Regional District Board is seeking provincial compensation for ranchers whose cattle are killed in vehicle during the authorized open-range grazing season. The Cariboo Regional District (CRD) is calling on the provincial government to address financial losses faced by ranchers whose cattle",
+      "_excerpt": "Cariboo Regional District Board is seeking provincial compensation for ranchers whose cattle are killed in vehicle during the authorized open-range grazing season. The Cariboo Regional District (CRD) is calling on the provincial government to address financial losses faced by ranchers whose cattle are killed in vehicle collisions while grazing within authorized open-range areas. The board sent a letter to the Ministry of Finance on Dec. 4 requesting action on compensation for livestock owners. CRD chair Margo Wagner said concerns stem from the introduction of the Insurance Corporation of British Columbia’s (ICBC) Enhanced Care insurance model in 2021 and have intensified in recent years as cattle prices have increased. According to Wagner, ranchers can be left to absorb substantial financial losses when driver liability cannot be established despite complying with range management requirements and operating within authorized grazing areas. “If a cow got hit, it may have been like a $2,000 loss. Now it can be five times or more higher than that,” Wagner said, describing the increase in cattle values. She said the loss of a pregnant cow could cost a rancher upwards $8000 while cattle from high-quality registered herds could be worth between $10,000 and $12,000. Recent livestock sales in Williams Lake illustrate the value of cattle in the region. November market reports from the BC Livestock Producers Co-operative recorded individual bred heifers selling for as much as $9,400. Tolin Pare, CRD director for Area J (West Chilcotin) said the issue is longstanding but rising cattle prices have increased the financial pressure on ranchers. He estimated an average for five to six cattle are struck annually along Highway 20 between Anahim Lake and Tatla Lake although comprehensive regional collision statistics were not available from the CRD. Pare said individual losses could range from $5,000 to $9,000 depending on the animal, with breeding bulls potentially worth",
+      "date_published": "2026-12-29T06:04:28.281545+00:00",
+      "authors": [
+        {
+          "name": "Williams Lake Tribune",
+          "url": "https://wltribune.com"
+        }
+      ],
+      "ai_score": 90,
+      "_quality": 82,
+      "_relevance": 90,
+      "_local": 100,
+      "_theme_score": 53,
+      "_theme_score_raw": 6,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 65,
+      "_keyword_matches": 0,
+      "_category": "local",
+      "_source_category": "local",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null,
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "Williams Lake Tribune",
+      "_cross_theme": {
+        "day": "tuesday",
+        "label": "Working Lands & Industry",
+        "shown_at": "2026-12-29T06:10:50.698411+00:00"
+      }
+    },
+    {
+      "id": "https://newsriver.animikii.com/archive/the-matriarchs-asking-questions-about-a-data/",
+      "url": "https://newsriver.animikii.com/archive/the-matriarchs-asking-questions-about-a-data/",
+      "title": "[Animikii News River] The matriarchs asking questions about a data centre",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fnewsriver.animikii.com%2Farchive%2Fthe-matriarchs-asking-questions-about-a-data%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>Boozhoo News River Readers,</p>\n<p>The solstice has passed and the days are getting longer again, if only barely. Thank you for reading this edition of News River, whether you're between batches of baking or stuck at an airport gate.</p>\n<h2>Feature article: a data centre proposal near Natoaganeg First Nation</h2>\n<p><a href=\"https://www.cbc.ca/news/canada/new-brunswick/data-centre-proposal-miramichi-natoaganeg-first-nation-9.7462610?utm_source=newsriver&amp;utm_medium=email&amp;utm_campaign=the-matriarchs-asking-questions-about-a-data\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>Natoaganeg First Nation members feeling unheard in Miramichi data centre talks</strong></a>, <em>CBC News</em></p>\n<p>Katelin Belliveau reports on a plan by Faster Than Light, a Fredericton company, to build a 100-megawatt data centre on an old pulp and paper mill site about a kilometre from Natoaganeg First Nation. A group of women and traditional matriarchs wants to know how water and land would be protected. They're also asking how a promised Indigenous equity stake (at least 25 per cent) would reach community members. Many people left a December open house with more questions than answers.</p>\n<blockquote><p>\"We're demanding answers, but nobody seems to reply.\"<br/>Raylene Martin, CBC News</p></blockquote>\n<p>CEO Josh Vautour says he won't rush engagement, and that the project won't go ahead at that site without Natoaganeg as a partner.</p>\n<p><strong>Why we think it matters:</strong> The company's timeline has construction starting in April, but there's no environmental impact assessment yet and the Mi'gmaq rights impact assessment is on the first of eight steps. Free, prior and informed consent means a community gets the facts, and time to say no, before anyone sets a construction date.</p>\n<h2>More reads</h2>\n<p><a href=\"https://www.torontomu.ca/diversity/reports/state-of-indigenous-economics-report/?utm_source=newsriver&amp;utm_medium=email&amp;utm_campaign=the-matriarchs-asking-questions-about-a-data\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>State of Indigenous Economics Report</strong></a>, <em>Diversity Institute, Toronto Metropolitan University</em></p>\n<p>Indigenous-owned businesses contribute about $31 billion a year to Canada's GDP. This report looks at what still gets in the way, including access to financing and weak broadband.</p>\n<p><a href=\"https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0364642&amp;utm_source=newsriver&amp;utm_medium=email&amp;utm_campaign=the-matriarchs-asking-questions-about-a-data\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>Connecting Indigenous identity, belonging, and wellbeing in cities</strong></a>, <em>PLOS One</em></p>\n<p>Sarah Catherine Bourke and her co-authors are studying what belonging means to Indigenous people living in Canberra and Toronto. There are no findings yet, but we liked the section on who governs the data.</p>\n<blockquote><p>\"It is our right as Indigenous peoples to conceptualise, investigate, and create knowledge...\"<br/>Sarah Catherine Bourke and co-authors</p></blockquote>\n<p><a href=\"https://medium.com/@nyulibraries/supporting-indigenous-communities-through-data-ed5ebc720bc8?utm_source=newsriver&amp;utm_medium=email&amp;utm_campaign=the-matriarchs-asking-questions-about-a-data\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>Supporting Indigenous Communities Through Data Sovereignty</strong></a>, <em>NYU Libraries</em></p>\n<p>NYU researchers can now use the Local Contexts Hub, where communities attach Labels that explain how their knowledge should be shared and used.</p>\n<p><a href=\"https://www.mun.ca/medicine/strategic-plan/strategic-domains/working-together-for-indigenous-health-/?utm_source=newsriver&amp;utm_medium=email&amp;utm_campaign=the-matriarchs-asking-questions-about-a-data\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>Working Together for Indigenous Health</strong></a>, <em>Faculty of Medicine, Memorial University</em></p>\n<p>Memorial's medical school has written OCAP®-aligned practices and Inuit data sovereignty principles into its strategic plan. Recommendations from a review of its Indigenous Health Office are due by October 2027.</p>\n<h2>Resources and opportunities</h2>\n<ul><li><p><strong>Apply:</strong> The Digital Research Alliance of Canada is looking for <a href=\"https://www.alliancecan.ca/en/opportunities/call-for-participation-task-forces-to-define-the-reference-national-data-space?utm_source=newsriver&amp;utm_medium=email&amp;utm_campaign=the-matriarchs-asking-questions-about-a-data\" rel=\"noopener noreferrer\" target=\"_blank\">task force members to define a Reference National Data Space</a>. One of the four groups will cover data sovereignty and trust, including First Nations, Inuit and Métis authority over their data. Apply by January 18, 2027 (you'll need a letter of support from your manager).</p></li><li><p><strong>Bookmark it:</strong> First Nations, Inuit and Métis communities and Indigenous organizations with a health question can <a href=\"https://chiefs-of-ontario.org/interested-in-getting-your-own-data-from-ices/?utm_source=newsriver&amp;utm_medium=email&amp;utm_campaign=the-matriarchs-asking-questions-about-a-data\" rel=\"noopener noreferrer\" target=\"_blank\">ask ICES to run an analysis of its Ontario health data</a> for free, if the request is eligible. This Chiefs of Ontario post is from 2022, so check with ICES that the details still apply.</p></li><li><p><strong>Support it:</strong> The Native BioData Consortium is <a href=\"https://nativebio.org/giving-tuesday?utm_source=newsriver&amp;utm_medium=email&amp;utm_campaign=the-matriarchs-asking-questions-about-a-data\" rel=\"noopener noreferrer\" target=\"_blank\">raising funds to carry its work into 2027</a>. That work includes training Indigenous students in genomics and data, and building data governance tools.</p></li><li><p><strong>From 2022:</strong> Mitacs profiled <a href=\"https://www.mitacs.ca/our-innovation-insights/nothing-about-us-without-us-indigenous-data-sovereignty-3/?utm_source=newsriver&amp;utm_medium=email&amp;utm_campaign=the-matriarchs-asking-questions-about-a-data\" rel=\"noopener noreferrer\" target=\"_blank\">Dr. Moneca Sinclaire and the Our Data Indigenous app</a>. Dr. Sinclaire is a member of Opaskwayak Cree Nation, and communities that use the app own the survey data they collect.</p></li><li><p><strong>Deeper read:</strong> <a href=\"https://link.springer.com/article/10.1007/s00146-026-02931-z?utm_source=newsriver&amp;utm_medium=email&amp;utm_campaign=the-matriarchs-asking-questions-about-a-data\" rel=\"noopener noreferrer\" target=\"_blank\">Preventing AI extractivism</a> by Maria Schulz and Jordan Loewen-Colón argues that AI needs binding rules like the ones that already cover genetic resources, where users have to get consent, agree on terms and share the benefits. The authors build their version on OCAP® and CARE. (March 2026)</p></li><li><p><strong>Even deeper:</strong> <a href=\"https://www.sciencedirect.com/science/article/pii/S1877050926044236?utm_source=newsriver&amp;utm_medium=email&amp;utm_campaign=the-matriarchs-asking-questions-about-a-data\" rel=\"noopener noreferrer\" target=\"_blank\">This review of 43 studies on digital sovereignty and AI</a> finds that Indigenous Data Sovereignty has grown up as its own body of work, and is now starting to connect with the mainstream research.</p></li></ul>\n<p class=\"empty-line\" style=\"height:16px;margin:0px;\"></p>\n<div class=\"buttondown-subscribe-form\"></div>",
+      "summary": "Boozhoo News River Readers, The solstice has passed and the days are getting longer again, if only barely. Thank you for reading this edition of News River, whether you're between batches of baking or stuck at an airport gate. Feature article: a data centre proposal near Natoaganeg First Nation",
+      "_excerpt": "Boozhoo News River Readers, The solstice has passed and the days are getting longer again, if only barely. Thank you for reading this edition of News River, whether you're between batches of baking or stuck at an airport gate. Feature article: a data centre proposal near Natoaganeg First Nation Natoaganeg First Nation members feeling unheard in Miramichi data centre talks , CBC News Katelin Belliveau reports on a plan by Faster Than Light, a Fredericton company, to build a 100-megawatt data centre on an old pulp and paper mill site about a kilometre from Natoaganeg First Nation. A group of",
+      "date_published": "2026-12-23T19:00:00+00:00",
+      "authors": [
+        {
+          "name": "Animikii News River",
+          "url": "https://animikii.com/news-river"
+        }
+      ],
+      "ai_score": 63,
+      "_quality": 70,
+      "_relevance": 75,
+      "_local": 20,
+      "_theme_score": 53,
+      "_theme_score_raw": 6,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 64,
+      "_keyword_matches": 2,
+      "_category": "ai-tech",
+      "_source_category": "ai-tech",
+      "_is_bonus": false,
+      "_niche": false,
+      "image": null,
+      "_cross_theme": {
+        "day": "tuesday",
+        "label": "Working Lands & Industry",
+        "shown_at": "2026-12-29T06:10:50.698411+00:00"
+      }
+    },
+    {
+      "id": "https://www.dezeen.com/2026/12/28/cotswold-coach-house-stamp/",
+      "url": "https://www.dezeen.com/2026/12/28/cotswold-coach-house-stamp/",
+      "title": "[Dezeen] Folding timber shutters front Cotswolds coach house revamped by Stamp",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.dezeen.com%2F2026%2F12%2F28%2Fcotswold-coach-house-stamp%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>Architecture studio Stamp has renovated a Grade II-listed coach house in the Cotswolds, future-proofing its layout and fronting it with folding timber shutters that nod to its former use.</p>",
+      "summary": "Architecture studio Stamp has renovated a Grade II-listed coach house in the Cotswolds, future-proofing its layout and fronting it with folding timber shutters that nod to its former use.",
+      "_excerpt": "Architecture studio Stamp has renovated a Grade II-listed coach house in the Cotswolds, future-proofing its layout and fronting it with folding timber shutters that nod to its former use. The post Folding timber shutters front Cotswolds coach house revamped by Stamp appeared first on Dezeen .",
+      "date_published": "2026-12-28T11:00:00+00:00",
+      "authors": [
+        {
+          "name": "Dezeen",
+          "url": "https://www.dezeen.com"
+        }
+      ],
+      "ai_score": 24,
+      "_quality": 45,
+      "_relevance": 25,
+      "_local": 0,
+      "_theme_score": 81,
+      "_theme_score_raw": 35,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 64,
+      "_keyword_matches": 0,
+      "_category": "design",
+      "_source_category": "design",
+      "_is_bonus": true,
+      "_niche": true,
+      "image": "https://static-2026.dezeen.com/uploads/2026/12/cotswold-coach-house-renovation-stamp-sq_dezeen_2364_col_0-1024x1024.jpg",
+      "_cross_theme": {
+        "day": "tuesday",
+        "label": "Working Lands & Industry",
+        "shown_at": "2026-12-29T06:10:50.698411+00:00"
+      }
+    },
+    {
+      "id": "https://makezine.com/article/maker-news/youtube-secret-santa-makers-keep-on-giving/",
+      "url": "https://makezine.com/article/maker-news/youtube-secret-santa-makers-keep-on-giving/",
+      "title": "[Make Magazine] Youtube Secret Santa Makers Keep on Giving",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fmakezine.com%2Farticle%2Fmaker-news%2Fyoutube-secret-santa-makers-keep-on-giving%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<div><img alt=\"Youtube Secret Santa Makers Keep on Giving\" class=\"attachment-medium size-medium wp-post-image\" height=\"466\" src=\"https://i0.wp.com/makezine.com/wp-content/uploads/2026/12/KidsInventStuff_MakerSecretSanta-scaled.jpg?fit=750%2C466&amp;ssl=1\" style=\"margin-bottom:15px;\" width=\"750\"/></div>\n<p>Youtube Makers Secret Santa has 10 videos for you to autoplay something simultaneously festive and over-engineered.</p>",
+      "summary": "Youtube Makers Secret Santa has 10 videos for you to autoplay something simultaneously festive and over-engineered.",
+      "_excerpt": "Youtube Makers Secret Santa has 10 videos for you to autoplay something simultaneously festive and over-engineered. The post Youtube Secret Santa Makers Keep on Giving appeared first on Make: DIY Projects and Ideas for Makers .",
+      "date_published": "2026-12-23T17:00:00+00:00",
+      "authors": [
+        {
+          "name": "Make Magazine",
+          "url": "https://makezine.com"
+        }
+      ],
+      "ai_score": 30,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 78,
+      "_theme_score_raw": 30,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 63,
+      "_keyword_matches": 1,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": false,
+      "_niche": false,
+      "image": null
+    },
+    {
       "id": "https://wltribune.com/2026/12/23/cariboo-memorial-hospital-phase-1-redevelopment-set-to-open-spring-2027/",
       "url": "https://wltribune.com/2026/12/23/cariboo-memorial-hospital-phase-1-redevelopment-set-to-open-spring-2027/",
       "title": "[Williams Lake Tribune] Cariboo Memorial Hospital Phase 1 redevelopment set to open spring 2027",
@@ -912,11 +1070,11 @@
       "_quality": 75,
       "_relevance": 90,
       "_local": 100,
-      "_theme_score": 55,
+      "_theme_score": 53,
       "_theme_score_raw": 6,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 64,
+      "_composite_podcast": 63,
       "_keyword_matches": 0,
       "_category": "local",
       "_source_category": "local",
@@ -934,35 +1092,35 @@
       }
     },
     {
-      "id": "https://www.techradar.com/pro/developer-turns-a-usd20-microcontroller-board-into-a-4g-base-station-for-an-iphone-just-dont-expect-more-than-dial-up-speeds",
-      "url": "https://www.techradar.com/pro/developer-turns-a-usd20-microcontroller-board-into-a-4g-base-station-for-an-iphone-just-dont-expect-more-than-dial-up-speeds",
-      "title": "[TechRadar] Developer turns a $20 microcontroller board into a 4G base station for an iPhone — just don't expect more than dial-up speeds",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.techradar.com%2Fpro%2Fdeveloper-turns-a-usd20-microcontroller-board-into-a-4g-base-station-for-an-iphone-just-dont-expect-more-than-dial-up-speeds\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nChipCell squeezes an LTE cell onto one ESP32-S31, but it comes with significant limitations in tow.",
-      "summary": "ChipCell squeezes an LTE cell onto one ESP32-S31, but it comes with significant limitations in tow.",
-      "_excerpt": "ChipCell squeezes an LTE cell onto one ESP32-S31, but it comes with significant limitations in tow.",
-      "date_published": "2026-12-29T01:05:00+00:00",
+      "id": "https://blog.bambulab.com/flexible-strips-rigid-structures-how-y-zipper-takes-shape-with-3d-printing/",
+      "url": "https://blog.bambulab.com/flexible-strips-rigid-structures-how-y-zipper-takes-shape-with-3d-printing/",
+      "title": "[Bambu Lab Blog] Flexible strips, rigid structures: how Y-zipper takes shape with 3D printing",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fblog.bambulab.com%2Fflexible-strips-rigid-structures-how-y-zipper-takes-shape-with-3d-printing%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nA 1985 zipper idea returns as 3D-printed strips that become tent frames and robot legs",
+      "summary": "A 1985 zipper idea returns as 3D-printed strips that become tent frames and robot legs",
+      "_excerpt": "A 1985 zipper idea returns as 3D-printed strips that become tent frames and robot legs",
+      "date_published": "2026-12-23T07:59:44+00:00",
       "authors": [
         {
-          "name": "TechRadar",
-          "url": "https://www.techradar.com"
+          "name": "Bambu Lab Blog",
+          "url": "https://blog.bambulab.com/"
         }
       ],
-      "ai_score": 65,
-      "_quality": 0,
-      "_relevance": 0,
+      "ai_score": 33,
+      "_quality": 45,
+      "_relevance": 40,
       "_local": 0,
-      "_theme_score": 90,
-      "_theme_score_raw": 40,
+      "_theme_score": 95,
+      "_theme_score_raw": 58,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 64,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
+      "_composite_podcast": 62,
+      "_keyword_matches": 1,
+      "_category": "homelab",
+      "_source_category": "homelab",
+      "_is_bonus": false,
       "_niche": false,
       "_thin_body": true,
-      "image": "https://cdn.mos.cms.futurecdn.net/r2kpJcUv9hiWSEHTCEBCD9-1920-80.png"
+      "image": "https://storage.ghost.io/c/8d/d9/8dd9f85b-21c3-4782-bba8-8778cd8f2f93/content/images/2026/12/Y-zipper-00.png"
     },
     {
       "id": "https://www.dezeen.com/2026/12/28/pavillon-models-metal-quebec-chalet-on-memory-of-destroyed-1970s-cottage/",
@@ -982,11 +1140,11 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 80,
+      "_theme_score": 78,
       "_theme_score_raw": 30,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 63,
+      "_composite_podcast": 62,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -1012,11 +1170,11 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 96,
+      "_theme_score": 95,
       "_theme_score_raw": 58,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 63,
+      "_composite_podcast": 62,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -1026,56 +1184,25 @@
       "image": "https://hackster.imgix.net/uploads/attachments/2040657/_SSV4rvMh8A.blob?auto=compress%2Cformat&w=400&h=300&fit=min"
     },
     {
-      "id": "https://blog.bambulab.com/flexible-strips-rigid-structures-how-y-zipper-takes-shape-with-3d-printing/",
-      "url": "https://blog.bambulab.com/flexible-strips-rigid-structures-how-y-zipper-takes-shape-with-3d-printing/",
-      "title": "[Bambu Lab Blog] Flexible strips, rigid structures: how Y-zipper takes shape with 3D printing",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fblog.bambulab.com%2Fflexible-strips-rigid-structures-how-y-zipper-takes-shape-with-3d-printing%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nA 1985 zipper idea returns as 3D-printed strips that become tent frames and robot legs",
-      "summary": "A 1985 zipper idea returns as 3D-printed strips that become tent frames and robot legs",
-      "_excerpt": "A 1985 zipper idea returns as 3D-printed strips that become tent frames and robot legs",
-      "date_published": "2026-12-23T07:59:44+00:00",
+      "id": "https://www.techradar.com/pro/developer-turns-a-usd20-microcontroller-board-into-a-4g-base-station-for-an-iphone-just-dont-expect-more-than-dial-up-speeds",
+      "url": "https://www.techradar.com/pro/developer-turns-a-usd20-microcontroller-board-into-a-4g-base-station-for-an-iphone-just-dont-expect-more-than-dial-up-speeds",
+      "title": "[TechRadar] Developer turns a $20 microcontroller board into a 4G base station for an iPhone — just don't expect more than dial-up speeds",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.techradar.com%2Fpro%2Fdeveloper-turns-a-usd20-microcontroller-board-into-a-4g-base-station-for-an-iphone-just-dont-expect-more-than-dial-up-speeds\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nChipCell squeezes an LTE cell onto one ESP32-S31, but it comes with significant limitations in tow.",
+      "summary": "ChipCell squeezes an LTE cell onto one ESP32-S31, but it comes with significant limitations in tow.",
+      "_excerpt": "ChipCell squeezes an LTE cell onto one ESP32-S31, but it comes with significant limitations in tow.",
+      "date_published": "2026-12-29T01:05:00+00:00",
       "authors": [
         {
-          "name": "Bambu Lab Blog",
-          "url": "https://blog.bambulab.com/"
+          "name": "TechRadar",
+          "url": "https://www.techradar.com"
         }
       ],
-      "ai_score": 33,
-      "_quality": 45,
-      "_relevance": 40,
-      "_local": 0,
-      "_theme_score": 96,
-      "_theme_score_raw": 58,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 62,
-      "_keyword_matches": 1,
-      "_category": "homelab",
-      "_source_category": "homelab",
-      "_is_bonus": false,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://storage.ghost.io/c/8d/d9/8dd9f85b-21c3-4782-bba8-8778cd8f2f93/content/images/2026/12/Y-zipper-00.png"
-    },
-    {
-      "id": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
-      "title": "[The Verge] Jensen Huang and the dark side of the founder myth",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.theverge.com%2Fai-artificial-intelligence%2F1057707%2Fjensen-huang-founder-myth\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nIt was such a transparently bad idea to put Jensen Huang back in charge of Nvidia that I was amused that anyone would advocate for it, and surprised the board actually did it. But Huang himself wanted it - his post about being willing to come back signaled his regret at resigning, and he got […]",
-      "summary": "It was such a transparently bad idea to put Jensen Huang back in charge of Nvidia that I was amused that anyone would advocate for it, and surprised the board actually did it. But Huang himself wanted it - his post about being willing to come back signaled his regret at resigning, and he got […]",
-      "_excerpt": "It was such a transparently bad idea to put Jensen Huang back in charge of Nvidia that I was amused that anyone would advocate for it, and surprised the board actually did it. But Huang himself wanted it - his post about being willing to come back signaled his regret at resigning, and he got […]",
-      "date_published": "2026-12-25T12:00:00+00:00",
-      "authors": [
-        {
-          "name": "The Verge",
-          "url": "https://www.theverge.com"
-        }
-      ],
-      "ai_score": 60,
+      "ai_score": 65,
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 67,
-      "_theme_score_raw": 12,
+      "_theme_score": 88,
+      "_theme_score_raw": 40,
       "_kite_sources": 0,
       "_kite_context": "",
       "_composite_podcast": 62,
@@ -1084,121 +1211,69 @@
       "_source_category": "news",
       "_is_bonus": true,
       "_niche": false,
-      "image": null,
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "Apple News",
-      "_cross_theme": {
-        "day": "monday",
-        "label": "Arts, Culture & Digital Storytelling",
-        "shown_at": "2026-12-28T06:08:59.797704+00:00"
-      }
+      "_thin_body": true,
+      "image": "https://cdn.mos.cms.futurecdn.net/r2kpJcUv9hiWSEHTCEBCD9-1920-80.png"
     },
     {
-      "id": "https://www.dezeen.com/2026/12/23/cocoanut-bayou-house-damien-blumetti-architect-florida/",
-      "url": "https://www.dezeen.com/2026/12/23/cocoanut-bayou-house-damien-blumetti-architect-florida/",
-      "title": "[Dezeen] Damien Blumetti builds on Sarasota architecture legacy with raised waterfront house",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.dezeen.com%2F2026%2F12%2F23%2Fcocoanut-bayou-house-damien-blumetti-architect-florida%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>Damien Blumetti Architect has outfitted a Sarasota house with board-formed concrete and wooden screens, continuing a legacy of Florida residential architecture while updating design strategies to adapt to a changing climate.</p>",
-      "summary": "Damien Blumetti Architect has outfitted a Sarasota house with board-formed concrete and wooden screens, continuing a legacy of Florida residential architecture while updating design strategies to adapt to a changing climate. The post Damien Blumetti builds on Sarasota architecture legacy with",
-      "_excerpt": "Damien Blumetti Architect has outfitted a Sarasota house with board-formed concrete and wooden screens, continuing a legacy of Florida residential architecture while updating design strategies to adapt to a changing climate. The post Damien Blumetti builds on Sarasota architecture legacy with raised waterfront house appeared first on Dezeen .",
-      "date_published": "2026-12-23T18:00:00+00:00",
+      "id": "https://www.technologyreview.com/2026/12/29/1154954/four-predictions-for-cybersecurity-in-2027/",
+      "url": "https://www.technologyreview.com/2026/12/29/1154954/four-predictions-for-cybersecurity-in-2027/",
+      "title": "[MIT Technology Review] Four predictions for cybersecurity in 2027",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.technologyreview.com%2F2026%2F12%2F29%2F1154954%2Ffour-predictions-for-cybersecurity-in-2027%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nIn the final stretch of 2026, it seemed like every day brought news of another outage, breach, vulnerability, or cyberattack. Not even the world’s biggest companies or government agencies were immune. Over a single week in November, outages related to software updates—some rushed out to fix AI-discovered flaws—hit Microsoft, Amazon Web Services, JPMorgan Chase, Apple,…",
+      "summary": "In the final stretch of 2026, it seemed like every day brought news of another outage, breach, vulnerability, or cyberattack. Not even the world’s biggest companies or government agencies were immune. Over a single week in November, outages related to software updates—some rushed out to fix",
+      "_excerpt": "In the final stretch of 2026, it seemed like every day brought news of another outage, breach, vulnerability, or cyberattack. Not even the world’s biggest companies or government agencies were immune. Over a single week in November, outages related to software updates—some rushed out to fix AI-discovered flaws—hit Microsoft, Amazon Web Services, JPMorgan Chase, Apple,…",
+      "date_published": "2026-12-29T10:00:00+00:00",
       "authors": [
         {
-          "name": "Dezeen",
-          "url": "https://www.dezeen.com"
-        }
-      ],
-      "ai_score": 45,
-      "_quality": 60,
-      "_relevance": 55,
-      "_local": 0,
-      "_theme_score": 73,
-      "_theme_score_raw": 16,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 60,
-      "_keyword_matches": 1,
-      "_category": "design",
-      "_source_category": "design",
-      "_is_bonus": false,
-      "_niche": true,
-      "image": "https://static-2026.dezeen.com/uploads/2026/11/cocoanut-bayou-house-damien-blumetti-architect-florida-sq_dezeen_2364_col_0-1024x1024.jpg",
-      "_cross_theme": {
-        "day": "tuesday",
-        "label": "Working Lands & Industry",
-        "shown_at": "2026-12-29T06:10:50.698411+00:00"
-      }
-    },
-    {
-      "id": "https://www.sciencedaily.com/releases/2026/12/261214013834.htm",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261214013834.htm",
-      "title": "[ScienceDaily] Ancient Roman scrolls buried by Mount Vesuvius may finally reveal their secrets",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F12%2F261214013834.htm\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nAncient Roman scrolls buried nearly 2,000 years ago by the eruption of Mount Vesuvius may finally reveal their long-lost secrets thanks to a combination of X-ray technology, artificial intelligence, and a surprising ingredient in their ink: lead. The Herculaneum scrolls were transformed into brittle, carbonized objects by the intense volcanic heat, making many impossible to physically open without destroying them.",
-      "summary": "Ancient Roman scrolls buried nearly 2,000 years ago by the eruption of Mount Vesuvius may finally reveal their long-lost secrets thanks to a combination of X-ray technology, artificial intelligence, and a surprising ingredient in their ink: lead. The Herculaneum scrolls were transformed into",
-      "_excerpt": "Ancient Roman scrolls buried nearly 2,000 years ago by the eruption of Mount Vesuvius may finally reveal their long-lost secrets thanks to a combination of X-ray technology, artificial intelligence, and a surprising ingredient in their ink: lead. The Herculaneum scrolls were transformed into brittle, carbonized objects by the intense volcanic heat, making many impossible to physically open without destroying them.",
-      "date_published": "2026-12-16T12:15:43+00:00",
-      "authors": [
-        {
-          "name": "ScienceDaily",
-          "url": "https://www.sciencedaily.com"
-        }
-      ],
-      "ai_score": 52,
-      "_quality": 80,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 61,
-      "_theme_score_raw": 8,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 60,
-      "_keyword_matches": 0,
-      "_category": "science",
-      "_source_category": "science",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": null,
-      "_cross_theme": {
-        "day": "tuesday",
-        "label": "Working Lands & Industry",
-        "shown_at": "2026-12-29T06:10:50.698411+00:00"
-      }
-    },
-    {
-      "id": "https://www.theguardian.com/environment/2026/dec/23/wind-turbine-kilbirnie-scotland",
-      "url": "https://www.theguardian.com/environment/2026/dec/23/wind-turbine-kilbirnie-scotland",
-      "title": "[The Daily Climate] What happened when one of Scotland’s most deprived towns built a community-owned wind turbine?",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.theguardian.com%2Fenvironment%2F2026%2Fdec%2F23%2Fwind-turbine-kilbirnie-scotland\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<img src=\"https://www.dailyclimate.org/media-library/a-white-wind-turbine-stands-prominently-before-a-dense-suburban-landscape-and-rolling-hills.jpg?id=68988258&amp;width=1245&amp;height=700&amp;coordinates=0%2C80%2C0%2C80\"/><br/><br/><p>After a decade of hurdles, Kilbirnie in North Ayrshire has built the country’s first subsidy-free turbine, forecast to earn £15m over 25 years.</p>",
-      "summary": "After a decade of hurdles, Kilbirnie in North Ayrshire has built the country’s first subsidy-free turbine, forecast to earn £15m over 25 years.",
-      "_excerpt": "After a decade of hurdles, Kilbirnie in North Ayrshire has built the country’s first subsidy-free turbine, forecast to earn £15m over 25 years.",
-      "date_published": "2026-12-23T14:05:00+00:00",
-      "authors": [
-        {
-          "name": "The Daily Climate",
-          "url": "https://dailyclimate.org"
+          "name": "MIT Technology Review",
+          "url": "https://www.technologyreview.com"
         }
       ],
       "ai_score": 60,
-      "_quality": 75,
-      "_relevance": 75,
+      "_quality": 0,
+      "_relevance": 0,
       "_local": 0,
-      "_theme_score": 67,
-      "_theme_score_raw": 12,
+      "_theme_score": 61,
+      "_theme_score_raw": 10,
       "_kite_sources": 0,
       "_kite_context": "",
       "_composite_podcast": 60,
       "_keyword_matches": 0,
-      "_category": "climate",
-      "_source_category": "climate",
+      "_category": "news",
+      "_source_category": "news",
       "_is_bonus": true,
       "_niche": false,
-      "image": "https://www.dailyclimate.org/media-library/a-white-wind-turbine-stands-prominently-before-a-dense-suburban-landscape-and-rolling-hills.jpg?id=68988258&width=980",
-      "_cross_theme": {
-        "day": "tuesday",
-        "label": "Working Lands & Industry",
-        "shown_at": "2026-12-29T06:10:50.698411+00:00"
-      }
+      "image": null
+    },
+    {
+      "id": "https://100milefreepress.net/2026/12/28/no-point-dilly-dallying-b-c-s-doerkson-charges-into-new-year-with-massive-mandate/",
+      "url": "https://100milefreepress.net/2026/12/28/no-point-dilly-dallying-b-c-s-doerkson-charges-into-new-year-with-massive-mandate/",
+      "title": "[100 Mile Free Press] ‘No point dilly-dallying’: B.C.’s Doerkson charges into new year with massive mandate",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2F100milefreepress.net%2F2026%2F12%2F28%2Fno-point-dilly-dallying-b-c-s-doerkson-charges-into-new-year-with-massive-mandate%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nNew premier has laid out an ambitious, and some say controversial, agenda",
+      "summary": "New premier has laid out an ambitious, and some say controversial, agenda",
+      "_excerpt": "New premier has laid out an ambitious, and some say controversial, agenda",
+      "date_published": "2026-12-30T06:04:06.815217+00:00",
+      "authors": [
+        {
+          "name": "100 Mile Free Press",
+          "url": "https://100milefreepress.net"
+        }
+      ],
+      "ai_score": 75,
+      "_quality": 67,
+      "_relevance": 80,
+      "_local": 65,
+      "_theme_score": 56,
+      "_theme_score_raw": 6,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 60,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": null
     },
     {
       "id": "https://kk.org/cooltools/gars-tips-tools-issue-218/",
@@ -1232,6 +1307,142 @@
       "image": null
     },
     {
+      "id": "https://www.dezeen.com/2026/12/23/cocoanut-bayou-house-damien-blumetti-architect-florida/",
+      "url": "https://www.dezeen.com/2026/12/23/cocoanut-bayou-house-damien-blumetti-architect-florida/",
+      "title": "[Dezeen] Damien Blumetti builds on Sarasota architecture legacy with raised waterfront house",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.dezeen.com%2F2026%2F12%2F23%2Fcocoanut-bayou-house-damien-blumetti-architect-florida%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>Damien Blumetti Architect has outfitted a Sarasota house with board-formed concrete and wooden screens, continuing a legacy of Florida residential architecture while updating design strategies to adapt to a changing climate.</p>",
+      "summary": "Damien Blumetti Architect has outfitted a Sarasota house with board-formed concrete and wooden screens, continuing a legacy of Florida residential architecture while updating design strategies to adapt to a changing climate. The post Damien Blumetti builds on Sarasota architecture legacy with",
+      "_excerpt": "Damien Blumetti Architect has outfitted a Sarasota house with board-formed concrete and wooden screens, continuing a legacy of Florida residential architecture while updating design strategies to adapt to a changing climate. The post Damien Blumetti builds on Sarasota architecture legacy with raised waterfront house appeared first on Dezeen .",
+      "date_published": "2026-12-23T18:00:00+00:00",
+      "authors": [
+        {
+          "name": "Dezeen",
+          "url": "https://www.dezeen.com"
+        }
+      ],
+      "ai_score": 45,
+      "_quality": 60,
+      "_relevance": 55,
+      "_local": 0,
+      "_theme_score": 70,
+      "_theme_score_raw": 16,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 58,
+      "_keyword_matches": 1,
+      "_category": "design",
+      "_source_category": "design",
+      "_is_bonus": false,
+      "_niche": true,
+      "image": "https://static-2026.dezeen.com/uploads/2026/11/cocoanut-bayou-house-damien-blumetti-architect-florida-sq_dezeen_2364_col_0-1024x1024.jpg",
+      "_cross_theme": {
+        "day": "tuesday",
+        "label": "Working Lands & Industry",
+        "shown_at": "2026-12-29T06:10:50.698411+00:00"
+      }
+    },
+    {
+      "id": "https://www.sciencedaily.com/releases/2026/12/261214013834.htm",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261214013834.htm",
+      "title": "[ScienceDaily] Ancient Roman scrolls buried by Mount Vesuvius may finally reveal their secrets",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F12%2F261214013834.htm\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nAncient Roman scrolls buried nearly 2,000 years ago by the eruption of Mount Vesuvius may finally reveal their long-lost secrets thanks to a combination of X-ray technology, artificial intelligence, and a surprising ingredient in their ink: lead. The Herculaneum scrolls were transformed into brittle, carbonized objects by the intense volcanic heat, making many impossible to physically open without destroying them.",
+      "summary": "Ancient Roman scrolls buried nearly 2,000 years ago by the eruption of Mount Vesuvius may finally reveal their long-lost secrets thanks to a combination of X-ray technology, artificial intelligence, and a surprising ingredient in their ink: lead. The Herculaneum scrolls were transformed into",
+      "_excerpt": "Ancient Roman scrolls buried nearly 2,000 years ago by the eruption of Mount Vesuvius may finally reveal their long-lost secrets thanks to a combination of X-ray technology, artificial intelligence, and a surprising ingredient in their ink: lead. The Herculaneum scrolls were transformed into brittle, carbonized objects by the intense volcanic heat, making many impossible to physically open without destroying them.",
+      "date_published": "2026-12-16T12:15:43+00:00",
+      "authors": [
+        {
+          "name": "ScienceDaily",
+          "url": "https://www.sciencedaily.com"
+        }
+      ],
+      "ai_score": 52,
+      "_quality": 80,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 58,
+      "_theme_score_raw": 8,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 58,
+      "_keyword_matches": 0,
+      "_category": "science",
+      "_source_category": "science",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null,
+      "_cross_theme": {
+        "day": "tuesday",
+        "label": "Working Lands & Industry",
+        "shown_at": "2026-12-29T06:10:50.698411+00:00"
+      }
+    },
+    {
+      "id": "https://www.theguardian.com/environment/2026/dec/23/wind-turbine-kilbirnie-scotland",
+      "url": "https://www.theguardian.com/environment/2026/dec/23/wind-turbine-kilbirnie-scotland",
+      "title": "[The Daily Climate] What happened when one of Scotland’s most deprived towns built a community-owned wind turbine?",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.theguardian.com%2Fenvironment%2F2026%2Fdec%2F23%2Fwind-turbine-kilbirnie-scotland\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<img src=\"https://www.dailyclimate.org/media-library/a-white-wind-turbine-stands-prominently-before-a-dense-suburban-landscape-and-rolling-hills.jpg?id=68988258&amp;width=1245&amp;height=700&amp;coordinates=0%2C80%2C0%2C80\"/><br/><br/><p>After a decade of hurdles, Kilbirnie in North Ayrshire has built the country’s first subsidy-free turbine, forecast to earn £15m over 25 years.</p>",
+      "summary": "After a decade of hurdles, Kilbirnie in North Ayrshire has built the country’s first subsidy-free turbine, forecast to earn £15m over 25 years.",
+      "_excerpt": "After a decade of hurdles, Kilbirnie in North Ayrshire has built the country’s first subsidy-free turbine, forecast to earn £15m over 25 years.",
+      "date_published": "2026-12-23T14:05:00+00:00",
+      "authors": [
+        {
+          "name": "The Daily Climate",
+          "url": "https://dailyclimate.org"
+        }
+      ],
+      "ai_score": 60,
+      "_quality": 75,
+      "_relevance": 75,
+      "_local": 0,
+      "_theme_score": 64,
+      "_theme_score_raw": 12,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 58,
+      "_keyword_matches": 0,
+      "_category": "climate",
+      "_source_category": "climate",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://www.dailyclimate.org/media-library/a-white-wind-turbine-stands-prominently-before-a-dense-suburban-landscape-and-rolling-hills.jpg?id=68988258&width=980",
+      "_cross_theme": {
+        "day": "tuesday",
+        "label": "Working Lands & Industry",
+        "shown_at": "2026-12-29T06:10:50.698411+00:00"
+      }
+    },
+    {
+      "id": "https://www.hackster.io/news/throwing-shade-with-an-esp32-26263806f5b4",
+      "url": "https://www.hackster.io/news/throwing-shade-with-an-esp32-26263806f5b4",
+      "title": "[Hackster News] Throwing Shade with an ESP32",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.hackster.io%2Fnews%2Fthrowing-shade-with-an-esp32-26263806f5b4\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nAn ESP32, some RF trickery, and a laser distance sensor turned an ordinary motorized awning into a Home Assistant-controlled smart device.",
+      "summary": "An ESP32, some RF trickery, and a laser distance sensor turned an ordinary motorized awning into a Home Assistant-controlled smart device.",
+      "_excerpt": "An ESP32, some RF trickery, and a laser distance sensor turned an ordinary motorized awning into a Home Assistant-controlled smart device.",
+      "date_published": "2026-12-29T14:01:51+00:00",
+      "authors": [
+        {
+          "name": "Hackster News",
+          "url": "https://www.hackster.io"
+        }
+      ],
+      "ai_score": 54,
+      "_quality": 55,
+      "_relevance": 72,
+      "_local": 0,
+      "_theme_score": 88,
+      "_theme_score_raw": 40,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 58,
+      "_keyword_matches": 0,
+      "_category": "homelab",
+      "_source_category": "homelab",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://hackster.imgix.net/uploads/attachments/2046020/_xMIuKilU9S.blob?auto=compress%2Cformat&w=400&h=300&fit=min"
+    },
+    {
       "id": "https://www.niemanlab.org/2026/12/mistrust-of-national-outlets-will-grow/",
       "url": "https://www.niemanlab.org/2026/12/mistrust-of-national-outlets-will-grow/",
       "title": "[Nieman Lab] Mistrust of national outlets will grow",
@@ -1249,11 +1460,11 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 64,
+      "_theme_score": 61,
       "_theme_score_raw": 10,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 59,
+      "_composite_podcast": 57,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -1262,146 +1473,35 @@
       "image": "https://www.niemanlab.org/images/190708_Celeste_Headlee_headshot_086_rev_screen-1024x683-1.jpg"
     },
     {
-      "id": "https://www.tomshardware.com/3d-printing/pentagon-bans-us-military-from-buying-bambu-lab-creality-and-elegoo-3d-printers-bars-military-purchases-of-popular-chinese-brands-with-no-expiration-date-no-general-waiver",
-      "url": "https://www.tomshardware.com/3d-printing/pentagon-bans-us-military-from-buying-bambu-lab-creality-and-elegoo-3d-printers-bars-military-purchases-of-popular-chinese-brands-with-no-expiration-date-no-general-waiver",
-      "title": "[Tom's Hardware] Pentagon bans US military from buying Bambu Lab, Creality, and Elegoo 3D printers",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.tomshardware.com%2F3d-printing%2Fpentagon-bans-us-military-from-buying-bambu-lab-creality-and-elegoo-3d-printers-bars-military-purchases-of-popular-chinese-brands-with-no-expiration-date-no-general-waiver\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nThe Pentagon just released a memo detailing how Section 849 of the 2026 NDAA, which bans certain 3D printers from military use, should be implemented.",
-      "summary": "The Pentagon just released a memo detailing how Section 849 of the 2026 NDAA, which bans certain 3D printers from military use, should be implemented.",
-      "_excerpt": "The Pentagon just released a memo detailing how Section 849 of the 2026 NDAA, which bans certain 3D printers from military use, should be implemented.",
-      "date_published": "2026-12-24T15:20:00+00:00",
+      "id": "https://www.tomshardware.com/desktops/pc-building/premium-build-atlas-eyrie-building-a-boutique-home-server-with-consumer-components",
+      "url": "https://www.tomshardware.com/desktops/pc-building/premium-build-atlas-eyrie-building-a-boutique-home-server-with-consumer-components",
+      "title": "[Tom's Hardware] Premium Build: Atlas’ Eyrie – building a boutique home server with consumer components",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.tomshardware.com%2Fdesktops%2Fpc-building%2Fpremium-build-atlas-eyrie-building-a-boutique-home-server-with-consumer-components\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nSomebody once gave me free will, and it was universally agreed that this was a bad idea.",
+      "summary": "Somebody once gave me free will, and it was universally agreed that this was a bad idea.",
+      "_excerpt": "Somebody once gave me free will, and it was universally agreed that this was a bad idea.",
+      "date_published": "2026-12-29T15:30:19+00:00",
       "authors": [
         {
           "name": "Tom's Hardware",
           "url": "https://www.tomshardware.com"
         }
       ],
-      "ai_score": 62,
-      "_quality": 70,
+      "ai_score": 59,
+      "_quality": 55,
       "_relevance": 80,
       "_local": 0,
-      "_theme_score": 84,
-      "_theme_score_raw": 34,
+      "_theme_score": 86,
+      "_theme_score_raw": 38,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 58,
+      "_composite_podcast": 56,
       "_keyword_matches": 1,
       "_category": "homelab",
       "_source_category": "homelab",
       "_is_bonus": false,
       "_niche": false,
       "_thin_body": true,
-      "image": "https://cdn.mos.cms.futurecdn.net/SD4QE3FpnQwctLP45wf3y5-1920-80.jpg",
-      "_us_policy": true,
-      "_us_policy_scope": "out-of-jurisdiction",
-      "tags": [
-        "us-policy"
-      ],
-      "_cross_theme": {
-        "day": "tuesday",
-        "label": "Working Lands & Industry",
-        "shown_at": "2026-12-29T06:10:50.698411+00:00"
-      }
-    },
-    {
-      "id": "https://www.hackster.io/news/is-it-time-to-retire-your-rtl-sdr-e7f07125da58",
-      "url": "https://www.hackster.io/news/is-it-time-to-retire-your-rtl-sdr-e7f07125da58",
-      "title": "[Hackster News] Is It Time to Retire Your RTL-SDR?",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.hackster.io%2Fnews%2Fis-it-time-to-retire-your-rtl-sdr-e7f07125da58\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nSDR32 aims to give the aging RTL-SDR dongle a run for its money with wider bandwidth, higher resolution, and a much larger frequency range.",
-      "summary": "SDR32 aims to give the aging RTL-SDR dongle a run for its money with wider bandwidth, higher resolution, and a much larger frequency range.",
-      "_excerpt": "SDR32 aims to give the aging RTL-SDR dongle a run for its money with wider bandwidth, higher resolution, and a much larger frequency range.",
-      "date_published": "2026-12-16T16:22:20+00:00",
-      "authors": [
-        {
-          "name": "Hackster News",
-          "url": "https://www.hackster.io"
-        }
-      ],
-      "ai_score": 33,
-      "_quality": 45,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 88,
-      "_theme_score_raw": 36,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 58,
-      "_keyword_matches": 0,
-      "_category": "homelab",
-      "_source_category": "homelab",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://hackster.imgix.net/uploads/attachments/2039202/_D1jFAWtrmk.blob?auto=compress%2Cformat&w=400&h=300&fit=min"
-    },
-    {
-      "id": "https://www.sciencealert.com/physicists-find-hints-of-a-new-form-of-radioactivity-hiding-in-decades-old-experiments",
-      "url": "https://www.sciencealert.com/physicists-find-hints-of-a-new-form-of-radioactivity-hiding-in-decades-old-experiments",
-      "title": "[ScienceAlert] Physicists Find Hints of a New Form of Radioactivity Hiding in Decades-Old Experiments",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.sciencealert.com%2Fphysicists-find-hints-of-a-new-form-of-radioactivity-hiding-in-decades-old-experiments\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"Physicists Find Hints of a New Form of Radioactivity Hiding in Decades-Old Experiments\" class=\"attachment-large size-large wp-post-image\" height=\"675\" src=\"https://www.sciencealert.com/images/2026/12/gargamelle-1200x675.png\" style=\"float:left;margin:0 15px 15px 0;\" width=\"1200\"/>A double act of atomic proportions.</p><p><a href=\"https://www.sciencealert.com/newsletter?utm_source=rss_feed&amp;utm_medium=feed&amp;utm_campaign=rss_feed_promo\" rel=\"noopener noreferrer\" target=\"_blank\">ScienceAlert stories are written, fact-checked, and edited by humans, never generated by AI. Don't miss a story, subscribe here.</a></p>",
-      "summary": "A double act of atomic proportions. ScienceAlert stories are written, fact-checked, and edited by humans, never generated by AI. Don't miss a story, subscribe here.",
-      "_excerpt": "A double act of atomic proportions. ScienceAlert stories are written, fact-checked, and edited by humans, never generated by AI. Don't miss a story, subscribe here.",
-      "date_published": "2026-12-25T12:00:00+00:00",
-      "authors": [
-        {
-          "name": "ScienceAlert",
-          "url": "https://www.sciencealert.com"
-        }
-      ],
-      "ai_score": 61,
-      "_quality": 80,
-      "_relevance": 75,
-      "_local": 0,
-      "_theme_score": 55,
-      "_theme_score_raw": 6,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 56,
-      "_keyword_matches": 0,
-      "_category": "science",
-      "_source_category": "science",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": null,
-      "_cross_theme": {
-        "day": "monday",
-        "label": "Arts, Culture & Digital Storytelling",
-        "shown_at": "2026-12-28T06:08:59.797704+00:00"
-      }
-    },
-    {
-      "id": "https://www.wired.com/story/how-to-know-your-devices-cameras-and-microphones-arent-spying-on-you/",
-      "url": "https://www.wired.com/story/how-to-know-your-devices-cameras-and-microphones-arent-spying-on-you/",
-      "title": "[WIRED] How to Know Your Devices’ Cameras and Microphones Aren’t Spying on You",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.wired.com%2Fstory%2Fhow-to-know-your-devices-cameras-and-microphones-arent-spying-on-you%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nDo you always feel like somebody’s watching you? You’re not alone. Here’s how to take precautions to know for sure that you aren’t being surveilled.",
-      "summary": "Do you always feel like somebody’s watching you? You’re not alone. Here’s how to take precautions to know for sure that you aren’t being surveilled.",
-      "_excerpt": "Do you always feel like somebody’s watching you? You’re not alone. Here’s how to take precautions to know for sure that you aren’t being surveilled.",
-      "date_published": "2026-12-28T12:00:00+00:00",
-      "authors": [
-        {
-          "name": "WIRED",
-          "url": "https://www.wired.com"
-        }
-      ],
-      "ai_score": 63,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 79,
-      "_theme_score_raw": 28,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 56,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://media.wired.com/photos/6b28c7d55300d06120f020e8/master/pass/GettyImages-2275922068.jpg",
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "Apple News+"
+      "image": "https://cdn.mos.cms.futurecdn.net/Av7TyE2mQPWskKS6FTs9FY-1920-80.jpg"
     },
     {
       "id": "https://www.ifixit.com/News/121479/your-first-year-with-every-gift-under-the-tree",
@@ -1435,6 +1535,77 @@
       "image": null
     },
     {
+      "id": "https://www.tomshardware.com/3d-printing/pentagon-bans-us-military-from-buying-bambu-lab-creality-and-elegoo-3d-printers-bars-military-purchases-of-popular-chinese-brands-with-no-expiration-date-no-general-waiver",
+      "url": "https://www.tomshardware.com/3d-printing/pentagon-bans-us-military-from-buying-bambu-lab-creality-and-elegoo-3d-printers-bars-military-purchases-of-popular-chinese-brands-with-no-expiration-date-no-general-waiver",
+      "title": "[Tom's Hardware] Pentagon bans US military from buying Bambu Lab, Creality, and Elegoo 3D printers",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.tomshardware.com%2F3d-printing%2Fpentagon-bans-us-military-from-buying-bambu-lab-creality-and-elegoo-3d-printers-bars-military-purchases-of-popular-chinese-brands-with-no-expiration-date-no-general-waiver\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nThe Pentagon just released a memo detailing how Section 849 of the 2026 NDAA, which bans certain 3D printers from military use, should be implemented.",
+      "summary": "The Pentagon just released a memo detailing how Section 849 of the 2026 NDAA, which bans certain 3D printers from military use, should be implemented.",
+      "_excerpt": "The Pentagon just released a memo detailing how Section 849 of the 2026 NDAA, which bans certain 3D printers from military use, should be implemented.",
+      "date_published": "2026-12-24T15:20:00+00:00",
+      "authors": [
+        {
+          "name": "Tom's Hardware",
+          "url": "https://www.tomshardware.com"
+        }
+      ],
+      "ai_score": 62,
+      "_quality": 70,
+      "_relevance": 80,
+      "_local": 0,
+      "_theme_score": 80,
+      "_theme_score_raw": 34,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 55,
+      "_keyword_matches": 1,
+      "_category": "homelab",
+      "_source_category": "homelab",
+      "_is_bonus": false,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://cdn.mos.cms.futurecdn.net/SD4QE3FpnQwctLP45wf3y5-1920-80.jpg",
+      "_us_policy": true,
+      "_us_policy_scope": "out-of-jurisdiction",
+      "tags": [
+        "us-policy"
+      ],
+      "_cross_theme": {
+        "day": "tuesday",
+        "label": "Working Lands & Industry",
+        "shown_at": "2026-12-29T06:10:50.698411+00:00"
+      }
+    },
+    {
+      "id": "https://www.aptnnews.ca/national-news/in-the-line-of-wildfire-the-growing-toll-of-the-climate-crisis-for-first-nations/",
+      "url": "https://www.aptnnews.ca/national-news/in-the-line-of-wildfire-the-growing-toll-of-the-climate-crisis-for-first-nations/",
+      "title": "[APTN News] In the line of wildfire: The growing toll of the climate crisis for First Nations",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.aptnnews.ca%2Fnational-news%2Fin-the-line-of-wildfire-the-growing-toll-of-the-climate-crisis-for-first-nations%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>Wildfires have forced Sharnelle Paul and her family from their home three times in the...</p>",
+      "summary": "Wildfires have forced Sharnelle Paul and her family from their home three times in the...",
+      "_excerpt": "Wildfires have forced Sharnelle Paul and her family from their home three times in the... The post In the line of wildfire: The growing toll of the climate crisis for First Nations appeared first on APTN News .",
+      "date_published": "2026-12-29T18:42:12+00:00",
+      "authors": [
+        {
+          "name": "APTN News",
+          "url": "https://www.aptnnews.ca"
+        }
+      ],
+      "ai_score": 65,
+      "_quality": 67,
+      "_relevance": 80,
+      "_local": 20,
+      "_theme_score": 53,
+      "_theme_score_raw": 6,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 55,
+      "_keyword_matches": 0,
+      "_category": "climate",
+      "_source_category": "climate",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null
+    },
+    {
       "id": "https://100milefreepress.net/2026/12/24/series-of-thefts-and-impaired-drivers-plague-100-mile-house/",
       "url": "https://100milefreepress.net/2026/12/24/series-of-thefts-and-impaired-drivers-plague-100-mile-house/",
       "title": "[100 Mile Free Press] Series of thefts and impaired drivers plague 100 Mile House",
@@ -1452,11 +1623,11 @@
       "_quality": 50,
       "_relevance": 90,
       "_local": 100,
-      "_theme_score": 40,
+      "_theme_score": 38,
       "_theme_score_raw": 4,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 55,
+      "_composite_podcast": 54,
       "_keyword_matches": 1,
       "_category": "local",
       "_source_category": "local",
@@ -1470,101 +1641,39 @@
       }
     },
     {
-      "id": "https://www.hackster.io/news/a-brand-new-motherboard-design-made-this-ps2-portable-possible-5fd0f5a0f2fe",
-      "url": "https://www.hackster.io/news/a-brand-new-motherboard-design-made-this-ps2-portable-possible-5fd0f5a0f2fe",
-      "title": "[Hackster News] A Brand-New Motherboard Design Made This PS2 Portable Possible",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.hackster.io%2Fnews%2Fa-brand-new-motherboard-design-made-this-ps2-portable-possible-5fd0f5a0f2fe\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nThis PS2 Portable Pro handheld console by Tschicki is very special, because it contains a brand-new, purpose-built motherboard.",
-      "summary": "This PS2 Portable Pro handheld console by Tschicki is very special, because it contains a brand-new, purpose-built motherboard.",
-      "_excerpt": "This PS2 Portable Pro handheld console by Tschicki is very special, because it contains a brand-new, purpose-built motherboard.",
-      "date_published": "2026-12-15T23:07:34+00:00",
+      "id": "https://www.sciencealert.com/physicists-find-hints-of-a-new-form-of-radioactivity-hiding-in-decades-old-experiments",
+      "url": "https://www.sciencealert.com/physicists-find-hints-of-a-new-form-of-radioactivity-hiding-in-decades-old-experiments",
+      "title": "[ScienceAlert] Physicists Find Hints of a New Form of Radioactivity Hiding in Decades-Old Experiments",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.sciencealert.com%2Fphysicists-find-hints-of-a-new-form-of-radioactivity-hiding-in-decades-old-experiments\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"Physicists Find Hints of a New Form of Radioactivity Hiding in Decades-Old Experiments\" class=\"attachment-large size-large wp-post-image\" height=\"675\" src=\"https://www.sciencealert.com/images/2026/12/gargamelle-1200x675.png\" style=\"float:left;margin:0 15px 15px 0;\" width=\"1200\"/>A double act of atomic proportions.</p><p><a href=\"https://www.sciencealert.com/newsletter?utm_source=rss_feed&amp;utm_medium=feed&amp;utm_campaign=rss_feed_promo\" rel=\"noopener noreferrer\" target=\"_blank\">ScienceAlert stories are written, fact-checked, and edited by humans, never generated by AI. Don't miss a story, subscribe here.</a></p>",
+      "summary": "A double act of atomic proportions. ScienceAlert stories are written, fact-checked, and edited by humans, never generated by AI. Don't miss a story, subscribe here.",
+      "_excerpt": "A double act of atomic proportions. ScienceAlert stories are written, fact-checked, and edited by humans, never generated by AI. Don't miss a story, subscribe here.",
+      "date_published": "2026-12-25T12:00:00+00:00",
       "authors": [
         {
-          "name": "Hackster News",
-          "url": "https://www.hackster.io"
+          "name": "ScienceAlert",
+          "url": "https://www.sciencealert.com"
         }
       ],
-      "ai_score": 30,
-      "_quality": 0,
-      "_relevance": 0,
+      "ai_score": 61,
+      "_quality": 80,
+      "_relevance": 75,
       "_local": 0,
-      "_theme_score": 89,
-      "_theme_score_raw": 38,
+      "_theme_score": 53,
+      "_theme_score_raw": 6,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 55,
+      "_composite_podcast": 54,
       "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
+      "_category": "science",
+      "_source_category": "science",
       "_is_bonus": true,
       "_niche": false,
-      "_thin_body": true,
-      "image": "https://hackster.imgix.net/uploads/attachments/2038710/_rkENkHxRMf.blob?auto=compress%2Cformat&w=400&h=300&fit=min"
-    },
-    {
-      "id": "https://www.techradar.com/vpn/vpn-services/why-proton-vpn-spent-2026-rewriting-its-wireguard-engine-while-nordvpn-and-surfshark-raced-ahead-on-post-quantum-privacy",
-      "url": "https://www.techradar.com/vpn/vpn-services/why-proton-vpn-spent-2026-rewriting-its-wireguard-engine-while-nordvpn-and-surfshark-raced-ahead-on-post-quantum-privacy",
-      "title": "[TechRadar] Why Proton VPN spent 2026 rewriting its WireGuard engine while NordVPN and Surfshark raced ahead on post-quantum privacy",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.techradar.com%2Fvpn%2Fvpn-services%2Fwhy-proton-vpn-spent-2026-rewriting-its-wireguard-engine-while-nordvpn-and-surfshark-raced-ahead-on-post-quantum-privacy\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nAfter rebuilding its core VPN engine in Rust during 2026, Proton now faces post-quantum rollout delays and lingering distrust from its leaked AI staff memo.",
-      "summary": "After rebuilding its core VPN engine in Rust during 2026, Proton now faces post-quantum rollout delays and lingering distrust from its leaked AI staff memo.",
-      "_excerpt": "After rebuilding its core VPN engine in Rust during 2026, Proton now faces post-quantum rollout delays and lingering distrust from its leaked AI staff memo.",
-      "date_published": "2026-12-28T10:00:00+00:00",
-      "authors": [
-        {
-          "name": "TechRadar",
-          "url": "https://www.techradar.com"
-        }
-      ],
-      "ai_score": 63,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 78,
-      "_theme_score_raw": 25,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 55,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://cdn.mos.cms.futurecdn.net/SHGbmBuxgHmweVxr9SmYd6-1920-80.png"
-    },
-    {
-      "id": "https://www.theatlantic.com/technology/2026/12/chinese-car-ban/689900/?utm_source=feed",
-      "url": "https://www.theatlantic.com/technology/2026/12/chinese-car-ban/689900/?utm_source=feed",
-      "title": "[The Atlantic] A Country Full of Expensive, Underwhelming Cars",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.theatlantic.com%2Ftechnology%2F2026%2F12%2Fchinese-car-ban%2F689900%2F%3Futm_source%3Dfeed\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nAmerica is about to ban some of the world’s most affordable and high-tech vehicles.",
-      "summary": "America is about to ban some of the world’s most affordable and high-tech vehicles.",
-      "_excerpt": "America is about to ban some of the world’s most affordable and high-tech vehicles.",
-      "date_published": "2026-12-22T14:29:31+00:00",
-      "authors": [
-        {
-          "name": "The Atlantic",
-          "url": "https://www.theatlantic.com"
-        }
-      ],
-      "ai_score": 60,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 79,
-      "_theme_score_raw": 28,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 55,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
       "image": null,
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "Apple News+"
+      "_cross_theme": {
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-28T06:08:59.797704+00:00"
+      }
     },
     {
       "id": "https://kdvr.com/news/local/data-incident-causes-information-leaks-from-colorado-securesavings-program-recordkeeper/",
@@ -1584,11 +1693,11 @@
       "_quality": 60,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 55,
+      "_theme_score": 53,
       "_theme_score_raw": 6,
       "_kite_sources": 5,
       "_kite_context": "Perspective: Vestwell: The company said it activated its incident-response team to contain the incident, kept its platform available, and was notifying affected parties about available resources (coloradosun.com). (The Colorado Sun)\nTimeline: 30 November 2026: Vestwell identified unauthorized access affecting retirement-plan customers (kezi.com, oregoncapitalchronicle.com)\nTimeline: 1 December 2026: Oregon Treasury said Vestwell notified officials about the incident (kezi.com, coloradosun.com)\nTimeline: 11 December 2026: Oregon and Colorado officials publicly disclosed affected retirement-plan data (elkhornmediagroup.com, coloradosun.com)",
-      "_composite_podcast": 53,
+      "_composite_podcast": 51,
       "_keyword_matches": 0,
       "_category": "ai-tech",
       "_source_category": "ai-tech",
@@ -1599,41 +1708,6 @@
         "day": "sunday",
         "label": "Science, Wonder & the Natural World",
         "shown_at": "2026-12-27T06:08:05.942591+00:00"
-      }
-    },
-    {
-      "id": "https://quesnelobserver.com/2026/12/28/quesnel-mayor-councillors-set-for-pay-increase-in-2027/",
-      "url": "https://quesnelobserver.com/2026/12/28/quesnel-mayor-councillors-set-for-pay-increase-in-2027/",
-      "title": "[Quesnel Cariboo Observer] Quesnel mayor, councillors set for pay increase in 2027",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fquesnelobserver.com%2F2026%2F12%2F28%2Fquesnel-mayor-councillors-set-for-pay-increase-in-2027%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nMayor and council in Quesnel will be getting a yearly remuneration increase in the new year. At the Dec. 15 regular council meeting, Kari Bolton, director of corporate and financial services for the City of Quesnel, presented a report to update council on the increase to council remuneration effective Jan. 1, 2027, as per council remuneration policy. “So the policy just states that each year, council remuneration will be adjusted by the B.C. Stats CPI (consumer price index) for September, which this year was three per cent,” she explained. According to Bolton, the total cost is approximately",
-      "summary": "Mayor and council in Quesnel will be getting a yearly remuneration increase in the new year. At the Dec. 15 regular council meeting, Kari Bolton, director of corporate and financial services for the City of Quesnel, presented a report to update council on the increase to council remuneration",
-      "_excerpt": "Mayor and council in Quesnel will be getting a yearly remuneration increase in the new year. At the Dec. 15 regular council meeting, Kari Bolton, director of corporate and financial services for the City of Quesnel, presented a report to update council on the increase to council remuneration effective Jan. 1, 2027, as per council remuneration policy. “So the policy just states that each year, council remuneration will be adjusted by the B.C. Stats CPI (consumer price index) for September, which this year was three per cent,” she explained. According to Bolton, the total cost is approximately $6,000 to the 2027 operating budget. The mayor’s pay will go from $66,591.56 to $68,589.31. As for the councillors, it will go from $22,539.72 to $23,215.91. According to the report, in 2021, mayor and council’s compensation increased by 0.4 per cent, in 2022 it increased by 3.5 per cent and it went up by four per cent in 2023. In 2024, the increase was 3.3 per cent and in 2025, there was an increase of two per cent. Mayor Coralee Oakes questioned if the increase was up for voting, which Bolton denied. “It’s a standard policy,” Bolton said. “This is just for information.” Oakes wanted to put on record that the policy should be looked at in the future. Coun. Mitch Vik said there was one example where council did not follow the policy and ended up limiting the renewal remuneration increase for the year. “Just the way the CPI lined up, it seemed unreasonable to go with the percentage proposed and I think my colleagues, some of my colleagues, will recall that,” he said. “So if there is an argument or something to discuss then this is time to do it for this year, or we just accept the policy as presented tonight.” Coun. Tony Goulet agreed that council could freeze the increase for this year and do a review. “For me, I think that would be a good way to move forward, just freeze that for this year,” he said. He asked city staff if it was possible to freeze and review it in the future.",
-      "date_published": "2026-12-29T06:04:28.282275+00:00",
-      "authors": [
-        {
-          "name": "Quesnel Cariboo Observer",
-          "url": "https://quesnelobserver.com"
-        }
-      ],
-      "ai_score": 76,
-      "_quality": 55,
-      "_relevance": 75,
-      "_local": 100,
-      "_theme_score": 40,
-      "_theme_score_raw": 4,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 50,
-      "_keyword_matches": 0,
-      "_category": "local",
-      "_source_category": "local",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": null,
-      "_cross_theme": {
-        "day": "tuesday",
-        "label": "Working Lands & Industry",
-        "shown_at": "2026-12-29T06:10:50.698411+00:00"
       }
     },
     {
@@ -1654,11 +1728,11 @@
       "_quality": 50,
       "_relevance": 75,
       "_local": 20,
-      "_theme_score": 55,
+      "_theme_score": 53,
       "_theme_score_raw": 6,
       "_kite_sources": 1,
       "_kite_context": "Perspective: Landshypotek Bank: The bank’s head of agricultural and forestry finance urged farmers to invest in ways that strengthen Swedish food production (dagenslantbruk.se). (Dagens Lantbruk)",
-      "_composite_podcast": 49,
+      "_composite_podcast": 48,
       "_keyword_matches": 0,
       "_category": "homestead",
       "_source_category": "homestead",
@@ -1672,35 +1746,35 @@
       }
     },
     {
-      "id": "https://www.tomshardware.com/tech-industry/semiconductors/chinese-minimax-ai-model-designed-a-55nm-ai-accelerator-with-china-made-chip-software-claims-up-to-7-86-times-the-energy-efficiency-of-nvidias-rtx-pro-6000-though-it-has-only-run-on-fpgas",
-      "url": "https://www.tomshardware.com/tech-industry/semiconductors/chinese-minimax-ai-model-designed-a-55nm-ai-accelerator-with-china-made-chip-software-claims-up-to-7-86-times-the-energy-efficiency-of-nvidias-rtx-pro-6000-though-it-has-only-run-on-fpgas",
-      "title": "[Tom's Hardware] Chinese MiniMax AI model designed a 55nm AI accelerator with China-made chip software",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.tomshardware.com%2Ftech-industry%2Fsemiconductors%2Fchinese-minimax-ai-model-designed-a-55nm-ai-accelerator-with-china-made-chip-software-claims-up-to-7-86-times-the-energy-efficiency-of-nvidias-rtx-pro-6000-though-it-has-only-run-on-fpgas\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nMiniMax says its M4 model used seven Chinese EDA tools to lay out a 55nm AI accelerator that has been tested on FPGAs.",
-      "summary": "MiniMax says its M4 model used seven Chinese EDA tools to lay out a 55nm AI accelerator that has been tested on FPGAs.",
-      "_excerpt": "MiniMax says its M4 model used seven Chinese EDA tools to lay out a 55nm AI accelerator that has been tested on FPGAs.",
-      "date_published": "2026-12-27T12:40:00+00:00",
+      "id": "https://www.hackster.io/news/hackster-gift-guide-2026-best-dev-boards-7-picks-cardputerzero-to-the-1-xiao-8471263e3e7b",
+      "url": "https://www.hackster.io/news/hackster-gift-guide-2026-best-dev-boards-7-picks-cardputerzero-to-the-1-xiao-8471263e3e7b",
+      "title": "[Hackster News] Hackster Gift Guide 2026: Best Dev Boards (7 Picks, CardputerZero to the $1 XIAO)",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.hackster.io%2Fnews%2Fhackster-gift-guide-2026-best-dev-boards-7-picks-cardputerzero-to-the-1-xiao-8471263e3e7b\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nFresh from a tour of Seeed, M5Stack, Elecrow, Waveshare, and more, here are 7 dev boards worth wrapping, plus a few rad new gadgets.",
+      "summary": "Fresh from a tour of Seeed, M5Stack, Elecrow, Waveshare, and more, here are 7 dev boards worth wrapping, plus a few rad new gadgets.",
+      "_excerpt": "Fresh from a tour of Seeed, M5Stack, Elecrow, Waveshare, and more, here are 7 dev boards worth wrapping, plus a few rad new gadgets.",
+      "date_published": "2026-12-23T12:23:16+00:00",
       "authors": [
         {
-          "name": "Tom's Hardware",
-          "url": "https://www.tomshardware.com"
+          "name": "Hackster News",
+          "url": "https://www.hackster.io"
         }
       ],
-      "ai_score": 59,
-      "_quality": 70,
-      "_relevance": 75,
+      "ai_score": 25,
+      "_quality": 0,
+      "_relevance": 0,
       "_local": 0,
-      "_theme_score": 70,
-      "_theme_score_raw": 14,
+      "_theme_score": 76,
+      "_theme_score_raw": 25,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 48,
+      "_composite_podcast": 47,
       "_keyword_matches": 1,
-      "_category": "ai-tech",
-      "_source_category": "ai-tech",
+      "_category": "news",
+      "_source_category": "news",
       "_is_bonus": false,
       "_niche": false,
       "_thin_body": true,
-      "image": "https://cdn.mos.cms.futurecdn.net/tLLtFtV8FofFBLJdH48T7g-1920-80.jpg"
+      "image": "https://hackster.imgix.net/uploads/attachments/2042399/_N1Gr09t6WN.blob?auto=compress%2Cformat&w=400&h=300&fit=min"
     },
     {
       "id": "https://www.theguardian.com/society/2026/dec/12/amazonian-fire-brigade-fighting-rainforest",
@@ -1720,11 +1794,11 @@
       "_quality": 60,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 55,
+      "_theme_score": 53,
       "_theme_score_raw": 6,
       "_kite_sources": 2,
       "_kite_context": "Where: Alter do Chão, Pará, Brazil\nPerspective: Global Greengrants Fund UK: Executive director Dr Nisha Owen said Amazon communities should not also have to fight for resources to protect forests. The fund plans to support the Alter do Chão brigade with money from a charity appeal (theguardian.com). (The Guardian)\nQuote: \"The humid forest should not be burning.\" (Erika Berenguer, forest expert at Oxford University and Lancaster University, The Guardian)",
-      "_composite_podcast": 48,
+      "_composite_podcast": 46,
       "_keyword_matches": 0,
       "_category": "climate",
       "_source_category": "climate",
@@ -1733,74 +1807,35 @@
       "image": "https://kagiproxy.com/img/lOM2IHfe8x5HUzXv2fk1viNlZ-SZon5d24p7fE0vV2_feSMho_Gxy_2vFUVfr5hmoZb4I6Rr7umWilgFGpAsrMIla1W8t2JpWbBuHEEH_9oouvWjp7aOXLtEMX1qTZP2V6OCcbY4r8yN5ASNuCOGhdPUNJL0hBvyjgnZPk8q4UuH6oAMO14epwynZ1Y8s9DJgjJmnErmDTGf3ZBcDvXpKlE4at2oe69XNXfBcR50zcjaU-w3EdBpLqqQBH62ZNycxywoB_9Y3gQlRNjuOET1"
     },
     {
-      "id": "https://www.power-technology.com/news/masdar-ppa-400mw-floating-solar-plant-sarawak/",
-      "url": "https://www.power-technology.com/news/masdar-ppa-400mw-floating-solar-plant-sarawak/",
-      "title": "[power-technology.com] Masdar signs deal for 400MW floating solar plant in Malaysia",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.power-technology.com%2Fnews%2Fmasdar-ppa-400mw-floating-solar-plant-sarawak%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nAbu Dhabi renewable-energy developer Masdar signed a power purchase agreement with Syarikat SESCO, the operating arm of Sarawak Energy, for a 400-megawatt floating solar plant on the Murum hydroelectric reservoir in Sarawak, Malaysia. The reservoir hosts the 944MW Murum hydro plant, and the solar installation will use existing grid infrastructure.\n\nThe project is intended to combine solar and hydropower generation and support Sarawak’s target of adding 10 gigawatts of capacity by 2030, with at least 60% from renewable sources. Masdar has not disclosed the plant’s cost, tariff, contract term or construction schedule.",
-      "summary": "Abu Dhabi renewable-energy developer Masdar signed a power purchase agreement with Syarikat SESCO, the operating arm of Sarawak Energy, for a 400-megawatt floating solar plant on the Murum hydroelectric reservoir in Sarawak, Malaysia. The reservoir hosts the 944MW Murum hydro plant, and the solar",
-      "_excerpt": "Abu Dhabi renewable-energy developer Masdar signed a power purchase agreement with Syarikat SESCO, the operating arm of Sarawak Energy, for a 400-megawatt floating solar plant on the Murum hydroelectric reservoir in Sarawak, Malaysia (power-technology.com, list.solar, skynewsarabia.com). The reservoir hosts the 944MW Murum hydro plant, and the solar installation will use existing grid infrastructure (power-technology.com, list.solar). The project is intended to combine solar and hydropower generation and support Sarawak’s target of adding 10 gigawatts of capacity by 2030, with at least 60% from renewable sources (power-technology.com, skynewsarabia.com). Masdar has not disclosed the plant’s cost, tariff, contract term or construction schedule (list.solar). Earlier agreement: The project follows a December 2023 memorandum that set out plans for 2GW of renewable projects in Malaysia, beginning with 1GW in Sarawak (list.solar). Other projects: Masdar is also building a 200MW floating solar plant at Chereh in Pahang, where operations are expected to begin in 2028 (list.solar, power-technology.com).",
-      "date_published": "2026-12-10T12:51:23+00:00",
+      "id": "https://www.smallfarmcanada.ca/news/could-switchgrass-be-a-good-fit-for-your-small-farm/",
+      "url": "https://www.smallfarmcanada.ca/news/could-switchgrass-be-a-good-fit-for-your-small-farm/",
+      "title": "[Small Farm Canada] Could Switchgrass Be a Good Fit for Your Small Farm?",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.smallfarmcanada.ca%2Fnews%2Fcould-switchgrass-be-a-good-fit-for-your-small-farm%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nSwitchgrass remains a relatively small crop in Canada, but its versatility is attracting attention. From livestock bedding and biomass to erosion control and wildlife habitat, this perennial grass offers several potential advantages for small farm op",
+      "summary": "Switchgrass remains a relatively small crop in Canada, but its versatility is attracting attention. From livestock bedding and biomass to erosion control and wildlife habitat, this perennial grass offers several potential advantages for small farm op",
+      "_excerpt": "Switchgrass remains a relatively small crop in Canada, but its versatility is attracting attention. From livestock bedding and biomass to erosion control and wildlife habitat, this perennial grass offers several potential advantages for small farm op",
+      "date_published": "2026-12-30T05:00:00+00:00",
       "authors": [
         {
-          "name": "power-technology.com",
-          "url": "https://www.power-technology.com"
+          "name": "Small Farm Canada",
+          "url": "https://www.smallfarmcanada.ca"
         }
       ],
-      "ai_score": 40,
-      "_quality": 48,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 55,
-      "_theme_score_raw": 6,
-      "_kite_sources": 4,
-      "_kite_context": "Where: Belaga, Sarawak, Malaysia\nQuote: \"Murum is our largest floating solar project to date and the second utility scale project we’ve announced in Malaysia this year.\" (Mohamed Jameel Al Ramahi, Masdar chief executive, Power Technology)\nTimeline: December 2023: Masdar and Sarawak Energy signed a memorandum on renewable energy projects at COP28 (list.solar, power-technology.com)\nTimeline: October 2026: Officials witnessed the exchange of Murum power purchase agreement documents in Sarawak (list.solar, skynewsarabia.com)\nTimeline: 10 December 2026: Masdar announced the 400MW project during the UN Water Conference (list.solar, power-technology.com)",
-      "_composite_podcast": 47,
-      "_keyword_matches": 0,
-      "_category": "climate",
-      "_source_category": "climate",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://kagiproxy.com/img/pwZuTI8r13SstURrq1ZAAsog2RwbiFLu1gsVYKjpORq9sizXusq1eVxTMSNa6ZdqLwqFBJ41RdlxCAEbdM4RiM6avIFNfjmrefo4ejLcfhlkK4yJtA"
-    },
-    {
-      "id": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
-      "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
-      "title": "[WIRED] There’s Good News and Bad News in Anthropic’s New Open-Source Patch Report",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.wired.com%2Fstory%2Ftheres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nAnthropic’s Claude is getting better at writing decent patches for software vulnerabilities, not just finding bugs. But the latest numbers show defenders are still overwhelmed by flaws.",
-      "summary": "Anthropic’s Claude is getting better at writing decent patches for software vulnerabilities, not just finding bugs. But the latest numbers show defenders are still overwhelmed by flaws.",
-      "_excerpt": "Anthropic’s Claude is getting better at writing decent patches for software vulnerabilities, not just finding bugs. But the latest numbers show defenders are still overwhelmed by flaws.",
-      "date_published": "2026-12-22T18:00:43+00:00",
-      "authors": [
-        {
-          "name": "WIRED",
-          "url": "https://www.wired.com"
-        }
-      ],
-      "ai_score": 60,
-      "_quality": 75,
-      "_relevance": 75,
-      "_local": 0,
-      "_theme_score": 64,
-      "_theme_score_raw": 10,
+      "ai_score": 63,
+      "_quality": 62,
+      "_relevance": 80,
+      "_local": 15,
+      "_theme_score": 73,
+      "_theme_score_raw": 22,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 47,
+      "_composite_podcast": 45,
       "_keyword_matches": 0,
-      "_category": "ai-tech",
-      "_source_category": "ai-tech",
+      "_category": "homestead",
+      "_source_category": "homestead",
       "_is_bonus": true,
       "_niche": false,
       "_thin_body": true,
-      "image": "https://media.wired.com/photos/6b296a6cc60b182103d62d2b/master/pass/Security_Exclusive-Anthropic.gif",
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "Apple News+",
-      "_cross_theme": {
-        "day": "sunday",
-        "label": "Science, Wonder & the Natural World",
-        "shown_at": "2026-12-27T06:08:05.942591+00:00"
-      }
+      "image": "https://www.smallfarmcanada.ca/downloads/5414/download/pexels-daniel-franco-25130847-6749961.jpg?cb=bc130cf7171f01c8ac794c1b997c1b00"
     },
     {
       "id": "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html",
@@ -1820,17 +1855,114 @@
       "_quality": 68,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 40,
+      "_theme_score": 38,
       "_theme_score_raw": 4,
       "_kite_sources": 3,
       "_kite_context": "Quote: \"StormBamboo aims to run a consistently high number of phishing campaigns at once while dedicating extra effort to specific, targeted operations against hardened targets.\" (Volexity, The Hacker News)\nBackground: Volexity says StormBamboo has been active since at least 2012, although researchers first documented it publicly in 2020 (thehackernews.com, tibetanreview.net). Researchers formerly called the group StormCloud, and it overlaps with clusters other researchers",
-      "_composite_podcast": 43,
+      "_composite_podcast": 42,
       "_keyword_matches": 0,
       "_category": "ai-tech",
       "_source_category": "ai-tech",
       "_is_bonus": true,
       "_niche": false,
       "image": null
+    },
+    {
+      "id": "https://quesnelobserver.com/2026/12/29/quesnel-sar-volunteered-more-than-5500-hours-through-2026/",
+      "url": "https://quesnelobserver.com/2026/12/29/quesnel-sar-volunteered-more-than-5500-hours-through-2026/",
+      "title": "[Quesnel Cariboo Observer] Quesnel SAR volunteered more than 5,500 hours through 2026",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fquesnelobserver.com%2F2026%2F12%2F29%2Fquesnel-sar-volunteered-more-than-5500-hours-through-2026%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nQuesnel Search and Rescue volunteers contributed more than 5,500 hours to emergency response, training and community service throughout 2026. According to a QSAR press release, the organization’s 36 active members […]",
+      "summary": "Quesnel Search and Rescue volunteers contributed more than 5,500 hours to emergency response, training and community service throughout 2026. According to a QSAR press release, the organization’s 36 active members […]",
+      "_excerpt": "Quesnel Search and Rescue volunteers contributed more than 5,500 hours to emergency response, training and community service throughout 2026. According to a QSAR press release, the organization’s 36 active members […]",
+      "date_published": "2026-12-30T06:04:06.814987+00:00",
+      "authors": [
+        {
+          "name": "Quesnel Cariboo Observer",
+          "url": "https://quesnelobserver.com"
+        }
+      ],
+      "ai_score": 80,
+      "_quality": 60,
+      "_relevance": 80,
+      "_local": 100,
+      "_theme_score": 24,
+      "_theme_score_raw": 3,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 41,
+      "_keyword_matches": 0,
+      "_category": "local",
+      "_source_category": "local",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": null
+    },
+    {
+      "id": "https://www.scientificamerican.com/article/a-telescope-that-films-the-sky-just-kick-started-a-new-era-of-astronomy/",
+      "url": "https://www.scientificamerican.com/article/a-telescope-that-films-the-sky-just-kick-started-a-new-era-of-astronomy/",
+      "title": "[Scientific American] A telescope that films the sky just kick-started a new era of astronomy",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.scientificamerican.com%2Farticle%2Fa-telescope-that-films-the-sky-just-kick-started-a-new-era-of-astronomy%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p>The Vera C. Rubin Observatory began a 10-year science survey this year that will shape our view of the cosmos</p>",
+      "summary": "The Vera C. Rubin Observatory began a 10-year science survey this year that will shape our view of the cosmos",
+      "_excerpt": "The Vera C. Rubin Observatory began a 10-year science survey this year that will shape our view of the cosmos",
+      "date_published": "2026-12-29T11:00:00+00:00",
+      "authors": [
+        {
+          "name": "Scientific American",
+          "url": "https://www.scientificamerican.com"
+        }
+      ],
+      "ai_score": 61,
+      "_quality": 87,
+      "_relevance": 72,
+      "_local": 0,
+      "_theme_score": 47,
+      "_theme_score_raw": 5,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 38,
+      "_keyword_matches": 0,
+      "_category": "science",
+      "_source_category": "science",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": null,
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "Apple News+"
+    },
+    {
+      "id": "https://www.smallfarmcanada.ca/news/more-grazing-land-without-buying-more-land/",
+      "url": "https://www.smallfarmcanada.ca/news/more-grazing-land-without-buying-more-land/",
+      "title": "[Small Farm Canada] More Grazing Land Without Buying More Land",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.smallfarmcanada.ca%2Fnews%2Fmore-grazing-land-without-buying-more-land%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nLooking for more grazing land without purchasing additional acreage? Community pastures across Canada offer small livestock producers access to shared grazing opportunities while supporting healthier grasslands and sustainable farm management.",
+      "summary": "Looking for more grazing land without purchasing additional acreage? Community pastures across Canada offer small livestock producers access to shared grazing opportunities while supporting healthier grasslands and sustainable farm management.",
+      "_excerpt": "Looking for more grazing land without purchasing additional acreage? Community pastures across Canada offer small livestock producers access to shared grazing opportunities while supporting healthier grasslands and sustainable farm management.",
+      "date_published": "2026-12-29T16:08:06+00:00",
+      "authors": [
+        {
+          "name": "Small Farm Canada",
+          "url": "https://www.smallfarmcanada.ca"
+        }
+      ],
+      "ai_score": 60,
+      "_quality": 50,
+      "_relevance": 78,
+      "_local": 15,
+      "_theme_score": 64,
+      "_theme_score_raw": 12,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 38,
+      "_keyword_matches": 0,
+      "_category": "homestead",
+      "_source_category": "homestead",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://www.smallfarmcanada.ca/downloads/5413/download/pexels-asemirski-23677216.jpg?cb=a585020aa50c4ec7124c6ccb68a6a88d"
     },
     {
       "id": "https://www.medicaldaily.com/stop-her2-trial-stopping-her2-treatment-482351",
@@ -1850,82 +1982,17 @@
       "_quality": 65,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 40,
+      "_theme_score": 38,
       "_theme_score_raw": 4,
       "_kite_sources": 3,
       "_kite_context": "Where: San Antonio, TX, United States\nPerspective: Ann H. Partridge, a breast oncologist at Dana-Farber Cancer Institute, said stopping treatment could reduce treatment-related toxicity and time spent receiving therapy for patients with unusually durable responses (healio.com). (Healio)\nQuote: \"The vast majority of patients within a very reasonable follow-up of over a year did not appear to have progression of their disease, even when they were no longer receiving the anti-HER2 therapy\" (Ann H. Partridge, breast oncologist and director of the Young and Strong Program at Dana-Farber Cancer Institute, Healio)",
-      "_composite_podcast": 38,
+      "_composite_podcast": 36,
       "_keyword_matches": 0,
       "_category": "wellness",
       "_source_category": "wellness",
       "_is_bonus": true,
       "_niche": false,
       "image": null
-    },
-    {
-      "id": "https://www.sciencealert.com/dna-reveals-a-mysterious-population-collapse-in-the-congo-rainforest-1400-years-ago",
-      "url": "https://www.sciencealert.com/dna-reveals-a-mysterious-population-collapse-in-the-congo-rainforest-1400-years-ago",
-      "title": "[ScienceAlert] DNA Reveals a Mysterious Population Collapse in The Congo Rainforest 1,400 Years Ago",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.sciencealert.com%2Fdna-reveals-a-mysterious-population-collapse-in-the-congo-rainforest-1400-years-ago\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\n<p><img alt=\"A lone kingfisher on a tree branch in Gabon\" class=\"attachment-large size-large wp-post-image\" height=\"675\" src=\"https://www.sciencealert.com/images/2026/11/Lone-Bird-in-Gabon--1200x675.png\" style=\"float:left;margin:0 15px 15px 0;\" width=\"1200\"/>What happened to those communities?</p><p><a href=\"https://www.sciencealert.com/newsletter?utm_source=rss_feed&amp;utm_medium=feed&amp;utm_campaign=rss_feed_promo\" rel=\"noopener noreferrer\" target=\"_blank\">ScienceAlert stories are written, fact-checked, and edited by humans, never generated by AI. Don't miss a story, subscribe here.</a></p>",
-      "summary": "What happened to those communities? ScienceAlert stories are written, fact-checked, and edited by humans, never generated by AI. Don't miss a story, subscribe here.",
-      "_excerpt": "What happened to those communities? ScienceAlert stories are written, fact-checked, and edited by humans, never generated by AI. Don't miss a story, subscribe here.",
-      "date_published": "2026-12-27T15:00:00+00:00",
-      "authors": [
-        {
-          "name": "ScienceAlert",
-          "url": "https://www.sciencealert.com"
-        }
-      ],
-      "ai_score": 59,
-      "_quality": 78,
-      "_relevance": 72,
-      "_local": 0,
-      "_theme_score": 25,
-      "_theme_score_raw": 3,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 38,
-      "_keyword_matches": 0,
-      "_category": "science",
-      "_source_category": "science",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": null,
-      "_cross_theme": {
-        "day": "tuesday",
-        "label": "Working Lands & Industry",
-        "shown_at": "2026-12-29T06:10:50.698411+00:00"
-      }
-    },
-    {
-      "id": "https://realitatea.md/explozie-puternica-urmata-de-prabusirea-unui-bloc-in-germania-11-persoane-sunt-date-disparute/",
-      "url": "https://realitatea.md/explozie-puternica-urmata-de-prabusirea-unui-bloc-in-germania-11-persoane-sunt-date-disparute/",
-      "title": "[realitatea.md] Four-storey German apartment block collapses, leaving 11 missing",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Frealitatea.md%2Fexplozie-puternica-urmata-de-prabusirea-unui-bloc-in-germania-11-persoane-sunt-date-disparute%2F\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nEleven people were missing and one person had been rescued after a four-storey apartment building collapsed early Monday in Leverkusen, western Germany, city and fire brigade officials said. The cause was unknown, and neighbors told regional broadcaster WDR they heard a loud bang before the collapse.\n\nThe building stood in the Alkenrath district. Police received an emergency call at 3:33 a.m. local time, and two neighboring buildings were evacuated as rescue teams searched the rubble. Leverkusen set up a crisis team while firefighters continued searching for those unaccounted for.",
-      "summary": "Eleven people were missing and one person had been rescued after a four-storey apartment building collapsed early Monday in Leverkusen, western Germany, city and fire brigade officials said. The cause was unknown, and neighbors told regional broadcaster WDR they heard a loud bang before the",
-      "_excerpt": "Eleven people were missing and one person had been rescued after a four-storey apartment building collapsed early Monday in Leverkusen, western Germany, city and fire brigade officials said. The cause was unknown, and neighbors told regional broadcaster WDR they heard a loud bang before the collapse (reuters.com, scmp.com, dailysabah.com, hotnews.ro). The building stood in the Alkenrath district. Police received an emergency call at 3:33 a.m. local time, and two neighboring buildings were evacuated as rescue teams searched the rubble. Leverkusen set up a crisis team while firefighters continued searching for those unaccounted for (scmp.com, digi24.ro, ant1live.com). Resident count: Of the 15 people registered as living in the building, three were away when it collapsed (hotnews.ro). Search conditions: Firefighters formed a human chain to pass debris down by hand and had not yet deployed heavy machinery at the time of reporting (scmp.com, ant1live.com). Building details: The block contained eight apartments, according to regional broadcaster WDR as cited by HotNews (hotnews.ro).",
-      "date_published": "2026-12-28T07:08:10+00:00",
-      "authors": [
-        {
-          "name": "realitatea.md",
-          "url": "https://realitatea.md"
-        }
-      ],
-      "ai_score": 16,
-      "_quality": 45,
-      "_relevance": 15,
-      "_local": 0,
-      "_theme_score": 25,
-      "_theme_score_raw": 3,
-      "_kite_sources": 12,
-      "_kite_context": "Where: Leverkusen, Germany\nPerspective: Leverkusen Fire Brigade: The brigade urged the public to keep away from the scene and leave routes open for emergency crews, saying residents should follow rescuers’ instructions (scmp.com).",
-      "_composite_podcast": 36,
-      "_keyword_matches": 1,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": false,
-      "_niche": false,
-      "image": "https://kagiproxy.com/img/vWvNTU7IYRVK_1OyEpmQMAuP7PAKx6-L6FYxUufp7wpgRw7RSBbTiKYrWZ7d8mn1PqKgBVEL610Zg4GRK3vnDebqlMNES7G7G6X7KI-YtJ6efmXHTm1OZriH3XlKY7Wd5g"
     },
     {
       "id": "https://cfjctoday.com/2026/12/24/health-minister-peterson-could-see-involuntary-care-as-part-of-solution-in-kamloops/",
@@ -1945,11 +2012,11 @@
       "_quality": 55,
       "_relevance": 75,
       "_local": 35,
-      "_theme_score": 25,
+      "_theme_score": 22,
       "_theme_score_raw": 3,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 36,
+      "_composite_podcast": 34,
       "_keyword_matches": 1,
       "_category": "news",
       "_source_category": "news",
@@ -1980,11 +2047,11 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 67,
+      "_theme_score": 64,
       "_theme_score_raw": 12,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 34,
+      "_composite_podcast": 32,
       "_keyword_matches": 0,
       "_category": "wellness",
       "_source_category": "wellness",
@@ -2051,11 +2118,11 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 25,
+      "_theme_score": 22,
       "_theme_score_raw": 3,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 15,
+      "_composite_podcast": 13,
       "_keyword_matches": 0,
       "_category": "wellness",
       "_source_category": "wellness",
@@ -2072,37 +2139,6 @@
         "label": "Science, Wonder & the Natural World",
         "shown_at": "2026-12-27T06:08:05.942591+00:00"
       }
-    },
-    {
-      "id": "https://www.businessinsider.com/satellite-images-show-damage-cuba-drone-facility-hit-us-strikes-2026-12",
-      "url": "https://www.businessinsider.com/satellite-images-show-damage-cuba-drone-facility-hit-us-strikes-2026-12",
-      "title": "[Business Insider] Satellite images show damage at the Cuba drone facility hit by US strikes",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">🔧 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.businessinsider.com%2Fsatellite-images-show-damage-cuba-drone-facility-hit-us-strikes-2026-12\" style=\"color:#7b9fc4;text-decoration:none;\">✏️</a></p>\nPresident Donald Trump said the US strikes \"destroyed all targeted buildings\" at the facility in Havana.",
-      "summary": "President Donald Trump said the US strikes \"destroyed all targeted buildings\" at the facility in Havana.",
-      "_excerpt": "President Donald Trump said the US strikes \"destroyed all targeted buildings\" at the facility in Havana.",
-      "date_published": "2026-12-29T00:51:58+00:00",
-      "authors": [
-        {
-          "name": "Business Insider",
-          "url": "https://www.businessinsider.com"
-        }
-      ],
-      "ai_score": 48,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 5,
-      "_theme_score_raw": 2,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 7,
-      "_keyword_matches": 1,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": false,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://i.insider.com/6b3300a33b3f4da208658c81?format=jpeg"
     }
   ]
 }
