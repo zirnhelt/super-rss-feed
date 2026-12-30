@@ -1,77 +1,85 @@
 {
-  "generated_at": "2026-12-29T21:32:49Z",
+  "generated_at": "2026-12-30T19:42:56Z",
   "items": [
     {
+      "id": "pr:curated-podcast-generator#707",
+      "kind": "pr",
       "repo": "curated-podcast-generator",
-      "url": null,
+      "title": "Grader judges source fidelity against the night's sources",
+      "detail": "Another session's draft, opened 12-30. The episode grader would see the night's aired outlets and titles and the claim check's counts, so source fidelity is judged against them instead of the script alone. Grade rows get a grader version, and the evolution evaluator compares one version at a time. It touches the evolution machinery's evidence, so it is your call, and its body asks that it merge only outside a measurement window (not before about 2027-01-01) and with the same evolution_policy.py change in super-rss-feed.",
+      "fix": "Approve to mark it ready and merge it on green once the window has closed; the matching super-rss-feed change would follow as its own PR. Decline to close it.",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/707",
       "links": [],
-      "since": "2026-12-28",
-      "draft": false,
-      "ci": "none",
+      "since": "2026-12-30",
+      "draft": true,
+      "ci": "green",
       "merge": "clean",
       "response": "",
-      "acted": {},
-      "id": "note:2026-12-28:repeat-url",
-      "kind": "proposal",
-      "title": "The same article aired twice, 16 days apart",
-      "detail": "2026-12-28: the roundup aired a Quesnel-area gas station's fine for a fuel leak. The identical article (same link) had aired on 12-12, and the same story aired again on 12-17 from another outlet. The repeat check only reads the last 8 days of episodes, and the upstream pool was still carrying the article 17 days after it was published.",
-      "fix": "Never re-air a link that has aired before, at any age: the exact-link check reads every past episode, not just the last 8 days. Local reads, no API cost. Story-level repeats past 8 days are a larger change and wait for your say."
+      "acted": {}
     },
     {
-      "repo": "curated-podcast-generator",
-      "url": null,
-      "links": [],
-      "since": "2026-12-28",
-      "draft": false,
-      "ci": "none",
-      "merge": "clean",
-      "response": "",
-      "acted": {},
-      "id": "note:2026-12-28:suno-disclosure",
+      "id": "note:2026-12-28:repeat-story",
       "kind": "proposal",
-      "title": "The Suno disclosure on the 12-28 episode",
-      "detail": "2026-12-28: your note says the Suno story did not carry the disclosure. The script has it once, in the deep dive's first lines (Suno made the show's theme song). The cold open teased the Suno lawsuit without it, and the lawsuit passage later in the deep dive did not repeat it.",
-      "fix": "Comment with which part you meant. If it is the tease or the later passage, the disclosure can be required in every segment that names Suno, not once per episode."
-    },
-    {
       "repo": "curated-podcast-generator",
+      "title": "The same story from a new outlet's link still repeats",
+      "detail": "From your comment on the repeat-link call (12-28 episode). The gas station fine aired 12-12 from two outlets, 12-17 from a third and 12-28 again. Tonight's fix stops a repeated link, not the same story under a new link. The check meant to catch that (the evolving-story match, which tells the hosts to treat it as an update) reads only 8 days, and on 12-17, five days after the first telling, it found 0 updates: the match itself missed, not just the window.",
+      "fix": "First measure: log each roundup story's closest past story and its similarity from the embed batch the night already runs (no new calls), fit a cutoff from a week of those lines, then widen the window to 30 days and drop a same-story repeat that adds nothing new. Approve to start with the logging.",
       "url": null,
       "links": [
         {
-          "label": "#691",
-          "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/691"
+          "label": "#710",
+          "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/710"
         }
       ],
-      "since": "2026-12-28",
-      "draft": false,
-      "ci": "none",
-      "merge": "clean",
-      "response": "",
-      "acted": {},
-      "id": "note:2026-12-28:merge-claim-check-private",
-      "kind": "proposal",
-      "title": "Keep the claim check's unsupported claims somewhere private",
-      "detail": "Merge #691: the claim check leaves a claim on air when it cannot cut or rewrite it (1 on 12-25, 1 on 12-27, 3 on 12-28), and by design never records its text, because citations and reviews are public. So no one can tell a real error from a missing source.",
-      "fix": "Write the left claims' text and their story to the private curator-data repo each night (it already holds listener mail), never to anything public. No API cost."
-    },
-    {
-      "repo": "curated-podcast-generator",
-      "url": null,
-      "links": [],
       "since": "2026-12-29",
       "draft": false,
       "ci": "none",
       "merge": "clean",
       "response": "",
-      "acted": {},
-      "id": "note:2026-12-29:pronunciation-tenneh",
+      "acted": {}
+    },
+    {
+      "id": "note:2026-12-30:forum-opinion",
       "kind": "proposal",
-      "title": "T'enneh aired without a pronunciation entry",
-      "detail": "2026-12-29: the deep dive named Tano T'enneh Enterprises, the Lheidli T'enneh First Nation's development arm, and the voice read T'enneh unmapped (script/pronunciation). The table has Lheidli T'enneh from the BC guide, but nothing for T'enneh on its own, so a respelling would be derived, which the rules leave to you.",
-      "fix": "Approve to add T'enneh, derived from the guide's Lheidli T'enneh entry, recorded as derived the way Esk'et was. Comment if the Nation's own pronunciation differs."
+      "repo": "super-rss-feed",
+      "title": "A forum complaint thread shipped in the homelab feed",
+      "detail": "12-30: you marked a Bambu Lab community forum thread (a customer's complaint about support) as opinion. The scorer had tagged it opinion, but opinion is kept out of the podcast pool only; the category feeds admit it, and it shipped in homelab as a low-scored near miss. It is the second thread from that forum you have marked this way (12-04).",
+      "fix": "Keep opinion-tagged posts from forum sources out of the category feeds too (filter_by_content_type, super-rss-feed). It changes what a feed admits, so it is your call; the narrower option is that forum's opinion posts only.",
+      "url": null,
+      "links": [],
+      "since": "2026-12-30",
+      "draft": false,
+      "ci": "none",
+      "merge": "clean",
+      "response": "",
+      "acted": {}
     }
   ],
   "done": [
+    {
+      "title": "The same article aired twice, 16 days apart",
+      "outcome": "Approved by you; built and merged on green. A link that aired never airs again: the check now reads every past episode, not just 8 days. On your comment: the record shows that story told four times (12-12 from two outlets, 12-17, 12-28); the same story under a new outlet's link is a separate gap, proposed tonight.",
+      "at": "2026-12-30",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/710"
+    },
+    {
+      "title": "The Suno disclosure on the 12-28 episode",
+      "outcome": "Declined by you: the disclosure had aired and you had missed it. Nothing to build.",
+      "at": "2026-12-30",
+      "url": null
+    },
+    {
+      "title": "Keep the claim check's unsupported claims somewhere private",
+      "outcome": "Approved by you; built and merged on green. Each night's left claims (sentence, claims, story and reason code) now go to curator-data's podcasts/claims_left.json, never to anything public.",
+      "at": "2026-12-30",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/711"
+    },
+    {
+      "title": "T'enneh aired without a pronunciation entry",
+      "outcome": "Approved by you; built and merged on green. T'enneh now reads as Denay, derived from the table's Lheidli T'enneh entry and recorded as derived.",
+      "at": "2026-12-30",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/709"
+    },
     {
       "title": "A Working Lands roundup mostly from foreign farm trade press",
       "outcome": "Approved by you in chat; built and merged on green. At the budget cut a Canadian story now outlasts one from outside Canada, B.C. first, and a Canadian theme story can take a foreign theme story's slot at the theme floor.",
@@ -155,12 +163,6 @@
       "outcome": "Already merged by you on 12-22, before today's decline; it covers what #682 did. Nothing to undo unless you want #682's wording, which would be a new PR.",
       "at": "2026-12-23",
       "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/684"
-    },
-    {
-      "title": "Float next week's running case for approval on Fridays",
-      "outcome": "Approved by you; built and merged on green. The pipeline now honours a pinned case and lens for a week; from this Friday the fixer posts next week's candidates here, Saturday as the backup.",
-      "at": "2026-12-22",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/686"
     }
   ]
 }
