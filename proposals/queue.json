@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T19:42:56Z",
+  "generated_at": "2026-12-30T21:41:45Z",
   "items": [
     {
       "id": "pr:curated-podcast-generator#707",
@@ -21,11 +21,15 @@
       "id": "note:2026-12-28:repeat-story",
       "kind": "proposal",
       "repo": "curated-podcast-generator",
-      "title": "The same story from a new outlet's link still repeats",
-      "detail": "From your comment on the repeat-link call (12-28 episode). The gas station fine aired 12-12 from two outlets, 12-17 from a third and 12-28 again. Tonight's fix stops a repeated link, not the same story under a new link. The check meant to catch that (the evolving-story match, which tells the hosts to treat it as an update) reads only 8 days, and on 12-17, five days after the first telling, it found 0 updates: the match itself missed, not just the window.",
-      "fix": "First measure: log each roundup story's closest past story and its similarity from the embed batch the night already runs (no new calls), fit a cutoff from a week of those lines, then widen the window to 30 days and drop a same-story repeat that adds nothing new. Approve to start with the logging.",
+      "title": "Same-story repeats: the cutoff refit is still to come",
+      "detail": "Approved by you in chat on 12-30 with its drop step. Built and merged: the update check now compares headline plus summary on both sides and logs each night's closest past stories, and a same-story report that adds no figure, date, name or quote to what aired is dropped (anything new airs as an update). Still to come, from about a week of those log lines: refit the 0.88 cutoff and widen the window from 8 days to 30.",
+      "fix": "Nothing needed from you; the refit lands as its own PR around 01-07.",
       "url": null,
       "links": [
+        {
+          "label": "#713",
+          "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/713"
+        },
         {
           "label": "#710",
           "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/710"
@@ -35,30 +39,20 @@
       "draft": false,
       "ci": "none",
       "merge": "clean",
-      "response": "",
-      "acted": {}
-    },
-    {
-      "id": "note:2026-12-30:forum-opinion",
-      "kind": "proposal",
-      "repo": "super-rss-feed",
-      "title": "A forum complaint thread shipped in the homelab feed",
-      "detail": "12-30: you marked a Bambu Lab community forum thread (a customer's complaint about support) as opinion. The scorer had tagged it opinion, but opinion is kept out of the podcast pool only; the category feeds admit it, and it shipped in homelab as a low-scored near miss. It is the second thread from that forum you have marked this way (12-04).",
-      "fix": "Keep opinion-tagged posts from forum sources out of the category feeds too (filter_by_content_type, super-rss-feed). It changes what a feed admits, so it is your call; the narrower option is that forum's opinion posts only.",
-      "url": null,
-      "links": [],
-      "since": "2026-12-30",
-      "draft": false,
-      "ci": "none",
-      "merge": "clean",
-      "response": "",
+      "response": "The reader app's clusters were checked: they only join reports within 48 hours, so they would not have linked 12-12 and 12-17; their method was borrowed instead.",
       "acted": {}
     }
   ],
   "done": [
     {
+      "title": "A forum complaint thread shipped in the homelab feed",
+      "outcome": "Approved by you in chat (option B); merged. The quality charter now names a forum wishlist, feature request or order, delivery or support story as opinion; a post documenting how a product fails, or how to fix or use it, is judged as technical content.",
+      "at": "2026-12-30",
+      "url": "https://github.com/zirnhelt/super-rss-feed/pull/447"
+    },
+    {
       "title": "The same article aired twice, 16 days apart",
-      "outcome": "Approved by you; built and merged on green. A link that aired never airs again: the check now reads every past episode, not just 8 days. On your comment: the record shows that story told four times (12-12 from two outlets, 12-17, 12-28); the same story under a new outlet's link is a separate gap, proposed tonight.",
+      "outcome": "Approved by you; built and merged on green. A link that aired never airs again: the check now reads every past episode, not just 8 days. On your comment: the record shows that story told five times (12-12; 12-17 in the cold open, roundup and deep dive; 12-28); the same story under a new outlet's link is a separate gap, proposed tonight.",
       "at": "2026-12-30",
       "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/710"
     },
