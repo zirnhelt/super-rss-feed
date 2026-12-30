@@ -3,6 +3,24 @@
 _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds, errors, or warnings appear here. Full detail kept for the last 7 days; older entries are compressed to weekly summaries._
 
 
+## 2026-12-29 (Tuesday)
+
+#### 🔧 Manual Run (10:10 PM Pacific)
+- ⚠️ **Civil Eats** failed — `520 Server Error: <none> for url: https://civileats.com/feed/`
+- ⚠️ **GN Western Producer** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en&gl=CA&ceid=CA:`
+- ⚠️ **Wildfire Today** failed — `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))`
+- ⚠️ **GN The Walrus** failed — `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:thewalrus.ca&hl=en&gl=CA&ceid=CA:`
+- ⚠️ **Wikipedia  - Recent changes [en]** failed — `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If`
+- ⚠️ **Neuroscience News** failed — `520 Server Error: <none> for url: https://neurosciencenews.com/feed/`
+- ⚠️ **Two Minute Papers** failed — `503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nv`
+- ⚠️ **Logging and Sawmilling Journal** failed — `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))`
+- ⚠️ Kite News: not in this batch: cloud computing
+
+
+---
+
+
+
 ## 2026-12-28 (Monday)
 
 #### 🔧 Manual Run (10:11 PM Pacific)
@@ -108,22 +126,6 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds
 - ⚠️ **Neuroscience News** failed — `520 Server Error: <none> for url: https://neurosciencenews.com/feed/`
 - ⚠️ **Logging and Sawmilling Journal** failed — `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))`
 - ⚠️ Kite News: not in this batch: cloud computing
-
-
----
-
-
-
-## 2026-12-21 (Monday)
-
-#### 🔧 Manual Run (10:14 PM Pacific)
-- ⚠️ **Civil Eats** failed — `520 Server Error: <none> for url: https://civileats.com/feed/`
-- ⚠️ **Wikipedia  - Recent changes [en]** failed — `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If`
-- ⚠️ **Neuroscience News** failed — `520 Server Error: <none> for url: https://neurosciencenews.com/feed/`
-- ⚠️ **My Property Life** failed — `500 Server Error: Internal Server Error for url: https://myproperty.life/feed/`
-- ⚠️ **Logging and Sawmilling Journal** failed — `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))`
-- ⚠️ Kagi fallback failed for myproperty.life: 429 Client Error: Too Many Requests for url: https://kagi.com/api/v1/search
-- ⚠️ Kite News: not in this batch: 3d printing, climate change, cloud computing, diplomacy
 
 
 ---
@@ -2439,6 +2441,21 @@ _Auto-updated 2× daily (4:30 AM / 8:30 PM Pacific). Only runs with failed feeds
 - ⚠️ Articles - passivehouseplus.ie failed — 526 Server Error: <none> for url: https://www.passivehouseplus.ie/?qyt4=6659.
 - ⚠️ EEVblog failed — 502 Server Error: Bad Gateway for url: https://www.eevblog.com/feed/
 - ⚠️ Kite News: not in this batch: 3d printing, climate change, cloud computing, diplomacy, energy, medicine, space
+
+
+---
+
+
+
+## Week of 2026-12-21–2026-12-21
+- 7 issues recorded
+- ⚠️ Civil Eats failed — 520 Server Error: <none> for url: https://civileats.com/feed/
+- ⚠️ Wikipedia  - Recent changes [en] failed — 429 Client Error: We suspect this request is automated: if so, please respe
+- ⚠️ Neuroscience News failed — 520 Server Error: <none> for url: https://neurosciencenews.com/feed/
+- ⚠️ My Property Life failed — 500 Server Error: Internal Server Error for url: https://myproperty.life/feed/
+- ⚠️ Logging and Sawmilling Journal failed — ('Connection aborted.', RemoteDisconnected('Remote end closed connection with
+- ⚠️ Kagi fallback failed for myproperty.life: 429 Client Error: Too Many Requests for url: https://kagi.com/api/v1/search
+- ⚠️ Kite News: not in this batch: 3d printing, climate change, cloud computing, diplomacy
 
 
 ---
