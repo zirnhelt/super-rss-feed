@@ -6,6 +6,8 @@ The values behind both curators are in the podcast repo's [`docs/MANIFESTO.md`](
 
 **Style:** direct and technical, no fluff. Clean PEP 8 Python with type hints and descriptive names; minimal dependencies; idempotent scripts. Explain the "why" of an architectural decision briefly before the code. Refactor an existing function rather than adding a file. End with a summary that names new dependencies, breaking changes and cost impact. Ask when a request is unclear.
 
+**Ponytail ladder:** before writing any code, stop at the first rung that satisfies the task: (1) does this need to exist (YAGNI: skip it)? (2) does the standard library handle it? (3) is there a native platform feature? (4) is an installed dependency already doing this? (5) can it be one line? (6) only then, write the minimum that works. Mark shortcuts with `# ponytail:` comments naming the simpler path chosen. Safety, security, data-loss handling and accessibility are never cut.
+
 **Detail lives in `.claude/rules/`** (loaded when you touch the files they cover) and the incidents behind each rule in [`docs/decisions/`](docs/decisions/). Read the linked decision file before changing the code it describes. A new rule goes in the matching rule file as a line or two; its story goes in the decision file.
 
 PR descriptions auto-populate from `.github/pull_request_template.md`; `git config commit.template .gitmessage` loads the matching commit template.
