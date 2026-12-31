@@ -1,21 +1,29 @@
 {
-  "generated_at": "2026-12-30T21:41:45Z",
+  "generated_at": "2026-12-31T19:26:49Z",
   "items": [
     {
       "id": "pr:curated-podcast-generator#707",
       "kind": "pr",
       "repo": "curated-podcast-generator",
       "title": "Grader judges source fidelity against the night's sources",
-      "detail": "Another session's draft, opened 12-30. The episode grader would see the night's aired outlets and titles and the claim check's counts, so source fidelity is judged against them instead of the script alone. Grade rows get a grader version, and the evolution evaluator compares one version at a time. It touches the evolution machinery's evidence, so it is your call, and its body asks that it merge only outside a measurement window (not before about 2027-01-01) and with the same evolution_policy.py change in super-rss-feed.",
-      "fix": "Approve to mark it ready and merge it on green once the window has closed; the matching super-rss-feed change would follow as its own PR. Decline to close it.",
+      "detail": "Another session's PR, approved by you on 12-31. The episode grader sees the night's aired outlets and titles and the claim check's counts, and grade rows carry a grader version so the evolution evaluator compares one version at a time. Marked ready, today's main merged in (tests green), and its super-rss-feed twin opened (#449, the shared module).",
+      "fix": "Nothing needed from you. Both merge together once the storyboard-timeout shadow window closes, about 01-01 22:00 UTC, as its body asks.",
       "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/707",
-      "links": [],
+      "links": [
+        {
+          "label": "super-rss-feed #449",
+          "url": "https://github.com/zirnhelt/super-rss-feed/pull/449"
+        }
+      ],
       "since": "2026-12-30",
-      "draft": true,
+      "draft": false,
       "ci": "green",
       "merge": "clean",
       "response": "",
-      "acted": {}
+      "acted": {
+        "decided_at": "2026-12-31T14:42:56.956Z",
+        "outcome": "Marked ready, main merged in, green; merges with #449 after the window closes."
+      }
     },
     {
       "id": "note:2026-12-28:repeat-story",
@@ -39,7 +47,47 @@
       "draft": false,
       "ci": "none",
       "merge": "clean",
-      "response": "The reader app's clusters were checked: they only join reports within 48 hours, so they would not have linked 12-12 and 12-17; their method was borrowed instead.",
+      "response": "Thanks. The first night's log lines are in; the refit waits for about a week of them.",
+      "acted": {
+        "decided_at": "2026-12-31T14:42:56.956Z",
+        "outcome": "Approval noted: steps 1 and 3 are live (#713); the cutoff refit and the 30-day window land as their own PR around 01-07."
+      }
+    },
+    {
+      "id": "branch:curated-podcast-generator:claude/great-planck-9q2p9w",
+      "kind": "branch",
+      "repo": "curated-podcast-generator",
+      "title": "Lower Riley's Chirp voice one semitone",
+      "detail": "Another session's branch, pushed 12-31 with no PR: one commit that lowers Riley's Chirp voice by one semitone. It changes a host's voice, so it is your call.",
+      "fix": "Approve to open a PR and merge it on green; decline to delete the branch (GitHub can restore it).",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/tree/claude/great-planck-9q2p9w",
+      "links": [],
+      "since": "2026-12-31",
+      "draft": false,
+      "ci": "none",
+      "merge": "clean",
+      "response": "",
+      "acted": {}
+    },
+    {
+      "id": "note:2026-12-31:theme-held-for-its-day",
+      "kind": "proposal",
+      "repo": "curated-podcast-generator",
+      "title": "The week's best Indigenous stories aired on other days",
+      "detail": "12-31 (Indigenous Lands day): your rating marked the roundup, the deep dive and the flow down. The flow and the deep dive opening in Maine are what #715 (merged 12-31, first night 01-01) fixes. The thin theme is another cause: the Thursday pool's three best-fitting stories had aired already, a northern B.C. mine challenge on 12-25, the autism-services story as the 12-27 deep dive, a coal-mine community story on 12-17, so the roundup carried one Indigenous story told.",
+      "fix": "Hold a story for the day whose charter it fits far better (for example raw 60 or more there and twice today's fit), within the 14-day holding window, never a local or urgent one. It changes which day a story airs, so it is your call; approve and I will replay December first.",
+      "url": null,
+      "links": [
+        {
+          "label": "#715",
+          "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/715"
+        }
+      ],
+      "since": "2026-12-31",
+      "draft": false,
+      "ci": "none",
+      "merge": "clean",
+      "response": "",
       "acted": {}
     }
   ],
@@ -121,42 +169,6 @@
       "outcome": "Approved by you in chat; built and merged on green. A focus short of its own stories now asks focus fit even when it would fall back to the plain theme. Replayed, 12-17 would have moved to Guardians and Stewardship; 12-10 and 12-24 keep the plain theme.",
       "at": "2026-12-24",
       "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/690"
-    },
-    {
-      "title": "A deep dive built from four separate focus matches",
-      "outcome": "Approved by you with option (c); built and merged on green. A story's other reports are now found by meaning as well as by headline words, at a similarity cutoff of 0.70 fitted from three weeks of logged pairs (every pair at 0.70 or over was one story told by two outlets). Honest limit: on the focus-moved days your note was about, no lead had a report even by meaning, so a deep dive still takes four matches when the pool holds no second report.",
-      "at": "2026-12-23",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/689"
-    },
-    {
-      "title": "Smooth the handoff into the Sunday Meta Moment",
-      "outcome": "Approved by you; built and merged on green. The segment is now told the roundup's last lines and the next segment's first, so it opens as a pause in the roundup's thread and hands to the spotlight by name. A tool name must also belong to the change it is said of, which catches the 12-20 slip.",
-      "at": "2026-12-23",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/687"
-    },
-    {
-      "title": "A thin focus held the deep dive while a stronger thread aired in the roundup",
-      "outcome": "Approved by you; built and merged on green. A focus that would centre the deep dive on fewer than four of its own stories now gives the day to a sibling focus whose thread is clearly stronger by focus fit (1.15 times), unless that sibling repeats a deep dive from the past two weeks. Replayed over 13 nights it fires on 12-21 only. A focus that falls back to the plain theme is untouched; say if you want that case too.",
-      "at": "2026-12-23",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/688"
-    },
-    {
-      "title": "Cold open: the greeting retry names the taken first words",
-      "outcome": "Approved by you; marked ready, tests green, merged.",
-      "at": "2026-12-23",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/685"
-    },
-    {
-      "title": "Audit the lock file and raise nine vulnerable pins",
-      "outcome": "Already closed by you on 12-22 when you merged #684, which changes the same two files the same way; today's approval came after, so nothing to do.",
-      "at": "2026-12-23",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/682"
-    },
-    {
-      "title": "Raise nine locked dependencies past known CVEs",
-      "outcome": "Already merged by you on 12-22, before today's decline; it covers what #682 did. Nothing to undo unless you want #682's wording, which would be a new PR.",
-      "at": "2026-12-23",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/684"
     }
   ]
 }
