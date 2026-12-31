@@ -8,6 +8,15 @@ Add your own notes in the **Notes & Review** section — it is never overwritten
 
 | Date | Slot | Issue | Detail |
 |------|------|-------|--------|
+| 2026-12-30 | 🔧 Manual Run | ⚠️ **Civil Eats** failed | `520 Server Error: <none> for url: https://civileats.com/feed/` |
+| 2026-12-30 | 🔧 Manual Run | ⚠️ **GN Western Producer** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en-CA&gl=CA&ceid=` |
+| 2026-12-30 | 🔧 Manual Run | ⚠️ **Wildfire Today** failed | `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))` |
+| 2026-12-30 | 🔧 Manual Run | ⚠️ **GN The Walrus** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:thewalrus.ca&hl=en-CA&gl=CA&ceid=` |
+| 2026-12-30 | 🔧 Manual Run | ⚠️ **GN Dwell** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:dwell.com&hl=en-CA&gl=CA&ceid=CA:` |
+| 2026-12-30 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
+| 2026-12-30 | 🔧 Manual Run | ⚠️ **Neuroscience News** failed | `520 Server Error: <none> for url: https://neurosciencenews.com/feed/` |
+| 2026-12-30 | 🔧 Manual Run | ⚠️ **Two Minute Papers** failed | `503 Server Error: Service Unavailable for url: https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nv` |
+| 2026-12-30 | 🔧 Manual Run | ⚠️ **Logging and Sawmilling Journal** failed | `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))` |
 | 2026-12-29 | 🔧 Manual Run | ⚠️ **Civil Eats** failed | `520 Server Error: <none> for url: https://civileats.com/feed/` |
 | 2026-12-29 | 🔧 Manual Run | ⚠️ **GN Western Producer** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en&gl=CA&ceid=CA:` |
 | 2026-12-29 | 🔧 Manual Run | ⚠️ **Wildfire Today** failed | `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))` |
@@ -46,13 +55,6 @@ Add your own notes in the **Notes & Review** section — it is never overwritten
 | 2026-12-24 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
 | 2026-12-24 | 🔧 Manual Run | ⚠️ **Neuroscience News** failed | `520 Server Error: <none> for url: https://neurosciencenews.com/feed/` |
 | 2026-12-24 | 🔧 Manual Run | ⚠️ **Logging and Sawmilling Journal** failed | `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))` |
-| 2026-12-23 | 🔧 Manual Run | ⚠️ **Civil Eats** failed | `520 Server Error: <none> for url: https://civileats.com/feed/` |
-| 2026-12-23 | 🔧 Manual Run | ⚠️ **GN AgWeb** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl=en&gl=CA&ceid=CA:en` |
-| 2026-12-23 | 🔧 Manual Run | ⚠️ **GN The Walrus** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:thewalrus.ca&hl=en&gl=CA&ceid=CA:` |
-| 2026-12-23 | 🔧 Manual Run | ⚠️ **GN Consumer Reports** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:consumerreports.org&hl=en-CA&gl=C` |
-| 2026-12-23 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
-| 2026-12-23 | 🔧 Manual Run | ⚠️ **Neuroscience News** failed | `520 Server Error: <none> for url: https://neurosciencenews.com/feed/` |
-| 2026-12-23 | 🔧 Manual Run | ⚠️ **Logging and Sawmilling Journal** failed | `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))` |
 
 _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 
@@ -60,17 +62,18 @@ _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 
 | Date | Slot | Quality | Mix (top 3) |
 |------|------|---------|-------------|
+| 2026-12-30 | 🔧 manual | 89 | ai-tech:18(21%), news:15(17%), climate:12(14%) |
 | 2026-12-29 | 🔧 manual | 92 | ai-tech:18(20%), news:14(16%), climate:12(13%) |
 | 2026-12-28 | 🔧 manual | 91 | ai-tech:19(22%), news:14(16%), climate:12(14%) |
 | 2026-12-27 | 🔧 manual | 81 | ai-tech:18(22%), news:15(19%), wellness:10(12%) |
 | 2026-12-26 | 🔧 manual | 87 | ai-tech:18(21%), news:15(18%), climate:10(12%) |
 | 2026-12-25 | 🔧 manual | 72 | ai-tech:18(26%), news:15(22%), wellness:10(14%) |
 | 2026-12-24 | 🔧 manual | 87 | ai-tech:18(21%), news:14(17%), climate:12(14%) |
-| 2026-12-23 | 🔧 manual | 94 | ai-tech:18(20%), news:15(16%), climate:12(13%) |
 
-_Last updated by log\_feed\_results.py · 2026-12-30 06:10 UTC_
+_Last updated by log\_feed\_results.py · 2026-12-31 06:12 UTC_
 
 <!-- AUTO:END -->
+
 
 
 
