@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-31T19:26:49Z",
+  "generated_at": "2027-01-01T19:39:26Z",
   "items": [
     {
       "id": "pr:curated-podcast-generator#707",
       "kind": "pr",
       "repo": "curated-podcast-generator",
       "title": "Grader judges source fidelity against the night's sources",
-      "detail": "Another session's PR, approved by you on 12-31. The episode grader sees the night's aired outlets and titles and the claim check's counts, and grade rows carry a grader version so the evolution evaluator compares one version at a time. Marked ready, today's main merged in (tests green), and its super-rss-feed twin opened (#449, the shared module).",
-      "fix": "Nothing needed from you. Both merge together once the storyboard-timeout shadow window closes, about 01-01 22:00 UTC, as its body asks.",
+      "detail": "Another session's PR, approved by you on 12-31 and again on 01-01. The episode grader sees the night's aired outlets and titles and the claim check's counts, and grade rows carry a grader version so the evolution evaluator compares one version at a time. Ready, green, with its super-rss-feed twin #449 (the shared module) also green.",
+      "fix": "Nothing needed from you. The storyboard-timeout measuring window closes about 01-01 22:00 UTC; a check-in at 23:40 UTC merges #449 and then #707 if the window has closed and both are still green and clean.",
       "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/707",
       "links": [
         {
@@ -21,8 +21,8 @@
       "merge": "clean",
       "response": "",
       "acted": {
-        "decided_at": "2026-12-31T14:42:56.956Z",
-        "outcome": "Marked ready, main merged in, green; merges with #449 after the window closes."
+        "decided_at": "2027-01-01T13:51:15.074Z",
+        "outcome": "Re-approval noted; merges with #449 after the window closes (check-in 23:40 UTC)."
       }
     },
     {
@@ -54,15 +54,15 @@
       }
     },
     {
-      "id": "branch:curated-podcast-generator:claude/great-planck-9q2p9w",
-      "kind": "branch",
+      "id": "note:2027-01-01:pique",
+      "kind": "proposal",
       "repo": "curated-podcast-generator",
-      "title": "Lower Riley's Chirp voice one semitone",
-      "detail": "Another session's branch, pushed 12-31 with no PR: one commit that lowers Riley's Chirp voice by one semitone. It changes a host's voice, so it is your call.",
-      "fix": "Approve to open a PR and merge it on green; decline to delete the branch (GitHub can restore it).",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/tree/claude/great-planck-9q2p9w",
+      "title": "Pique is read wrong",
+      "detail": "01-01: your note says the voice read the Whistler outlet Pique Newsmagazine with two syllables; it is one, like 'peek'. It aired three times that morning and Pique is a regular source.",
+      "fix": "Add 'Pique' to the pronunciation table's plain respellings as 'Peek' (whole word, so the outlet's name and the English word both read as 'peek'). Approve and I add it with a test and merge on green.",
+      "url": null,
       "links": [],
-      "since": "2026-12-31",
+      "since": "2027-01-01",
       "draft": false,
       "ci": "none",
       "merge": "clean",
@@ -70,20 +70,68 @@
       "acted": {}
     },
     {
-      "id": "note:2026-12-31:theme-held-for-its-day",
+      "id": "note:2027-01-01:high-impact-leads",
       "kind": "proposal",
       "repo": "curated-podcast-generator",
-      "title": "The week's best Indigenous stories aired on other days",
-      "detail": "12-31 (Indigenous Lands day): your rating marked the roundup, the deep dive and the flow down. The flow and the deep dive opening in Maine are what #715 (merged 12-31, first night 01-01) fixes. The thin theme is another cause: the Thursday pool's three best-fitting stories had aired already, a northern B.C. mine challenge on 12-25, the autism-services story as the 12-27 deep dive, a coal-mine community story on 12-17, so the roundup carried one Indigenous story told.",
-      "fix": "Hold a story for the day whose charter it fits far better (for example raw 60 or more there and twice today's fit), within the 14-day holding window, never a local or urgent one. It changes which day a story airs, so it is your call; approve and I will replay December first.",
+      "title": "The story that moved the day didn't lead the deep dive",
+      "detail": "01-01: your rating marked the roundup down and the deep dive good but wandering, and you disagreed with passing over the El Nino and extreme-weather stories for the deep dive. A 21-outlet El Nino flooding story moved the day's focus from Conservation & the Environment to Wildfire & Climate Resilience, but nothing then puts that story in the deep dive: the ranking filled it on the focus's words with four separate disasters (a Cortes Island fire-readiness story, the Wainwright training-area fire, Ecuador's rains, Kinshasa's floods), and each beat moved to a new place. The El Nino stories aired in the roundup instead, six weather stories of eighteen.",
+      "fix": "When a high-impact story moves the focus, it leads the deep dive, and its same-story reports (a shared headline word or the 0.70 similarity the Cariboo bar already uses) fill it before other focus matches; a Canadian report opens where there is one. Those reports then leave the roundup pool. It changes what airs, so it is your call; approve and I replay the December moves first.",
+      "url": null,
+      "links": [],
+      "since": "2027-01-01",
+      "draft": false,
+      "ci": "none",
+      "merge": "clean",
+      "response": "",
+      "acted": {}
+    },
+    {
+      "id": "note:2027-01-01:deep-dive-told",
+      "kind": "proposal",
+      "repo": "curated-podcast-generator",
+      "title": "The deep dive's opening story is recorded as not told",
+      "detail": "01-01's deep dive opened on Pique's Cortes Island story, but its citation row reads untold: no turn holds three of its rarer headline words. An untold link older than 8 days doesn't count as aired, so it could come back as news. #723 fixed this for paraphrased roundup stories only.",
+      "fix": "Give the deep-dive matcher the same summary test (headline and summary words rare in the section, in one turn, with the outlet named), replayed over the committed deep dives first so nothing new reads as told by accident. It decides what counts as aired, so it is your call.",
       "url": null,
       "links": [
         {
-          "label": "#715",
-          "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/715"
+          "label": "#723",
+          "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/723"
         }
       ],
-      "since": "2026-12-31",
+      "since": "2027-01-01",
+      "draft": false,
+      "ci": "none",
+      "merge": "clean",
+      "response": "",
+      "acted": {}
+    },
+    {
+      "id": "branch:curated-podcast-generator:claude/kokoro-voice-sample",
+      "kind": "branch",
+      "repo": "curated-podcast-generator",
+      "title": "Kokoro voice samples (scratch branch)",
+      "detail": "Another session's branch from 01-01 with no PR: Kokoro voice samples, the scripts that rendered and transcribed them, and the results. It shares no history with main, so it is a scratch branch, not a change, and the branch cleanup will never delete it.",
+      "fix": "Approve to delete it once you've heard the samples (GitHub can restore it); decline to keep it.",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/tree/claude/kokoro-voice-sample",
+      "links": [],
+      "since": "2027-01-01",
+      "draft": false,
+      "ci": "none",
+      "merge": "clean",
+      "response": "",
+      "acted": {}
+    },
+    {
+      "id": "note:2027-01-01:next-week-topic",
+      "kind": "proposal",
+      "repo": "curated-podcast-generator",
+      "title": "Next week's topic (2027-W01)",
+      "detail": "Next week, 2027-W01 (Monday 01-04 to Sunday 01-10). Lens: clock, 'What clock is this on?'. Running case: dripa-repeal-supreme-court, the DRIPA repeal and court case (3 sources), the automatic pick and the only eligible case this week.",
+      "fix": "Approve to pin the DRIPA case and the clock lens for W01, or comment with another case id or lens id. No answer by Sunday's run and the automatic pick stands.",
+      "url": null,
+      "links": [],
+      "since": "2027-01-01",
       "draft": false,
       "ci": "none",
       "merge": "clean",
@@ -92,6 +140,18 @@
     }
   ],
   "done": [
+    {
+      "title": "The week's best Indigenous stories aired on other days",
+      "outcome": "Approved by you 01-01. Replayed December first: the score cache keeps about a week of every-day scores, and in it 4 of 69 aired stories would have moved, the 12-25 mine challenge and the 12-27 autism-services deep dive among them. Built and merged on green: super-rss-feed #450 sends each story's raw fit for every day, #729 holds a non-local, non-urgent story for a day that scores it 60 or more and at least twice today's fit. First night 01-02.",
+      "at": "2027-01-01",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/729"
+    },
+    {
+      "title": "Lower Riley's Chirp voice one semitone",
+      "outcome": "Merged by you as #724 on 01-01; the branch is gone.",
+      "at": "2027-01-01",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/724"
+    },
     {
       "title": "A forum complaint thread shipped in the homelab feed",
       "outcome": "Approved by you in chat (option B); merged. The quality charter now names a forum wishlist, feature request or order, delivery or support story as opinion; a post documenting how a product fails, or how to fix or use it, is judged as technical content.",
@@ -163,12 +223,6 @@
       "outcome": "Approved by you in chat; pinned 2026-W53 to the Quesnel FireSmart case and the money lens, merged on green before Monday's first run.",
       "at": "2026-12-25",
       "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/693"
-    },
-    {
-      "title": "Focus fit switch extended to days that fall back to the plain theme",
-      "outcome": "Approved by you in chat; built and merged on green. A focus short of its own stories now asks focus fit even when it would fall back to the plain theme. Replayed, 12-17 would have moved to Guardians and Stewardship; 12-10 and 12-24 keep the plain theme.",
-      "at": "2026-12-24",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/690"
     }
   ]
 }
