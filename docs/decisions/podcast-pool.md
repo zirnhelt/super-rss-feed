@@ -378,3 +378,7 @@ those seven `rescore_sources` entries reserve nothing. Wildfire Today went the s
 lists every name with no live direct feed in the nightly `validate` job. A pytest assertion against
 `feeds.opml` was tried and dropped in review: the weekly feed-health job runs pytest before it
 commits, so a retirement there would have blocked the whole repair batch, unrelated fixes included.
+
+## Every day's raw fit rides on each podcast item (2027-01-01)
+
+The show's holding router could only see how well a story fit the day whose feed carried it (`_theme_score_raw`), so it held stories by keyword alone. In the last week of December the Indigenous Lands day aired stories with a median raw fit of 10 on its own charter, while its best-fitting stories of the week had aired elsewhere: a First Nation's court challenge on the outdoor day (38 there, 84 on Thursday's charter) and an Indigenous health-access story as Sunday's deep dive (12 there, 72). The joint 7-theme call already scores most of the pool against every day (1,656 of 2,465 cached stories had all seven), so each podcast item now carries those scores as `_theme_scores_raw`, keyed by day name, with an unscored day left out rather than sent as 0. The producer approved the show-side rule on 2027-01-01: a non-local, non-urgent story waits for a day that scores it 60 or more and at least twice today's fit.

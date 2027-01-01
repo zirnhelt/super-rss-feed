@@ -1880,6 +1880,20 @@ def save_theme_score_cache(cache: Dict):
         print(f"⚠️ Failed to save theme score cache: {e}")
 
 
+def theme_raw_by_day(link: str, schedule: Dict, theme_cache: Dict) -> Dict[str, int]:
+    """Raw charter fit (0-100) for every day the story has been scored against.
+
+    Keyed by day name, like the schedule; a day with no cached score is left out
+    rather than reported as 0, so the show can tell unscored from off-charter.
+    """
+    out: Dict[str, int] = {}
+    for day, cfg in schedule.items():
+        entry = theme_cache.get(f"{link}:::{cfg.get('label', day)}")
+        if isinstance(entry, dict) and isinstance(entry.get('score'), int):
+            out[day] = entry['score']
+    return out
+
+
 def percentile_ranks(scores: List[int]) -> List[int]:
     """Convert raw scores to 0-100 percentile ranks, preserving order.
 
@@ -5982,7 +5996,7 @@ def bank_articles_for_all_themes(
 PODCAST_FEED_CONTRACT = {
     "items": ("id", "url", "title", "summary", "date_published", "authors", "ai_score",
               "_excerpt", "_is_bonus", "_keyword_matches", "_theme_score", "_theme_score_raw",
-              "_kite_sources", "_kite_context", "_niche"),
+              "_theme_scores_raw", "_kite_sources", "_kite_context", "_niche"),
     "_podcast": ("theme", "theme_description"),
 }
 
@@ -6732,6 +6746,12 @@ def generate_podcast_feed(theme_name: str, cached_articles: List[Dict], podcast_
             # reports on this field against a per-theme floor (the scales are
             # not comparable across themes — see its RAW_FIT_FLOORS).
             "_theme_score_raw": theme_raw.get(article.link),
+            # The same raw fit for every day the story was scored against (day ->
+            # 0-100; today's is `_theme_score_raw`), so the show can hold a story
+            # for the day whose charter it fits far better.
+            "_theme_scores_raw": {**theme_raw_by_day(article.link, schedule, theme_score_cache),
+                                  **({theme_name: theme_raw[article.link]}
+                                     if article.link in theme_raw else {})},
             # Outlets behind a Kagi News cluster (0 = one outlet): its `_excerpt` is
             # a researched multi-source body the show uses as-is.
             "_kite_sources": getattr(article, 'kite_sources', 0),
