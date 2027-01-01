@@ -1,30 +1,6 @@
 {
-  "generated_at": "2027-01-01T22:50:17Z",
+  "generated_at": "2027-01-01T23:43:28Z",
   "items": [
-    {
-      "id": "pr:curated-podcast-generator#707",
-      "kind": "pr",
-      "repo": "curated-podcast-generator",
-      "title": "Grader judges source fidelity against the night's sources",
-      "detail": "Another session's PR, approved by you on 12-31 and again on 01-01. The episode grader sees the night's aired outlets and titles and the claim check's counts, and grade rows carry a grader version so the evolution evaluator compares one version at a time. Ready, green, with its super-rss-feed twin #449 (the shared module) also green.",
-      "fix": "Nothing needed from you. The storyboard-timeout measuring window closes about 01-01 22:00 UTC; a check-in at 23:40 UTC merges #449 and then #707 if the window has closed and both are still green and clean.",
-      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/707",
-      "links": [
-        {
-          "label": "super-rss-feed #449",
-          "url": "https://github.com/zirnhelt/super-rss-feed/pull/449"
-        }
-      ],
-      "since": "2026-12-30",
-      "draft": false,
-      "ci": "green",
-      "merge": "clean",
-      "response": "",
-      "acted": {
-        "decided_at": "2027-01-01T13:51:15.074Z",
-        "outcome": "Re-approval noted; merges with #449 after the window closes (check-in 23:40 UTC)."
-      }
-    },
     {
       "id": "note:2026-12-28:repeat-story",
       "kind": "proposal",
@@ -124,6 +100,12 @@
     }
   ],
   "done": [
+    {
+      "title": "Grader judges source fidelity against the night's sources",
+      "outcome": "Approved by you 12-31 and 01-01. Merged on green once the storyboard-timeout measuring window closed (inconclusive) with nothing grade-measured running: super-rss-feed #449 (evolution policy 1.0.6, the shared module) first, then #707. Both were re-tested on current main first.",
+      "at": "2027-01-01",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/707"
+    },
     {
       "title": "Next week's topic (2027-W01)",
       "outcome": "Approved by you in chat; pinned 2027-W01 to the DRIPA repeal and court case and the clock lens, merged on green before Monday's first run.",
