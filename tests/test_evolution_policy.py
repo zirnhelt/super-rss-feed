@@ -924,7 +924,7 @@ def test_current_values_read_from_files(env, tmp_path, monkeypatch):
 
 
 # Bump together with curated-podcast-generator's copy; a mismatch means the copies diverged.
-SHARED_MODULE_VERSION = "1.0.5"
+SHARED_MODULE_VERSION = "1.0.6"
 
 
 def test_module_copy_version():
