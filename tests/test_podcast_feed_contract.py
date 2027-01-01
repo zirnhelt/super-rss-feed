@@ -113,3 +113,16 @@ def test_weekly_state_keeps_the_keys_the_meta_moment_reads():
     assert keys <= written, "generate_weekly_report.py stopped writing them"
     committed = json.loads((ROOT / "weekly-state-article.json").read_text(encoding="utf-8"))
     assert keys <= committed.keys()
+
+
+def test_every_day_raw_fit_is_keyed_by_day_and_skips_unscored_days():
+    from super_rss_curator_json import theme_raw_by_day
+
+    schedule = {"monday": {"label": "Arts"}, "tuesday": {"label": "Lands"},
+                "wednesday": {"label": "Repair"}}
+    cache = {"https://a.example/x:::Arts": {"score": 12},
+             "https://a.example/x:::Lands": {"score": 84},
+             "https://a.example/x:::Repair": {"score": "n/a"},
+             "https://b.example/y:::Arts": {"score": 90}}
+    assert theme_raw_by_day("https://a.example/x", schedule, cache) == {"monday": 12, "tuesday": 84}
+    assert theme_raw_by_day("https://c.example/z", schedule, cache) == {}
