@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T19:39:26Z",
+  "generated_at": "2027-01-01T22:50:17Z",
   "items": [
     {
       "id": "pr:curated-podcast-generator#707",
@@ -121,25 +121,15 @@
       "merge": "clean",
       "response": "",
       "acted": {}
-    },
-    {
-      "id": "note:2027-01-01:next-week-topic",
-      "kind": "proposal",
-      "repo": "curated-podcast-generator",
-      "title": "Next week's topic (2027-W01)",
-      "detail": "Next week, 2027-W01 (Monday 01-04 to Sunday 01-10). Lens: clock, 'What clock is this on?'. Running case: dripa-repeal-supreme-court, the DRIPA repeal and court case (3 sources), the automatic pick and the only eligible case this week.",
-      "fix": "Approve to pin the DRIPA case and the clock lens for W01, or comment with another case id or lens id. No answer by Sunday's run and the automatic pick stands.",
-      "url": null,
-      "links": [],
-      "since": "2027-01-01",
-      "draft": false,
-      "ci": "none",
-      "merge": "clean",
-      "response": "",
-      "acted": {}
     }
   ],
   "done": [
+    {
+      "title": "Next week's topic (2027-W01)",
+      "outcome": "Approved by you in chat; pinned 2027-W01 to the DRIPA repeal and court case and the clock lens, merged on green before Monday's first run.",
+      "at": "2027-01-01",
+      "url": "https://github.com/zirnhelt/curated-podcast-generator/pull/730"
+    },
     {
       "title": "The week's best Indigenous stories aired on other days",
       "outcome": "Approved by you 01-01. Replayed December first: the score cache keeps about a week of every-day scores, and in it 4 of 69 aired stories would have moved, the 12-25 mine challenge and the 12-27 autism-services deep dive among them. Built and merged on green: super-rss-feed #450 sends each story's raw fit for every day, #729 holds a non-local, non-urgent story for a day that scores it 60 or more and at least twice today's fit. First night 01-02.",
