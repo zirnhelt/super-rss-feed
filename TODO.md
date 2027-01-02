@@ -8,6 +8,13 @@ Add your own notes in the **Notes & Review** section — it is never overwritten
 
 | Date | Slot | Issue | Detail |
 |------|------|-------|--------|
+| 2027-01-01 | 🔧 Manual Run | ⚠️ **Civil Eats** failed | `520 Server Error: <none> for url: https://civileats.com/feed/` |
+| 2027-01-01 | 🔧 Manual Run | ⚠️ **Wildfire Today** failed | `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))` |
+| 2027-01-01 | 🔧 Manual Run | ⚠️ **GN The Walrus** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:thewalrus.ca&hl=en-CA&gl=CA&ceid=` |
+| 2027-01-01 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
+| 2027-01-01 | 🔧 Manual Run | ⚠️ **Neuroscience News** failed | `520 Server Error: <none> for url: https://neurosciencenews.com/feed/` |
+| 2027-01-01 | 🔧 Manual Run | ⚠️ **RSS XML** failed | `503 Server Error: Service Unavailable for url: https://asian-power.com/rss.xml` |
+| 2027-01-01 | 🔧 Manual Run | ⚠️ **Logging and Sawmilling Journal** failed | `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))` |
 | 2026-12-31 | 🔧 Manual Run | ⚠️ **Civil Eats** failed | `520 Server Error: <none> for url: https://civileats.com/feed/` |
 | 2026-12-31 | 🔧 Manual Run | ⚠️ **GN Western Producer** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:producer.com&hl=en&gl=CA&ceid=CA:` |
 | 2026-12-31 | 🔧 Manual Run | ⚠️ **GN AgWeb** failed | `429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=site:agweb.com&hl=en&gl=CA&ceid=CA:en` |
@@ -57,11 +64,6 @@ Add your own notes in the **Notes & Review** section — it is never overwritten
 | 2026-12-26 | 🔧 Manual Run | ⚠️ **Automated Home** failed | `415 Client Error: Unsupported Media Type for url: https://automatedhome.com/feed/` |
 | 2026-12-26 | 🔧 Manual Run | ⚠️ **The Council of Canadians** failed | `415 Client Error: Unsupported Media Type for url: https://canadians.org/feed` |
 | 2026-12-26 | 🔧 Manual Run | ⚠️ **American Solar Energy Society** failed | `415 Client Error: Unsupported Media Type for url: https://ases.org/feed/` |
-| 2026-12-25 | 🔧 Manual Run | ⚠️ **Civil Eats** failed | `520 Server Error: <none> for url: https://civileats.com/feed/` |
-| 2026-12-25 | 🔧 Manual Run | ⚠️ **Wildfire Today** failed | `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))` |
-| 2026-12-25 | 🔧 Manual Run | ⚠️ **Wikipedia  - Recent changes [en]** failed | `429 Client Error: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If` |
-| 2026-12-25 | 🔧 Manual Run | ⚠️ **Neuroscience News** failed | `520 Server Error: <none> for url: https://neurosciencenews.com/feed/` |
-| 2026-12-25 | 🔧 Manual Run | ⚠️ **Logging and Sawmilling Journal** failed | `('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))` |
 
 _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 
@@ -69,17 +71,18 @@ _Full error history: [FEED_ERRORS.md](FEED_ERRORS.md)._
 
 | Date | Slot | Quality | Mix (top 3) |
 |------|------|---------|-------------|
+| 2027-01-01 | 🔧 manual | 87 | ai-tech:19(23%), news:14(17%), climate:12(14%) |
 | 2026-12-31 | 🔧 manual | 90 | ai-tech:18(20%), news:14(16%), climate:12(14%) |
 | 2026-12-30 | 🔧 manual | 89 | ai-tech:18(21%), news:15(17%), climate:12(14%) |
 | 2026-12-29 | 🔧 manual | 92 | ai-tech:18(20%), news:14(16%), climate:12(13%) |
 | 2026-12-28 | 🔧 manual | 91 | ai-tech:19(22%), news:14(16%), climate:12(14%) |
 | 2026-12-27 | 🔧 manual | 81 | ai-tech:18(22%), news:15(19%), wellness:10(12%) |
 | 2026-12-26 | 🔧 manual | 87 | ai-tech:18(21%), news:15(18%), climate:10(12%) |
-| 2026-12-25 | 🔧 manual | 72 | ai-tech:18(26%), news:15(22%), wellness:10(14%) |
 
-_Last updated by log\_feed\_results.py · 2027-01-01 06:11 UTC_
+_Last updated by log\_feed\_results.py · 2027-01-02 06:09 UTC_
 
 <!-- AUTO:END -->
+
 
 
 

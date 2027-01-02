@@ -1,831 +1,5 @@
 [
   {
-    "run_id": "2026-12-19T06:01:39.569827+00:00",
-    "timestamp": "2026-12-19T06:01:39.569827+00:00",
-    "slot": "morning",
-    "ingest": {
-      "fetched": 2007,
-      "deduped": 1594,
-      "new": 1515,
-      "cross_run_story_dupes": 33
-    },
-    "podcast_intake": {
-      "admitted": 310,
-      "source_reserve": 60
-    },
-    "scoring": {
-      "scored_count": 1515,
-      "score_histogram_by_category": {
-        "local": {
-          "0-19": 0,
-          "20-39": 0,
-          "40-59": 4,
-          "60-79": 9,
-          "80-100": 2
-        },
-        "climate": {
-          "0-19": 1,
-          "20-39": 22,
-          "40-59": 14,
-          "60-79": 1,
-          "80-100": 0
-        },
-        "news": {
-          "0-19": 327,
-          "20-39": 442,
-          "40-59": 412,
-          "60-79": 39,
-          "80-100": 0
-        },
-        "ai-tech": {
-          "0-19": 7,
-          "20-39": 54,
-          "40-59": 26,
-          "60-79": 0,
-          "80-100": 0
-        },
-        "science": {
-          "0-19": 1,
-          "20-39": 17,
-          "40-59": 11,
-          "60-79": 0,
-          "80-100": 0
-        },
-        "homelab": {
-          "0-19": 2,
-          "20-39": 6,
-          "40-59": 10,
-          "60-79": 1,
-          "80-100": 0
-        },
-        "wellness": {
-          "0-19": 19,
-          "20-39": 24,
-          "40-59": 8,
-          "60-79": 0,
-          "80-100": 0
-        },
-        "homestead": {
-          "0-19": 1,
-          "20-39": 2,
-          "40-59": 5,
-          "60-79": 2,
-          "80-100": 0
-        },
-        "scifi": {
-          "0-19": 4,
-          "20-39": 4,
-          "40-59": 0,
-          "60-79": 0,
-          "80-100": 0
-        },
-        "outdoors": {
-          "0-19": 3,
-          "20-39": 4,
-          "40-59": 1,
-          "60-79": 0,
-          "80-100": 0
-        },
-        "design": {
-          "0-19": 3,
-          "20-39": 24,
-          "40-59": 3,
-          "60-79": 0,
-          "80-100": 0
-        }
-      },
-      "quality_histogram_by_category": {
-        "local": {
-          "0-19": 0,
-          "20-39": 0,
-          "40-59": 7,
-          "60-79": 7,
-          "80-100": 1
-        },
-        "climate": {
-          "0-19": 3,
-          "20-39": 2,
-          "40-59": 16,
-          "60-79": 16,
-          "80-100": 1
-        },
-        "news": {
-          "0-19": 1139,
-          "20-39": 17,
-          "40-59": 45,
-          "60-79": 17,
-          "80-100": 2
-        },
-        "ai-tech": {
-          "0-19": 8,
-          "20-39": 12,
-          "40-59": 32,
-          "60-79": 31,
-          "80-100": 4
-        },
-        "science": {
-          "0-19": 0,
-          "20-39": 1,
-          "40-59": 3,
-          "60-79": 22,
-          "80-100": 3
-        },
-        "homelab": {
-          "0-19": 1,
-          "20-39": 4,
-          "40-59": 12,
-          "60-79": 2,
-          "80-100": 0
-        },
-        "wellness": {
-          "0-19": 22,
-          "20-39": 3,
-          "40-59": 11,
-          "60-79": 15,
-          "80-100": 0
-        },
-        "homestead": {
-          "0-19": 2,
-          "20-39": 3,
-          "40-59": 2,
-          "60-79": 2,
-          "80-100": 1
-        },
-        "scifi": {
-          "0-19": 7,
-          "20-39": 1,
-          "40-59": 0,
-          "60-79": 0,
-          "80-100": 0
-        },
-        "outdoors": {
-          "0-19": 5,
-          "20-39": 0,
-          "40-59": 2,
-          "60-79": 1,
-          "80-100": 0
-        },
-        "design": {
-          "0-19": 4,
-          "20-39": 2,
-          "40-59": 23,
-          "60-79": 1,
-          "80-100": 0
-        }
-      },
-      "relevance_histogram_by_category": {
-        "local": {
-          "0-19": 0,
-          "20-39": 3,
-          "40-59": 3,
-          "60-79": 6,
-          "80-100": 3
-        },
-        "climate": {
-          "0-19": 3,
-          "20-39": 5,
-          "40-59": 24,
-          "60-79": 6,
-          "80-100": 0
-        },
-        "news": {
-          "0-19": 1164,
-          "20-39": 41,
-          "40-59": 13,
-          "60-79": 2,
-          "80-100": 0
-        },
-        "ai-tech": {
-          "0-19": 8,
-          "20-39": 29,
-          "40-59": 44,
-          "60-79": 6,
-          "80-100": 0
-        },
-        "science": {
-          "0-19": 1,
-          "20-39": 8,
-          "40-59": 18,
-          "60-79": 2,
-          "80-100": 0
-        },
-        "homelab": {
-          "0-19": 2,
-          "20-39": 4,
-          "40-59": 7,
-          "60-79": 4,
-          "80-100": 2
-        },
-        "wellness": {
-          "0-19": 22,
-          "20-39": 14,
-          "40-59": 12,
-          "60-79": 3,
-          "80-100": 0
-        },
-        "homestead": {
-          "0-19": 2,
-          "20-39": 1,
-          "40-59": 1,
-          "60-79": 5,
-          "80-100": 1
-        },
-        "scifi": {
-          "0-19": 7,
-          "20-39": 1,
-          "40-59": 0,
-          "60-79": 0,
-          "80-100": 0
-        },
-        "outdoors": {
-          "0-19": 5,
-          "20-39": 1,
-          "40-59": 2,
-          "60-79": 0,
-          "80-100": 0
-        },
-        "design": {
-          "0-19": 4,
-          "20-39": 19,
-          "40-59": 6,
-          "60-79": 1,
-          "80-100": 0
-        }
-      },
-      "local_histogram_by_category": {
-        "local": {
-          "0-19": 0,
-          "20-39": 0,
-          "40-59": 2,
-          "60-79": 1,
-          "80-100": 12
-        },
-        "climate": {
-          "0-19": 36,
-          "20-39": 1,
-          "40-59": 1,
-          "60-79": 0,
-          "80-100": 0
-        },
-        "news": {
-          "0-19": 1216,
-          "20-39": 2,
-          "40-59": 1,
-          "60-79": 1,
-          "80-100": 0
-        },
-        "ai-tech": {
-          "0-19": 87,
-          "20-39": 0,
-          "40-59": 0,
-          "60-79": 0,
-          "80-100": 0
-        },
-        "science": {
-          "0-19": 29,
-          "20-39": 0,
-          "40-59": 0,
-          "60-79": 0,
-          "80-100": 0
-        },
-        "homelab": {
-          "0-19": 19,
-          "20-39": 0,
-          "40-59": 0,
-          "60-79": 0,
-          "80-100": 0
-        },
-        "wellness": {
-          "0-19": 51,
-          "20-39": 0,
-          "40-59": 0,
-          "60-79": 0,
-          "80-100": 0
-        },
-        "homestead": {
-          "0-19": 9,
-          "20-39": 1,
-          "40-59": 0,
-          "60-79": 0,
-          "80-100": 0
-        },
-        "scifi": {
-          "0-19": 8,
-          "20-39": 0,
-          "40-59": 0,
-          "60-79": 0,
-          "80-100": 0
-        },
-        "outdoors": {
-          "0-19": 8,
-          "20-39": 0,
-          "40-59": 0,
-          "60-79": 0,
-          "80-100": 0
-        },
-        "design": {
-          "0-19": 30,
-          "20-39": 0,
-          "40-59": 0,
-          "60-79": 0,
-          "80-100": 0
-        }
-      },
-      "q_gate_histogram": {
-        "0-19": 353,
-        "20-39": 540,
-        "40-59": 531,
-        "60-79": 79,
-        "80-100": 0
-      },
-      "q_gate_scored_count": 1503,
-      "content_type_breakdown_by_category": {
-        "local": {
-          "breaking": 9,
-          "opinion": 1,
-          "analysis": 3,
-          "recap": 1,
-          "news": 1
-        },
-        "climate": {
-          "analysis": 11,
-          "breaking": 12,
-          "sponsored": 4,
-          "recap": 2,
-          "feature": 1,
-          "unknown": 3,
-          "opinion": 5
-        },
-        "news": {
-          "unknown": 1139,
-          "breaking": 39,
-          "wire": 6,
-          "fluff": 9,
-          "analysis": 17,
-          "recap": 2,
-          "opinion": 3,
-          "sponsored": 1,
-          "feature": 4
-        },
-        "ai-tech": {
-          "analysis": 28,
-          "breaking": 27,
-          "unknown": 8,
-          "news": 1,
-          "recap": 5,
-          "feature": 5,
-          "opinion": 6,
-          "sponsored": 2,
-          "fluff": 5
-        },
-        "science": {
-          "analysis": 24,
-          "breaking": 3,
-          "feature": 1,
-          "opinion": 1
-        },
-        "homelab": {
-          "breaking": 5,
-          "news": 1,
-          "recap": 4,
-          "opinion": 2,
-          "unknown": 1,
-          "sponsored": 1,
-          "feature": 1,
-          "analysis": 3,
-          "fluff": 1
-        },
-        "wellness": {
-          "breaking": 2,
-          "analysis": 15,
-          "feature": 4,
-          "unknown": 22,
-          "fluff": 2,
-          "opinion": 3,
-          "news": 1,
-          "sponsored": 1,
-          "wire": 1
-        },
-        "homestead": {
-          "analysis": 2,
-          "unknown": 2,
-          "feature": 2,
-          "fluff": 2,
-          "recap": 2
-        },
-        "scifi": {
-          "unknown": 7,
-          "opinion": 1
-        },
-        "outdoors": {
-          "feature": 3,
-          "unknown": 5
-        },
-        "design": {
-          "unknown": 4,
-          "feature": 22,
-          "sponsored": 1,
-          "recap": 1,
-          "opinion": 1,
-          "breaking": 1
-        }
-      }
-    },
-    "content_type_filter": {
-      "content_type_removed": {
-        "fluff": 19,
-        "recap_nonlocal": 15,
-        "sponsored": 10
-      }
-    },
-    "scrub": {
-      "cohere_removed_by_category": {},
-      "haiku_removed_by_category": {
-        "local": 4,
-        "news": 191,
-        "ai-tech": 7,
-        "homelab": 2,
-        "scifi": 2,
-        "outdoors": 4,
-        "wellness": 8,
-        "design": 2,
-        "climate": 2
-      },
-      "unjudged": 0,
-      "show_only_kept": 65
-    },
-    "quality_gate": {
-      "passed_count": 103,
-      "passed_by_category": {
-        "climate": 13,
-        "news": 16,
-        "local": 11,
-        "homestead": 6,
-        "homelab": 9,
-        "ai-tech": 20,
-        "science": 8,
-        "wellness": 10,
-        "outdoors": 3,
-        "design": 6,
-        "scifi": 1
-      },
-      "world_lane_count": 4,
-      "wildcard_count": 1,
-      "dropped_below_floor_by_category": {
-        "local": 0,
-        "climate": 18,
-        "news": 904,
-        "ai-tech": 48,
-        "science": 21,
-        "homelab": 2,
-        "wellness": 26,
-        "homestead": 0,
-        "outdoors": 0,
-        "scifi": 3,
-        "design": 19
-      }
-    },
-    "targeted_rescore": {
-      "monday": {
-        "considered": 7,
-        "rescored": 7,
-        "mean_before": 14.9,
-        "mean_after": 37.9,
-        "max_before": 28,
-        "max_after": 62
-      },
-      "tuesday": {
-        "considered": 18,
-        "rescored": 18,
-        "mean_before": 3.7,
-        "mean_after": 47.1,
-        "max_before": 12,
-        "max_after": 68
-      },
-      "wednesday": {
-        "considered": 26,
-        "rescored": 26,
-        "mean_before": 6.7,
-        "mean_after": 29.0,
-        "max_before": 19,
-        "max_after": 62
-      },
-      "thursday": {
-        "considered": 3,
-        "rescored": 3,
-        "mean_before": 11.7,
-        "mean_after": 50.0,
-        "max_before": 16,
-        "max_after": 72
-      },
-      "friday": {
-        "considered": 4,
-        "rescored": 4,
-        "mean_before": 39.8,
-        "mean_after": 44.2,
-        "max_before": 51,
-        "max_after": 82
-      },
-      "saturday": {
-        "considered": 1,
-        "rescored": 1,
-        "mean_before": 37.0,
-        "mean_after": 45.0,
-        "max_before": 37,
-        "max_after": 45
-      },
-      "sunday": {
-        "considered": 8,
-        "rescored": 8,
-        "mean_before": 31.8,
-        "mean_after": 33.8,
-        "max_before": 47,
-        "max_after": 88
-      }
-    },
-    "theme_scoring": {
-      "monday": {
-        "scored": 2079,
-        "histogram": {
-          "0-19": 1759,
-          "20-39": 277,
-          "40-59": 30,
-          "60-79": 10,
-          "80-100": 3
-        },
-        "mean": 11.7,
-        "max": 88
-      },
-      "tuesday": {
-        "scored": 2024,
-        "histogram": {
-          "0-19": 1869,
-          "20-39": 38,
-          "40-59": 65,
-          "60-79": 41,
-          "80-100": 11
-        },
-        "mean": 8.1,
-        "max": 92
-      },
-      "wednesday": {
-        "scored": 2072,
-        "histogram": {
-          "0-19": 1802,
-          "20-39": 223,
-          "40-59": 32,
-          "60-79": 10,
-          "80-100": 5
-        },
-        "mean": 10.9,
-        "max": 92
-      },
-      "thursday": {
-        "scored": 2082,
-        "histogram": {
-          "0-19": 2027,
-          "20-39": 24,
-          "40-59": 10,
-          "60-79": 19,
-          "80-100": 2
-        },
-        "mean": 5.3,
-        "max": 86
-      },
-      "friday": {
-        "scored": 2086,
-        "histogram": {
-          "0-19": 831,
-          "20-39": 826,
-          "40-59": 403,
-          "60-79": 24,
-          "80-100": 2
-        },
-        "mean": 24.3,
-        "max": 82
-      },
-      "saturday": {
-        "scored": 2165,
-        "histogram": {
-          "0-19": 736,
-          "20-39": 826,
-          "40-59": 549,
-          "60-79": 28,
-          "80-100": 26
-        },
-        "mean": 27.2,
-        "max": 92
-      },
-      "sunday": {
-        "scored": 2136,
-        "histogram": {
-          "0-19": 628,
-          "20-39": 460,
-          "40-59": 761,
-          "60-79": 249,
-          "80-100": 38
-        },
-        "mean": 35.0,
-        "max": 92
-      }
-    },
-    "theme_argmax": {
-      "articles": 1932,
-      "wins": {
-        "monday": 63,
-        "tuesday": 145,
-        "wednesday": 103,
-        "thursday": 27,
-        "friday": 118,
-        "saturday": 329,
-        "sunday": 1147
-      },
-      "never_wins": []
-    },
-    "theme_routing": {
-      "routed_by_target_day": {
-        "monday": 1382,
-        "tuesday": 1263,
-        "wednesday": 1392,
-        "thursday": 1228,
-        "friday": 1465,
-        "saturday": 1444,
-        "sunday": 1438
-      },
-      "routed_count": 9612
-    },
-    "podcast_feeds": {
-      "monday": {
-        "article_count": 104,
-        "bonus_count": 81,
-        "mean_final_score": 66.9,
-        "mean_theme_score": 76.4,
-        "mean_theme_score_raw": 30.7,
-        "contenders_confirmed": 64,
-        "relative_scaled": true,
-        "banked_count": 91
-      },
-      "tuesday": {
-        "article_count": 104,
-        "bonus_count": 71,
-        "mean_final_score": 65.0,
-        "mean_theme_score": 74.2,
-        "mean_theme_score_raw": 46.4,
-        "contenders_confirmed": 61,
-        "relative_scaled": true,
-        "banked_count": 53
-      },
-      "wednesday": {
-        "article_count": 104,
-        "bonus_count": 81,
-        "mean_final_score": 64.0,
-        "mean_theme_score": 76.7,
-        "mean_theme_score_raw": 25.7,
-        "contenders_confirmed": 64,
-        "relative_scaled": true,
-        "banked_count": 79
-      },
-      "thursday": {
-        "article_count": 103,
-        "bonus_count": 85,
-        "mean_final_score": 60.0,
-        "mean_theme_score": 71.3,
-        "mean_theme_score_raw": 11.5,
-        "contenders_confirmed": 107,
-        "relative_scaled": true,
-        "banked_count": 44
-      },
-      "friday": {
-        "article_count": 103,
-        "bonus_count": 93,
-        "mean_final_score": 62.5,
-        "mean_theme_score": 77.7,
-        "mean_theme_score_raw": 13.3,
-        "contenders_confirmed": 109,
-        "relative_scaled": true,
-        "banked_count": 92
-      },
-      "saturday": {
-        "article_count": 110,
-        "bonus_count": 45,
-        "mean_final_score": 67.0,
-        "mean_theme_score": 78.3,
-        "mean_theme_score_raw": 49.4,
-        "contenders_confirmed": 63,
-        "relative_scaled": true,
-        "banked_count": 63
-      },
-      "sunday": {
-        "article_count": 101,
-        "bonus_count": 52,
-        "mean_final_score": 67.0,
-        "mean_theme_score": 76.5,
-        "mean_theme_score_raw": 47.8,
-        "contenders_confirmed": 75,
-        "relative_scaled": true,
-        "banked_count": 89
-      }
-    },
-    "holdover": {
-      "bank_size_by_day_eod": {
-        "monday": 618,
-        "thursday": 660,
-        "friday": 605,
-        "saturday": 619,
-        "sunday": 634,
-        "tuesday": 686,
-        "wednesday": 673
-      },
-      "banked_today": 511
-    },
-    "kite_coverage": {
-      "clusters": 181,
-      "by_outcome": {
-        "ranked_out": 121,
-        "published": 38,
-        "dedup": 4,
-        "already_shown": 9,
-        "gate_reject": 7,
-        "show_only": 2
-      },
-      "headline_min_sources": 15,
-      "headlines": 63,
-      "headline_by_outcome": {
-        "ranked_out": 37,
-        "published": 18,
-        "dedup": 2,
-        "already_shown": 4,
-        "gate_reject": 2
-      },
-      "headline_missed": 41,
-      "digest_items": 15,
-      "digest_by_label": {
-        "Europe": 6,
-        "Middle East": 3,
-        "USA": 1,
-        "Asia": 3,
-        "Business": 1,
-        "Central and South America": 1
-      },
-      "digest_by_host": {
-        "sofiaglobe.com": 1,
-        "ec.europa.eu": 1,
-        "ynetnews.com": 1,
-        "elpais.com": 1,
-        "cbsnews.com": 1,
-        "businesstimes.com.sg": 1,
-        "rfi.fr": 1,
-        "ft.com": 1,
-        "deccanchronicle.com": 1,
-        "al-monitor.com": 1,
-        "bloomberg.com": 1,
-        "edrmagazine.eu": 1,
-        "aljazeera.com": 1,
-        "haaretz.com": 1,
-        "euronews.com": 1
-      }
-    },
-    "final_feeds": {
-      "local": 57,
-      "homelab": 53,
-      "homestead": 15,
-      "climate": 70,
-      "science": 49,
-      "wellness": 61,
-      "ai-tech": 102,
-      "scifi": 6,
-      "design": 27,
-      "outdoors": 6,
-      "news": 375,
-      "miscellany": 17
-    },
-    "api_usage": {
-      "calls": {
-        "brave": 6,
-        "kagi": 12,
-        "kite": 27,
-        "claude": 85,
-        "cohere": 16
-      },
-      "claude_tokens": 974946,
-      "claude_by_stage": {
-        "deep_score": {
-          "calls": 18,
-          "est_cost_usd": 0.0188
-        },
-        "gate": {
-          "calls": 37,
-          "est_cost_usd": 0.0316
-        },
-        "theme": {
-          "calls": 30,
-          "est_cost_usd": 0.0224
-        }
-      },
-      "est_cost_usd": 0.2249
-    }
-  },
-  {
     "run_id": "2026-12-20T06:01:40.965836+00:00",
     "timestamp": "2026-12-20T06:01:40.965836+00:00",
     "slot": "morning",
@@ -11232,6 +10406,800 @@
         }
       },
       "est_cost_usd": 0.1649
+    }
+  },
+  {
+    "run_id": "2027-01-02T06:01:24.655229+00:00",
+    "timestamp": "2027-01-02T06:01:24.655229+00:00",
+    "slot": "morning",
+    "ingest": {
+      "fetched": 1165,
+      "deduped": 909,
+      "new": 842,
+      "cross_run_story_dupes": 20
+    },
+    "podcast_intake": {
+      "admitted": 281,
+      "source_reserve": 31
+    },
+    "scoring": {
+      "scored_count": 842,
+      "score_histogram_by_category": {
+        "local": {
+          "0-19": 0,
+          "20-39": 0,
+          "40-59": 1,
+          "60-79": 1,
+          "80-100": 1
+        },
+        "wellness": {
+          "0-19": 14,
+          "20-39": 24,
+          "40-59": 2,
+          "60-79": 2,
+          "80-100": 0
+        },
+        "news": {
+          "0-19": 195,
+          "20-39": 262,
+          "40-59": 199,
+          "60-79": 12,
+          "80-100": 0
+        },
+        "ai-tech": {
+          "0-19": 3,
+          "20-39": 26,
+          "40-59": 17,
+          "60-79": 0,
+          "80-100": 0
+        },
+        "climate": {
+          "0-19": 1,
+          "20-39": 6,
+          "40-59": 6,
+          "60-79": 0,
+          "80-100": 0
+        },
+        "science": {
+          "0-19": 0,
+          "20-39": 9,
+          "40-59": 17,
+          "60-79": 0,
+          "80-100": 0
+        },
+        "homelab": {
+          "0-19": 4,
+          "20-39": 4,
+          "40-59": 12,
+          "60-79": 0,
+          "80-100": 0
+        },
+        "homestead": {
+          "0-19": 0,
+          "20-39": 0,
+          "40-59": 0,
+          "60-79": 1,
+          "80-100": 0
+        },
+        "scifi": {
+          "0-19": 4,
+          "20-39": 1,
+          "40-59": 0,
+          "60-79": 0,
+          "80-100": 0
+        },
+        "design": {
+          "0-19": 3,
+          "20-39": 9,
+          "40-59": 5,
+          "60-79": 0,
+          "80-100": 0
+        },
+        "outdoors": {
+          "0-19": 0,
+          "20-39": 1,
+          "40-59": 0,
+          "60-79": 0,
+          "80-100": 0
+        }
+      },
+      "quality_histogram_by_category": {
+        "local": {
+          "0-19": 0,
+          "20-39": 0,
+          "40-59": 1,
+          "60-79": 2,
+          "80-100": 0
+        },
+        "wellness": {
+          "0-19": 21,
+          "20-39": 5,
+          "40-59": 6,
+          "60-79": 10,
+          "80-100": 0
+        },
+        "news": {
+          "0-19": 602,
+          "20-39": 17,
+          "40-59": 31,
+          "60-79": 17,
+          "80-100": 1
+        },
+        "ai-tech": {
+          "0-19": 3,
+          "20-39": 4,
+          "40-59": 26,
+          "60-79": 13,
+          "80-100": 0
+        },
+        "climate": {
+          "0-19": 1,
+          "20-39": 0,
+          "40-59": 6,
+          "60-79": 6,
+          "80-100": 0
+        },
+        "science": {
+          "0-19": 0,
+          "20-39": 0,
+          "40-59": 4,
+          "60-79": 22,
+          "80-100": 0
+        },
+        "homelab": {
+          "0-19": 4,
+          "20-39": 5,
+          "40-59": 6,
+          "60-79": 4,
+          "80-100": 1
+        },
+        "homestead": {
+          "0-19": 0,
+          "20-39": 0,
+          "40-59": 0,
+          "60-79": 1,
+          "80-100": 0
+        },
+        "scifi": {
+          "0-19": 4,
+          "20-39": 1,
+          "40-59": 0,
+          "60-79": 0,
+          "80-100": 0
+        },
+        "design": {
+          "0-19": 5,
+          "20-39": 2,
+          "40-59": 9,
+          "60-79": 1,
+          "80-100": 0
+        },
+        "outdoors": {
+          "0-19": 0,
+          "20-39": 0,
+          "40-59": 1,
+          "60-79": 0,
+          "80-100": 0
+        }
+      },
+      "relevance_histogram_by_category": {
+        "local": {
+          "0-19": 0,
+          "20-39": 1,
+          "40-59": 0,
+          "60-79": 1,
+          "80-100": 1
+        },
+        "wellness": {
+          "0-19": 21,
+          "20-39": 14,
+          "40-59": 5,
+          "60-79": 2,
+          "80-100": 0
+        },
+        "news": {
+          "0-19": 630,
+          "20-39": 27,
+          "40-59": 9,
+          "60-79": 1,
+          "80-100": 1
+        },
+        "ai-tech": {
+          "0-19": 4,
+          "20-39": 16,
+          "40-59": 22,
+          "60-79": 4,
+          "80-100": 0
+        },
+        "climate": {
+          "0-19": 1,
+          "20-39": 3,
+          "40-59": 9,
+          "60-79": 0,
+          "80-100": 0
+        },
+        "science": {
+          "0-19": 0,
+          "20-39": 5,
+          "40-59": 19,
+          "60-79": 2,
+          "80-100": 0
+        },
+        "homelab": {
+          "0-19": 4,
+          "20-39": 2,
+          "40-59": 7,
+          "60-79": 7,
+          "80-100": 0
+        },
+        "homestead": {
+          "0-19": 0,
+          "20-39": 0,
+          "40-59": 0,
+          "60-79": 0,
+          "80-100": 1
+        },
+        "scifi": {
+          "0-19": 4,
+          "20-39": 1,
+          "40-59": 0,
+          "60-79": 0,
+          "80-100": 0
+        },
+        "design": {
+          "0-19": 6,
+          "20-39": 3,
+          "40-59": 6,
+          "60-79": 2,
+          "80-100": 0
+        },
+        "outdoors": {
+          "0-19": 0,
+          "20-39": 0,
+          "40-59": 1,
+          "60-79": 0,
+          "80-100": 0
+        }
+      },
+      "local_histogram_by_category": {
+        "local": {
+          "0-19": 0,
+          "20-39": 0,
+          "40-59": 0,
+          "60-79": 0,
+          "80-100": 3
+        },
+        "wellness": {
+          "0-19": 42,
+          "20-39": 0,
+          "40-59": 0,
+          "60-79": 0,
+          "80-100": 0
+        },
+        "news": {
+          "0-19": 662,
+          "20-39": 2,
+          "40-59": 1,
+          "60-79": 3,
+          "80-100": 0
+        },
+        "ai-tech": {
+          "0-19": 46,
+          "20-39": 0,
+          "40-59": 0,
+          "60-79": 0,
+          "80-100": 0
+        },
+        "climate": {
+          "0-19": 13,
+          "20-39": 0,
+          "40-59": 0,
+          "60-79": 0,
+          "80-100": 0
+        },
+        "science": {
+          "0-19": 26,
+          "20-39": 0,
+          "40-59": 0,
+          "60-79": 0,
+          "80-100": 0
+        },
+        "homelab": {
+          "0-19": 20,
+          "20-39": 0,
+          "40-59": 0,
+          "60-79": 0,
+          "80-100": 0
+        },
+        "homestead": {
+          "0-19": 1,
+          "20-39": 0,
+          "40-59": 0,
+          "60-79": 0,
+          "80-100": 0
+        },
+        "scifi": {
+          "0-19": 5,
+          "20-39": 0,
+          "40-59": 0,
+          "60-79": 0,
+          "80-100": 0
+        },
+        "design": {
+          "0-19": 17,
+          "20-39": 0,
+          "40-59": 0,
+          "60-79": 0,
+          "80-100": 0
+        },
+        "outdoors": {
+          "0-19": 1,
+          "20-39": 0,
+          "40-59": 0,
+          "60-79": 0,
+          "80-100": 0
+        }
+      },
+      "q_gate_histogram": {
+        "0-19": 195,
+        "20-39": 318,
+        "40-59": 292,
+        "60-79": 32,
+        "80-100": 0
+      },
+      "q_gate_scored_count": 837,
+      "content_type_breakdown_by_category": {
+        "local": {
+          "recap": 2,
+          "breaking": 1
+        },
+        "wellness": {
+          "unknown": 21,
+          "analysis": 10,
+          "recap": 1,
+          "feature": 3,
+          "opinion": 3,
+          "breaking": 1,
+          "fluff": 3
+        },
+        "news": {
+          "breaking": 33,
+          "unknown": 602,
+          "analysis": 12,
+          "wire": 4,
+          "feature": 5,
+          "opinion": 2,
+          "fluff": 6,
+          "recap": 4
+        },
+        "ai-tech": {
+          "breaking": 10,
+          "analysis": 22,
+          "unknown": 3,
+          "opinion": 6,
+          "fluff": 1,
+          "feature": 2,
+          "recap": 1,
+          "wire": 1
+        },
+        "climate": {
+          "breaking": 4,
+          "analysis": 7,
+          "unknown": 1,
+          "opinion": 1
+        },
+        "science": {
+          "recap": 2,
+          "analysis": 19,
+          "breaking": 3,
+          "feature": 1,
+          "opinion": 1
+        },
+        "homelab": {
+          "breaking": 4,
+          "analysis": 6,
+          "feature": 3,
+          "fluff": 1,
+          "unknown": 4,
+          "sponsored": 2
+        },
+        "homestead": {
+          "feature": 1
+        },
+        "scifi": {
+          "unknown": 4,
+          "opinion": 1
+        },
+        "design": {
+          "recap": 4,
+          "unknown": 5,
+          "feature": 7,
+          "analysis": 1
+        },
+        "outdoors": {
+          "recap": 1
+        }
+      }
+    },
+    "content_type_filter": {
+      "content_type_removed": {
+        "recap_nonlocal": 12,
+        "fluff": 11,
+        "sponsored": 2
+      }
+    },
+    "scrub": {
+      "cohere_removed_by_category": {},
+      "haiku_removed_by_category": {
+        "local": 1,
+        "news": 104,
+        "wellness": 10,
+        "scifi": 1,
+        "design": 4,
+        "ai-tech": 1
+      },
+      "unjudged": 0,
+      "show_only_kept": 40
+    },
+    "quality_gate": {
+      "passed_count": 87,
+      "passed_by_category": {
+        "outdoors": 1,
+        "news": 16,
+        "local": 2,
+        "wellness": 10,
+        "homestead": 1,
+        "homelab": 10,
+        "ai-tech": 19,
+        "science": 8,
+        "design": 7,
+        "climate": 12,
+        "scifi": 1
+      },
+      "world_lane_count": 4,
+      "wildcard_count": 1,
+      "dropped_below_floor_by_category": {
+        "wellness": 17,
+        "news": 477,
+        "local": 0,
+        "ai-tech": 24,
+        "climate": 0,
+        "science": 16,
+        "homelab": 6,
+        "homestead": 0,
+        "design": 2,
+        "scifi": 0,
+        "outdoors": 0
+      }
+    },
+    "targeted_rescore": {
+      "monday": {
+        "considered": 5,
+        "rescored": 5,
+        "mean_before": 13.0,
+        "mean_after": 31.2,
+        "max_before": 30,
+        "max_after": 62
+      },
+      "tuesday": {
+        "considered": 4,
+        "rescored": 4,
+        "mean_before": 7.8,
+        "mean_after": 52.0,
+        "max_before": 15,
+        "max_after": 88
+      },
+      "wednesday": {
+        "considered": 15,
+        "rescored": 15,
+        "mean_before": 11.1,
+        "mean_after": 26.5,
+        "max_before": 23,
+        "max_after": 62
+      },
+      "thursday": {
+        "considered": 1,
+        "rescored": 1,
+        "mean_before": 11.0,
+        "mean_after": 3.0,
+        "max_before": 11,
+        "max_after": 3
+      },
+      "friday": {
+        "considered": 2,
+        "rescored": 2,
+        "mean_before": 34.0,
+        "mean_after": 38.5,
+        "max_before": 39,
+        "max_after": 72
+      },
+      "sunday": {
+        "considered": 7,
+        "rescored": 7,
+        "mean_before": 31.6,
+        "mean_after": 20.3,
+        "max_before": 51,
+        "max_after": 72
+      }
+    },
+    "theme_scoring": {
+      "monday": {
+        "scored": 1785,
+        "histogram": {
+          "0-19": 1491,
+          "20-39": 262,
+          "40-59": 18,
+          "60-79": 14,
+          "80-100": 0
+        },
+        "mean": 11.2,
+        "max": 78
+      },
+      "tuesday": {
+        "scored": 1766,
+        "histogram": {
+          "0-19": 1629,
+          "20-39": 36,
+          "40-59": 48,
+          "60-79": 49,
+          "80-100": 4
+        },
+        "mean": 7.8,
+        "max": 92
+      },
+      "wednesday": {
+        "scored": 1760,
+        "histogram": {
+          "0-19": 1430,
+          "20-39": 279,
+          "40-59": 39,
+          "60-79": 11,
+          "80-100": 1
+        },
+        "mean": 12.0,
+        "max": 85
+      },
+      "thursday": {
+        "scored": 1780,
+        "histogram": {
+          "0-19": 1761,
+          "20-39": 15,
+          "40-59": 0,
+          "60-79": 3,
+          "80-100": 1
+        },
+        "mean": 4.1,
+        "max": 91
+      },
+      "friday": {
+        "scored": 1886,
+        "histogram": {
+          "0-19": 769,
+          "20-39": 684,
+          "40-59": 411,
+          "60-79": 22,
+          "80-100": 0
+        },
+        "mean": 24.3,
+        "max": 78
+      },
+      "saturday": {
+        "scored": 1892,
+        "histogram": {
+          "0-19": 736,
+          "20-39": 668,
+          "40-59": 450,
+          "60-79": 20,
+          "80-100": 18
+        },
+        "mean": 25.5,
+        "max": 92
+      },
+      "sunday": {
+        "scored": 1861,
+        "histogram": {
+          "0-19": 648,
+          "20-39": 414,
+          "40-59": 597,
+          "60-79": 177,
+          "80-100": 25
+        },
+        "mean": 32.0,
+        "max": 92
+      }
+    },
+    "theme_argmax": {
+      "articles": 1643,
+      "wins": {
+        "monday": 63,
+        "tuesday": 88,
+        "wednesday": 141,
+        "thursday": 8,
+        "friday": 145,
+        "saturday": 280,
+        "sunday": 918
+      },
+      "never_wins": []
+    },
+    "theme_routing": {
+      "routed_by_target_day": {
+        "monday": 1179,
+        "tuesday": 1014,
+        "wednesday": 1160,
+        "thursday": 1024,
+        "friday": 1295,
+        "saturday": 1257,
+        "sunday": 1236
+      },
+      "routed_count": 8165
+    },
+    "podcast_feeds": {
+      "monday": {
+        "article_count": 101,
+        "bonus_count": 82,
+        "mean_final_score": 64.5,
+        "mean_theme_score": 77.9,
+        "mean_theme_score_raw": 27.1,
+        "contenders_confirmed": 86,
+        "relative_scaled": true,
+        "banked_count": 86
+      },
+      "tuesday": {
+        "article_count": 103,
+        "bonus_count": 66,
+        "mean_final_score": 60.8,
+        "mean_theme_score": 74.5,
+        "mean_theme_score_raw": 48.6,
+        "contenders_confirmed": 61,
+        "relative_scaled": true,
+        "banked_count": 50
+      },
+      "wednesday": {
+        "article_count": 103,
+        "bonus_count": 70,
+        "mean_final_score": 61.3,
+        "mean_theme_score": 77.8,
+        "mean_theme_score_raw": 26.8,
+        "contenders_confirmed": 62,
+        "relative_scaled": true,
+        "banked_count": 85
+      },
+      "thursday": {
+        "article_count": 101,
+        "bonus_count": 95,
+        "mean_final_score": 57.2,
+        "mean_theme_score": 73.2,
+        "mean_theme_score_raw": 5.6,
+        "contenders_confirmed": 118,
+        "relative_scaled": true,
+        "banked_count": 29
+      },
+      "friday": {
+        "article_count": 102,
+        "bonus_count": 92,
+        "mean_final_score": 61.4,
+        "mean_theme_score": 77.6,
+        "mean_theme_score_raw": 12.1,
+        "contenders_confirmed": 109,
+        "relative_scaled": true,
+        "banked_count": 90
+      },
+      "saturday": {
+        "article_count": 107,
+        "bonus_count": 66,
+        "mean_final_score": 63.2,
+        "mean_theme_score": 79.0,
+        "mean_theme_score_raw": 32.5,
+        "contenders_confirmed": 98,
+        "relative_scaled": true,
+        "banked_count": 57
+      },
+      "sunday": {
+        "article_count": 100,
+        "bonus_count": 67,
+        "mean_final_score": 65.1,
+        "mean_theme_score": 78.6,
+        "mean_theme_score_raw": 37.5,
+        "contenders_confirmed": 92,
+        "relative_scaled": true,
+        "banked_count": 83
+      }
+    },
+    "holdover": {
+      "bank_size_by_day_eod": {
+        "monday": 617,
+        "thursday": 647,
+        "friday": 594,
+        "saturday": 616,
+        "sunday": 611,
+        "tuesday": 700,
+        "wednesday": 657
+      },
+      "banked_today": 480
+    },
+    "kite_coverage": {
+      "clusters": 142,
+      "by_outcome": {
+        "ranked_out": 91,
+        "already_shown": 3,
+        "dedup": 2,
+        "published": 39,
+        "gate_reject": 7
+      },
+      "headline_min_sources": 15,
+      "headlines": 56,
+      "headline_by_outcome": {
+        "ranked_out": 37,
+        "already_shown": 3,
+        "dedup": 1,
+        "published": 14,
+        "gate_reject": 1
+      },
+      "headline_missed": 39,
+      "digest_items": 15,
+      "digest_by_label": {
+        "USA": 2,
+        "World": 2,
+        "Europe": 3,
+        "Canada": 1,
+        "Middle East": 4,
+        "Asia": 2,
+        "Africa": 1
+      },
+      "digest_by_host": {
+        "pbs.org": 3,
+        "cbsnews.com": 1,
+        "lemonde.fr": 1,
+        "ft.com": 1,
+        "halkinsesikibris.com": 1,
+        "channelnewsasia.com": 1,
+        "al-monitor.com": 1,
+        "rfi.fr": 1,
+        "scmp.com": 1,
+        "thebulrushes.com": 1,
+        "ziarulnational.md": 1,
+        "balkans.aljazeera.net": 1,
+        "reuters.com": 1
+      }
+    },
+    "final_feeds": {
+      "local": 31,
+      "homelab": 46,
+      "homestead": 9,
+      "climate": 57,
+      "science": 40,
+      "wellness": 52,
+      "ai-tech": 90,
+      "scifi": 5,
+      "design": 21,
+      "outdoors": 4,
+      "news": 367,
+      "miscellany": 13
+    },
+    "api_usage": {
+      "calls": {
+        "brave": 1,
+        "kite": 26,
+        "kagi": 10,
+        "claude": 61,
+        "cohere": 16
+      },
+      "claude_tokens": 675522,
+      "claude_by_stage": {
+        "deep_score": {
+          "calls": 11,
+          "est_cost_usd": 0.0129
+        },
+        "gate": {
+          "calls": 19,
+          "est_cost_usd": 0.0159
+        },
+        "theme": {
+          "calls": 31,
+          "est_cost_usd": 0.0236
+        }
+      },
+      "est_cost_usd": 0.1644
     }
   }
 ]
